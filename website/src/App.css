@@ -930,111 +930,99 @@ a {
   }
 }
 
-/* Localized Step-by-Step App Screenshot Clips (Interactive Feature Carousel & macOS Window Mockup) */
-.gs-carousel-container {
+/* Localized Step-by-Step App Screenshot Clips (Alternating Feature Rows & Partial Mockups) */
+.gs-feature-row {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 3.5rem;
   align-items: center;
-  margin: 3.5rem 0;
-  background: rgba(18, 18, 29, 0.25);
-  border: 1px solid var(--border-light);
-  border-radius: 24px;
-  padding: 2.5rem;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  margin: 4.5rem 0;
+}
+
+.gs-feature-row.reverse {
+  grid-template-columns: 0.85fr 1.15fr;
 }
 
 @media (max-width: 900px) {
-  .gs-carousel-container {
-    grid-template-columns: 1fr;
+  .gs-feature-row,
+  .gs-feature-row.reverse {
+    grid-template-columns: 1fr !important;
     gap: 2rem;
-    padding: 1.5rem;
-    margin: 2.5rem 0;
+    margin: 3.5rem 0;
   }
 }
 
-.gs-carousel-tabs {
+.gs-feature-text-card {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  background: rgba(18, 18, 29, 0.22);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 2.25rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.gs-carousel-tab {
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  padding: 1.25rem;
-  text-align: left;
-  cursor: pointer;
-  transition: var(--transition);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.gs-carousel-tab:hover {
-  background: rgba(255, 255, 255, 0.02);
-  border-color: rgba(255, 255, 255, 0.05);
-}
-
-.gs-carousel-tab.active {
-  background: rgba(129, 140, 248, 0.06);
-  border-color: rgba(129, 140, 248, 0.2);
-  box-shadow: 0 10px 30px -10px rgba(129, 140, 248, 0.15);
-}
-
-.gs-carousel-tab-num {
+.gs-feature-badge {
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   color: var(--primary);
+  margin-bottom: 0.4rem;
 }
 
-.gs-carousel-tab-title {
-  font-size: 1.15rem;
+.gs-feature-text-card h3 {
+  font-size: 1.35rem;
   font-weight: 700;
   color: #fff;
+  margin-top: 0 !important;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.3px;
 }
 
-.gs-carousel-tab-desc {
-  font-size: 0.85rem;
-  line-height: 1.5;
+.gs-feature-text-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--text-muted);
+  margin-bottom: 0 !important;
 }
 
-/* Premium macOS Window Frame */
-.gs-mac-window-frame {
+/* Premium partial-view mockup window */
+.gs-feature-mockup {
   width: 100%;
+  height: 330px;
   border-radius: 14px;
   overflow: hidden;
-  background: #14141f;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #08080f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 
-    0 35px 70px -15px rgba(0, 0, 0, 0.8),
-    0 0 50px rgba(129, 140, 248, 0.05);
+    0 35px 70px -15px rgba(0, 0, 0, 0.85),
+    0 0 50px rgba(129, 140, 248, 0.04);
   display: flex;
   flex-direction: column;
+  position: relative;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.gs-carousel-container:hover .gs-mac-window-frame {
+.gs-feature-row:hover .gs-feature-mockup {
   transform: translateY(-4px) scale(1.01);
 }
 
-.gs-mac-titlebar {
+.gs-feature-mockup .gs-mac-titlebar {
   height: 36px;
-  background: #191929;
+  background: #151522;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: center;
   padding: 0 1rem;
   position: relative;
+  z-index: 10;
 }
 
-.gs-mac-dots {
+.gs-feature-mockup .gs-mac-dots {
   display: flex;
   gap: 6px;
   position: absolute;
@@ -1043,49 +1031,57 @@ a {
   transform: translateY(-50%);
 }
 
-.gs-mac-dot {
+.gs-feature-mockup .gs-mac-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
 }
 
-.gs-mac-dot.red { background: #ff5f56; }
-.gs-mac-dot.yellow { background: #ffbd2e; }
-.gs-mac-dot.green { background: #27c93f; }
+.gs-feature-mockup .gs-mac-dot.red { background: #ff5f56; }
+.gs-feature-mockup .gs-mac-dot.yellow { background: #ffbd2e; }
+.gs-feature-mockup .gs-mac-dot.green { background: #27c93f; }
 
-.gs-mac-address {
+.gs-feature-mockup .gs-mac-address {
   margin: 0 auto;
   font-size: 0.72rem;
   color: var(--text-muted);
-  opacity: 0.4;
+  opacity: 0.45;
   font-family: var(--font-sans);
 }
 
-.gs-mac-content {
+.gs-feature-mockup-content {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  background: #08080c;
+  height: calc(100% - 36px);
   overflow: hidden;
+  background: #06060a;
 }
 
-.gs-carousel-image {
+.gs-feature-screenshot {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(0.98);
-  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 1;
+  width: 1440px; /* High resolution source width */
+  height: auto;
+  max-width: none;
+  border-radius: 4px;
 }
 
-.gs-carousel-image.active {
-  opacity: 1;
-  transform: scale(1);
-  z-index: 2;
+/* Specific offsets for the high-res "partial views" */
+.gs-crop-home-scan {
+  left: 50%;
+  top: 15px;
+  transform: translateX(-50%) scale(0.9); /* Centers the main scanner modal nicely */
+}
+
+.gs-crop-column-view {
+  left: 15px;
+  top: 15px;
+  transform: scale(0.95); /* Focuses on the color-coded column hierarchy */
+}
+
+.gs-crop-pro-details {
+  right: 15px;
+  top: 15px;
+  transform: scale(0.95); /* Focuses on the right-side detail scanner panel */
 }
 
 .inline-app-link {
@@ -1099,6 +1095,7 @@ a {
   color: var(--purple);
   border-bottom-color: var(--purple);
 }
+
 
 
 

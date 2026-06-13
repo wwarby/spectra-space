@@ -538,65 +538,84 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                 {t('gs_step_1_body_suffix') || ", click Get, and open the application directly from your Launchpad."}
               </p>
 
-              <div className="gs-carousel-container">
-                <div className="gs-carousel-tabs">
-                  <button 
-                    type="button"
-                    className={`gs-carousel-tab ${activeCarouselTab === 0 ? 'active' : ''}`}
-                    onClick={() => setActiveCarouselTab(0)}
-                  >
-                    <span className="gs-carousel-tab-num">Step 2</span>
-                    <span className="gs-carousel-tab-title">{t('gs_step_2_title')}</span>
-                    <span className="gs-carousel-tab-desc">{t('gs_step_2_body')}</span>
-                  </button>
-
-                  <button 
-                    type="button"
-                    className={`gs-carousel-tab ${activeCarouselTab === 1 ? 'active' : ''}`}
-                    onClick={() => setActiveCarouselTab(1)}
-                  >
-                    <span className="gs-carousel-tab-num">Visual Scan</span>
-                    <span className="gs-carousel-tab-title">{t('gs_col_analysis_title') || "Color-Coded Column Analysis"}</span>
-                    <span className="gs-carousel-tab-desc">{t('gs_col_analysis_desc') || "Navigate through folders instantly. Color intensity highlights the largest directories eating up your drive."}</span>
-                  </button>
-
-                  <button 
-                    type="button"
-                    className={`gs-carousel-tab ${activeCarouselTab === 2 ? 'active' : ''}`}
-                    onClick={() => setActiveCarouselTab(2)}
-                  >
-                    <span className="gs-carousel-tab-num">Pro Features</span>
-                    <span className="gs-carousel-tab-title">{t('gs_step_3_title')}</span>
-                    <span className="gs-carousel-tab-desc">{t('gs_step_3_body')}</span>
-                  </button>
-                </div>
-
-                <div className="gs-mac-window-frame">
+              {/* Step 2: Scan Home Directory */}
+              <div className="gs-feature-row">
+                <div className="gs-feature-mockup">
                   <div className="gs-mac-titlebar">
                     <div className="gs-mac-dots">
                       <span className="gs-mac-dot red"></span>
                       <span className="gs-mac-dot yellow"></span>
                       <span className="gs-mac-dot green"></span>
                     </div>
-                    <span className="gs-mac-address">SpectraSpace - File Scan Viewer</span>
+                    <span className="gs-mac-address">SpectraSpace - Home Folder Scan</span>
                   </div>
-                  <div className="gs-mac-content">
+                  <div className="gs-feature-mockup-content">
                     <img 
                       src="/gs_feature_01.png" 
                       alt="SpectraSpace Home Directory Scan" 
-                      className={`gs-carousel-image ${activeCarouselTab === 0 ? 'active' : ''}`}
+                      className="gs-feature-screenshot gs-crop-home-scan"
                     />
+                  </div>
+                </div>
+
+                <div className="gs-feature-text-card">
+                  <span className="gs-feature-badge">Step 2</span>
+                  <h3>{t('gs_step_2_title')}</h3>
+                  <p>{t('gs_step_2_body')}</p>
+                </div>
+              </div>
+
+              {/* Step 3: Column Analysis */}
+              <div className="gs-feature-row reverse">
+                <div className="gs-feature-text-card">
+                  <span className="gs-feature-badge">Visual Scan</span>
+                  <h3>{t('gs_col_analysis_title') || "Color-Coded Column Analysis"}</h3>
+                  <p>{t('gs_col_analysis_desc') || "Navigate through folders instantly. Color intensity highlights the largest directories eating up your drive."}</p>
+                </div>
+
+                <div className="gs-feature-mockup">
+                  <div className="gs-mac-titlebar">
+                    <div className="gs-mac-dots">
+                      <span className="gs-mac-dot red"></span>
+                      <span className="gs-mac-dot yellow"></span>
+                      <span className="gs-mac-dot green"></span>
+                    </div>
+                    <span className="gs-mac-address">SpectraSpace - Column View</span>
+                  </div>
+                  <div className="gs-feature-mockup-content">
                     <img 
                       src="/gs_feature_02.png" 
                       alt="SpectraSpace Column Visualizer" 
-                      className={`gs-carousel-image ${activeCarouselTab === 1 ? 'active' : ''}`}
+                      className="gs-feature-screenshot gs-crop-column-view"
                     />
+                  </div>
+                </div>
+              </div>
+
+              {/* Step 4: Choose Folders / Pro Features */}
+              <div className="gs-feature-row">
+                <div className="gs-feature-mockup">
+                  <div className="gs-mac-titlebar">
+                    <div className="gs-mac-dots">
+                      <span className="gs-mac-dot red"></span>
+                      <span className="gs-mac-dot yellow"></span>
+                      <span className="gs-mac-dot green"></span>
+                    </div>
+                    <span className="gs-mac-address">SpectraSpace - Pro Scan Setup</span>
+                  </div>
+                  <div className="gs-feature-mockup-content">
                     <img 
                       src="/gs_feature_03.png" 
                       alt="SpectraSpace Item Detail Scanner" 
-                      className={`gs-carousel-image ${activeCarouselTab === 2 ? 'active' : ''}`}
+                      className="gs-feature-screenshot gs-crop-pro-details"
                     />
                   </div>
+                </div>
+
+                <div className="gs-feature-text-card">
+                  <span className="gs-feature-badge">Pro Features</span>
+                  <h3>{t('gs_step_3_title')}</h3>
+                  <p>{t('gs_step_3_body')}</p>
                 </div>
               </div>
 
