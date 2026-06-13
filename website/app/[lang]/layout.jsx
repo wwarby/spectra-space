@@ -1,4 +1,6 @@
 import { translations } from '../../src/i18n';
+import '../../src/App.css';
+
 
 const locales = [
   'zh', 'ja', 'de', 'fr', 'ko', 'es', 'it', 'pt', 'ru', 'nl', 'sv', 'ar', 

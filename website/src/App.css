@@ -933,7 +933,7 @@ a {
 /* Localized Step-by-Step App Screenshot Mockups (Clean Full-View Alternating Overlap Layout) */
 .gs-feature-row {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 0;
   align-items: center;
   margin: 5rem 0;
@@ -941,7 +941,7 @@ a {
 }
 
 .gs-feature-row.reverse {
-  grid-template-columns: 0.75fr 1.25fr;
+  grid-template-columns: 0.9fr 1.1fr;
 }
 
 @media (max-width: 900px) {
@@ -972,10 +972,10 @@ a {
 /* Overlap on desktop viewports */
 @media (min-width: 901px) {
   .gs-feature-row:not(.reverse) .gs-feature-text-card {
-    margin-left: -5rem;
+    margin-left: -0.75rem;
   }
   .gs-feature-row.reverse .gs-feature-text-card {
-    margin-right: -5rem;
+    margin-right: -0.75rem;
   }
 }
 
@@ -1034,7 +1034,8 @@ a {
 /* Visually pleasing rounded corner frame for the screenshots (mockup window) */
 .gs-screenshot-frame {
   width: 100%;
-  height: 350px;
+  height: auto;
+  aspect-ratio: 856 / 902;
   border-radius: 16px;
   overflow: hidden;
   background: #09090f;
@@ -1049,25 +1050,21 @@ a {
   z-index: 2;
 }
 
-.gs-feature-row:hover .gs-screenshot-frame {
-  transform: translateY(-6px) scale(1.02);
-}
-
 .gs-screenshot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  object-fit: contain;
 }
 
 .inline-app-link {
   color: var(--primary);
   font-weight: 600;
-  border-bottom: 1px dashed var(--primary);
   transition: var(--transition);
 }
 
 .inline-app-link:hover {
   color: var(--purple);
-  border-bottom-color: var(--purple);
 }
 
 
