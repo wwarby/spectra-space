@@ -883,7 +883,9 @@ pub fn run() {
                         }));
                     }
                 } else if id == "dev-restart" {
-                    app_handle.restart();
+                    if let Some(window) = app_handle.get_webview_window("main") {
+                        let _ = window.eval("window.location.reload()");
+                    }
                 } else if id.starts_with("lang-") {
                     let lang_code = &id[5..];
                     let _ = app_handle.emit("menu-change-lang", lang_code.to_string());
