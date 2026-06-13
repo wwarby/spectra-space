@@ -49,5 +49,14 @@
   "reveal_in_finder": "Megjelenítés a Finderben",
   "quick_view": "Gyorsnézet",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Törlés megakadályozva",
+  "deletion_prevented_desc": "Az Ön biztonsága érdekében megakadályoztuk az alapvető rendszerfájlok és mappák törlését. A rendszerkönyvtárak törlése súlyos operációs rendszer problémákat okozhat.",
+  "stern_warning_title": "Figyelmeztetés: Rendszerfájlok",
+  "stern_warning_desc1": "Rendszerfájlok törlésére készül. Ha nem tudja, mit csinál, az a rendszer instabilitását okozhatja.",
+  "stern_warning_desc2": "A SpectraSpace fejlesztői nem vállalnak felelősséget a következményekért, ha folytatja.",
+  "dont_show_again": "Ne jelenjen meg többé ez a figyelmeztetés",
+  "stern_confirm": "Igen, tudom, mit csinálok, folytatás",
+  "stern_cancel": "Meggondoltam magam",
+  "warnings_reset_msg": "A biztonsági figyelmeztetések visszaállítása megtörtént."
 }

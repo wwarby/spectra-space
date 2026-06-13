@@ -49,5 +49,14 @@
   "reveal_in_finder": "Näytä Finderissa",
   "quick_view": "Pikakatselu",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Poistaminen estetty",
+  "deletion_prevented_desc": "Oman turvallisuutesi vuoksi olemme estäneet sinua poistamasta tärkeitä järjestelmätiedostoja ja -kansioita. Järjestelmähakemistojen poistaminen voi aiheuttaa vakavia ongelmia käyttöjärjestelmälle.",
+  "stern_warning_title": "Varoitus: Järjestelmätiedostot",
+  "stern_warning_desc1": "Olet poistamassa järjestelmätiedostoja. Jos et tiedä mitä olet tekemässä, tämä voi aiheuttaa järjestelmän epävakautta.",
+  "stern_warning_desc2": "SpectraSpace-kehittäjät eivät ole vastuussa seurauksista, jos jatkat.",
+  "dont_show_again": "Älä näytä tätä varoitusta uudelleen",
+  "stern_confirm": "Kyllä, tiedän mitä teen, jatka",
+  "stern_cancel": "Olen muuttanut mieleni",
+  "warnings_reset_msg": "Turvallisuusvaroitukset on nollattu."
 }

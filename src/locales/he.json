@@ -49,5 +49,14 @@
   "reveal_in_finder": "הצג ב-Finder",
   "quick_view": "תצוגה מהירה",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "המחיקה נמנעה",
+  "deletion_prevented_desc": "לטובתך האישית, מנענו ממך למחוק קבצי ותיקיות מערכת חיוניים. מחיקת תיקיות מערכת עלולה לגרום לבעיות חמורות במערכת ההפעלה.",
+  "stern_warning_title": "אזהרה: קבצי מערכת",
+  "stern_warning_desc1": "אתה עומד למחוק קבצי מערכת. אם אינך יודע מה אתה עושה, הדבר עלול לגרום לאי-יציבות של המערכת.",
+  "stern_warning_desc2": "מפתחי SpectraSpace אינם אחראים להשלכות אם תמשיך.",
+  "dont_show_again": "אל תציג אזהרה זו שוב",
+  "stern_confirm": "כן, אני יודע מה אני עושה, המשך",
+  "stern_cancel": "שיניתי את דעתי",
+  "warnings_reset_msg": "אזהרות הבטיחות אופסו בהצלחה."
 }

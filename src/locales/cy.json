@@ -49,5 +49,14 @@
   "reveal_in_finder": "Datgelu yn Finder",
   "quick_view": "Golwg Cyflym",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Atalwyd y Dileu",
+  "deletion_prevented_desc": "Er eich lles eich hun, rydym wedi eich atal rhag dileu ffeiliau a ffolderi system hanfodol. Gallai dileu cyfeiriaduron system achosi problemau difrifol i'r system weithredu.",
+  "stern_warning_title": "Rhybudd: Ffeiliau System",
+  "stern_warning_desc1": "Rydych ar fin dileu ffeiliau system. Os nad ydych yn gwybod beth rydych yn ei wneud, gallai hyn achosi ansefydlogrwydd yn y system.",
+  "stern_warning_desc2": "Nid yw datblygwyr SpectraSpace yn gyfrifol am y canlyniadau os byddwch yn parhau.",
+  "dont_show_again": "Peidiwch â dangos y rhybudd hwn eto",
+  "stern_confirm": "Ydw, rwy'n gwybod beth rwy'n ei wneud, parhau",
+  "stern_cancel": "Rwyf wedi newid fy meddwl",
+  "warnings_reset_msg": "Mae rhybuddion diogelwch wedi cael eu hailosod."
 }

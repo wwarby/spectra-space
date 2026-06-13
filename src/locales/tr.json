@@ -49,5 +49,14 @@
   "reveal_in_finder": "Finder'da Göster",
   "quick_view": "Hızlı Bakış",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Silme Engellendi",
+  "deletion_prevented_desc": "Kendi güvenliğiniz için önemli sistem dosyalarını ve klasörlerini silmenizi engelledik. Sistem dizinlerini silmek ciddi işletim sistemi sorunlarına yol açabilir.",
+  "stern_warning_title": "Uyarı: Sistem Dosyaları",
+  "stern_warning_desc1": "Sistem dosyalarını silmek üzeresiniz. Ne yaptığınızı tam olarak bilmiyorsanız bu durum sistem kararsızlığına yol açabilir.",
+  "stern_warning_desc2": "Devam etmeniz halinde oluşabilecek sonuçlardan SpectraSpace geliştiricileri sorumlu değildir.",
+  "dont_show_again": "Bu uyarıyı bir daha gösterme",
+  "stern_confirm": "Evet, ne yaptığımı biliyorum, devam et",
+  "stern_cancel": "Vazgeçtim",
+  "warnings_reset_msg": "Güvenlik uyarıları sıfırlandı."
 }

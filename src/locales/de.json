@@ -49,5 +49,14 @@
   "reveal_in_finder": "Im Finder anzeigen",
   "quick_view": "Quick Look",
   "about_telemetry_desc": "Telemetrie: Wir erfassen anonyme Systeminformationen (macOS-Version, Gerät, Bildschirmauflösung) und Scan-Metriken über Sentry, um Leistung und Stabilität zu verbessern. Es werden keinerlei personenbezogene Daten (keine Namen, E-Mails, IPs, Dateipfade oder Ordnerinhalte) erhoben.",
-  "about_privacy_link": "Datenschutzerklärung & Telemetrie-Details"
+  "about_privacy_link": "Datenschutzerklärung & Telemetrie-Details",
+  "deletion_prevented_title": "Löschen verhindert",
+  "deletion_prevented_desc": "Zu Ihrer eigenen Sicherheit haben wir verhindert, dass Sie wichtige Systemdateien und -ordner löschen. Das Löschen von Systemverzeichnissen kann zu schwerwiegenden Problemen mit dem Betriebssystem führen.",
+  "stern_warning_title": "Warnung: Systemdateien",
+  "stern_warning_desc1": "Sie sind im Begriff, Systemdateien zu löschen. Wenn Sie nicht wissen, was Sie tun, kann dies zu Systeminstabilität führen.",
+  "stern_warning_desc2": "Die Entwickler von SpectraSpace sind nicht für die Folgen verantwortlich, wenn Sie fortfahren.",
+  "dont_show_again": "Diese Warnung nicht mehr anzeigen",
+  "stern_confirm": "Ja, ich weiß, was ich tue, fortfahren",
+  "stern_cancel": "Ich habe es mir anders überlegt",
+  "warnings_reset_msg": "Sicherheitswarnungen wurden zurückgesetzt."
 }

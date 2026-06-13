@@ -49,5 +49,14 @@
   "reveal_in_finder": "Afișează în Finder",
   "quick_view": "Previzualizare rapidă",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Ștergere împiedicată",
+  "deletion_prevented_desc": "Pentru siguranța dvs., v-am împiedicat să ștergeți fișiere și dosare esențiale de sistem. Ștergerea directoarelor de sistem ar putea cauza probleme grave ale sistemului de operare.",
+  "stern_warning_title": "Avertisment: Fișiere de sistem",
+  "stern_warning_desc1": "Sunteți pe cale să ștergeți fișiere de sistem. Dacă nu știți ce faceți, acest lucru ar putea cauza instabilitatea sistemului.",
+  "stern_warning_desc2": "Dezvoltatorii SpectraSpace nu sunt responsabili pentru consecințe dacă continuați.",
+  "dont_show_again": "Nu mai afișa acest avertisment",
+  "stern_confirm": "Da, știu ce fac, continuă",
+  "stern_cancel": "M-am răzgândit",
+  "warnings_reset_msg": "Avertismentele de siguranță au fost resetate."
 }

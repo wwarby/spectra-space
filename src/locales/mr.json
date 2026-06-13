@@ -49,5 +49,14 @@
   "reveal_in_finder": "फाइंडरमध्ये दाखवा",
   "quick_view": "क्विक व्ह्यू",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "हटावणे प्रतिबंधित केले",
+  "deletion_prevented_desc": "तुमच्या स्वतःच्या सुरक्षेसाठी, आम्ही तुम्हाला आवश्यक सिस्टीम फाइल्स आणि फोल्डर्स हटवण्यापासून रोखले आहे. सिस्टीम डिरेक्टरी हटवल्यास ऑपरेटिंग सिस्टीमच्या गंभीर समस्या उद्भवू शकतात.",
+  "stern_warning_title": "चेतावणी: सिस्टीम फाइल्स",
+  "stern_warning_desc1": "तुम्ही सिस्टीम फाइल्स हटवणार आहात. तुम्हाला काय करत आहात हे माहित नसल्यास, यामुळे सिस्टीममध्ये अस्थिरता येऊ शकते.",
+  "stern_warning_desc2": "तुम्ही पुढे चालू ठेवल्यास SpectraSpace चे डेव्हलपर्स परिणामांसाठी जबाबदार नाहीत.",
+  "dont_show_again": "ही चेतावणी पुन्हा दाखवू नका",
+  "stern_confirm": "होय, मला माहित आहे मी काय करत आहे, सुरू ठेवा",
+  "stern_cancel": "मी माझा विचार बदलला आहे",
+  "warnings_reset_msg": "सुरक्षा चेतावणी रीसेट केल्या गेल्या आहेत."
 }

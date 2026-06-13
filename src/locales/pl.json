@@ -49,5 +49,14 @@
   "reveal_in_finder": "Pokaż w Finderze",
   "quick_view": "Szybki podgląd",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Zapobieżono usunięciu",
+  "deletion_prevented_desc": "Dla Twojego własnego dobra zablokowaliśmy możliwość usunięcia kluczowych plików i folderów systemowych. Usunięcie katalogów systemowych mogłoby spowodować poważne problemy z systemem operacyjnym.",
+  "stern_warning_title": "Ostrzeżenie: Pliki systemowe",
+  "stern_warning_desc1": "Zamierzasz usunąć pliki systemowe. Jeśli nie wiesz, co robisz, może to spowodować niestabilność systemu.",
+  "stern_warning_desc2": "Twórcy SpectraSpace nie ponoszą odpowiedzialności za konsekwencje, jeśli zdecydujesz się kontynuować.",
+  "dont_show_again": "Nie pokazuj więcej tego ostrzeżenia",
+  "stern_confirm": "Tak, wiem co robię, kontynuuj",
+  "stern_cancel": "Rozmyśliłem się",
+  "warnings_reset_msg": "Ostrzeżenia bezpieczeństwa zostały zresetowane."
 }

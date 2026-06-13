@@ -49,5 +49,14 @@
   "reveal_in_finder": "Mostrar en Finder",
   "quick_view": "Vista rápida",
   "about_telemetry_desc": "Telemetría: recopilamos información de sistema anónima (versión de macOS, dispositivo, resolución de pantalla) y métricas de escaneo a través de Sentry para mejorar el rendimiento y la estabilidad. No se recopila información de identificación personal (sin nombres, correos electrónicos, direcciones IP, rutas de archivos o contenido de carpetas).",
-  "about_privacy_link": "Política de privacidad y detalles de telemetría"
+  "about_privacy_link": "Política de privacidad y detalles de telemetría",
+  "deletion_prevented_title": "Eliminación Impedida",
+  "deletion_prevented_desc": "Por su propia seguridad, hemos impedido que elimine archivos y carpetas esenciales del sistema. Eliminar directorios del sistema podría causar problemas graves en el sistema operativo.",
+  "stern_warning_title": "Advertencia: Archivos del Sistema",
+  "stern_warning_desc1": "Está a punto de eliminar archivos del sistema. Si no sabe lo que está haciendo, esto podría causar inestabilidad en el sistema.",
+  "stern_warning_desc2": "Los desarrolladores de SpectraSpace no se hacen responsables de las consecuencias si continúa.",
+  "dont_show_again": "No volver a mostrar esta advertencia",
+  "stern_confirm": "Sí, sé lo que estoy haciendo, continuar",
+  "stern_cancel": "He cambiado de opinión",
+  "warnings_reset_msg": "Las advertencias de seguridad se han restablecido."
 }

@@ -49,5 +49,14 @@
   "reveal_in_finder": "Prikaži u Finderu",
   "quick_view": "Brzi pregled",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Brisanje spriječeno",
+  "deletion_prevented_desc": "Za vašu vlastitu sigurnost spriječili smo vas u brisanju ključnih sistemskih datoteka i mapa. Brisanje sistemskih mapa moglo bi uzrokovati ozbiljne probleme s operativnim sustavom.",
+  "stern_warning_title": "Upozorenje: Sistemske datoteke",
+  "stern_warning_desc1": "Upravo ćete obrisati sistemske datoteke. Ako ne znate što radite, to bi moglo uzrokovati nestabilnost sustava.",
+  "stern_warning_desc2": "Razvojni programeri SpectraSpacea nisu odgovorni za posljedice ako nastavite.",
+  "dont_show_again": "Ne prikazuj više ovo upozorenje",
+  "stern_confirm": "Da, znam što radim, nastavi",
+  "stern_cancel": "Predomislio sam se",
+  "warnings_reset_msg": "Sigurnosna upozorenja su ponovno postavljena."
 }

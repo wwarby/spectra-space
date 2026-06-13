@@ -49,5 +49,14 @@
   "reveal_in_finder": "Kuva Finderis",
   "quick_view": "Kiirvaade",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Kustutamine tõkestatud",
+  "deletion_prevented_desc": "Teie enda huvides oleme takistanud teil oluliste süsteemifailide ja -kaustade kustutamist. Süsteemikaustade kustutamine võib põhjustada tõsiseid probleeme operatsioonisüsteemiga.",
+  "stern_warning_title": "Hoiatus: Süsteemifailid",
+  "stern_warning_desc1": "Olete kustutamas süsteemifaile. Kui te ei tea, mida teete, võib see põhjustada süsteemi ebastabiilsust.",
+  "stern_warning_desc2": "SpectraSpace'i arendajad ei vastuta tagajärgede eest, kui otsustate jätkata.",
+  "dont_show_again": "Ära näita seda hoiatust enam",
+  "stern_confirm": "Jah, ma tean, mida teen, jätka",
+  "stern_cancel": "Muutsin meelt",
+  "warnings_reset_msg": "Ohutushoiatused on lähtestatud."
 }

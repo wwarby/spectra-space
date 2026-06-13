@@ -49,5 +49,14 @@
   "reveal_in_finder": "فائنڈر میں دکھائیں",
   "quick_view": "کوئیک ویو",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "حذف کو روک دیا گیا",
+  "deletion_prevented_desc": "آپ کی اپنی بھلائی کے لیے، ہم نے آپ کو سسٹم کی ضروری فائلیں اور فولڈرز حذف کرنے سے روک دیا ہے۔ سسٹم ڈائرکٹریز کو حذف کرنے سے آپریٹنگ سسٹم کے سنگین مسائل پیدا ہو سکتے ہیں۔",
+  "stern_warning_title": "انتباہ: سسٹم فائلیں",
+  "stern_warning_desc1": "آپ سسٹم فائلیں حذف کرنے والے ہیں۔ اگر آپ نہیں جانتے کہ آپ کیا کر رہے ہیں، تو اس سے سسٹم میں عدم استحکام پیدا ہو سکتا ہے۔",
+  "stern_warning_desc2": "اگر آپ جاری رکھتے ہیں تو SpectraSpace کے ڈویلپرز نتائج کے ذمہ دار نہیں ہیں۔",
+  "dont_show_again": "یہ انتباہ دوبارہ نہ دکھائیں",
+  "stern_confirm": "ہاں، مجھے معلوم ہے کہ میں کیا کر رہا ہوں، جاری رکھیں",
+  "stern_cancel": "میں نے اپنا ارادہ بدل لیا ہے",
+  "warnings_reset_msg": "حفاظتی انتباہات کو ری سیٹ کر دیا گیا ہے۔"
 }

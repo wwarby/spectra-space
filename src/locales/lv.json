@@ -49,5 +49,14 @@
   "reveal_in_finder": "Parādīt Finder",
   "quick_view": "Ātrais pārskats",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Dzēšana novērsta",
+  "deletion_prevented_desc": "Jūsu drošības labad mēs esam novērsuši svarīgu sistēmas failu un mapju dzēšanu. Sistēmas direktoriju dzēšana var izraisīt nopietnas operētājsistēmas problēmas.",
+  "stern_warning_title": "Brīdinājums: Sistēmas faili",
+  "stern_warning_desc1": "Jūs gatavojaties dzēst sistēmas failus. Ja neziniet, ko darāt, tas var izraisīt sistēmas nestabilitāti.",
+  "stern_warning_desc2": "SpectraSpace izstrādātāji neuzņemas atbildību par sekām, ja turpināsiet.",
+  "dont_show_again": "Turpmāk nerādīt šo brīdinājumu",
+  "stern_confirm": "Jā, es zinu, ko daru, turpināt",
+  "stern_cancel": "Es pārdomāju",
+  "warnings_reset_msg": "Drošības brīdinājumi ir atiestatīti."
 }

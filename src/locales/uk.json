@@ -49,5 +49,14 @@
   "reveal_in_finder": "Показати у Finder",
   "quick_view": "Швидкий перегляд",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Видалення запобігнуто",
+  "deletion_prevented_desc": "Заради вашої власної безпеки ми заблокували видалення важливих системних файлів та папок. Видалення системних каталогів може призвести до серйозних збоїв у роботі операційної системи.",
+  "stern_warning_title": "Попередження: Системні файли",
+  "stern_warning_desc1": "Ви збираєтеся видалити системні файли. Якщо ви не впевнені у своїх діях, це може спричинити нестабільність системи.",
+  "stern_warning_desc2": "Розробники SpectraSpace не несуть відповідальності за наслідки, якщо ви продовжите операцію.",
+  "dont_show_again": "Більше не показувати це попередження",
+  "stern_confirm": "Так, я знаю, що роблю, продовжити",
+  "stern_cancel": "Я передумав",
+  "warnings_reset_msg": "Попередження безпеки скинуто."
 }

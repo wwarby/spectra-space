@@ -49,5 +49,14 @@
   "reveal_in_finder": "Tampilkan di Finder",
   "quick_view": "Pratinjau Cepat",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Penghapusan Dicegah",
+  "deletion_prevented_desc": "Demi kebaikan Anda sendiri, kami telah mencegah Anda menghapus berkas dan folder sistem yang penting. Menghapus direktori sistem dapat menyebabkan masalah serius pada sistem operasi.",
+  "stern_warning_title": "Peringatan: Berkas Sistem",
+  "stern_warning_desc1": "Anda akan menghapus berkas sistem. Jika Anda tidak tahu apa yang Anda lakukan, ini dapat menyebabkan ketidakstabilan sistem.",
+  "stern_warning_desc2": "Pengembang SpectraSpace tidak bertanggung jawab atas konsekuensi jika Anda melanjutkan.",
+  "dont_show_again": "Jangan tampilkan peringatan ini lagi",
+  "stern_confirm": "Ya, saya tahu apa yang saya lakukan, lanjutkan",
+  "stern_cancel": "Saya berubah pikiran",
+  "warnings_reset_msg": "Peringatan keselamatan telah diatur ulang."
 }

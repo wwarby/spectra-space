@@ -49,5 +49,14 @@
   "reveal_in_finder": "Uri fil-Finder",
   "quick_view": "Dehra mgħaġġla",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Tħassir Evitat",
+  "deletion_prevented_desc": "Għas-sigurtà tiegħek stess, aħna żammejniek milli tħassar fajls u folders essenzjali tas-sistema. It-tħassir tad-direttorji tas-sistema jista' jikkawża problemi serji tas-sistema operattiva.",
+  "stern_warning_title": "Twissija: Fajls tas-Sistema",
+  "stern_warning_desc1": "Inti se tħassar fajls tas-sistema. Jekk ma tafx x'qed tagħmel, dan jista' jikkawża instabbiltà tas-sistema.",
+  "stern_warning_desc2": "L-iżviluppaturi ta' SpectraSpace mhumiex responsabbli għall-konsegwenzi jekk tkompli.",
+  "dont_show_again": "Turix din it-twissija aktar",
+  "stern_confirm": "Iva, naf x'qed nagħmel, kompli",
+  "stern_cancel": "Biddilt fehmti",
+  "warnings_reset_msg": "It-twissijiet tas-sigurtà ġew irrisettjati."
 }

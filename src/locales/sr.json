@@ -49,5 +49,14 @@
   "reveal_in_finder": "Прикажи у Finder-у",
   "quick_view": "Брзи преглед",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Брисање спречено",
+  "deletion_prevented_desc": "За вашу сопствену безбедност, спречили смо вас да избришете кључне системске датотеке и фасцикле. Брисање системских директоријума може да изазове озбиљне проблеме са оперативним системом.",
+  "stern_warning_title": "Упозорење: Системске датотеке",
+  "stern_warning_desc1": "На путу сте да избришете системске датотеке. Ако не знате шта радите, то може изазвати нестабилност система.",
+  "stern_warning_desc2": "Развојни тимови SpectraSpace-а нису одговорни за последице ако наставите.",
+  "dont_show_again": "Не приказуј поново ово упозорење",
+  "stern_confirm": "Да, знам шта радим, настави",
+  "stern_cancel": "Предомислио сам се",
+  "warnings_reset_msg": "Сигурносна упозорења су ресетована."
 }

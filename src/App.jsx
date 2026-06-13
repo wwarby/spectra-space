@@ -787,7 +787,7 @@ const FAKE_DEMO_TREE = {
       unlisteners.push(await listen("menu-reset-warnings", () => {
         localStorage.removeItem("spectraspace_skip_stern_warning");
         setSkipSternWarning(false);
-        alert("Safety warnings have been reset.");
+        alert(t("warnings_reset_msg"));
       }));
     }
 
@@ -848,27 +848,43 @@ const FAKE_DEMO_TREE = {
   }, []);
 
   const handleTriggerTrash = (items = checkedItems) => {
+    console.log("[Safety Debug] handleTriggerTrash called with items:", items.map(i => i.path));
     if (items.length === 0) return;
     const isDemo = useDemoDataRef.current;
     const home = isDemo ? "/Users/demo-user" : homePathRef.current;
-    const hasBlocked = items.some(item => isBlockedPath(item.path, home));
+    console.log("[Safety Debug] isDemo:", isDemo, "home:", home);
+    const hasBlocked = items.some(item => {
+      const blocked = isBlockedPath(item.path, home);
+      console.log("[Safety Debug] isBlockedPath for", item.path, ":", blocked);
+      return blocked;
+    });
     if (hasBlocked) {
+      console.log("[Safety Debug] Blocked path detected. Showing blocked modal.");
       setShowBlockedModal(true);
       return;
     }
+    console.log("[Safety Debug] No blocked path. Showing confirmation modal.");
     setShowTrashModal(true);
   };
 
   const handleConfirmTrash = () => {
+    console.log("[Safety Debug] handleConfirmTrash called. checkedItems:", checkedItems.map(i => i.path));
     setShowTrashModal(false);
     const isDemo = useDemoDataRef.current;
     const home = isDemo ? "/Users/demo-user" : homePathRef.current;
-    const needsSternWarning = checkedItems.some(item => shouldShowSternWarning(item.path, home));
+    const needsSternWarning = checkedItems.some(item => {
+      const warn = shouldShowSternWarning(item.path, home);
+      console.log("[Safety Debug] shouldShowSternWarning for", item.path, ":", warn);
+      return warn;
+    });
     const skipSaved = localStorage.getItem("spectraspace_skip_stern_warning") === "true";
+    console.log("[Safety Debug] needsSternWarning:", needsSternWarning, "skipSaved:", skipSaved);
     
     if (needsSternWarning && !skipSaved) {
+      console.log("[Safety Debug] Showing stern warning modal.");
       setShowSternWarningModal(true);
     } else {
+      console.log("[Safety Debug] Bypassing warning. Executing actual trash.");
       handleExecuteActualTrash();
     }
   };
@@ -1367,11 +1383,11 @@ const FAKE_DEMO_TREE = {
               <div className="modal-logo-box" style={{ background: "rgba(239, 68, 68, 0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <ShieldAlert size={36} color="#ef4444" />
               </div>
-              <h2 className="modal-title">Deletion Prevented</h2>
+              <h2 className="modal-title">{t("deletion_prevented_title")}</h2>
             </div>
             <div className="modal-body">
               <p>
-                For your own good, we have prevented you from deleting essential system files and folders. Deleting system directories could cause severe operating system issues.
+                {t("deletion_prevented_desc")}
               </p>
             </div>
             <div className="modal-action-row">
@@ -1391,14 +1407,14 @@ const FAKE_DEMO_TREE = {
               <div className="modal-logo-box" style={{ background: "rgba(245, 158, 11, 0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <ShieldAlert size={36} color="#f59e0b" />
               </div>
-              <h2 className="modal-title">Warning: System Files</h2>
+              <h2 className="modal-title">{t("stern_warning_title")}</h2>
             </div>
             <div className="modal-body">
               <p>
-                You are about to delete system files. If you don't know what you are doing, this could cause system instability.
+                {t("stern_warning_desc1")}
               </p>
               <p style={{ marginTop: "10px", fontWeight: "bold", color: "#f87171" }}>
-                The developers of SpectraSpace are not responsible for the consequences if you continue.
+                {t("stern_warning_desc2")}
               </p>
               <label className="modal-checkbox-row">
                 <input
@@ -1410,15 +1426,15 @@ const FAKE_DEMO_TREE = {
                     localStorage.setItem("spectraspace_skip_stern_warning", checked ? "true" : "false");
                   }}
                 />
-                Don't show this warning again
+                {t("dont_show_again")}
               </label>
             </div>
             <div className="modal-action-row vertical-actions">
               <button className="modal-confirm-btn" onClick={handleExecuteActualTrash}>
-                Yes, I know what I am doing, continue
+                {t("stern_confirm")}
               </button>
               <button className="modal-cancel-btn" onClick={() => setShowSternWarningModal(false)}>
-                I've changed my mind
+                {t("stern_cancel")}
               </button>
             </div>
           </div>

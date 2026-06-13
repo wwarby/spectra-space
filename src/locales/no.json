@@ -49,5 +49,14 @@
   "reveal_in_finder": "Vis i Finder",
   "quick_view": "Hurtigvisning",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Sletting forhindret",
+  "deletion_prevented_desc": "For din egen sikkerhet har vi forhindret deg i å slette viktige systemfiler og -mapper. Sletting av systemmapper kan forårsake alvorlige problemer med operativsystemet.",
+  "stern_warning_title": "Advarsel: Systemfiler",
+  "stern_warning_desc1": "Du er i ferd med å slette systemfiler. Hvis du ikke vet hva du gjør, kan dette føre til systemustabilitet.",
+  "stern_warning_desc2": "Utviklerne av SpectraSpace er ikke ansvarlige for konsekvensene dersom du fortsetter.",
+  "dont_show_again": "Ikke vis denne advarselen igjen",
+  "stern_confirm": "Ja, jeg vet hva jeg gjør, fortsett",
+  "stern_cancel": "Jeg har ombestemt meg",
+  "warnings_reset_msg": "Sikkerhetsadvarsler har blitt tilbakestilt."
 }
