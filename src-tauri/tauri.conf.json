@@ -33,7 +33,10 @@
       "files": {
         "embedded.provisionprofile": "../credentials/SpectraSpace_App_Store.provisionprofile"
       },
-      "signingIdentity": "3rd Party Mac Developer Application: William Warby (57KPKGV2SY)"
+      "signingIdentity": "3rd Party Mac Developer Application: William Warby (57KPKGV2SY)",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "icon": [
       "icons/32x32.png",
