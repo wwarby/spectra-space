@@ -20,6 +20,7 @@ import {
 import { translations } from '../src/i18n';
 import '../src/App.css';
 
+
 const languageNames = {
   en: "English", zh: "简体中文", ja: "日本語", de: "Deutsch", fr: "Français",
   ko: "한국어", es: "Español", it: "Italiano", pt: "Português", ru: "Русский",
@@ -541,30 +542,38 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
                   <img 
-                    src="/gs_feature_02.png" 
-                    alt="SpectraSpace Home Directory Scan" 
+                    src="/gs_feature_03.png" 
+                    alt="SpectraSpace Home Directory Scan View" 
                   />
                 </div>
 
                 <div className="gs-feature-text-card">
-                  <span className="gs-feature-badge">Step 2</span>
+                  <span className="gs-feature-badge">Scan your Home Dir Free</span>
                   <h3>{t('gs_step_2_title')}</h3>
-                  <p>{t('gs_step_2_body')}</p>
+                  <ul className="gs-bullet-list">
+                    <li className="gs-bullet-item">{t('gs_step_2_bullet_1')}</li>
+                    <li className="gs-bullet-item">{t('gs_step_2_bullet_2')}</li>
+                    <li className="gs-bullet-item">{t('gs_step_2_bullet_3')}</li>
+                  </ul>
                 </div>
               </div>
 
               {/* Step 3: Column Analysis */}
               <div className="gs-feature-row reverse">
                 <div className="gs-feature-text-card">
-                  <span className="gs-feature-badge">Visual Scan</span>
-                  <h3>{t('feat_1_title')}</h3>
-                  <p>{t('feat_1_desc')}</p>
+                  <span className="gs-feature-badge">Visual Inspector</span>
+                  <h3>{t('gs_col_analysis_title')}</h3>
+                  <ul className="gs-bullet-list">
+                    <li className="gs-bullet-item">{t('gs_col_analysis_bullet_1')}</li>
+                    <li className="gs-bullet-item">{t('gs_col_analysis_bullet_2')}</li>
+                    <li className="gs-bullet-item">{t('gs_col_analysis_bullet_3')}</li>
+                  </ul>
                 </div>
 
                 <div className="gs-screenshot-frame">
                   <img 
-                    src="/gs_feature_03.png" 
-                    alt="SpectraSpace Column Visualizer" 
+                    src="/gs_feature_01.png" 
+                    alt="SpectraSpace Storage Breakdown View" 
                   />
                 </div>
               </div>
@@ -573,15 +582,19 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
                   <img 
-                    src="/gs_feature_01.png" 
-                    alt="SpectraSpace Item Detail Scanner" 
+                    src="/gs_feature_02.png" 
+                    alt="SpectraSpace Welcome Scan Mode Selection" 
                   />
                 </div>
 
                 <div className="gs-feature-text-card">
                   <span className="gs-feature-badge">Pro Features</span>
                   <h3>{t('gs_step_3_title')}</h3>
-                  <p>{t('gs_step_3_body')}</p>
+                  <ul className="gs-bullet-list">
+                    <li className="gs-bullet-item">{t('gs_step_3_bullet_1')}</li>
+                    <li className="gs-bullet-item">{t('gs_step_3_bullet_2')}</li>
+                    <li className="gs-bullet-item">{t('gs_step_3_bullet_3')}</li>
+                  </ul>
                 </div>
               </div>
 

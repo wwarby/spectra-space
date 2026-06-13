@@ -81,9 +81,9 @@
   "get_started_seo_desc": "Aprenda como baixar e instalar o SpectraSpace na Mac App Store.",
   "gs_step_3_body": "Para verificar volumes externos personalizados, pastas específicas ou todo o disco rígido, atualize para a assinatura Pro.",
   "get_started_title": "Guia de primeiros passos",
-  "gs_step_2_title": "2. Digitalize o diretório inicial",
-  "gs_step_1_title": "1. Instale através da Mac App Store",
-  "gs_step_3_title": "3. Escolha pastas ou discos rígidos (Pro)",
+  "gs_step_2_title": "Verificação ultrarrápida",
+  "gs_step_1_title": "Instalar via Mac App Store",
+  "gs_step_3_title": "Escolher pastas ou discos rígidos (Pro)",
   "privacy_seo_desc": "Leia a política de privacidade do SpectraSpace.",
   "terms_seo_desc": "Leia os termos de serviço do SpectraSpace.",
   "support_seo_desc": "Entre em contato com o suporte da SpectraSpace.",
@@ -102,5 +102,14 @@
   "gs_item_details_title": "Visualização de detalhes do item",
   "gs_step_1_body_suffix": ", clique em Obter e abra o aplicativo diretamente no Launchpad.",
   "gs_step_1_link_text": "Visite a página de download da Mac App Store",
-  "gs_col_analysis_title": "Análise de coluna codificada por cores"
+  "gs_col_analysis_title": "Detalhamento visual do tamanho",
+  "gs_step_2_bullet_1": "Verifica automaticamente as pastas de downloads, documentos e cache",
+  "gs_step_2_bullet_2": "Examina as estruturas de pastas instantaneamente ao iniciar",
+  "gs_step_2_bullet_3": "Zero configuração necessária para começar",
+  "gs_col_analysis_bullet_1": "Arquivos e pastas são ordenados por tamanho para localizar itens grandes instantaneamente",
+  "gs_col_analysis_bullet_2": "Detalhamento com código de cores que mostra os types de documentos e arquivos",
+  "gs_col_analysis_bullet_3": "Exclua caches e arquivos grandes diretamente da interface do usuário",
+  "gs_step_3_bullet_1": "A versão gratuita verifica toda a sua pasta pessoal",
+  "gs_step_3_bullet_2": "A versão Pro permite verificar qualquer pasta personalizada ou volume externo",
+  "gs_step_3_bullet_3": "Verifique todo o seu disco rígido para uma análise visual completa do armazenamento"
 }

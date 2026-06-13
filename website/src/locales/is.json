@@ -78,9 +78,9 @@
   "gs_step_2_body": "Sjálfgefið er undir macOS Sandbox öryggislíkaninu, SpectraSpace kortleggur sjálfkrafa heimaskrána þína (~).",
   "gs_step_3_body": "Til að skanna sérsniðin ytri bindi, sérstakar möppur eða allan harða diskinn þinn skaltu uppfæra í Pro áskriftina.",
   "get_started_title": "Byrjaðu handbók",
-  "gs_step_2_title": "2. Skannaðu heimaskrá",
-  "gs_step_3_title": "3. Veldu möppur eða harða diska (Pro)",
-  "gs_step_1_title": "1. Settu upp í gegnum Mac App Store",
+  "gs_step_2_title": "Ofurhröð skönnun",
+  "gs_step_3_title": "Veldu möppur eða harða diska (Pro)",
+  "gs_step_1_title": "Setja upp í gegnum Mac App Store",
   "terms_seo_desc": "Lestu þjónustuskilmála SpectraSpace.",
   "support_seo_desc": "Hafðu samband við stuðning SpectraSpace.",
   "privacy_seo_desc": "Lestu SpectraSpace persónuverndarstefnu.",
@@ -102,5 +102,14 @@
   "gs_step_1_body_suffix": ", smelltu á Fá og opnaðu forritið beint frá Launchpad.",
   "gs_item_details_title": "Atriði Upplýsingar Skoða",
   "gs_step_1_link_text": "Farðu á niðurhalssíðu Mac App Store",
-  "gs_col_analysis_title": "Litakóðuð súlugreining"
+  "gs_col_analysis_title": "Myndræn stærðarskipting",
+  "gs_step_2_bullet_1": "Skanna niðurhals-, skjala- og skyndiminismöppur sjálfkrafa",
+  "gs_step_2_bullet_2": "Skoðaðu uppbyggingu mappna strax við ræsingu",
+  "gs_step_2_bullet_3": "Engar stillingar nauðsynlegar til að byrja",
+  "gs_col_analysis_bullet_1": "Skrám og möppum er raðað eftir stærð til að finna plássfrekar skrár samstundis",
+  "gs_col_analysis_bullet_2": "Litaflokkuð skipting sem sýnir skjala- og skráagerðir",
+  "gs_col_analysis_bullet_3": "Eyddu stórum skyndiminnum og skrám beint úr notendaviðmótinu",
+  "gs_step_3_bullet_1": "Ókeypis útgáfan skannar allt heimasvæðið þitt",
+  "gs_step_3_bullet_2": "Pro útgáfan gerir þér kleift að skanna hvaða sérsniðna möppu sem er eða ytra gagnageymslutæki",
+  "gs_step_3_bullet_3": "Skannaðu allan harða diskinn fyrir ítarlega myndræna greiningu á gagnageymslunni"
 }

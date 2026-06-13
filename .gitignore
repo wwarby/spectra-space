@@ -28,3 +28,9 @@ coverage/
 support-attachments/
 
 
+
+# App Store credentials
+credentials/
+
+# App Store private keys
+private_keys/

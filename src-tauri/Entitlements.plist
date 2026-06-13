@@ -8,5 +8,11 @@
     <true/>
     <key>com.apple.security.files.user-selected.read-write</key>
     <true/>
+    <key>com.apple.application-identifier</key>
+    <string>57KPKGV2SY.com.wwarby.spectraspace</string>
+    <key>keychain-access-groups</key>
+    <array>
+        <string>57KPKGV2SY.com.wwarby.spectraspace</string>
+    </array>
 </dict>
 </plist>
