@@ -1,5 +1,6 @@
-import { translations } from '../src/i18n';
-import '../src/App.css';
+import { translations } from '../../src/i18n';
+import '../../src/App.css';
+import { getSeoDescription } from '../seo-helper';
 
 
 const locales = [
@@ -22,9 +23,15 @@ export async function generateMetadata() {
     languages[loc] = `https://spectraspace.app/${loc}`;
   });
 
+  const description = getSeoDescription(
+    dict,
+    null,
+    `Lightning-fast, beautiful disk space visualizer designed for macOS. Clean storage space and view interactive column folder maps safely.`
+  );
+
   return {
     title: `SpectraSpace | Disk Space Visualizer for Mac`,
-    description: `Lightning-fast, beautiful disk space visualizer designed for macOS. Clean storage space and view interactive column folder maps safely.`,
+    description,
     keywords: "disk space, storage, visualizer, mac clean, speed up macOS, folder size",
     metadataBase: new URL('https://spectraspace.app'),
     alternates: {
@@ -38,11 +45,20 @@ export async function generateMetadata() {
       siteName: 'SpectraSpace',
       locale: 'en',
       type: 'website',
+      images: [
+        {
+          url: 'https://spectraspace.app/logo_square.jpg',
+          width: 512,
+          height: 512,
+          alt: 'SpectraSpace Disk Space Visualizer',
+        }
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `SpectraSpace - Disk Space Visualizer`,
       description: dict.hero_subtitle,
+      images: ['https://spectraspace.app/logo_square.jpg'],
     }
   };
 }

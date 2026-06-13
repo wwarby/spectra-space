@@ -1,13 +1,21 @@
-import ClientPage from '../ClientPage';
-import { translations } from '../../src/i18n';
+import ClientPage from '../../ClientPage';
+import { translations } from '../../../src/i18n';
+import { getSeoDescription } from '../../seo-helper';
 
 export async function generateMetadata() {
   const dict = translations.en;
+  const canonicalUrl = 'https://spectraspace.app/support';
+  const description = getSeoDescription(
+    dict,
+    'support_seo_desc',
+    `Contact SpectraSpace support. Submit feature requests, bug reports, and get assistance with disk space visualizer parameters.`
+  );
+  
   return {
     title: `${dict.support_title} | SpectraSpace`,
-    description: `Contact SpectraSpace support. Submit feature requests, bug reports, and get assistance with disk space visualizer parameters.`,
+    description,
     alternates: {
-      canonical: 'https://spectraspace.app/support',
+      canonical: canonicalUrl,
       languages: {
         'en': 'https://spectraspace.app/support',
         'x-default': 'https://spectraspace.app/support',
@@ -16,6 +24,9 @@ export async function generateMetadata() {
           return acc;
         }, {})
       }
+    },
+    openGraph: {
+      url: canonicalUrl
     }
   };
 }
