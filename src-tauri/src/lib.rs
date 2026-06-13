@@ -749,11 +749,12 @@ pub fn run() {
                     &reveal_menu_item,
                     &quick_view_menu_item,
                     &move_to_trash_item,
-                    &reset_warnings_item,
                     &PredefinedMenuItem::separator(app)?,
                     &scan_home_item,
                     &select_folder_item,
-                    &scan_disk_item
+                    &scan_disk_item,
+                    &PredefinedMenuItem::separator(app)?,
+                    &reset_warnings_item
                 ]
             )?;
 

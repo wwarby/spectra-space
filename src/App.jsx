@@ -849,7 +849,9 @@ const FAKE_DEMO_TREE = {
 
   const handleTriggerTrash = (items = checkedItems) => {
     if (items.length === 0) return;
-    const hasBlocked = items.some(item => isBlockedPath(item.path, homePathRef.current));
+    const isDemo = useDemoDataRef.current;
+    const home = isDemo ? "/Users/demo-user" : homePathRef.current;
+    const hasBlocked = items.some(item => isBlockedPath(item.path, home));
     if (hasBlocked) {
       setShowBlockedModal(true);
       return;
@@ -859,7 +861,9 @@ const FAKE_DEMO_TREE = {
 
   const handleConfirmTrash = () => {
     setShowTrashModal(false);
-    const needsSternWarning = checkedItems.some(item => shouldShowSternWarning(item.path, homePathRef.current));
+    const isDemo = useDemoDataRef.current;
+    const home = isDemo ? "/Users/demo-user" : homePathRef.current;
+    const needsSternWarning = checkedItems.some(item => shouldShowSternWarning(item.path, home));
     const skipSaved = localStorage.getItem("spectraspace_skip_stern_warning") === "true";
     
     if (needsSternWarning && !skipSaved) {
