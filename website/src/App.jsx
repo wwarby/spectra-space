@@ -16,6 +16,32 @@ import {
 import { translations } from './i18n';
 import './App.css';
 
+const languageNames = {
+  en: "English",
+  fr: "Français",
+  de: "Deutsch",
+  ja: "日本語",
+  es: "Español",
+  zh: "简体中文",
+  ko: "한국어",
+  it: "Italiano",
+  pt: "Português",
+  ru: "Русский",
+  nl: "Nederlands",
+  sv: "Svenska",
+  no: "Norsk",
+  da: "Dansk",
+  fi: "Suomi",
+  tr: "Türkçe",
+  pl: "Polski",
+  ar: "العربية",
+  uk: "Українська",
+  vi: "Tiếng Việt",
+  id: "Bahasa Indonesia",
+  hi: "हिन्दी",
+  th: "ไทย"
+};
+
 function App() {
   const [lang, setLang] = useState('en');
   const [activeTab, setActiveTab] = useState('home'); // home | support | privacy | terms
@@ -147,11 +173,11 @@ function App() {
             <div className="lang-switcher">
               <Languages size={16} />
               <select value={lang} onChange={(e) => setLang(e.target.value)}>
-                <option value="en">English</option>
-                <option value="fr">Français</option>
-                <option value="de">Deutsch</option>
-                <option value="ja">日本語</option>
-                <option value="es">Español</option>
+                {Object.keys(translations).map((l) => (
+                  <option key={l} value={l}>
+                    {languageNames[l] || l.toUpperCase()}
+                  </option>
+                ))}
               </select>
             </div>
 
