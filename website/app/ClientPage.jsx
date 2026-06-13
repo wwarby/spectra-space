@@ -210,7 +210,6 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
             <Link href={getLocalizedLink('get-started')} className={`nav-link ${tab === 'get-started' ? 'active' : ''}`}>{t('nav_get_started')}</Link>
             <Link href={getLocalizedLink('support')} className={`nav-link ${tab === 'support' ? 'active' : ''}`}>{t('nav_support')}</Link>
             <Link href={getLocalizedLink('privacy')} className={`nav-link ${tab === 'privacy' ? 'active' : ''}`}>{t('nav_privacy')}</Link>
-            <Link href={getLocalizedLink('terms')} className={`nav-link ${tab === 'terms' ? 'active' : ''}`}>{t('nav_terms')}</Link>
           </nav>
 
           <div className="header-actions">
@@ -237,7 +236,6 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
             <Link href={getLocalizedLink('get-started')} className={`mobile-nav-link ${tab === 'get-started' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_get_started')}</Link>
             <Link href={getLocalizedLink('support')} className={`mobile-nav-link ${tab === 'support' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_support')}</Link>
             <Link href={getLocalizedLink('privacy')} className={`mobile-nav-link ${tab === 'privacy' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_privacy')}</Link>
-            <Link href={getLocalizedLink('terms')} className={`mobile-nav-link ${tab === 'terms' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_terms')}</Link>
           </div>
         )}
       </header>
@@ -743,6 +741,29 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
             </div>
           </section>
         )}
+
+        {tab === 'license' && (
+          <section className="legal-section">
+            <div className="legal-header">
+              <FileText className="legal-icon icon-purple" size={48} />
+              <h1>{t('license_title')}</h1>
+              <span className="last-updated">{t('license_last_updated')}</span>
+            </div>
+            <div className="legal-body glass-panel">
+              <h3>{t('license_sec_1_title')}</h3>
+              <p>{t('license_sec_1_body')}</p>
+
+              <h3>{t('license_sec_2_title')}</h3>
+              <p>{t('license_sec_2_body')}</p>
+
+              <h3>{t('license_sec_3_title')}</h3>
+              <p>{t('license_sec_3_body')}</p>
+
+              <h3>{t('license_sec_4_title')}</h3>
+              <p>{t('license_sec_4_body')}</p>
+            </div>
+          </section>
+        )}
       </main>
 
       <footer className="site-footer">
@@ -751,6 +772,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
           <div className="footer-links">
             <Link href={getLocalizedLink('privacy')}>{t('nav_privacy')}</Link>
             <Link href={getLocalizedLink('terms')}>{t('nav_terms')}</Link>
+            <Link href={getLocalizedLink('license')}>{t('nav_license')}</Link>
             <Link href={getLocalizedLink('support')}>{t('nav_support')}</Link>
           </div>
         </div>
