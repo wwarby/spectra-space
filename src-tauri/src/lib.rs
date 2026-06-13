@@ -884,3 +884,39 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::Path;
+
+    #[test]
+    fn test_classify_file() {
+        assert_eq!(classify_file(Path::new("video.mp4")), "Media");
+        assert_eq!(classify_file(Path::new("image.PNG")), "Media");
+        assert_eq!(classify_file(Path::new("document.pdf")), "Document");
+        assert_eq!(classify_file(Path::new("archive.tar.gz")), "Archive");
+        assert_eq!(classify_file(Path::new("code.rs")), "Code");
+        assert_eq!(classify_file(Path::new("system.dylib")), "System");
+        assert_eq!(classify_file(Path::new("unknown_file.xyz")), "Other");
+    }
+
+    #[test]
+    fn test_get_disk_space() {
+        let res = tauri::async_runtime::block_on(get_disk_space("/".to_string()));
+        assert!(res.is_ok());
+        let disk_space = res.unwrap();
+        assert!(disk_space.total > 0);
+        assert!(disk_space.available > 0);
+        assert!(disk_space.total >= disk_space.available);
+    }
+
+    #[test]
+    fn test_get_system_telemetry() {
+        let telemetry = get_system_telemetry();
+        assert!(!telemetry.os_version.is_empty());
+        assert!(!telemetry.device_model.is_empty());
+        assert!(!telemetry.device_arch.is_empty());
+    }
+}
+
