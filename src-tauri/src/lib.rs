@@ -814,6 +814,7 @@ pub fn run() {
                     true,
                     &[&resize_1440, &resize_2560]
                 )?;
+                let restart_item = MenuItem::with_id(app, "dev-restart", "Restart Application", true, Some("CmdOrCtrl+Alt+R"))?;
                 let dev_submenu = Submenu::with_id_and_items(
                     app,
                     "dev_menu",
@@ -823,7 +824,9 @@ pub fn run() {
                         &experience_submenu,
                         &demo_data_item,
                         &PredefinedMenuItem::separator(app)?,
-                        &resize_submenu
+                        &resize_submenu,
+                        &PredefinedMenuItem::separator(app)?,
+                        &restart_item
                     ]
                 )?;
                 Menu::with_items(app, &[&app_submenu, &file_submenu, &edit_submenu, &change_lang_submenu, &dev_submenu])?
@@ -879,6 +882,8 @@ pub fn run() {
                             height: 1600.0,
                         }));
                     }
+                } else if id == "dev-restart" {
+                    app_handle.restart();
                 } else if id.starts_with("lang-") {
                     let lang_code = &id[5..];
                     let _ = app_handle.emit("menu-change-lang", lang_code.to_string());
