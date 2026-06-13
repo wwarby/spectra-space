@@ -1067,7 +1067,8 @@ body {
   border: none;
   border-radius: 8px;
   color: white;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
   width: 100%;
   transition: all 0.2s ease;
@@ -1092,7 +1093,8 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   color: var(--text-secondary);
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -1109,7 +1111,8 @@ body {
   border: none;
   border-radius: 8px;
   color: white;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
