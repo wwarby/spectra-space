@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace מגן עליך מפני מחיקה מקרית של קבצי מערכת חשובים.",
   "table_feat_protection": "הגנה מפני מחיקת מערכת",
   "table_feat_bulk": "העברה קבוצתית לאשפה",
-  "table_feat_quicklook": "אינטגרציה עם QuickLook"
+  "table_feat_quicklook": "אינטגרציה עם QuickLook",
+  "table_feat_i18n": "לוקליזציה מלאה ב-60 שפות"
 }

@@ -116,5 +116,6 @@
   "safety_first_desc": "Το SpectraSpace σάς προστατεύει από την τυχαία διαγραφή σημαντικών αρχείων συστήματος.",
   "table_feat_protection": "Προστασία Διαγραφής Συστήματος",
   "table_feat_bulk": "Μαζική μεταφορά στα απορρίμματα",
-  "table_feat_quicklook": "Ενσωμάτωση QuickLook"
+  "table_feat_quicklook": "Ενσωμάτωση QuickLook",
+  "table_feat_i18n": "Πλήρως τοπικοποιημένο σε 60 γλώσσες"
 }

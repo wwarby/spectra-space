@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace ju mbron nga fshirja aksidentale e skedarëve të rëndësishëm të sistemit.",
   "table_feat_protection": "Mbrojtja e fshirjes së sistemit",
   "table_feat_bulk": "Lëvizja në masë në kosh",
-  "table_feat_quicklook": "Integrimi QuickLook"
+  "table_feat_quicklook": "Integrimi QuickLook",
+  "table_feat_i18n": "I lokalizuar plotësisht në 60 gjuhë"
 }

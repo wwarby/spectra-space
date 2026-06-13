@@ -116,5 +116,6 @@
   "safety_first_desc": "ముఖ్యమైన సిస్టమ్ ఫైళ్లను పొరపాటున తొలగించకుండా SpectraSpace మిమ్మల్ని రక్షిస్తుంది.",
   "table_feat_protection": "సిస్టమ్ తొలగింపు రక్షణ",
   "table_feat_bulk": "ఒకేసారి పెద్ద ఎత్తున చెత్తబుట్టకు తరలింపు",
-  "table_feat_quicklook": "QuickLook అనుసంధానం"
+  "table_feat_quicklook": "QuickLook అనుసంధానం",
+  "table_feat_i18n": "60 భాషల్లో పూర్తిగా అనువదించబడింది"
 }

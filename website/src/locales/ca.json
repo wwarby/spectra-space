@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace us protegeix d'eliminar accidentalment fitxers importants del sistema.",
   "table_feat_protection": "Protecció de supressió del sistema",
   "table_feat_bulk": "Moure elements a la paperera en lot",
-  "table_feat_quicklook": "Integració amb QuickLook"
+  "table_feat_quicklook": "Integració amb QuickLook",
+  "table_feat_i18n": "Completament localitzat en 60 idiomes"
 }

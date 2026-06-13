@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace vás chrání před nechtěným smazáním důležitých systémových souborů.",
   "table_feat_protection": "Ochrana před smazáním systému",
   "table_feat_bulk": "Hromadný přesun do koše",
-  "table_feat_quicklook": "Integrace QuickLook"
+  "table_feat_quicklook": "Integrace QuickLook",
+  "table_feat_i18n": "Plně lokalizováno do 60 jazyků"
 }

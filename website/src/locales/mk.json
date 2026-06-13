@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace ве штити од случајно бришење на важни системски датотеки.",
   "table_feat_protection": "Заштита од бришење на системот",
   "table_feat_bulk": "Групно преместување во корпа",
-  "table_feat_quicklook": "QuickLook интеграција"
+  "table_feat_quicklook": "QuickLook интеграција",
+  "table_feat_i18n": "Целосно локализиран на 60 јазици"
 }

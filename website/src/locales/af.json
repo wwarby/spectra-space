@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace beskerm u teen die per ongeluk skrap van belangrike stelsellêers.",
   "table_feat_protection": "Stelselskrapingsbeskerming",
   "table_feat_bulk": "Grootmaat skuif na asblik",
-  "table_feat_quicklook": "QuickLook-integrasie"
+  "table_feat_quicklook": "QuickLook-integrasie",
+  "table_feat_i18n": "Ten volle gelokaliseer in 60 tale"
 }

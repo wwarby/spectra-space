@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace vas varuje pred nenamernim brisanjem pomembnih sistemskih datotek.",
   "table_feat_protection": "Zaščita pred brisanjem sistema",
   "table_feat_bulk": "Množični premik v smetnjak",
-  "table_feat_quicklook": "Integracija QuickLook"
+  "table_feat_quicklook": "Integracija QuickLook",
+  "table_feat_i18n": "Popolnoma lokalizirano v 60 jezikih"
 }

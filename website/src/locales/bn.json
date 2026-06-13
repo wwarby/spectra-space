@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace আপনাকে অসাবধানতাবশত গুরুত্বপূর্ণ সিস্টেম ফাইলগুলি মুছে ফেলা থেকে রক্ষা করে।",
   "table_feat_protection": "সিস্টেম মুছে ফেলা সুরক্ষা",
   "table_feat_bulk": "একসাথে অনেক জিনিস ট্র্যাশে সরান",
-  "table_feat_quicklook": "QuickLook ইন্টিগ্রেশন"
+  "table_feat_quicklook": "QuickLook ইন্টিগ্রেশন",
+  "table_feat_i18n": "সম্পূর্ণরূপে 60 টি ভাষায় অনূদিত"
 }

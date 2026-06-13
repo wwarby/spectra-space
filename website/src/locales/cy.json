@@ -116,5 +116,6 @@
   "safety_first_desc": "Mae SpectraSpace yn eich amddiffyn rhag dileu ffeiliau system pwysig ar ddamwain.",
   "table_feat_protection": "Diogelwch rhag Dileu System",
   "table_feat_bulk": "Symud i'r Sbwriel mewn Swp",
-  "table_feat_quicklook": "Integreiddio QuickLook"
+  "table_feat_quicklook": "Integreiddio QuickLook",
+  "table_feat_i18n": "Wedi'i leoli'n llawn mewn 60 o ieithoedd"
 }

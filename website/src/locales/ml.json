@@ -116,5 +116,6 @@
   "safety_first_desc": "പ്രധാനപ്പെട്ട സിസ്റ്റം ഫയലുകൾ അബദ്ധത്തിൽ ഇല്ലാതാക്കുന്നതിൽ നിന്ന് SpectraSpace നിങ്ങളെ സംരക്ഷിക്കുന്നു.",
   "table_feat_protection": "സിസ്റ്റം ഇല്ലാതാക്കൽ സംരക്ഷണം",
   "table_feat_bulk": "കൂട്ടത്തോടെ ട്രാഷിലേക്ക് മാറ്റുക",
-  "table_feat_quicklook": "QuickLook ഏകീകരണം"
+  "table_feat_quicklook": "QuickLook ഏകീകരണം",
+  "table_feat_i18n": "60 ഭാഷകളിൽ പൂർണ്ണമായി പ്രാദേശികവൽക്കരിച്ചു"
 }

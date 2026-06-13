@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpaceは、重要なシステムファイルを誤って削除してしまうのを防ぎます。",
   "table_feat_protection": "システムファイル削除防止機能",
   "table_feat_bulk": "まとめてゴミ箱へ移動",
-  "table_feat_quicklook": "QuickLook（クイックルック）連携"
+  "table_feat_quicklook": "QuickLook（クイックルック）連携",
+  "table_feat_i18n": "60言語に完全対応"
 }

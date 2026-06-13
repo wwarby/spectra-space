@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace vă protejează împotriva ștergerii accidentale a fișierelor de sistem importante.",
   "table_feat_protection": "Protecție împotriva ștergerii sistemului",
   "table_feat_bulk": "Mutare în masă la gunoi",
-  "table_feat_quicklook": "Integrare QuickLook"
+  "table_feat_quicklook": "Integrare QuickLook",
+  "table_feat_i18n": "Complet localizat în 60 de limbi"
 }

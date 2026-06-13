@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace ti protegge dall'eliminazione accidentale di importanti file di sistema.",
   "table_feat_protection": "Protezione dall'eliminazione del sistema",
   "table_feat_bulk": "Spostamento multiplo nel cestino",
-  "table_feat_quicklook": "Integrazione QuickLook"
+  "table_feat_quicklook": "Integrazione QuickLook",
+  "table_feat_i18n": "Completamente localizzato in 60 lingue"
 }

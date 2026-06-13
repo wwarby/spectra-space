@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpacek sistemako fitxategi garrantzitsuak nahi gabe ezabatzeaz babesten zaitu.",
   "table_feat_protection": "Sistema ezabatzeko babesa",
   "table_feat_bulk": "Elementuak zakarrontzira multzoan mugitu",
-  "table_feat_quicklook": "QuickLook integrazioa"
+  "table_feat_quicklook": "QuickLook integrazioa",
+  "table_feat_i18n": "Guztiz lokalizatuta 60 hizkuntzatan"
 }

@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace beskytter deg mot utilsigtet sletting av viktige systemfiler.",
   "table_feat_protection": "System slettemotstand",
   "table_feat_bulk": "Masseflytting til papirkurven",
-  "table_feat_quicklook": "QuickLook-integrasjon"
+  "table_feat_quicklook": "QuickLook-integrasjon",
+  "table_feat_i18n": "Fullt lokalisert på 60 språk"
 }

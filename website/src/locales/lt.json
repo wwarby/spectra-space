@@ -116,5 +116,6 @@
   "safety_first_desc": "SpectraSpace apsaugo jus nuo atsitiktinio svarbių sistemos failų ištrynimo.",
   "table_feat_protection": "Sistemos trinimo apsauga",
   "table_feat_bulk": "Masinis perkėlimas į šiukšlinę",
-  "table_feat_quicklook": "„QuickLook“ integracija"
+  "table_feat_quicklook": "„QuickLook“ integracija",
+  "table_feat_i18n": "Pilnai lokalizuota 60 kalbų"
 }

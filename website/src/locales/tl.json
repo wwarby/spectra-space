@@ -116,5 +116,6 @@
   "safety_first_desc": "Pinoprotektahan ka ng SpectraSpace mula sa aksidenteng pagbura ng mahahalagang system file.",
   "table_feat_protection": "Proteksyon sa Pagbura ng System",
   "table_feat_bulk": "Bultuhang Paglipat sa Trash",
-  "table_feat_quicklook": "Integrasyon ng QuickLook"
+  "table_feat_quicklook": "Integrasyon ng QuickLook",
+  "table_feat_i18n": "Ganap na localized sa 60 na wika"
 }
