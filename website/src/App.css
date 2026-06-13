@@ -1004,19 +1004,48 @@ a {
   margin-bottom: 0 !important;
 }
 
+.gs-bullet-list {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0.25rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gs-bullet-item {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.gs-bullet-item::before {
+  content: "•";
+  position: absolute;
+  left: 0.25rem;
+  top: 0;
+  color: var(--primary);
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
 /* Visually pleasing rounded corner frame for the screenshots (mockup window) */
 .gs-screenshot-frame {
   width: 100%;
+  height: 350px;
   border-radius: 16px;
   overflow: hidden;
-  background: #0d0d15;
+  background: #09090f;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 
     0 35px 70px -15px rgba(0, 0, 0, 0.8),
     0 0 50px rgba(129, 140, 248, 0.04);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   z-index: 2;
 }
 
@@ -1025,8 +1054,6 @@ a {
 }
 
 .gs-screenshot-frame img {
-  width: 100%;
-  height: auto;
   display: block;
   object-fit: contain;
 }

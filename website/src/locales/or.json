@@ -102,5 +102,14 @@
   "gs_step_1_body_suffix": ", Get କ୍ଲିକ୍ କରନ୍ତୁ ଏବଂ ଆପଣଙ୍କର ଲଞ୍ଚପ୍ୟାଡରୁ ସିଧାସଳଖ ଅନୁପ୍ରୟୋଗ ଖୋଲନ୍ତୁ |",
   "gs_item_details_title": "ଆଇଟମ୍ ବିବରଣୀ ଦର୍ଶନ |",
   "gs_col_analysis_title": "ରଙ୍ଗ-କୋଡ୍ ସ୍ତମ୍ଭ ବିଶ୍ଳେଷଣ |",
-  "gs_step_1_link_text": "ମ୍ୟାକ୍ ଆପ୍ ଷ୍ଟୋର ଡାଉନଲୋଡ୍ ପୃଷ୍ଠା ପରିଦର୍ଶନ କରନ୍ତୁ |"
+  "gs_step_1_link_text": "ମ୍ୟାକ୍ ଆପ୍ ଷ୍ଟୋର ଡାଉନଲୋଡ୍ ପୃଷ୍ଠା ପରିଦର୍ଶନ କରନ୍ତୁ |",
+  "gs_step_2_bullet_1": "Scan downloads, documents, and cache folders automatically",
+  "gs_step_2_bullet_2": "Examine folder structures instantly on startup",
+  "gs_step_2_bullet_3": "Zero configuration required to get started",
+  "gs_col_analysis_bullet_1": "Files and folders are ordered by size to find space hogs instantly",
+  "gs_col_analysis_bullet_2": "Color-coded breakdown showing document and file types",
+  "gs_col_analysis_bullet_3": "Delete large caches and files directly from the user interface",
+  "gs_step_3_bullet_1": "Free version scans your entire home directory",
+  "gs_step_3_bullet_2": "Pro version allows you to scan any custom folder or external volume",
+  "gs_step_3_bullet_3": "Scan your entire hard drive for full storage visual analysis"
 }
