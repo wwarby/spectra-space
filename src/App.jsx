@@ -999,6 +999,10 @@ const FAKE_DEMO_TREE = {
       {scanState !== "welcome" && (
         <header className="app-header">
           <div className="logo-section">
+            <div className="app-logo">
+              <div className="ring ring-outer" />
+              <div className="ring ring-inner" />
+            </div>
             <span className="logo-text">SpectraSpace</span>
           </div>
 
@@ -1233,7 +1237,7 @@ const FAKE_DEMO_TREE = {
             </span>
           </div>
           <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
-            SpectraSpace v0.1.4
+            SpectraSpace v0.1.5
           </div>
         </footer>
       )}
@@ -1249,7 +1253,7 @@ const FAKE_DEMO_TREE = {
               <h2 className="modal-title">{t("about_title")}</h2>
             </div>
             <div className="modal-body">
-              <span className="modal-version">{t("about_version")} 0.1.4</span>
+              <span className="modal-version">{t("about_version")} 0.1.5</span>
               <p>{t("about_description")}</p>
               <span className="modal-credits">{t("about_credits")}</span>
               
