@@ -823,6 +823,17 @@ pub fn run() {
                     &MenuItem::with_id(app, "lang-eu", "Basque (Euskara)", true, None::<&str>)?,
                     &MenuItem::with_id(app, "lang-gl", "Galician (Galego)", true, None::<&str>)?,
                     &MenuItem::with_id(app, "lang-mt", "Maltese (Malti)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-bn", "Bengali (বাংলা)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-gu", "Gujarati (ગુજરાતી)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-kn", "Kannada (ಕನ್ನಡ)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-mk", "Macedonian (Македонски)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ml", "Malayalam (മലയാളം)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-mr", "Marathi (मराठी)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-or", "Odia (ଓଡ଼ିଆ)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-pa", "Punjabi (ਪੰਜਾਬੀ)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-sq", "Albanian (Shqip)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-sw", "Swahili (Kiswahili)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ur", "Urdu (اردو)", true, None::<&str>)?,
                 ]
             )?;
 
