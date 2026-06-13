@@ -14,49 +14,18 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Server configuration error: Support queue integration not set up.' }, { status: 500 });
     }
 
-    // Upload attachments (screenshots) to the repository contents API
-    const uploadedImagesUrls = [];
-    if (attachments && attachments.length > 0) {
-      for (const att of attachments) {
-        const cleanName = att.name.replace(/[^a-zA-Z0-9.\-_]/g, '_');
-        const filename = `${Date.now()}-${Math.random().toString(36).substring(2, 7)}-${cleanName}`;
-        const uploadUrl = `https://api.github.com/repos/wwarby/spectra-space/contents/support-attachments/${filename}`;
-        
-        try {
-          const uploadResponse = await fetch(uploadUrl, {
-            method: 'PUT',
-            headers: {
-              'Authorization': `token ${githubToken}`,
-              'Accept': 'application/vnd.github.v3+json',
-              'Content-Type': 'application/json',
-              'User-Agent': 'SpectraSpace-Support-Proxy-NextJS'
-            },
-            body: JSON.stringify({
-              message: `Upload support attachment ${filename}`,
-              content: att.data
-            })
-          });
-          
-          if (uploadResponse.ok) {
-            uploadedImagesUrls.push({
-              name: att.name,
-              url: `https://raw.githubusercontent.com/wwarby/spectra-space/main/support-attachments/${filename}`
-            });
-          } else {
-            const errData = await uploadResponse.json();
-            console.error(`Failed to upload ${att.name} to repository contents:`, errData);
-          }
-        } catch (uploadErr) {
-          console.error(`Error uploading attachment ${att.name}:`, uploadErr);
-        }
-      }
-    }
-
     let attachmentMarkdown = '';
-    if (uploadedImagesUrls.length > 0) {
+    if (attachments && attachments.length > 0) {
       attachmentMarkdown = `\n### Attachments (Screenshots):\n`;
-      uploadedImagesUrls.forEach(img => {
-        attachmentMarkdown += `- **${img.name}**:\n![${img.name}](${img.url})\n`;
+      attachments.forEach((att) => {
+        attachmentMarkdown += `
+<details>
+<summary>📷 View Screenshot: ${att.name}</summary>
+
+<img src="data:image/jpeg;base64,${att.data}" alt="${att.name}" max-width="100%" />
+
+</details>
+`;
       });
     }
 
