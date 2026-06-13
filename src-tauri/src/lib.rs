@@ -639,7 +639,7 @@ pub fn run() {
         Some(sentry::init((
             dsn,
             sentry::ClientOptions {
-                release: Some("spectra-space@0.1.5".into()),
+                release: Some("spectra-space@0.1.6".into()),
                 environment: Some(env.into()),
                 ..Default::default()
             }
