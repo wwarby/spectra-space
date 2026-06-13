@@ -1215,5 +1215,18 @@ body {
   height: 14px;
 }
 
+/* Vertical action rows for stacked buttons with extra breathing space */
+.modal-action-row.vertical-actions {
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.modal-action-row.vertical-actions button {
+  width: 100%;
+  padding: 12px 16px;
+  flex: none;
+}
+
 
 

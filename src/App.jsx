@@ -836,6 +836,10 @@ const FAKE_DEMO_TREE = {
     }).catch((err) => {
       console.error("Failed to get home dir on mount:", err);
     });
+    if (typeof window !== "undefined") {
+      window.__triggerBlockedModal = () => setShowBlockedModal(true);
+      window.__triggerSternWarningModal = () => setShowSternWarningModal(true);
+    }
   }, []);
 
   const handleTriggerTrash = (items = checkedItems) => {
@@ -1400,12 +1404,12 @@ const FAKE_DEMO_TREE = {
                 Don't show this warning again
               </label>
             </div>
-            <div className="modal-action-row">
-              <button className="modal-cancel-btn" onClick={() => setShowSternWarningModal(false)}>
-                I've changed my mind
-              </button>
+            <div className="modal-action-row vertical-actions">
               <button className="modal-confirm-btn" onClick={handleExecuteActualTrash}>
                 Yes, I know what I am doing, continue
+              </button>
+              <button className="modal-cancel-btn" onClick={() => setShowSternWarningModal(false)}>
+                I've changed my mind
               </button>
             </div>
           </div>
