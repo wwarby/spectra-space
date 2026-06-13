@@ -3181,6 +3181,15 @@ const translations = {
   }
 };
 
+// Simple helper to get user browser language code
+let systemLang = "en";
+if (typeof navigator !== "undefined" && navigator.language) {
+  const code = navigator.language.split("-")[0].toLowerCase();
+  if (translations[code]) {
+    systemLang = code;
+  }
+}
+
 export function setLanguage(langCode) {
   if (translations[langCode]) {
     systemLang = langCode;
