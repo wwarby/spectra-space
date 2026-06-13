@@ -1,4 +1,7 @@
+"use client";
+
 import { useState, useEffect } from 'react';
+import { useRouter, useParams } from 'next/navigation';
 import { 
   HardDrive, 
   FolderOpen, 
@@ -13,8 +16,8 @@ import {
   Menu,
   X
 } from 'lucide-react';
-import { translations } from './i18n';
-import './App.css';
+import { translations } from '../../src/i18n';
+import '../../src/App.css';
 
 const languageNames = {
   en: "English",
@@ -75,12 +78,15 @@ const languageNames = {
   ml: "മലയാളം",
   mr: "मराठी",
   or: "ଓଡ଼ିଆ",
-  pa: "ਪੰਜਾਬี",
+  pa: "ਪੰਜਾਬੀ",
   ur: "اردو"
 };
 
-function App() {
-  const [lang, setLang] = useState('en');
+export default function Page() {
+  const router = useRouter();
+  const params = useParams();
+  const lang = params.lang || 'en';
+
   const [activeTab, setActiveTab] = useState('home'); // home | support | privacy | terms
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
@@ -102,12 +108,6 @@ function App() {
   });
 
   useEffect(() => {
-    // Detect language on startup
-    const browserLang = navigator.language.split('-')[0];
-    if (translations[browserLang]) {
-      setLang(browserLang);
-    }
-
     // Gather telemetry specs
     const userAgent = navigator.userAgent;
     const language = navigator.language;
@@ -134,6 +134,10 @@ function App() {
 
   const t = (key) => {
     return translations[lang][key] || translations.en[key] || key;
+  };
+
+  const handleLanguageChange = (newLang) => {
+    router.push(`/${newLang}`);
   };
 
   const handleFormSubmit = async (e) => {
@@ -209,7 +213,7 @@ function App() {
             {/* Language Switcher */}
             <div className="lang-switcher">
               <Languages size={16} />
-              <select value={lang} onChange={(e) => setLang(e.target.value)}>
+              <select value={lang} onChange={(e) => handleLanguageChange(e.target.value)}>
                 {Object.keys(translations).map((l) => (
                   <option key={l} value={l}>
                     {languageNames[l] || l.toUpperCase()}
@@ -524,5 +528,3 @@ function App() {
     </div>
   );
 }
-
-export default App;
