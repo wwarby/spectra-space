@@ -36,6 +36,7 @@ function App() {
   const [scanResult, setScanResult] = useState(null);
   const [navigationPath, setNavigationPath] = useState([]); // Array of nodes in current path
   const [errorMsg, setErrorMsg] = useState("");
+  const [isRestoring, setIsRestoring] = useState(false);
 
   // Modals
   const [showAboutModal, setShowAboutModal] = useState(false);
@@ -804,10 +805,12 @@ const FAKE_DEMO_TREE = {
   useEffect(() => {
     let unlistenSuccess;
     let unlistenFailed;
+    let unlistenRestoreFinished;
 
     async function setupStoreKitListeners() {
       unlistenSuccess = await listen("pro-purchased-success", (event) => {
         setIsPro(true);
+        setIsRestoring(false);
         setShowUpgradeModal(false);
         setShowUpgradeSuccessModal(true);
         
@@ -824,6 +827,17 @@ const FAKE_DEMO_TREE = {
       unlistenFailed = await listen("pro-purchased-failed", (event) => {
         const errorMsg = event.payload || "Purchase failed or was cancelled.";
         setErrorMsg(errorMsg);
+        setIsRestoring(false);
+      });
+
+      unlistenRestoreFinished = await listen("pro-restore-finished", (event) => {
+        setIsRestoring(false);
+        setIsPro((currentPro) => {
+          if (!currentPro) {
+            setErrorMsg("No previous Pro purchases found for this Apple Account.");
+          }
+          return currentPro;
+        });
       });
     }
 
@@ -832,6 +846,7 @@ const FAKE_DEMO_TREE = {
     return () => {
       if (unlistenSuccess) unlistenSuccess();
       if (unlistenFailed) unlistenFailed();
+      if (unlistenRestoreFinished) unlistenRestoreFinished();
     };
   }, []);
 
@@ -1301,7 +1316,7 @@ const FAKE_DEMO_TREE = {
             </span>
           </div>
           <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
-            SpectraSpace v0.1.6
+            SpectraSpace v0.1.7
           </div>
         </footer>
       )}
@@ -1317,7 +1332,7 @@ const FAKE_DEMO_TREE = {
               <h2 className="modal-title">{t("about_title")}</h2>
             </div>
             <div className="modal-body">
-              <span className="modal-version">{t("about_version")} 0.1.6</span>
+              <span className="modal-version">{t("about_version")} 0.1.7</span>
               <p>{t("about_description")}</p>
               <span className="modal-credits">{t("about_credits")}</span>
               
@@ -1493,9 +1508,13 @@ const FAKE_DEMO_TREE = {
                   background: "linear-gradient(135deg, var(--accent-indigo), var(--accent-purple))", 
                   width: "100%", 
                   padding: "12px", 
-                  fontSize: "1rem" 
+                  fontSize: "1rem",
+                  opacity: isRestoring ? 0.5 : 1,
+                  cursor: isRestoring ? "not-allowed" : "pointer"
                 }} 
+                disabled={isRestoring}
                 onClick={() => {
+                  setErrorMsg("");
                   // Telemetry: increment Sentry conversion purchase metrics
                   import("@sentry/react").then((Sentry) => {
                     Sentry.metrics.count("pro_subscribe_clicked", 1, {
@@ -1519,19 +1538,32 @@ const FAKE_DEMO_TREE = {
                   background: "rgba(255, 255, 255, 0.02)", 
                   color: "var(--text-secondary)",
                   padding: "10px",
-                  fontSize: "0.9rem"
+                  fontSize: "0.9rem",
+                  opacity: isRestoring ? 0.5 : 1,
+                  cursor: isRestoring ? "not-allowed" : "pointer"
                 }} 
+                disabled={isRestoring}
                 onClick={() => {
+                  setErrorMsg("");
+                  setIsRestoring(true);
                   invoke("restore_purchases_appstore").catch((err) => {
                     setErrorMsg("StoreKit Restore failed: " + err);
+                    setIsRestoring(false);
                   });
                 }}
               >
-                Restore Purchases
+                {isRestoring ? "Restoring..." : "Restore Purchases"}
               </button>
               <button 
                 className="modal-cancel-btn" 
-                style={{ width: "100%", border: "none", background: "transparent" }} 
+                style={{ 
+                  width: "100%", 
+                  border: "none", 
+                  background: "transparent",
+                  opacity: isRestoring ? 0.5 : 1,
+                  cursor: isRestoring ? "not-allowed" : "pointer"
+                }} 
+                disabled={isRestoring}
                 onClick={() => setShowUpgradeModal(false)}
               >
                 {t("cancel")}

@@ -35,6 +35,8 @@ extern "C" fn rust_storekit_callback(event: *const c_char, payload: *const c_cha
                 let _ = handle.emit("pro-purchased-success", payload_str);
             } else if event_str == "failed" || event_str == "restore_failed" {
                 let _ = handle.emit("pro-purchased-failed", payload_str);
+            } else if event_str == "restore_finished" {
+                let _ = handle.emit("pro-restore-finished", payload_str);
             }
         }
     }
@@ -639,7 +641,7 @@ pub fn run() {
         Some(sentry::init((
             dsn,
             sentry::ClientOptions {
-                release: Some("spectra-space@0.1.6".into()),
+                release: Some("spectra-space@0.1.7".into()),
                 environment: Some(env.into()),
                 ..Default::default()
             }
