@@ -246,7 +246,7 @@ export default function Page() {
             {/* Hero Section */}
             <section className="hero-section">
               <div className="hero-content">
-                <div className="tagline-badge">Now available for macOS 15+</div>
+                <div className="tagline-badge">{t('tagline_badge')}</div>
                 <h1 className="hero-title">{t('hero_title')}</h1>
                 <p className="hero-subtitle">{t('hero_subtitle')}</p>
                 <div className="hero-actions">
@@ -457,7 +457,7 @@ export default function Page() {
 
                 <div className="security-guarantee">
                   <Lock size={16} />
-                  <span><strong>Zero PII Guarantee:</strong> No file paths, usernames, file contents, or personal account details are captured. Only basic system version parameters are sent to help resolve environment-specific crashes.</span>
+                  <span><strong>{t('telemetry_guarantee_title')}</strong> {t('telemetry_guarantee_body')}</span>
                 </div>
               </div>
             </div>
@@ -472,20 +472,20 @@ export default function Page() {
               <span className="last-updated">{t('privacy_last_updated')}</span>
             </div>
             <div className="legal-body glass-panel">
-              <h3>1. Telemetry and Sentry Usage</h3>
-              <p>SpectraSpace uses Sentry, an open-source application monitoring platform, to capture error logs, performance metrics, and stability reports. We collect this data strictly to find bugs, fix crashes, and optimize scanning speed.</p>
+              <h3>{t('privacy_sec_1_title')}</h3>
+              <p>{t('privacy_sec_1_body')}</p>
 
-              <h3>2. Verified Zero-PII Collection</h3>
-              <p>We believe your directories and files are your personal domain. Our telemetry payload is strictly anonymized. We explicitly verify and guarantee that the following information <strong>is never collected, stored, or transmitted</strong>:</p>
+              <h3>{t('privacy_sec_2_title')}</h3>
+              <p>{t('privacy_sec_2_body_1')}</p>
               <ul>
-                <li>Usernames, directories, file paths, or file contents.</li>
-                <li>Email addresses, phone numbers, or account names.</li>
-                <li>IP addresses (IP masking is enabled at the Sentry configuration layer).</li>
+                <li>{t('privacy_sec_2_bullet_1')}</li>
+                <li>{t('privacy_sec_2_bullet_2')}</li>
+                <li>{t('privacy_sec_2_bullet_3')}</li>
               </ul>
-              <p>The only data transmitted includes anonymous system metadata (macOS version, CPU architecture, screen resolution) and overall operational counters (e.g. scan duration, number of files scanned, and count of deleted nodes).</p>
+              <p>{t('privacy_sec_2_body_2')}</p>
 
-              <h3>3. Support Tickets</h3>
-              <p>When you fill out our Support form, the details you enter (Name, Email, and message context) along with basic system metadata are proxy-submitted to our private GitHub repository issue queue. We only use this information to reply to your inquiry. We do not sell or share your contact details.</p>
+              <h3>{t('privacy_sec_3_title')}</h3>
+              <p>{t('privacy_sec_3_body')}</p>
             </div>
           </section>
         )}
@@ -498,17 +498,17 @@ export default function Page() {
               <span className="last-updated">{t('terms_last_updated')}</span>
             </div>
             <div className="legal-body glass-panel">
-              <h3>1. Acceptance of Terms</h3>
-              <p>By downloading or using SpectraSpace, you agree to comply with and be bound by these Terms of Use. If you do not agree, do not download or use the application.</p>
+              <h3>{t('terms_sec_1_title')}</h3>
+              <p>{t('terms_sec_1_body')}</p>
 
-              <h3>2. License Grant</h3>
-              <p>SpectraSpace grants you a personal, non-transferable, non-exclusive license to use the software on macOS devices that you own or control. The free version permits Home Directory scans. The Pro version permits specific folder and whole hard drive scans under a paid lifetime license or subscription model.</p>
+              <h3>{t('terms_sec_2_title')}</h3>
+              <p>{t('terms_sec_2_body')}</p>
 
-              <h3>3. Disclaimer of Warranty</h3>
-              <p>The software is provided "AS IS", without warranty of any kind. Reclaiming storage space moves files to the macOS Trash directory. While we design the application to protect user directories, SpectraSpace is not responsible for accidental data loss or deletions resulting from user action.</p>
+              <h3>{t('terms_sec_3_title')}</h3>
+              <p>{t('terms_sec_3_body')}</p>
 
-              <h3>4. Governing Law</h3>
-              <p>These terms shall be governed by and construed in accordance with the laws of the United Kingdom, without regard to conflicts of law principles.</p>
+              <h3>{t('terms_sec_4_title')}</h3>
+              <p>{t('terms_sec_4_body')}</p>
             </div>
           </section>
         )}
