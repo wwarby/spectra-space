@@ -16,16 +16,54 @@ export async function POST(request) {
 
     let attachmentMarkdown = '';
     if (attachments && attachments.length > 0) {
-      attachmentMarkdown = `\n### Attachments (Screenshots):\n`;
+      attachmentMarkdown = `\n### Attachments:\n`;
       attachments.forEach((att) => {
-        attachmentMarkdown += `
+        const fileType = att.type || '';
+        const nameLower = att.name.toLowerCase();
+        
+        if (fileType.startsWith('image/')) {
+          attachmentMarkdown += `
 <details>
-<summary>📷 View Screenshot: ${att.name}</summary>
+<summary>📷 View Image: ${att.name}</summary>
 
-<img src="data:image/jpeg;base64,${att.data}" alt="${att.name}" max-width="100%" />
+<img src="data:${fileType};base64,${att.data}" alt="${att.name}" max-width="100%" />
 
 </details>
 `;
+        } else if (fileType.startsWith('video/')) {
+          attachmentMarkdown += `
+<details>
+<summary>🎥 Play Video: ${att.name}</summary>
+
+<video controls src="data:${fileType};base64,${att.data}" width="100%"></video>
+
+</details>
+`;
+        } else if (fileType.startsWith('text/') || fileType === 'application/json' || nameLower.endsWith('.log') || nameLower.endsWith('.json') || nameLower.endsWith('.txt')) {
+          const rawText = Buffer.from(att.data, 'base64').toString('utf8');
+          // Escape markdown code block backticks
+          const escapedText = rawText.replace(/`/g, '\\`');
+          attachmentMarkdown += `
+<details>
+<summary>📄 View File Contents: ${att.name}</summary>
+
+\`\`\`
+${escapedText}
+\`\`\`
+
+</details>
+`;
+        } else {
+          // Fallback generic download link representation
+          attachmentMarkdown += `
+<details>
+<summary>📎 File Attachment: ${att.name}</summary>
+
+Generic base64 payload: \`data:${fileType};base64,${att.data.substring(0, 100)}...\`
+
+</details>
+`;
+        }
       });
     }
 

@@ -116,9 +116,11 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
   };
 
   const handleFiles = (files) => {
+    const allowedTypes = ['image/', 'video/', 'text/', 'application/json'];
     Array.from(files).forEach(file => {
-      if (!file.type.startsWith('image/')) {
-        alert(t('attachment_error_image_only'));
+      const isAllowed = allowedTypes.some(type => file.type.startsWith(type) || file.name.endsWith('.log'));
+      if (!isAllowed) {
+        alert(t('attachment_error_type_not_allowed') || "Only image, video, log, and text files are allowed.");
         return;
       }
       
@@ -126,7 +128,11 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
       reader.onload = (event) => {
         setAttachments(prev => [
           ...prev,
-          { name: file.name, data: event.target.result.split(',')[1] }
+          { 
+            name: file.name, 
+            type: file.type || 'text/plain',
+            data: event.target.result.split(',')[1] 
+          }
         ]);
       };
       reader.readAsDataURL(file);
@@ -407,7 +413,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                           type="file" 
                           id="file-input" 
                           multiple 
-                          accept="image/*" 
+                          accept="image/*,video/*,text/*,.log,.json" 
                           style={{ display: 'none' }} 
                           onChange={handleFileChange}
                         />
