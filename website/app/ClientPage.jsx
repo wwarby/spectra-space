@@ -670,6 +670,11 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                     </tr>
                     <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_quicklook')}</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
                       <td style={{ padding: '1rem' }}>{t('table_feat_specific')}</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>—</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>

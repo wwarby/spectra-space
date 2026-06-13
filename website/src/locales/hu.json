@@ -115,5 +115,6 @@
   "safety_first_title": "Első a biztonság",
   "safety_first_desc": "A SpectraSpace megvédi Önt a fontos rendszerfájlok véletlen törlésétől.",
   "table_feat_protection": "Rendszertörlés elleni védelem",
-  "table_feat_bulk": "Tömeges lomtárba helyezés"
+  "table_feat_bulk": "Tömeges lomtárba helyezés",
+  "table_feat_quicklook": "QuickLook integráció"
 }

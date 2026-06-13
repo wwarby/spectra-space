@@ -115,5 +115,6 @@
   "safety_first_title": "ความปลอดภัยต้องมาก่อน",
   "safety_first_desc": "SpectraSpace จะช่วยปกป้องคุณจากการลบไฟล์ระบบที่สำคัญโดยไม่ได้ตั้งใจ",
   "table_feat_protection": "ระบบป้องกันการลบไฟล์ระบบ",
-  "table_feat_bulk": "การย้ายไปยังถังขยะแบบกลุ่ม"
+  "table_feat_bulk": "การย้ายไปยังถังขยะแบบกลุ่ม",
+  "table_feat_quicklook": "การเชื่อมต่อกับ QuickLook"
 }

@@ -115,5 +115,6 @@
   "safety_first_title": "Safety First",
   "safety_first_desc": "SpectraSpace protects you from accidentally deleting important system files.",
   "table_feat_protection": "System Deletion Protection",
-  "table_feat_bulk": "Bulk Move to Trash"
+  "table_feat_bulk": "Bulk Move to Trash",
+  "table_feat_quicklook": "QuickLook Integration"
 }

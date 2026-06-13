@@ -115,5 +115,6 @@
   "safety_first_title": "Is-Sigurtà l-Ewwel",
   "safety_first_desc": "SpectraSpace tipproteġik milli tħassar fajls importanti tas-sistema bi żball.",
   "table_feat_protection": "Protezzjoni mit-Tħassir tas-Sistema",
-  "table_feat_bulk": "Taqleb għall-Trash f'Daqqa"
+  "table_feat_bulk": "Taqleb għall-Trash f'Daqqa",
+  "table_feat_quicklook": "Integrazzjoni QuickLook"
 }

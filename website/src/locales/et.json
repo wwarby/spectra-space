@@ -115,5 +115,6 @@
   "safety_first_title": "Ohutus eelkõige",
   "safety_first_desc": "SpectraSpace kaitseb teid oluliste süsteemifailide kogemata kustutamise eest.",
   "table_feat_protection": "Süsteemi kustutamise kaitse",
-  "table_feat_bulk": "Hulgi prügikasti teisaldamine"
+  "table_feat_bulk": "Hulgi prügikasti teisaldamine",
+  "table_feat_quicklook": "QuickLook integreerimine"
 }

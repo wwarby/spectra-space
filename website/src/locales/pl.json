@@ -115,5 +115,6 @@
   "safety_first_title": "Bezpieczeństwo przede wszystkim",
   "safety_first_desc": "SpectraSpace chroni Cię przed przypadkowym usunięciem ważnych plików systemowych.",
   "table_feat_protection": "Ochrona przed usunięciem systemu",
-  "table_feat_bulk": "Hurtowe przenoszenie do kosza"
+  "table_feat_bulk": "Hurtowe przenoszenie do kosza",
+  "table_feat_quicklook": "Integracja z QuickLook"
 }

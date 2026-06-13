@@ -115,5 +115,6 @@
   "safety_first_title": "Bezpečnosť na prvom mieste",
   "safety_first_desc": "SpectraSpace vás chráni pred náhodným vymazaným dôležitých systémových súborov.",
   "table_feat_protection": "Ochrana pred vymazaním systému",
-  "table_feat_bulk": "Hromadný presun do koša"
+  "table_feat_bulk": "Hromadný presun do koša",
+  "table_feat_quicklook": "Integrácia QuickLook"
 }

@@ -115,5 +115,6 @@
   "safety_first_title": "सुरक्षा पहले",
   "safety_first_desc": "SpectraSpace आपको गलती से महत्वपूर्ण सिस्टम फ़ाइलों को हटाने से बचाता है।",
   "table_feat_protection": "सिस्टम हटाने से सुरक्षा",
-  "table_feat_bulk": "एक साथ कई फ़ाइलें कचरा पेटी में भेजें"
+  "table_feat_bulk": "एक साथ कई फ़ाइलें कचरा पेटी में भेजें",
+  "table_feat_quicklook": "क्विकलुक एकीकरण"
 }

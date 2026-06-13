@@ -115,5 +115,6 @@
   "safety_first_title": "安全第一",
   "safety_first_desc": "SpectraSpace 可防止您意外删除重要的系统文件。",
   "table_feat_protection": "系统删除保护",
-  "table_feat_bulk": "批量移至廢紙篓"
+  "table_feat_bulk": "批量移至廢紙篓",
+  "table_feat_quicklook": "QuickLook（快速查看）集成"
 }

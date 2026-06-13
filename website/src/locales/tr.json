@@ -115,5 +115,6 @@
   "safety_first_title": "Önce Güvenlik",
   "safety_first_desc": "SpectraSpace, önemli sistem dosyalarını yanlışlıkla silmenizi engeller.",
   "table_feat_protection": "Sistem Silme Koruması",
-  "table_feat_bulk": "Toplu Çöp Kutusuna Taşıma"
+  "table_feat_bulk": "Toplu Çöp Kutusuna Taşıma",
+  "table_feat_quicklook": "QuickLook Entegrasyonu"
 }

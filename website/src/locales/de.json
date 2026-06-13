@@ -115,5 +115,6 @@
   "safety_first_title": "Sicherheit zuerst",
   "safety_first_desc": "SpectraSpace schützt Sie vor dem versehentlichen Löschen wichtiger Systemdateien.",
   "table_feat_protection": "System-Löschschutz",
-  "table_feat_bulk": "Massenverschiebung in den Papierkorb"
+  "table_feat_bulk": "Massenverschiebung in den Papierkorb",
+  "table_feat_quicklook": "QuickLook-Integration"
 }

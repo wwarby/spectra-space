@@ -115,5 +115,6 @@
   "safety_first_title": "Безопасность превыше всего",
   "safety_first_desc": "SpectraSpace защищает вас от случайного удаления важных системных файлов.",
   "table_feat_protection": "Защита от удаления системных файлов",
-  "table_feat_bulk": "Пакетное удаление в корзину"
+  "table_feat_bulk": "Пакетное удаление в корзину",
+  "table_feat_quicklook": "Интеграция с QuickLook"
 }

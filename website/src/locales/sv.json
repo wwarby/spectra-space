@@ -115,5 +115,6 @@
   "safety_first_title": "Säkerheten först",
   "safety_first_desc": "SpectraSpace skyddar dig från att radera viktiga systemfiler av misstag.",
   "table_feat_protection": "Systemraderingsskydd",
-  "table_feat_bulk": "Masseradering till papperskorgen"
+  "table_feat_bulk": "Masseradering till papperskorgen",
+  "table_feat_quicklook": "QuickLook-integrering"
 }

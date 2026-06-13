@@ -115,5 +115,6 @@
   "safety_first_title": "ಸುರಕ್ಷತೆ ಮೊದಲು",
   "safety_first_desc": "ಪ್ರಮುಖ ಸಿಸ್ಟಮ್ ಫೈಲ್‌ಗಳನ್ನು ಆಕಸ್ಮಿಕವಾಗಿ ಅಳಿಸದಂತೆ SpectraSpace ನಿಮ್ಮನ್ನು ರಕ್ಷಿಸುತ್ತದೆ.",
   "table_feat_protection": "ಸಿಸ್ಟಮ್ ಅಳಿಸುವಿಕೆ ರಕ್ಷಣೆ",
-  "table_feat_bulk": "ಒಟ್ಟಾರೆಯಾಗಿ ಕಸದ ಬುಟ್ಟಿಗೆ ಸರಿಸಿ"
+  "table_feat_bulk": "ಒಟ್ಟಾರೆಯಾಗಿ ಕಸದ ಬುಟ್ಟಿಗೆ ಸರಿಸಿ",
+  "table_feat_quicklook": "QuickLook ಏಕೀಕರಣ"
 }

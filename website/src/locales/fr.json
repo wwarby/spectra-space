@@ -115,5 +115,6 @@
   "safety_first_title": "La sécurité d'abord",
   "safety_first_desc": "SpectraSpace vous protège contre la suppression accidentelle de fichiers système importants.",
   "table_feat_protection": "Protection contre la suppression système",
-  "table_feat_bulk": "Déplacement groupé vers la corbeille"
+  "table_feat_bulk": "Déplacement groupé vers la corbeille",
+  "table_feat_quicklook": "Intégration QuickLook"
 }

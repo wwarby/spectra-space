@@ -115,5 +115,6 @@
   "safety_first_title": "Безбедност на првом месту",
   "safety_first_desc": "SpectraSpace вас штити од случајног брисања важних системских датотека.",
   "table_feat_protection": "Заштита од брисања системских датотека",
-  "table_feat_bulk": "Групно премештање у смеће"
+  "table_feat_bulk": "Групно премештање у смеће",
+  "table_feat_quicklook": "QuickLook интеграција"
 }

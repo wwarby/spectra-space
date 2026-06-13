@@ -115,5 +115,6 @@
   "safety_first_title": "An toàn là trên hết",
   "safety_first_desc": "SpectraSpace bảo vệ bạn khỏi việc vô tình xóa các tệp hệ thống quan trọng.",
   "table_feat_protection": "Bảo vệ xóa hệ thống",
-  "table_feat_bulk": "Di chuyển hàng loạt vào Thùng rác"
+  "table_feat_bulk": "Di chuyển hàng loạt vào Thùng rác",
+  "table_feat_quicklook": "Tích hợp QuickLook"
 }

@@ -115,5 +115,6 @@
   "safety_first_title": "Veiligheid eerst",
   "safety_first_desc": "SpectraSpace beschermt u tegen het per ongeluk verwijderen van belangrijke systeembestanden.",
   "table_feat_protection": "Systeem-verwijderingsbeveiliging",
-  "table_feat_bulk": "Bulkgewijs naar prullenbak verplaatsen"
+  "table_feat_bulk": "Bulkgewijs naar prullenbak verplaatsen",
+  "table_feat_quicklook": "QuickLook-integratie"
 }

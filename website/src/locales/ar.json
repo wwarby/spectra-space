@@ -115,5 +115,6 @@
   "safety_first_title": "الأمان أولاً",
   "safety_first_desc": "يحميك SpectraSpace من حذف ملفات النظام الهامة بطريقة غير مقصودة.",
   "table_feat_protection": "حماية حذف ملفات النظام",
-  "table_feat_bulk": "نقل جماعي إلى سلة المهملات"
+  "table_feat_bulk": "نقل جماعي إلى سلة المهملات",
+  "table_feat_quicklook": "تكامل QuickLook"
 }

@@ -115,5 +115,6 @@
   "safety_first_title": "La seguridad es lo primero",
   "safety_first_desc": "SpectraSpace le protege de la eliminación accidental de archivos importantes del sistema.",
   "table_feat_protection": "Protección de eliminación del sistema",
-  "table_feat_bulk": "Mover a la papelera en lote"
+  "table_feat_bulk": "Mover a la papelera en lote",
+  "table_feat_quicklook": "Integración con QuickLook"
 }

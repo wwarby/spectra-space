@@ -115,5 +115,6 @@
   "safety_first_title": "Sikkerhed først",
   "safety_first_desc": "SpectraSpace beskytter dig mod utilsigtet sletning af vigtige systemfiler.",
   "table_feat_protection": "System sletningsbeskyttelse",
-  "table_feat_bulk": "Masseflytning til papirkurv"
+  "table_feat_bulk": "Masseflytning til papirkurv",
+  "table_feat_quicklook": "QuickLook-integration"
 }
