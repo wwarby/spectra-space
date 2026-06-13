@@ -75,12 +75,12 @@ fn classify_file(path: &Path) -> String {
 }
 
 // Recursive helper for scanning
-fn scan_path(
+fn scan_path<R: tauri::Runtime>(
     path: &Path,
     depth: usize,
     progress_bytes: &Arc<AtomicU64>,
     progress_files: &Arc<AtomicU64>,
-    app_handle: &AppHandle,
+    app_handle: &tauri::AppHandle<R>,
     last_emit: &Arc<Mutex<std::time::Instant>>,
     top_level_total: usize,
     top_level_done: &Arc<AtomicU64>,
@@ -917,6 +917,56 @@ mod tests {
         assert!(!telemetry.os_version.is_empty());
         assert!(!telemetry.device_model.is_empty());
         assert!(!telemetry.device_arch.is_empty());
+    }
+
+    #[test]
+    fn test_scan_path() {
+        let app = tauri::test::mock_app();
+        let handle = app.handle();
+
+        // Create a temporary directory structure for testing
+        let temp_dir = std::env::temp_dir().join("spectra_space_test_dir");
+        if temp_dir.exists() {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+        }
+        std::fs::create_dir(&temp_dir).unwrap();
+        
+        let file1 = temp_dir.join("test_media.mp4");
+        std::fs::write(&file1, "dummy media content").unwrap(); // 19 bytes
+        
+        let sub_dir = temp_dir.join("subdir");
+        std::fs::create_dir(&sub_dir).unwrap();
+        
+        let file2 = sub_dir.join("test_code.rs");
+        std::fs::write(&file2, "fn main() {}").unwrap(); // 12 bytes
+
+        let progress_bytes = Arc::new(AtomicU64::new(0));
+        let progress_files = Arc::new(AtomicU64::new(0));
+        let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
+        let top_level_done = Arc::new(AtomicU64::new(0));
+        let visited_dirs = Arc::new(Mutex::new(HashSet::new()));
+
+        let result = scan_path(
+            &temp_dir,
+            0,
+            &progress_bytes,
+            &progress_files,
+            handle,
+            &last_emit,
+            1,
+            &top_level_done,
+            &visited_dirs,
+        );
+
+        assert!(result.is_some());
+        let root_node = result.unwrap();
+        assert_eq!(root_node.name, "spectra_space_test_dir");
+        assert!(root_node.is_dir);
+        assert_eq!(root_node.size, 19 + 12);
+        assert_eq!(root_node.children.len(), 2);
+        
+        // Clean up
+        let _ = std::fs::remove_dir_all(&temp_dir);
     }
 }
 
