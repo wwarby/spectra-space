@@ -97,6 +97,8 @@ export default function Page() {
   const [formMessage, setFormMessage] = useState('');
   const [formStatus, setFormStatus] = useState('idle'); // idle | loading | success | error
   const [createdIssue, setCreatedIssue] = useState(null);
+  const [attachments, setAttachments] = useState([]); // Array of { name, data (base64) }
+  const [isDragging, setIsDragging] = useState(false);
 
   // Telemetry gathered automatically
   const [telemetry, setTelemetry] = useState({
@@ -140,6 +142,52 @@ export default function Page() {
     window.location.href = `/${newLang}`;
   };
 
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = () => {
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    
+    if (e.dataTransfer.files) {
+      handleFiles(e.dataTransfer.files);
+    }
+  };
+
+  const handleFileChange = (e) => {
+    if (e.target.files) {
+      handleFiles(e.target.files);
+    }
+  };
+
+  const handleFiles = (files) => {
+    Array.from(files).forEach(file => {
+      if (!file.type.startsWith('image/')) {
+        alert('Only image files (screenshots) are allowed.');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setAttachments(prev => [
+          ...prev,
+          { name: file.name, data: event.target.result.split(',')[1] }
+        ]);
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const removeAttachment = (index) => {
+    setAttachments(prev => prev.filter((_, i) => i !== index));
+  };
+
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     setFormStatus('loading');
@@ -155,7 +203,8 @@ export default function Page() {
           email: formEmail,
           subject: formSubject,
           message: formMessage,
-          telemetry
+          telemetry,
+          attachments
         })
       });
 
@@ -169,6 +218,7 @@ export default function Page() {
         setFormEmail('');
         setFormSubject('');
         setFormMessage('');
+        setAttachments([]);
       } else {
         setFormStatus('error');
       }
@@ -354,11 +404,6 @@ export default function Page() {
                     <CheckCircle className="status-icon" size={48} />
                     <h2>Submission Successful!</h2>
                     <p>{t('form_success').replace('{num}', createdIssue?.issueNumber || '')}</p>
-                    {createdIssue?.issueUrl && (
-                      <a href={createdIssue.issueUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                        View Issue on GitHub
-                      </a>
-                    )}
                     <button className="btn btn-secondary btn-sm" onClick={() => setFormStatus('idle')} style={{ marginTop: '10px' }}>
                       Submit Another Request
                     </button>
@@ -407,6 +452,41 @@ export default function Page() {
                         onChange={(e) => setFormMessage(e.target.value)} 
                         placeholder="Tell us what went wrong or suggest a feature request..."
                       />
+                    </div>
+
+                    <div className="form-group">
+                      <label>{t('form_attachments') || 'Attachments (Screenshots)'}</label>
+                      <div 
+                        className={`drag-drop-zone ${isDragging ? 'dragging' : ''}`}
+                        onDragOver={handleDragOver}
+                        onDragLeave={handleDragLeave}
+                        onDrop={handleDrop}
+                        onClick={() => document.getElementById('file-input').click()}
+                      >
+                        <FolderOpen size={24} />
+                        <span>{t('drag_drop_text') || 'Drag & drop screenshots here, or click to browse'}</span>
+                        <input 
+                          type="file" 
+                          id="file-input" 
+                          multiple 
+                          accept="image/*" 
+                          style={{ display: 'none' }} 
+                          onChange={handleFileChange}
+                        />
+                      </div>
+                      
+                      {attachments.length > 0 && (
+                        <div className="attachments-list">
+                          {attachments.map((att, idx) => (
+                            <div key={idx} className="attachment-item">
+                              <span className="attachment-name">{att.name}</span>
+                              <button type="button" className="remove-att-btn" onClick={() => removeAttachment(idx)}>
+                                <X size={14} />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
                     {formStatus === 'error' && (
