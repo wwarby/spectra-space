@@ -1,3 +1,6 @@
+#![allow(unexpected_cfgs)]
+#![allow(unused_imports)]
+
 use std::path::{Path, PathBuf};
 use std::fs;
 use std::sync::atomic::{AtomicBool, Ordering, AtomicU64};
@@ -5,7 +8,6 @@ use std::sync::{Arc, Mutex};
 use std::collections::HashSet;
 use std::os::unix::fs::MetadataExt;
 use serde::Serialize;
-use rayon::prelude::*;
 use tauri::{AppHandle, Emitter, Manager};
 use tauri::menu::{Menu, MenuItem, Submenu, PredefinedMenuItem, CheckMenuItem, CheckMenuItemBuilder};
 
