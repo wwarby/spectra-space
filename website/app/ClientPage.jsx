@@ -339,7 +339,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                   <div className="status-container success-msg">
                     <CheckCircle className="status-icon" size={48} />
                     <h2>{t('form_success_title')}</h2>
-                    <p>{t('form_success').replace('{num}', createdIssue?.issueNumber || '')}</p>
+                    <p>{t('form_success')}</p>
                     <button className="btn btn-secondary btn-sm" onClick={() => setFormStatus('idle')} style={{ marginTop: '10px' }}>
                       {t('form_success_btn')}
                     </button>
