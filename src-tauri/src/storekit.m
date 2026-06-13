@@ -57,11 +57,38 @@ static RustStoreKitCallback g_rust_callback = NULL;
     }
 }
 
+static NSString* g_pending_purchase_id = nil;
+
 - (void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response {
     NSArray *myProducts = response.products;
+    SKProduct *targetProduct = nil;
+    
     for (SKProduct *product in myProducts) {
         NSLog(@"SpectraSpace: Found Product: %@ %@", product.productIdentifier, product.localizedTitle);
+        if (g_pending_purchase_id && [product.productIdentifier isEqualToString:g_pending_purchase_id]) {
+            targetProduct = product;
+        }
     }
+    
+    if (targetProduct) {
+        NSLog(@"SpectraSpace: Product found, initiating payment queue...");
+        SKPayment *payment = [SKPayment paymentWithProduct:targetProduct];
+        [[SKPaymentQueue defaultQueue] addPayment:payment];
+    } else {
+        NSLog(@"SpectraSpace: Error: Product %@ not found in App Store Connect response.", g_pending_purchase_id);
+        if (g_rust_callback) {
+            g_rust_callback("failed", "Product not found in App Store Connect");
+        }
+    }
+    g_pending_purchase_id = nil;
+}
+
+- (void)request:(SKRequest *)request didFailWithError:(NSError *)error {
+    NSLog(@"SpectraSpace: StoreKit request failed: %@", error.localizedDescription);
+    if (g_rust_callback) {
+        g_rust_callback("failed", [error.localizedDescription UTF8String]);
+    }
+    g_pending_purchase_id = nil;
 }
 
 @end
@@ -84,16 +111,14 @@ void storekit_purchase(const char* product_id) {
     }
     
     NSString *prodId = [NSString stringWithUTF8String:product_id];
-    NSLog(@"SpectraSpace: Starting purchase for %@", prodId);
+    NSLog(@"SpectraSpace: Starting purchase request for %@", prodId);
+    
+    g_pending_purchase_id = prodId;
     
     NSSet *productIdentifiers = [NSSet setWithObject:prodId];
     SKProductsRequest *productsRequest = [[SKProductsRequest alloc] initWithProductIdentifiers:productIdentifiers];
     productsRequest.delegate = g_observer;
     [productsRequest start];
-    
-    SKMutablePayment *payment = [[SKMutablePayment alloc] init];
-    payment.productIdentifier = prodId;
-    [[SKPaymentQueue defaultQueue] addPayment:payment];
 }
 
 void storekit_restore_purchases(void) {
