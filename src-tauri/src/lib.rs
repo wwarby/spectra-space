@@ -1,0 +1,897 @@
+use std::path::{Path, PathBuf};
+use std::fs;
+use std::sync::atomic::{AtomicBool, Ordering, AtomicU64};
+use std::sync::{Arc, Mutex};
+use std::collections::HashSet;
+use std::os::unix::fs::MetadataExt;
+use serde::Serialize;
+use rayon::prelude::*;
+use tauri::{AppHandle, Emitter, Manager};
+use tauri::menu::{Menu, MenuItem, Submenu, PredefinedMenuItem, CheckMenuItem, CheckMenuItemBuilder};
+
+static CANCEL: AtomicBool = AtomicBool::new(false);
+
+use std::ffi::{c_char, CStr};
+
+#[cfg(target_os = "macos")]
+extern "C" {
+    fn storekit_init(callback: extern "C" fn(*const c_char, *const c_char));
+    fn storekit_purchase(product_id: *const c_char);
+    fn storekit_restore_purchases();
+}
+
+static mut APP_HANDLE: Option<AppHandle> = None;
+
+#[cfg(target_os = "macos")]
+extern "C" fn rust_storekit_callback(event: *const c_char, payload: *const c_char) {
+    unsafe {
+        if let Some(ref handle) = APP_HANDLE {
+            let event_str = CStr::from_ptr(event).to_string_lossy().into_owned();
+            let payload_str = CStr::from_ptr(payload).to_string_lossy().into_owned();
+            println!("SpectraSpace StoreKit Callback: event={}, payload={}", event_str, payload_str);
+            if event_str == "purchased" || event_str == "restored" {
+                let _ = handle.emit("pro-purchased-success", payload_str);
+            } else if event_str == "failed" || event_str == "restore_failed" {
+                let _ = handle.emit("pro-purchased-failed", payload_str);
+            }
+        }
+    }
+}
+
+#[derive(Serialize, Clone)]
+struct FileNode {
+    name: String,
+    path: String,
+    is_dir: bool,
+    size: u64,
+    children: Vec<FileNode>,
+    file_type: String,
+}
+
+#[derive(Serialize, Clone)]
+struct ScanProgress {
+    current_path: String,
+    files_scanned: u64,
+    bytes_scanned: u64,
+    top_level_total: usize,
+    top_level_done: usize,
+}
+
+fn classify_file(path: &Path) -> String {
+    let ext = path.extension()
+        .and_then(|s| s.to_str())
+        .map(|s| s.to_lowercase())
+        .unwrap_or_default();
+    
+    match ext.as_str() {
+        "mp4" | "mkv" | "avi" | "mov" | "mp3" | "wav" | "flac" | "heic" | "webp" | "ogg" => "Media".to_string(),
+        "png" | "jpg" | "jpeg" | "gif" | "svg" | "bmp" | "tiff" => "Media".to_string(),
+        "pdf" | "docx" | "doc" | "xlsx" | "xls" | "pptx" | "txt" | "md" | "rtf" | "csv" | "pages" | "numbers" | "key" => "Document".to_string(),
+        "zip" | "tar" | "gz" | "rar" | "7z" | "dmg" | "iso" | "pkg" | "tgz" => "Archive".to_string(),
+        "rs" | "js" | "ts" | "jsx" | "tsx" | "py" | "go" | "cpp" | "c" | "h" | "html" | "css" | "java" | "swift" | "json" | "yaml" | "xml" | "sh" | "rb" | "php" => "Code".to_string(),
+        "sys" | "dll" | "so" | "dylib" | "app" | "ini" | "plist" | "config" | "bin" => "System".to_string(),
+        _ => "Other".to_string(),
+    }
+}
+
+// Recursive helper for scanning
+fn scan_path(
+    path: &Path,
+    depth: usize,
+    progress_bytes: &Arc<AtomicU64>,
+    progress_files: &Arc<AtomicU64>,
+    app_handle: &AppHandle,
+    last_emit: &Arc<Mutex<std::time::Instant>>,
+    top_level_total: usize,
+    top_level_done: &Arc<AtomicU64>,
+    visited_dirs: &Arc<Mutex<HashSet<(u64, u64)>>>,
+) -> Option<FileNode> {
+    if CANCEL.load(Ordering::Relaxed) {
+        return None;
+    }
+
+    let metadata = match fs::symlink_metadata(path) {
+        Ok(m) => m,
+        Err(_) => return None,
+    };
+
+    let is_dir = metadata.is_dir();
+    let name = path.file_name()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_else(|| path.to_string_lossy().into_owned());
+    let path_str = path.to_string_lossy().into_owned();
+
+    if !is_dir {
+        let size = metadata.len();
+        let file_type = classify_file(path);
+        
+        progress_bytes.fetch_add(size, Ordering::Relaxed);
+        let files = progress_files.fetch_add(1, Ordering::Relaxed);
+        
+        // Throttled progress emitter: check every 100 files, updating once per second to prevent visual noise
+        if files % 100 == 0 {
+            let now = std::time::Instant::now();
+            if let Ok(mut emit_lock) = last_emit.try_lock() {
+                if now.duration_since(*emit_lock).as_millis() > 1000 {
+                    *emit_lock = now;
+                    let _ = app_handle.emit("scan-progress", ScanProgress {
+                        current_path: path_str.clone(),
+                        files_scanned: files,
+                        bytes_scanned: progress_bytes.load(Ordering::Relaxed),
+                        top_level_total,
+                        top_level_done: top_level_done.load(Ordering::Relaxed) as usize,
+                    });
+                }
+            }
+        }
+
+        return Some(FileNode {
+            name,
+            path: path_str,
+            is_dir: false,
+            size,
+            children: Vec::new(),
+            file_type,
+        });
+    }
+
+    // Exclude loop/virtual filesystem paths at depth > 0
+    if depth > 0 {
+        let is_virtual_dir = name.starts_with('.') 
+            || name == "dev" 
+            || name == "proc" 
+            || name == "sys"
+            || name == "Volumes"
+            || name == "Network"
+            || name == "CloudStorage";
+        if is_virtual_dir {
+            return Some(FileNode {
+                name,
+                path: path_str,
+                is_dir: true,
+                size: 0,
+                children: Vec::new(),
+                file_type: "Folder".to_string(),
+            });
+        }
+    }
+
+    // Prevent recursive loop checks on mount points & hardlinks
+    let dev = metadata.dev();
+    let ino = metadata.ino();
+    {
+        let mut visited = visited_dirs.lock().unwrap();
+        if !visited.insert((dev, ino)) {
+            // Loop detected, stop recursion
+            return Some(FileNode {
+                name,
+                path: path_str,
+                is_dir: true,
+                size: 0,
+                children: Vec::new(),
+                file_type: "Folder".to_string(),
+            });
+        }
+    }
+
+    let entries = match fs::read_dir(path) {
+        Ok(read) => read,
+        Err(_) => {
+            return Some(FileNode {
+                name,
+                path: path_str,
+                is_dir: true,
+                size: 0,
+                children: Vec::new(),
+                file_type: "Folder".to_string(),
+            });
+        }
+    };
+
+    let mut paths = Vec::new();
+    for entry in entries {
+        if let Ok(entry) = entry {
+            let entry_path = entry.path();
+            if let Ok(meta) = fs::symlink_metadata(&entry_path) {
+                if meta.file_type().is_symlink() {
+                    continue;
+                }
+            }
+            paths.push(entry_path);
+        }
+    }
+
+    progress_files.fetch_add(1, Ordering::Relaxed);
+
+    // Use sequential walk to prevent thread pool starvation of main rendering thread
+    let children: Vec<FileNode> = paths.into_iter()
+        .filter_map(|p| {
+            scan_path(
+                &p,
+                depth + 1,
+                progress_bytes,
+                progress_files,
+                app_handle,
+                last_emit,
+                top_level_total,
+                top_level_done,
+                &visited_dirs,
+            )
+        })
+        .collect();
+
+    let size: u64 = children.iter().map(|c| c.size).sum();
+
+    let mut sorted_children = children;
+    sorted_children.sort_by(|a, b| b.size.cmp(&a.size));
+
+    if depth == 1 {
+        top_level_done.fetch_add(1, Ordering::Relaxed);
+    }
+
+    Some(FileNode {
+        name,
+        path: path_str,
+        is_dir: true,
+        size,
+        children: sorted_children,
+        file_type: "Folder".to_string(),
+    })
+}
+
+#[tauri::command]
+async fn select_directory() -> Option<String> {
+    let folder = rfd::FileDialog::new()
+        .set_title("Select Folder to Scan")
+        .pick_folder();
+    
+    folder.map(|p| p.to_string_lossy().into_owned())
+}
+
+#[tauri::command]
+async fn cancel_scan() {
+    CANCEL.store(true, Ordering::Relaxed);
+}
+
+#[tauri::command]
+async fn trash_item(path: String) -> Result<(), String> {
+    let path_buf = PathBuf::from(&path);
+    if !path_buf.exists() {
+        return Err("Path does not exist".to_string());
+    }
+    trash::delete(&path_buf).map_err(|e| format!("Failed to move to Trash: {}", e))
+}
+
+#[tauri::command]
+async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNode>, String> {
+    CANCEL.store(false, Ordering::Relaxed);
+    let root_path = PathBuf::from(&path);
+    if !root_path.exists() {
+        return Err("Path does not exist".to_string());
+    }
+
+    let progress_bytes = Arc::new(AtomicU64::new(0));
+    let progress_files = Arc::new(AtomicU64::new(0));
+    let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
+    let top_level_done = Arc::new(AtomicU64::new(0));
+    let visited_dirs = Arc::new(Mutex::new(HashSet::new()));
+
+    // Read top level children
+    let entries = fs::read_dir(&root_path)
+        .map_err(|e| format!("Failed to read root directory: {}", e))?;
+
+    let mut top_level_paths = Vec::new();
+    for entry in entries {
+        if let Ok(entry) = entry {
+            let entry_path = entry.path();
+            if let Ok(meta) = fs::symlink_metadata(&entry_path) {
+                if meta.file_type().is_symlink() {
+                    continue;
+                }
+            }
+            top_level_paths.push(entry_path);
+        }
+    }
+
+    let top_level_total = top_level_paths.len();
+
+    // Mark the root folder itself as visited to avoid loops
+    if let Ok(root_meta) = fs::symlink_metadata(&root_path) {
+        let dev = root_meta.dev();
+        let ino = root_meta.ino();
+        visited_dirs.lock().unwrap().insert((dev, ino));
+    }
+
+    // Scan sequentially to avoid UI thread CPU starvation
+    let children: Vec<FileNode> = top_level_paths.into_iter()
+        .filter_map(|p| {
+            scan_path(
+                &p,
+                1,
+                &progress_bytes,
+                &progress_files,
+                &app_handle,
+                &last_emit,
+                top_level_total,
+                &top_level_done,
+                &visited_dirs,
+            )
+        })
+        .collect();
+
+    // Check if cancelled
+    if CANCEL.load(Ordering::Relaxed) {
+        return Ok(None);
+    }
+
+    let total_size: u64 = children.iter().map(|c| c.size).sum();
+    let mut sorted_children = children;
+    sorted_children.sort_by(|a, b| b.size.cmp(&a.size));
+
+    let root_name = root_path.file_name()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_else(|| root_path.to_string_lossy().into_owned());
+
+    // Final emit
+    let _ = app_handle.emit("scan-progress", ScanProgress {
+        current_path: "Scan complete".to_string(),
+        files_scanned: progress_files.load(Ordering::Relaxed),
+        bytes_scanned: progress_bytes.load(Ordering::Relaxed),
+        top_level_total,
+        top_level_done: top_level_total,
+    });
+
+    Ok(Some(FileNode {
+        name: root_name,
+        path,
+        is_dir: true,
+        size: total_size,
+        children: sorted_children,
+        file_type: "Folder".to_string(),
+    }))
+}
+
+#[tauri::command]
+async fn get_disk_space(path: String) -> Result<DiskSpace, String> {
+    use std::process::Command;
+    let output = Command::new("df")
+        .arg("-k")
+        .arg(&path)
+        .output()
+        .map_err(|e| e.to_string())?;
+    
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    let lines: Vec<&str> = stdout.lines().collect();
+    if lines.len() < 2 {
+        return Err("Failed to parse df output".to_string());
+    }
+    
+    let parts: Vec<&str> = lines[1].split_whitespace().collect();
+    if parts.len() < 4 {
+        return Err("Invalid df output format".to_string());
+    }
+    
+    let total_kb = parts[1].parse::<u64>().map_err(|e| e.to_string())?;
+    let available_kb = parts[3].parse::<u64>().map_err(|e| e.to_string())?;
+    
+    Ok(DiskSpace {
+        total: total_kb * 1024,
+        available: available_kb * 1024,
+    })
+}
+
+#[derive(Serialize)]
+struct DiskSpace {
+    total: u64,
+    available: u64,
+}
+
+#[tauri::command]
+async fn open_item(path: String) -> Result<(), String> {
+    let path_buf = PathBuf::from(&path);
+    if !path_buf.exists() {
+        return Err("Path does not exist".to_string());
+    }
+    open::that(&path_buf).map_err(|e| format!("Failed to open item: {}", e))
+}
+
+#[tauri::command]
+async fn quicklook_item(path: String) {
+    #[cfg(target_os = "macos")]
+    {
+        use objc::{msg_send, sel, sel_impl};
+        use std::ffi::CString;
+
+        let path_c = CString::new(path).unwrap();
+        unsafe {
+            let ns_workspace: *mut objc::runtime::Object = msg_send![objc::class!(NSWorkspace), sharedWorkspace];
+            if !ns_workspace.is_null() {
+                let ns_string_class = objc::class!(NSString);
+                
+                let ns_path: *mut objc::runtime::Object = msg_send![ns_string_class, alloc];
+                let ns_path: *mut objc::runtime::Object = msg_send![
+                    ns_path,
+                    initWithUTF8String: path_c.as_ptr()
+                ];
+                
+                let empty_c = CString::new("").unwrap();
+                let ns_empty: *mut objc::runtime::Object = msg_send![ns_string_class, alloc];
+                let ns_empty: *mut objc::runtime::Object = msg_send![
+                    ns_empty,
+                    initWithUTF8String: empty_c.as_ptr()
+                ];
+
+                let _: bool = msg_send![
+                    ns_workspace,
+                    selectFile: ns_path
+                    inFileViewerRootedAtPath: ns_empty
+                ];
+                
+                let _: () = msg_send![ns_path, release];
+                let _: () = msg_send![ns_empty, release];
+            }
+        }
+    }
+}
+
+#[tauri::command]
+fn quicklook_preview(path: String) -> Result<(), String> {
+    use std::process::Command;
+    Command::new("qlmanage")
+        .arg("-p")
+        .arg(path)
+        .spawn()
+        .map_err(|e| format!("Failed to trigger QuickLook: {}", e))?;
+    Ok(())
+}
+
+#[tauri::command]
+fn get_home_dir() -> Result<String, String> {
+    dirs::home_dir()
+        .map(|p| p.to_string_lossy().into_owned())
+        .ok_or_else(|| "Failed to resolve home directory".to_string())
+}
+
+struct AppMenuState {
+    move_to_trash_item: Mutex<Option<MenuItem<tauri::Wry>>>,
+    select_folder_item: Mutex<Option<MenuItem<tauri::Wry>>>,
+    scan_whole_disk_item: Mutex<Option<MenuItem<tauri::Wry>>>,
+    mode_free_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
+    mode_pro_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
+    demo_data_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
+    open_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
+    reveal_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
+    quick_view_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
+}
+
+#[tauri::command]
+fn purchase_pro_appstore() {
+    #[cfg(target_os = "macos")]
+    {
+        use std::ffi::CString;
+        let product_id = CString::new("com.wwarby.spectraspace.pro").unwrap();
+        unsafe {
+            storekit_purchase(product_id.as_ptr());
+        }
+    }
+}
+
+#[tauri::command]
+fn restore_purchases_appstore() {
+    #[cfg(target_os = "macos")]
+    {
+        unsafe {
+            storekit_restore_purchases();
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct SystemTelemetryInfo {
+    os_version: String,
+    device_model: String,
+    device_arch: String,
+}
+
+#[tauri::command]
+fn get_system_telemetry() -> SystemTelemetryInfo {
+    use std::process::Command;
+    
+    let os_version = Command::new("sw_vers")
+        .arg("-productVersion")
+        .output()
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
+        .unwrap_or_else(|_| "macOS Unknown".to_string());
+        
+    let device_model = Command::new("sysctl")
+        .args(&["-n", "hw.model"])
+        .output()
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
+        .unwrap_or_else(|_| "Mac".to_string());
+
+    let device_arch = Command::new("sysctl")
+        .args(&["-n", "hw.machine"])
+        .output()
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
+        .unwrap_or_else(|_| "Unknown".to_string());
+
+    SystemTelemetryInfo {
+        os_version,
+        device_model,
+        device_arch,
+    }
+}
+
+#[tauri::command]
+fn update_menu_state(app: AppHandle, has_selection: bool) {
+    let state = app.state::<AppMenuState>();
+    
+    let trash_item = {
+        let guard = state.move_to_trash_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = trash_item {
+        let _ = item.set_enabled(has_selection);
+    }
+
+    let open_item = {
+        let guard = state.open_menu_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = open_item {
+        let _ = item.set_enabled(has_selection);
+    }
+
+    let reveal_item = {
+        let guard = state.reveal_menu_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = reveal_item {
+        let _ = item.set_enabled(has_selection);
+    }
+
+    let quick_view_item = {
+        let guard = state.quick_view_menu_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = quick_view_item {
+        let _ = item.set_enabled(has_selection);
+    }
+}
+
+#[tauri::command]
+fn update_pro_status(app: AppHandle, is_pro: bool) {
+    let state = app.state::<AppMenuState>();
+    let select_folder = {
+        let guard = state.select_folder_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = select_folder {
+        let _ = item.set_enabled(true);
+    }
+    let scan_disk = {
+        let guard = state.scan_whole_disk_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = scan_disk {
+        let _ = item.set_enabled(true);
+    }
+
+    // Update CheckMenuItem states
+    let free_item = {
+        let guard = state.mode_free_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = free_item {
+        let _ = item.set_checked(!is_pro);
+    }
+    let pro_item = {
+        let guard = state.mode_pro_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = pro_item {
+        let _ = item.set_checked(is_pro);
+    }
+}
+
+#[tauri::command]
+fn update_demo_data_status(app: AppHandle, is_demo: bool) {
+    let state = app.state::<AppMenuState>();
+    let item = {
+        let guard = state.demo_data_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = item {
+        let _ = item.set_checked(is_demo);
+    }
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    let dsn = std::env::var("SENTRY_DSN")
+        .unwrap_or_else(|_| option_env!("SENTRY_DSN").unwrap_or("https://b0ebea87d2f8afe63275b7ffe5978205@o4511557685084160.ingest.de.sentry.io/4511557769625680").to_string());
+    
+    let is_dev = std::env::var("SPECTRASPACE_DEV").unwrap_or_default() == "1";
+    let _sentry_guard = if !dsn.is_empty() {
+        Some(sentry::init((
+            dsn,
+            sentry::ClientOptions {
+                release: Some("spectra-space@0.1.0".into()),
+                environment: Some(if is_dev { "development".into() } else { "production".into() }),
+                ..Default::default()
+            }
+        )))
+    } else {
+        None
+    };
+
+    tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
+        .manage(AppMenuState {
+            move_to_trash_item: Mutex::new(None),
+            select_folder_item: Mutex::new(None),
+            scan_whole_disk_item: Mutex::new(None),
+            mode_free_item: Mutex::new(None),
+            mode_pro_item: Mutex::new(None),
+            demo_data_item: Mutex::new(None),
+            open_menu_item: Mutex::new(None),
+            reveal_menu_item: Mutex::new(None),
+            quick_view_menu_item: Mutex::new(None),
+        })
+        .invoke_handler(tauri::generate_handler![
+            select_directory,
+            cancel_scan,
+            trash_item,
+            open_item,
+            start_scan,
+            get_disk_space,
+            quicklook_item,
+            quicklook_preview,
+            update_menu_state,
+            update_pro_status,
+            update_demo_data_status,
+            get_home_dir,
+            purchase_pro_appstore,
+            restore_purchases_appstore,
+            get_system_telemetry
+        ])
+        .setup(|app| {
+            unsafe {
+                APP_HANDLE = Some(app.handle().clone());
+            }
+
+            #[cfg(target_os = "macos")]
+            unsafe {
+                storekit_init(rust_storekit_callback);
+            }
+
+            // SpectraSpace menu
+            let about_item = MenuItem::with_id(app, "about", "About SpectraSpace", true, None::<&str>)?;
+            let quit_item = PredefinedMenuItem::quit(app, None)?;
+            let app_submenu = Submenu::with_items(
+                app,
+                "SpectraSpace",
+                true,
+                &[&about_item, &PredefinedMenuItem::separator(app)?, &quit_item]
+            )?;
+
+            // File menu - file operations
+            let open_menu_item = MenuItem::with_id(app, "open", "Open", false, Some("CmdOrCtrl+O"))?;
+            let reveal_menu_item = MenuItem::with_id(app, "reveal", "Reveal in Finder", false, Some("CmdOrCtrl+R"))?;
+            let quick_view_menu_item = MenuItem::with_id(app, "quick_view", "Quick View", false, None::<&str>)?;
+
+            // File menu - scanning operations
+            let scan_home_item = MenuItem::with_id(app, "scan_home", "Scan Home Directory", true, Some("CmdOrCtrl+H"))?;
+            let select_folder_item = MenuItem::with_id(app, "select_folder", "Select Folder to Scan...", true, Some("CmdOrCtrl+Shift+O"))?;
+            let scan_disk_item = MenuItem::with_id(app, "scan_whole_disk", "Scan Whole Hard Drive", true, Some("CmdOrCtrl+D"))?;
+            let move_to_trash_item = MenuItem::with_id(app, "move_to_trash", "Move to Trash", false, Some("CmdOrCtrl+Backspace"))?;
+            
+            // Checkable items for Developer -> User Experience menu
+            let mode_free_item = CheckMenuItemBuilder::new("Free")
+                .id("experience-free")
+                .checked(true)
+                .build(app)?;
+            let mode_pro_item = CheckMenuItemBuilder::new("Pro")
+                .id("experience-pro")
+                .checked(false)
+                .build(app)?;
+            let demo_data_item = CheckMenuItemBuilder::new("Use Demo Data")
+                .id("dev-demo-data")
+                .checked(false)
+                .build(app)?;
+            
+            // Store items in the AppMenuState
+            {
+                let state = app.handle().state::<AppMenuState>();
+                *state.move_to_trash_item.lock().unwrap() = Some(move_to_trash_item.clone());
+                *state.select_folder_item.lock().unwrap() = Some(select_folder_item.clone());
+                *state.scan_whole_disk_item.lock().unwrap() = Some(scan_disk_item.clone());
+                *state.mode_free_item.lock().unwrap() = Some(mode_free_item.clone());
+                *state.mode_pro_item.lock().unwrap() = Some(mode_pro_item.clone());
+                *state.demo_data_item.lock().unwrap() = Some(demo_data_item.clone());
+                *state.open_menu_item.lock().unwrap() = Some(open_menu_item.clone());
+                *state.reveal_menu_item.lock().unwrap() = Some(reveal_menu_item.clone());
+                *state.quick_view_menu_item.lock().unwrap() = Some(quick_view_menu_item.clone());
+            }
+
+            let file_submenu = Submenu::with_items(
+                app,
+                "File",
+                true,
+                &[
+                    &open_menu_item,
+                    &reveal_menu_item,
+                    &quick_view_menu_item,
+                    &move_to_trash_item,
+                    &PredefinedMenuItem::separator(app)?,
+                    &scan_home_item,
+                    &select_folder_item,
+                    &scan_disk_item
+                ]
+            )?;
+
+            // Edit menu (renamed to "Edit\u{200B}" to avoid native OS dictation/emoji/autofill items)
+            let select_all_item = MenuItem::with_id(app, "select_all", "Select All", true, Some("CmdOrCtrl+A"))?;
+            let edit_submenu = Submenu::with_items(
+                app,
+                "Edit\u{200B}",
+                true,
+                &[&select_all_item]
+            )?;
+
+            // Language submenu - available to all users as a top-level menu
+            let change_lang_submenu = Submenu::with_id_and_items(
+                app,
+                "change_lang_menu",
+                "Language",
+                true,
+                &[
+                    &MenuItem::with_id(app, "lang-en", "English", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-zh", "Chinese (中文)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ja", "Japanese (日本語)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-de", "German (Deutsch)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-fr", "French (Français)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ko", "Korean (한국어)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-es", "Spanish (Español)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-it", "Italian (Italiano)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-pt", "Portuguese (Português)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ru", "Russian (Русский)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-nl", "Dutch (Nederlands)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-sv", "Swedish (Svenska)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ar", "Arabic (العربية)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-da", "Danish (Dansk)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-fi", "Finnish (Suomi)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-no", "Norwegian (Norsk)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-tr", "Turkish (Türkçe)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-pl", "Polish (Polski)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-th", "Thai (ไทย)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-vi", "Vietnamese (Tiếng Việt)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-id", "Indonesian (Bahasa Indonesia)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ms", "Malay (Bahasa Melayu)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-el", "Greek (Ελληνικά)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-hu", "Hungarian (Magyar)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-cs", "Czech (Čeština)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ro", "Romanian (Română)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-uk", "Ukrainian (Українська)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-hr", "Croatian (Hrvatski)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-sk", "Slovak (Slovenčina)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ca", "Catalan (Català)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-he", "Hebrew (עברית)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-hi", "Hindi (हिन्दी)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-bg", "Bulgarian (Български)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-et", "Estonian (Eesti)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-lv", "Latvian (Latviešu)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-lt", "Lithuanian (Lietuvių)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-sl", "Slovenian (Slovenščina)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-sr", "Serbian (Српски)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-cy", "Welsh (Cymraeg)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-is", "Icelandic (Íslenska)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ga", "Irish (Gaeilge)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-lb", "Luxembourgish (Lëtzebuergesch)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-af", "Afrikaans", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-tl", "Filipino (Tagalog)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-ta", "Tamil (தமிழ்)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-te", "Telugu (తెలుగు)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-eu", "Basque (Euskara)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-gl", "Galician (Galego)", true, None::<&str>)?,
+                    &MenuItem::with_id(app, "lang-mt", "Maltese (Malti)", true, None::<&str>)?,
+                ]
+            )?;
+
+            // Check if developer mode is enabled via environment variable
+            let is_dev_mode = std::env::var("SPECTRASPACE_DEV").unwrap_or_default() == "1";
+            
+            // Build menu
+            let menu = if is_dev_mode {
+                let experience_submenu = Submenu::with_id_and_items(
+                    app,
+                    "experience_menu",
+                    "User Experience",
+                    true,
+                    &[&mode_free_item, &mode_pro_item]
+                )?;
+                let resize_1440 = MenuItem::with_id(app, "dev-resize-1440-900", "1440 x 900 px", true, None::<&str>)?;
+                let resize_2560 = MenuItem::with_id(app, "dev-resize-2560-1600", "2560 x 1600 px", true, None::<&str>)?;
+                let resize_submenu = Submenu::with_id_and_items(
+                    app,
+                    "resize_menu",
+                    "Resize to",
+                    true,
+                    &[&resize_1440, &resize_2560]
+                )?;
+                let dev_submenu = Submenu::with_id_and_items(
+                    app,
+                    "dev_menu",
+                    "Developer",
+                    true,
+                    &[
+                        &experience_submenu,
+                        &demo_data_item,
+                        &PredefinedMenuItem::separator(app)?,
+                        &resize_submenu
+                    ]
+                )?;
+                Menu::with_items(app, &[&app_submenu, &file_submenu, &edit_submenu, &change_lang_submenu, &dev_submenu])?
+            } else {
+                Menu::with_items(app, &[&app_submenu, &file_submenu, &edit_submenu, &change_lang_submenu])?
+            };
+            
+            app.set_menu(menu)?;
+ 
+            // Listen to menu events
+            app.on_menu_event(move |app_handle, event| {
+                let id = event.id().as_ref();
+                if id == "about" {
+                    let _ = app_handle.emit("menu-about", ());
+                } else if id == "open" {
+                    let _ = app_handle.emit("menu-open", ());
+                } else if id == "reveal" {
+                    let _ = app_handle.emit("menu-reveal", ());
+                } else if id == "quick_view" {
+                    let _ = app_handle.emit("menu-quick-view", ());
+                } else if id == "scan_home" {
+                    let _ = app_handle.emit("menu-scan-home", ());
+                } else if id == "select_folder" {
+                    let _ = app_handle.emit("menu-select-folder", ());
+                } else if id == "scan_whole_disk" {
+                    let _ = app_handle.emit("menu-scan-whole-disk", ());
+                } else if id == "select_all" {
+                    let _ = app_handle.emit("menu-select-all", ());
+                } else if id == "move_to_trash" {
+                    let _ = app_handle.emit("menu-move-to-trash", ());
+                } else if id == "experience-free" {
+                    let _ = app_handle.emit("menu-set-pro", false);
+                } else if id == "experience-pro" {
+                    let _ = app_handle.emit("menu-set-pro", true);
+                } else if id == "dev-demo-data" {
+                    let state = app_handle.state::<AppMenuState>();
+                    let checked = {
+                        let guard = state.demo_data_item.lock().unwrap();
+                        guard.as_ref().map(|x| x.is_checked().unwrap_or(false)).unwrap_or(false)
+                    };
+                    let _ = app_handle.emit("menu-set-demo-data", checked);
+                } else if id == "dev-resize-1440-900" {
+                    if let Some(window) = app_handle.get_webview_window("main") {
+                        let _ = window.set_size(tauri::Size::Logical(tauri::LogicalSize {
+                            width: 1440.0,
+                            height: 900.0,
+                        }));
+                    }
+                } else if id == "dev-resize-2560-1600" {
+                    if let Some(window) = app_handle.get_webview_window("main") {
+                        let _ = window.set_size(tauri::Size::Logical(tauri::LogicalSize {
+                            width: 2560.0,
+                            height: 1600.0,
+                        }));
+                    }
+                } else if id.starts_with("lang-") {
+                    let lang_code = &id[5..];
+                    let _ = app_handle.emit("menu-change-lang", lang_code.to_string());
+                }
+            });
+
+            Ok(())
+        })
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
+}
