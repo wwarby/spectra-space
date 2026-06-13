@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { 
   HardDrive, 
   FolderOpen, 
@@ -35,6 +36,7 @@ const languageNames = {
 };
 
 export default function ClientPage({ lang = 'en', tab = 'home' }) {
+  const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   // Support Form State
@@ -81,17 +83,13 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
   };
 
   const handleLanguageChange = (newLang) => {
-    // Determine the current sub-route (support, privacy, terms)
     let subpath = '';
     if (tab !== 'home') {
       subpath = `/${tab}`;
     }
     
-    if (newLang === 'en') {
-      window.location.href = subpath || '/';
-    } else {
-      window.location.href = `/${newLang}${subpath}`;
-    }
+    const newUrl = newLang === 'en' ? (subpath || '/') : `/${newLang}${subpath}`;
+    router.push(newUrl);
   };
 
   const handleDragOver = (e) => {
