@@ -8,8 +8,7 @@ export async function generateMetadata() {
   const title = `${dict.privacy_title} | SpectraSpace`;
   const description = getSeoDescription(
     dict,
-    'privacy_seo_desc',
-    `Read the SpectraSpace privacy policy. Learn how we guarantee zero-PII collection, protect your directory contents, and securely handle support requests.`
+    'privacy_seo_desc'
   );
   
   return {
@@ -30,7 +29,8 @@ export async function generateMetadata() {
       title,
       description,
       url: canonicalUrl,
-      locale: 'en'
+      locale: 'en',
+      dict
     })
   };
 }

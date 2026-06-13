@@ -23,12 +23,11 @@ export async function generateMetadata() {
     languages[loc] = `https://spectraspace.app/${loc}`;
   });
 
-  const title = `SpectraSpace | Disk Space Visualizer for Mac`;
+  const title = `SpectraSpace | ${dict.hero_title.split('.')[0]}`;
   const canonicalUrl = 'https://spectraspace.app';
   const description = getSeoDescription(
     dict,
-    null,
-    `Lightning-fast, beautiful disk space visualizer designed for macOS. Clean storage space and view interactive column folder maps safely.`
+    'hero_subtitle'
   );
 
   return {
@@ -44,7 +43,8 @@ export async function generateMetadata() {
       title,
       description,
       url: canonicalUrl,
-      locale: 'en'
+      locale: 'en',
+      dict
     })
   };
 }
