@@ -784,6 +784,11 @@ const FAKE_DEMO_TREE = {
         // Force state update to refresh local translation tags on UI
         setCheckedItems(prev => [...prev]);
       }));
+      unlisteners.push(await listen("menu-reset-warnings", () => {
+        localStorage.removeItem("spectraspace_skip_stern_warning");
+        setSkipSternWarning(false);
+        alert("Safety warnings have been reset.");
+      }));
     }
 
     setupMenuListeners();
