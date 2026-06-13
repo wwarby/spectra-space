@@ -73,7 +73,7 @@
   "tel_locale": "Nyelv:",
   "form_success_title": "A beküldés sikeres!",
   "form_success_btn": "Újabb kérés benyújtása",
-  "pro_price_localized": "$4.99/year",
+  "pro_price_localized": "4,99 $/év",
   "nav_get_started": "Kezdje el",
   "gs_step_1_body": "A SpectraSpace kizárólag az Apple Mac App Store-on keresztül kerül terjesztésre, hogy biztosítsa az abszolút sandbox integritást.",
   "gs_step_2_body": "A macOS Sandbox biztonsági modelljében alapértelmezés szerint a SpectraSpace automatikusan leképezi a kezdőkönyvtárat (~).",
