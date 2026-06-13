@@ -930,141 +930,105 @@ a {
   }
 }
 
-/* Localized Step-by-Step App Screenshot Clips (Premium 3D Perspective & Slanted Fades) */
-.gs-step-container {
+/* Localized Step-by-Step App Screenshot Mockups (Clean Full-View Alternating Overlap Layout) */
+.gs-feature-row {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 3rem;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 0;
   align-items: center;
-  margin: 4rem 0;
+  margin: 5rem 0;
+  position: relative;
+}
+
+.gs-feature-row.reverse {
+  grid-template-columns: 0.75fr 1.25fr;
 }
 
 @media (max-width: 900px) {
-  .gs-step-container {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    margin: 3rem 0;
-  }
-  
-  .gs-step-container.reverse {
-    direction: ltr;
+  .gs-feature-row,
+  .gs-feature-row.reverse {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem;
+    margin: 3.5rem 0;
   }
 }
 
-.gs-step-text {
+.gs-feature-text-card {
   display: flex;
   flex-direction: column;
+  background: rgba(10, 10, 18, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2.25rem;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 5;
 }
 
-.gs-step-text h3 {
-  font-size: 1.35rem;
+/* Overlap on desktop viewports */
+@media (min-width: 901px) {
+  .gs-feature-row:not(.reverse) .gs-feature-text-card {
+    margin-left: -5rem;
+  }
+  .gs-feature-row.reverse .gs-feature-text-card {
+    margin-right: -5rem;
+  }
+}
+
+.gs-feature-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.gs-feature-text-card h3 {
+  font-size: 1.4rem;
   font-weight: 700;
   color: #fff;
   margin-top: 0 !important;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.4px;
 }
 
-.gs-step-text p {
+.gs-feature-text-card p {
+  font-size: 0.98rem;
+  line-height: 1.65;
   color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 0;
+  margin-bottom: 0 !important;
 }
 
-/* 3D Perspective Card Container */
-.gs-screenshot-perspective-card {
-  position: relative;
+/* Visually pleasing rounded corner frame for the screenshots (mockup window) */
+.gs-screenshot-frame {
   width: 100%;
-  height: 320px;
-  perspective: 1200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
   border-radius: 16px;
-  background: radial-gradient(circle at center, #11111d 0%, #06060a 100%);
-  border: 1px solid var(--border-light);
+  overflow: hidden;
+  background: #0d0d15;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 
-    0 25px 60px -15px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-.gs-screenshot-perspective-card .card-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at center, rgba(129, 140, 248, 0.12) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.gs-screenshot-perspective-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateY(-14deg) rotateX(8deg) rotateZ(-1.5deg) scale(1.02);
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    0 35px 70px -15px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(129, 140, 248, 0.04);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
   z-index: 2;
 }
 
-.gs-screenshot-perspective-card:hover .gs-screenshot-perspective-wrapper {
-  transform: rotateY(-8deg) rotateX(5deg) rotateZ(-1deg) scale(1.06);
+.gs-feature-row:hover .gs-screenshot-frame {
+  transform: translateY(-6px) scale(1.02);
 }
 
-/* Slanted fade overlays to soften cut-off edges */
-.gs-screenshot-slanted-fade {
-  position: absolute;
-  top: 0;
-  left: 0;
+.gs-screenshot-frame img {
   width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 3;
-  background: linear-gradient(135deg, transparent 35%, rgba(6, 6, 10, 0.6) 70%, #06060a 96%);
-}
-
-/* 3D Crops of High-Res Screenshots */
-.gs-crop-welcome {
-  position: absolute;
-  width: 1440px;
-  height: 900px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -52%) scale(0.68);
-  transform-origin: center center;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
-}
-
-.gs-crop-columns {
-  position: absolute;
-  width: 1440px;
-  height: 900px;
-  left: 0%;
-  top: 50%;
-  transform: translate(-150px, -52%) scale(0.78);
-  transform-origin: left center;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
-}
-
-.gs-crop-details {
-  position: absolute;
-  width: 1440px;
-  height: 900px;
-  right: 0%;
-  top: 50%;
-  transform: translate(150px, -52%) scale(0.78);
-  transform-origin: right center;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+  height: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .inline-app-link {
@@ -1078,5 +1042,9 @@ a {
   color: var(--purple);
   border-bottom-color: var(--purple);
 }
+
+
+
+
 
 

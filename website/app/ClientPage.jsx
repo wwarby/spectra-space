@@ -537,46 +537,51 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                 {t('gs_step_1_body_suffix') || ", click Get, and open the application directly from your Launchpad."}
               </p>
 
-              <div className="gs-step-container">
-                <div className="gs-step-text">
+              {/* Step 2: Scan Home Directory */}
+              <div className="gs-feature-row">
+                <div className="gs-screenshot-frame">
+                  <img 
+                    src="/gs_feature_02.png" 
+                    alt="SpectraSpace Home Directory Scan" 
+                  />
+                </div>
+
+                <div className="gs-feature-text-card">
+                  <span className="gs-feature-badge">Step 2</span>
                   <h3>{t('gs_step_2_title')}</h3>
                   <p>{t('gs_step_2_body')}</p>
                 </div>
-                <div className="gs-screenshot-perspective-card">
-                  <div className="card-glow"></div>
-                  <div className="gs-screenshot-perspective-wrapper">
-                    <img src="/screenshot_01.png" alt="SpectraSpace Welcome Modal" className="gs-crop-welcome" />
-                  </div>
-                  <div className="gs-screenshot-slanted-fade"></div>
+              </div>
+
+              {/* Step 3: Column Analysis */}
+              <div className="gs-feature-row reverse">
+                <div className="gs-feature-text-card">
+                  <span className="gs-feature-badge">Visual Scan</span>
+                  <h3>{t('feat_1_title')}</h3>
+                  <p>{t('feat_1_desc')}</p>
+                </div>
+
+                <div className="gs-screenshot-frame">
+                  <img 
+                    src="/gs_feature_03.png" 
+                    alt="SpectraSpace Column Visualizer" 
+                  />
                 </div>
               </div>
 
-              <div className="gs-step-container">
-                <div className="gs-step-text">
+              {/* Step 4: Choose Folders / Pro Features */}
+              <div className="gs-feature-row">
+                <div className="gs-screenshot-frame">
+                  <img 
+                    src="/gs_feature_01.png" 
+                    alt="SpectraSpace Item Detail Scanner" 
+                  />
+                </div>
+
+                <div className="gs-feature-text-card">
+                  <span className="gs-feature-badge">Pro Features</span>
                   <h3>{t('gs_step_3_title')}</h3>
                   <p>{t('gs_step_3_body')}</p>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <div>
-                    <h4 style={{ color: '#fff', fontSize: '0.85rem', marginBottom: '0.4rem', fontWeight: '600', opacity: 0.9 }}>{t('gs_col_analysis_title') || "Color-Coded Column Analysis"}</h4>
-                    <div className="gs-screenshot-perspective-card" style={{ height: '180px' }}>
-                      <div className="card-glow"></div>
-                      <div className="gs-screenshot-perspective-wrapper" style={{ transform: 'rotateY(-10deg) rotateX(6deg) scale(1.02)' }}>
-                        <img src="/screenshot_02.png" alt="SpectraSpace Columns" className="gs-crop-columns" />
-                      </div>
-                      <div className="gs-screenshot-slanted-fade"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <h4 style={{ color: '#fff', fontSize: '0.85rem', marginBottom: '0.4rem', fontWeight: '600', opacity: 0.9 }}>{t('gs_item_details_title') || "Item Details View"}</h4>
-                    <div className="gs-screenshot-perspective-card" style={{ height: '180px' }}>
-                      <div className="card-glow"></div>
-                      <div className="gs-screenshot-perspective-wrapper" style={{ transform: 'rotateY(-10deg) rotateX(6deg) scale(1.02)' }}>
-                        <img src="/screenshot_02.png" alt="SpectraSpace Detail Panel" className="gs-crop-details" />
-                      </div>
-                      <div className="gs-screenshot-slanted-fade"></div>
-                    </div>
-                  </div>
                 </div>
               </div>
 
