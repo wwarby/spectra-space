@@ -541,7 +541,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
                   <img 
-                    src="/gs_feature_01.png" 
+                    src="/gs_feature_02.png" 
                     alt="SpectraSpace Home Directory Scan" 
                   />
                 </div>
@@ -563,7 +563,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
 
                 <div className="gs-screenshot-frame">
                   <img 
-                    src="/gs_feature_02.png" 
+                    src="/gs_feature_03.png" 
                     alt="SpectraSpace Column Visualizer" 
                   />
                 </div>
@@ -573,7 +573,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
                   <img 
-                    src="/gs_feature_03.png" 
+                    src="/gs_feature_01.png" 
                     alt="SpectraSpace Item Detail Scanner" 
                   />
                 </div>

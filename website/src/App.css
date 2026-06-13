@@ -930,24 +930,25 @@ a {
   }
 }
 
-/* Localized Step-by-Step App Screenshot Mockups (Clean Full-View Alternating Layout) */
+/* Localized Step-by-Step App Screenshot Mockups (Clean Full-View Alternating Overlap Layout) */
 .gs-feature-row {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 4rem;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 0;
   align-items: center;
   margin: 5rem 0;
+  position: relative;
 }
 
 .gs-feature-row.reverse {
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 0.75fr 1.25fr;
 }
 
 @media (max-width: 900px) {
   .gs-feature-row,
   .gs-feature-row.reverse {
     grid-template-columns: 1fr !important;
-    gap: 2.5rem;
+    gap: 1.5rem;
     margin: 3.5rem 0;
   }
 }
@@ -955,14 +956,27 @@ a {
 .gs-feature-text-card {
   display: flex;
   flex-direction: column;
-  background: rgba(18, 18, 29, 0.2);
-  border: 1px solid var(--border-light);
+  background: rgba(10, 10, 18, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   padding: 2.25rem;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   box-shadow: 
-    0 15px 35px rgba(0, 0, 0, 0.2),
+    0 20px 40px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 5;
+}
+
+/* Overlap on desktop viewports */
+@media (min-width: 901px) {
+  .gs-feature-row:not(.reverse) .gs-feature-text-card {
+    margin-left: -5rem;
+  }
+  .gs-feature-row.reverse .gs-feature-text-card {
+    margin-right: -5rem;
+  }
 }
 
 .gs-feature-badge {
@@ -998,15 +1012,16 @@ a {
   background: #0d0d15;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 
-    0 30px 60px -15px rgba(0, 0, 0, 0.7),
-    0 0 50px rgba(129, 140, 248, 0.03);
+    0 35px 70px -15px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(129, 140, 248, 0.04);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
+  z-index: 2;
 }
 
 .gs-feature-row:hover .gs-screenshot-frame {
-  transform: translateY(-6px) scale(1.01);
+  transform: translateY(-6px) scale(1.02);
 }
 
 .gs-screenshot-frame img {
@@ -1027,6 +1042,7 @@ a {
   color: var(--purple);
   border-bottom-color: var(--purple);
 }
+
 
 
 
