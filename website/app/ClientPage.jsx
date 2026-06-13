@@ -543,7 +543,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                   <img 
                     src="/gs_feature_02.png" 
                     alt="SpectraSpace Home Directory Scan" 
-                    style={{ width: '480px', maxWidth: '90%', maxHeight: '90%', height: 'auto' }}
+                    style={{ width: '310px', maxWidth: '90%', height: 'auto' }}
                   />
                 </div>
 
@@ -574,7 +574,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                   <img 
                     src="/gs_feature_03.png" 
                     alt="SpectraSpace Column Visualizer" 
-                    style={{ width: '262px', maxWidth: '90%', maxHeight: '90%', height: 'auto' }}
+                    style={{ width: '310px', maxWidth: '90%', height: 'auto' }}
                   />
                 </div>
               </div>
@@ -585,7 +585,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                   <img 
                     src="/gs_feature_01.png" 
                     alt="SpectraSpace Item Detail Scanner" 
-                    style={{ width: '421px', maxWidth: '90%', maxHeight: '90%', height: 'auto' }}
+                    style={{ width: '310px', maxWidth: '90%', height: 'auto' }}
                   />
                 </div>
 
