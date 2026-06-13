@@ -1,13 +1,21 @@
-import ClientPage from '../ClientPage';
-import { translations } from '../../src/i18n';
+import ClientPage from '../../ClientPage';
+import { translations } from '../../../src/i18n';
+import { getSeoDescription } from '../../seo-helper';
 
 export async function generateMetadata() {
   const dict = translations.en;
+  const canonicalUrl = 'https://spectraspace.app/terms';
+  const description = getSeoDescription(
+    dict,
+    'terms_seo_desc',
+    `Read the SpectraSpace terms of service. Review license grants, warranty disclaimers, governing law, and usage limitations of our macOS application.`
+  );
+  
   return {
     title: `${dict.terms_title} | SpectraSpace`,
-    description: `Read the SpectraSpace terms of service. Review license grants, warranty disclaimers, governing law, and usage limitations of our macOS application.`,
+    description,
     alternates: {
-      canonical: 'https://spectraspace.app/terms',
+      canonical: canonicalUrl,
       languages: {
         'en': 'https://spectraspace.app/terms',
         'x-default': 'https://spectraspace.app/terms',
@@ -16,6 +24,9 @@ export async function generateMetadata() {
           return acc;
         }, {})
       }
+    },
+    openGraph: {
+      url: canonicalUrl
     }
   };
 }
