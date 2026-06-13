@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Pro versija ļauj skenēt jebkuru pielāgotu mapi vai ārējo sējumu",
   "gs_step_3_bullet_3": "Skenēt visu cieto disku, lai veiktu pilnu krātuves vizuālo analīzi",
   "safety_first_title": "Drošība pirmajā vietā",
-  "safety_first_desc": "Lietotne aizsargā jūs no nejaušas svarīgu sistēmas failu dzēšanas."
+  "safety_first_desc": "SpectraSpace aizsargā jūs no nejaušas svarīgu sistēmas failu dzēšanas.",
+  "table_feat_protection": "Sistēmas dzēšanas aizsardzība",
+  "table_feat_bulk": "Masveida pārvietošana uz miskasti"
 }

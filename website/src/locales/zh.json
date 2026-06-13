@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Pro 专业版允许您扫描任何自定义文件夹或外部宗卷",
   "gs_step_3_bullet_3": "扫描您的整个硬盘，进行全面的存储空间可视化分析",
   "safety_first_title": "安全第一",
-  "safety_first_desc": "该应用程序可防止您意外删除重要的系统文件。"
+  "safety_first_desc": "SpectraSpace 可防止您意外删除重要的系统文件。",
+  "table_feat_protection": "系统删除保护",
+  "table_feat_bulk": "批量移至廢紙篓"
 }

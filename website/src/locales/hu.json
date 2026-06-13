@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "A Pro verzió येथे/többi lehetővé teszi bármely egyéni mappa vagy külső kötet szkennelését",
   "gs_step_3_bullet_3": "Szkennelje a teljes merevlemezt a teljes tárhely vizuális elemzéséhez",
   "safety_first_title": "Első a biztonság",
-  "safety_first_desc": "Az alkalmazás megvédi Önt a fontos rendszerfájlok véletlen törlésétől."
+  "safety_first_desc": "A SpectraSpace megvédi Önt a fontos rendszerfájlok véletlen törlésétől.",
+  "table_feat_protection": "Rendszertörlés elleni védelem",
+  "table_feat_bulk": "Tömeges lomtárba helyezés"
 }

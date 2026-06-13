@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Pro-versjonen lar deg skanne valgfri tilpasset mappe eller eksternt volum",
   "gs_step_3_bullet_3": "Skann hele harddisken for en fullstendig visuell lagringsanalyse",
   "safety_first_title": "Sikkerhet først",
-  "safety_first_desc": "Appen beskytter deg mot utilsiktet sletting af viktige systemfiler."
+  "safety_first_desc": "SpectraSpace beskytter deg mot utilsigtet sletting av viktige systemfiler.",
+  "table_feat_protection": "System slettemotstand",
+  "table_feat_bulk": "Masseflytting til papirkurven"
 }

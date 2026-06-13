@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Pro bertsioak edozein karpeta pertsonalizatu edo kanpoko bolumen eskaneatzeko aukera ematen dizu",
   "gs_step_3_bullet_3": "Eskaneatu disko gogor osoa biltegiratzearen analisi bisual osorako",
   "safety_first_title": "Segurtasuna lehenik",
-  "safety_first_desc": "Aplikazioak sistemako fitxategi garrantzitsuak nahi gabe ezabatzeaz babesten zaitu."
+  "safety_first_desc": "SpectraSpacek sistemako fitxategi garrantzitsuak nahi gabe ezabatzeaz babesten zaitu.",
+  "table_feat_protection": "Sistema ezabatzeko babesa",
+  "table_feat_bulk": "Elementuak zakarrontzira multzoan mugitu"
 }

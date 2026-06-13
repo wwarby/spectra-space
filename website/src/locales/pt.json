@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "A versão Pro permite verificar qualquer pasta personalizada ou volume externo",
   "gs_step_3_bullet_3": "Verifique todo o seu disco rígido para uma análise visual completa do armazenamento",
   "safety_first_title": "Segurança em Primeiro Lugar",
-  "safety_first_desc": "A aplicação protege-o contra a eliminação acidental de ficheiros importantes do sistema."
+  "safety_first_desc": "SpectraSpace protege-o contra a eliminação acidental de ficheiros importantes do sistema.",
+  "table_feat_protection": "Proteção contra eliminação do sistema",
+  "table_feat_bulk": "Mover para o lixo em massa"
 }

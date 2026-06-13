@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Mae'r fersiwn Pro yn caniatáu ichi sganio unrhyw ffolder arferol neu gyfrol allanol",
   "gs_step_3_bullet_3": "Sganio eich disg galed gyfan ar gyfer dadansoddiad gweledol llawn o'r storfa",
   "safety_first_title": "Diogelwch yn Gyntaf",
-  "safety_first_desc": "Mae'r ap yn eich amddiffyn rhag dileu ffeiliau system pwysig ar ddamwain."
+  "safety_first_desc": "Mae SpectraSpace yn eich amddiffyn rhag dileu ffeiliau system pwysig ar ddamwain.",
+  "table_feat_protection": "Diogelwch rhag Dileu System",
+  "table_feat_bulk": "Symud i'r Sbwriel mewn Swp"
 }

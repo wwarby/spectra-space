@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Versiunea Pro îți permite să scanezi orice dosar personalizat sau volum extern",
   "gs_step_3_bullet_3": "Scanează întregul hard disk pentru o analiză vizuală completă a stocării",
   "safety_first_title": "Siguranța pe primul loc",
-  "safety_first_desc": "Aplicația vă protejează împotriva ștergerii accidentale a fișierelor de sistem importante."
+  "safety_first_desc": "SpectraSpace vă protejează împotriva ștergerii accidentale a fișierelor de sistem importante.",
+  "table_feat_protection": "Protecție împotriva ștergerii sistemului",
+  "table_feat_bulk": "Mutare în masă la gunoi"
 }

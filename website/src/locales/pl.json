@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Wersja Pro pozwala skanować dowolny folder niestandardowy lub wolumin zewnętrzny",
   "gs_step_3_bullet_3": "Zeskanuj cały dysk twardy, aby uzyskać pełną wizualną analizę pamięci masowej",
   "safety_first_title": "Bezpieczeństwo przede wszystkim",
-  "safety_first_desc": "Aplikacja chroni Cię przed przypadkowym usunięciem ważnych plików systemowych."
+  "safety_first_desc": "SpectraSpace chroni Cię przed przypadkowym usunięciem ważnych plików systemowych.",
+  "table_feat_protection": "Ochrona przed usunięciem systemu",
+  "table_feat_bulk": "Hurtowe przenoszenie do kosza"
 }

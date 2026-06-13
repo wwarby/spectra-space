@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Pro útgáfan gerir þér kleift að skanna hvaða sérsniðna möppu sem er eða ytra gagnageymslutæki",
   "gs_step_3_bullet_3": "Skannaðu allan harða diskinn fyrir ítarlega myndræna greiningu á gagnageymslunni",
   "safety_first_title": "Öryggið í fyrirrúmi",
-  "safety_first_desc": "Forritið verndar þig gegn því að eyða mikilvægum kerfisskrám fyrir slysni."
+  "safety_first_desc": "SpectraSpace verndar þig gegn því að eyða mikilvægum kerfisskrám fyrir slysni.",
+  "table_feat_protection": "Vörn gegn eyðingu kerfis",
+  "table_feat_bulk": "Færa margt í einu í ruslið"
 }

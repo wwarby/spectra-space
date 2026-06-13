@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Phiên bản Pro cho phép bạn quét bất kỳ thư mục tùy chỉnh hoặc ổ đĩa ngoài nào",
   "gs_step_3_bullet_3": "Quét toàn bộ ổ cứng của bạn để phân tích trực quan toàn bộ dung lượng lưu trữ",
   "safety_first_title": "An toàn là trên hết",
-  "safety_first_desc": "Ứng dụng bảo vệ bạn khỏi việc vô tình xóa các tệp hệ thống quan trọng."
+  "safety_first_desc": "SpectraSpace bảo vệ bạn khỏi việc vô tình xóa các tệp hệ thống quan trọng.",
+  "table_feat_protection": "Bảo vệ xóa hệ thống",
+  "table_feat_bulk": "Di chuyển hàng loạt vào Thùng rác"
 }

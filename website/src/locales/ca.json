@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "La versió Pro et permet escanejar qualsevol carpeta personalitzada o volum extern",
   "gs_step_3_bullet_3": "Escaneja tot el disc dur per fer una anàlisi visual completa de l'emmagatzematge",
   "safety_first_title": "La Seguretat Primer",
-  "safety_first_desc": "L'aplicació us protegeix d'eliminar accidentalment fitxers importants del sistema."
+  "safety_first_desc": "SpectraSpace us protegeix d'eliminar accidentalment fitxers importants del sistema.",
+  "table_feat_protection": "Protecció de supressió del sistema",
+  "table_feat_bulk": "Moure elements a la paperera en lot"
 }

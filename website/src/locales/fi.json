@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Pro-versiolla voit skannata minkä tahansa mukautetun kansion tai ulkoisen taltion",
   "gs_step_3_bullet_3": "Skannaa koko kovalevy tallennustilan kattavaa visuaalista analyysiä varten",
   "safety_first_title": "Turvallisuus ensin",
-  "safety_first_desc": "Sovellus suojaa sinua tärkeiden järjestelmätiedostojen poistamiselta vahingossa."
+  "safety_first_desc": "SpectraSpace suojaa sinua tärkeiden järjestelmätiedostojen poistamiselta vahingossa.",
+  "table_feat_protection": "Järjestelmän poistosuojaus",
+  "table_feat_bulk": "Joukkosiirto roskakoriin"
 }

@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "„Pro“ versija leidžia nuskaityti bet kurį pasirinktinį aplanką arba išorinį tomą",
   "gs_step_3_bullet_3": "Nuskaitykite visą diską, kad atliktumėte išsamią vizualinę saugyklos analizę",
   "safety_first_title": "Saugumas pirmiausia",
-  "safety_first_desc": "Programėlė apsaugo jus nuo atsitiktinio svarbių sistemos failų ištrynimo."
+  "safety_first_desc": "SpectraSpace apsaugo jus nuo atsitiktinio svarbių sistemos failų ištrynimo.",
+  "table_feat_protection": "Sistemos trinimo apsauga",
+  "table_feat_bulk": "Masinis perkėlimas į šiukšlinę"
 }

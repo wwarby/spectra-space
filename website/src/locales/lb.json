@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "D'Pro-Versioun erlaabt Iech all personaliséierten Ordner oder externen Volume ze scannen",
   "gs_step_3_bullet_3": "Scannt Är ganz Festplack fir eng komplett visuell Analys vum Späicherplaz",
   "safety_first_title": "Sécherheet zanterhier",
-  "safety_first_desc": "D'App schützt Iech virum versehentleche Läsche vu wichtege Systemdateien."
+  "safety_first_desc": "SpectraSpace schützt Iech virum versehentleche Läsche vu wichtege Systemdateien.",
+  "table_feat_protection": "System-Läschschutz",
+  "table_feat_bulk": "Massenverschiebung an den Dreckskëscht"
 }

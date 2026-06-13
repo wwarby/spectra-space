@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Pro sürüm, herhangi bir özel klasörü veya harici birimi taramanıza olanak tanır",
   "gs_step_3_bullet_3": "Depolama alanının tam görsel analizi için tüm sabit diskinizi tarayın",
   "safety_first_title": "Önce Güvenlik",
-  "safety_first_desc": "Uygulama, önemli sistem dosyalarını yanlışlıkla silmenizi engeller."
+  "safety_first_desc": "SpectraSpace, önemli sistem dosyalarını yanlışlıkla silmenizi engeller.",
+  "table_feat_protection": "Sistem Silme Koruması",
+  "table_feat_bulk": "Toplu Çöp Kutusuna Taşıma"
 }

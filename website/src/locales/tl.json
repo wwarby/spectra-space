@@ -113,5 +113,7 @@
   "gs_step_3_bullet_2": "Pinapayagan ka ng bersyong Pro na mag-scan ng anumang custom na folder o panlabas na volume",
   "gs_step_3_bullet_3": "I-scan ang iyong buong hard drive para sa buong visual na pagsusuri ng storage",
   "safety_first_title": "Kaligtasan Muna",
-  "safety_first_desc": "Pinoprotektahan ka ng app mula sa aksidenteng pagbura ng mahahalagang system file."
+  "safety_first_desc": "Pinoprotektahan ka ng SpectraSpace mula sa aksidenteng pagbura ng mahahalagang system file.",
+  "table_feat_protection": "Proteksyon sa Pagbura ng System",
+  "table_feat_bulk": "Bultuhang Paglipat sa Trash"
 }
