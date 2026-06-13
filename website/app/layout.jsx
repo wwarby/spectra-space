@@ -21,8 +21,8 @@ export async function generateMetadata() {
   });
 
   return {
-    title: `${dict.hero_title} | SpectraSpace`,
-    description: dict.hero_subtitle,
+    title: `SpectraSpace | Disk Space Visualizer for Mac`,
+    description: `Lightning-fast, beautiful disk space visualizer designed for macOS. Clean storage space and view interactive column folder maps safely.`,
     keywords: "disk space, storage, visualizer, mac clean, speed up macOS, folder size",
     metadataBase: new URL('https://spectraspace.app'),
     alternates: {

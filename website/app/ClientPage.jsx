@@ -199,6 +199,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
 
           <nav className="desktop-nav">
             <Link href={getLocalizedLink('home')} className={`nav-link ${tab === 'home' ? 'active' : ''}`}>{t('nav_home')}</Link>
+            <Link href={getLocalizedLink('get-started')} className={`nav-link ${tab === 'get-started' ? 'active' : ''}`}>{t('nav_get_started')}</Link>
             <Link href={getLocalizedLink('support')} className={`nav-link ${tab === 'support' ? 'active' : ''}`}>{t('nav_support')}</Link>
             <Link href={getLocalizedLink('privacy')} className={`nav-link ${tab === 'privacy' ? 'active' : ''}`}>{t('nav_privacy')}</Link>
             <Link href={getLocalizedLink('terms')} className={`nav-link ${tab === 'terms' ? 'active' : ''}`}>{t('nav_terms')}</Link>
@@ -225,6 +226,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
         {isMobileMenuOpen && (
           <div className="mobile-nav-drawer">
             <Link href={getLocalizedLink('home')} className={`mobile-nav-link ${tab === 'home' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_home')}</Link>
+            <Link href={getLocalizedLink('get-started')} className={`mobile-nav-link ${tab === 'get-started' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_get_started')}</Link>
             <Link href={getLocalizedLink('support')} className={`mobile-nav-link ${tab === 'support' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_support')}</Link>
             <Link href={getLocalizedLink('privacy')} className={`mobile-nav-link ${tab === 'privacy' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_privacy')}</Link>
             <Link href={getLocalizedLink('terms')} className={`mobile-nav-link ${tab === 'terms' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_terms')}</Link>
@@ -241,11 +243,11 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                 <h1 className="hero-title">{t('hero_title')}</h1>
                 <p className="hero-subtitle">{t('hero_subtitle')}</p>
                 <div className="hero-actions">
-                  <a href="https://github.com/wwarby/spectra-space/releases" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                     <HardDrive size={18} />
                     {t('btn_download')}
                   </a>
-                  <Link href={getLocalizedLink('support')} className="btn btn-secondary">
+                  <Link href={getLocalizedLink('get-started')} className="btn btn-secondary">
                     {t('btn_get_started')}
                   </Link>
                 </div>
@@ -501,6 +503,65 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
 
               <h3>{t('privacy_sec_3_title')}</h3>
               <p>{t('privacy_sec_3_body')}</p>
+            </div>
+          </section>
+        )}
+
+        {tab === 'get-started' && (
+          <section className="legal-section">
+            <div className="legal-header">
+              <HardDrive className="legal-icon icon-purple" size={48} />
+              <h1>{t('get_started_title')}</h1>
+              <span className="last-updated">{t('get_started_subtitle')}</span>
+            </div>
+            <div className="legal-body glass-panel">
+              <h3>{t('gs_step_1_title')}</h3>
+              <p>{t('gs_step_1_body')}</p>
+
+              <h3>{t('gs_step_2_title')}</h3>
+              <p>{t('gs_step_2_body')}</p>
+
+              <h3>{t('gs_step_3_title')}</h3>
+              <p>{t('gs_step_3_body')}</p>
+
+              <div style={{ marginTop: '2.5rem', overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', textAlign: 'left', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', overflow: 'hidden' }}>
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <th style={{ padding: '1rem', color: '#fff' }}>Feature</th>
+                      <th style={{ padding: '1rem', color: '#fff', textAlign: 'center' }}>Free Edition</th>
+                      <th style={{ padding: '1rem', color: '#fff', textAlign: 'center' }}>Pro Subscription</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>Visual Storage Charting</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>Scan Home Directory (Sandbox)</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>Scan Specific Folders (Dialog)</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>—</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>Scan Whole Hard Drive</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>—</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '1rem' }}>Annual Pricing</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', fontWeight: 'bold' }}>Free</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', fontWeight: 'bold', color: 'var(--purple)' }}>{t('pro_price_localized')}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </section>
         )}

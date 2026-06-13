@@ -5,7 +5,7 @@ export async function generateMetadata() {
   const dict = translations.en;
   return {
     title: `${dict.support_title} | SpectraSpace`,
-    description: dict.support_subtitle,
+    description: `Contact SpectraSpace support. Submit feature requests, bug reports, and get assistance with disk space visualizer parameters.`,
     alternates: {
       canonical: 'https://spectraspace.app/support',
       languages: {

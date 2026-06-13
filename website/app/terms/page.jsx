@@ -5,7 +5,7 @@ export async function generateMetadata() {
   const dict = translations.en;
   return {
     title: `${dict.terms_title} | SpectraSpace`,
-    description: dict.terms_last_updated,
+    description: `Read the SpectraSpace terms of service. Review license grants, warranty disclaimers, governing law, and usage limitations of our macOS application.`,
     alternates: {
       canonical: 'https://spectraspace.app/terms',
       languages: {

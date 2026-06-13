@@ -28,8 +28,8 @@ export async function generateMetadata({ params }) {
   });
 
   return {
-    title: `${dict.hero_title} | SpectraSpace`,
-    description: dict.hero_subtitle,
+    title: `SpectraSpace | ${dict.hero_title.split('.')[0]}`,
+    description: dict.seo_description || `Lightning-fast, beautiful disk space visualizer designed for macOS. Clean storage space and view interactive column folder maps safely.`,
     keywords: "disk space, storage, visualizer, mac clean, speed up macOS, folder size",
     metadataBase: new URL('https://spectraspace.app'),
     alternates: {

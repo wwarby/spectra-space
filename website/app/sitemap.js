@@ -3,7 +3,7 @@ import { translations } from '../src/i18n';
 export default async function sitemap() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://spectraspace.app';
   const locales = Object.keys(translations);
-  const tabs = ['', 'support', 'privacy', 'terms'];
+  const tabs = ['', 'get-started', 'support', 'privacy', 'terms'];
 
   const sitemapEntries = [];
 

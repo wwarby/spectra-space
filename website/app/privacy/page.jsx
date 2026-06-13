@@ -5,7 +5,7 @@ export async function generateMetadata() {
   const dict = translations.en;
   return {
     title: `${dict.privacy_title} | SpectraSpace`,
-    description: dict.privacy_last_updated,
+    description: `Read the SpectraSpace privacy policy. Learn how we guarantee zero-PII collection, protect your directory contents, and securely handle support requests.`,
     alternates: {
       canonical: 'https://spectraspace.app/privacy',
       languages: {
