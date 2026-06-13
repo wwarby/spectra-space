@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Ta bort stora cachefiler och filer direkt från användargränssnittet",
   "gs_step_3_bullet_1": "Gratisversionen skannar hela din hemmapp",
   "gs_step_3_bullet_2": "Pro-versionen låter dig skanna valfri anpassad mapp eller extern volym",
-  "gs_step_3_bullet_3": "Skanna hela din hårddisk för en fullständig visuell lagringsanalys"
+  "gs_step_3_bullet_3": "Skanna hela din hårddisk för en fullständig visuell lagringsanalys",
+  "safety_first_title": "Säkerheten först",
+  "safety_first_desc": "Appen skyddar dig från att radera viktiga systemfiler av misstag."
 }

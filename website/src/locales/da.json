@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Slet store cachefiler og filer direkte fra brugerfladen",
   "gs_step_3_bullet_1": "Den gratis version scanner hele din hjemmemappe",
   "gs_step_3_bullet_2": "Pro-versionen giver dig mulighed for at scanne enhver brugerdefineret mappe eller eksternt volumen",
-  "gs_step_3_bullet_3": "Scan hele din harddisk for at få en komplet visuel lagringsanalyse"
+  "gs_step_3_bullet_3": "Scan hele din harddisk for at få en komplet visuel lagringsanalyse",
+  "safety_first_title": "Sikkerhed først",
+  "safety_first_desc": "Appen beskytter dig mod utilsigtet sletning af vigtige systemfiler."
 }

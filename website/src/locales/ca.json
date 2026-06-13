@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Elimina memòries cau i arxius grans directament des de la interfície d'usuari",
   "gs_step_3_bullet_1": "La versió gratuïta escaneja toda la teva carpeta personal",
   "gs_step_3_bullet_2": "La versió Pro et permet escanejar qualsevol carpeta personalitzada o volum extern",
-  "gs_step_3_bullet_3": "Escaneja tot el disc dur per fer una anàlisi visual completa de l'emmagatzematge"
+  "gs_step_3_bullet_3": "Escaneja tot el disc dur per fer una anàlisi visual completa de l'emmagatzematge",
+  "safety_first_title": "La Seguretat Primer",
+  "safety_first_desc": "L'aplicació us protegeix d'eliminar accidentalment fitxers importants del sistema."
 }

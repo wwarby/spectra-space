@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Kustuta suured vahemälud ja failid otse kasutajaliidesest",
   "gs_step_3_bullet_1": "Tasuta versioon skannib kogu sinu kodukausta",
   "gs_step_3_bullet_2": "Pro versioon võimaldab skannida mis tahes kohandatud kausta või välist köidet",
-  "gs_step_3_bullet_3": "Skanni kogu kõvaketast salvestusruumi täielikuks visuaalseks analüüsiks"
+  "gs_step_3_bullet_3": "Skanni kogu kõvaketast salvestusruumi täielikuks visuaalseks analüüsiks",
+  "safety_first_title": "Ohutus eelkõige",
+  "safety_first_desc": "Rakendus kaitseb teid oluliste süsteemifailide kogemata kustutamise eest."
 }

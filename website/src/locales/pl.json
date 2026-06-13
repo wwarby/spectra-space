@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Usuwaj duże pamięci podręczne i pliki bezpośrednio z interfejsu użytkownika",
   "gs_step_3_bullet_1": "Darmowa wersja skanuje cały Twój katalog domowy",
   "gs_step_3_bullet_2": "Wersja Pro pozwala skanować dowolny folder niestandardowy lub wolumin zewnętrzny",
-  "gs_step_3_bullet_3": "Zeskanuj cały dysk twardy, aby uzyskać pełną wizualną analizę pamięci masowej"
+  "gs_step_3_bullet_3": "Zeskanuj cały dysk twardy, aby uzyskać pełną wizualną analizę pamięci masowej",
+  "safety_first_title": "Bezpieczeństwo przede wszystkim",
+  "safety_first_desc": "Aplikacja chroni Cię przed przypadkowym usunięciem ważnych plików systemowych."
 }

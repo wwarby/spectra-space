@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Exclua caches e arquivos grandes diretamente da interface do usuário",
   "gs_step_3_bullet_1": "A versão gratuita verifica toda a sua pasta pessoal",
   "gs_step_3_bullet_2": "A versão Pro permite verificar qualquer pasta personalizada ou volume externo",
-  "gs_step_3_bullet_3": "Verifique todo o seu disco rígido para uma análise visual completa do armazenamento"
+  "gs_step_3_bullet_3": "Verifique todo o seu disco rígido para uma análise visual completa do armazenamento",
+  "safety_first_title": "Segurança em Primeiro Lugar",
+  "safety_first_desc": "A aplicação protege-o contra a eliminação acidental de ficheiros importantes do sistema."
 }

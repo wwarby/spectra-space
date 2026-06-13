@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Dileu storfeydd dros dro a ffeiliau mawr yn uniongyrchol o'r rhyngwyneb defnyddiwr",
   "gs_step_3_bullet_1": "Mae'r fersiwn rhad ac am ddim yn sganio eich cyfeiriadur cartref cyfan",
   "gs_step_3_bullet_2": "Mae'r fersiwn Pro yn caniatáu ichi sganio unrhyw ffolder arferol neu gyfrol allanol",
-  "gs_step_3_bullet_3": "Sganio eich disg galed gyfan ar gyfer dadansoddiad gweledol llawn o'r storfa"
+  "gs_step_3_bullet_3": "Sganio eich disg galed gyfan ar gyfer dadansoddiad gweledol llawn o'r storfa",
+  "safety_first_title": "Diogelwch yn Gyntaf",
+  "safety_first_desc": "Mae'r ap yn eich amddiffyn rhag dileu ffeiliau system pwysig ar ddamwain."
 }

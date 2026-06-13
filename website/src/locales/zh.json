@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "直接在用户界面中删除大型缓存 and 文件",
   "gs_step_3_bullet_1": "免费版可扫描您的整个个人文件夹",
   "gs_step_3_bullet_2": "Pro 专业版允许您扫描任何自定义文件夹或外部宗卷",
-  "gs_step_3_bullet_3": "扫描您的整个硬盘，进行全面的存储空间可视化分析"
+  "gs_step_3_bullet_3": "扫描您的整个硬盘，进行全面的存储空间可视化分析",
+  "safety_first_title": "安全第一",
+  "safety_first_desc": "该应用程序可防止您意外删除重要的系统文件。"
 }

@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Ezabatu katxe eta fitxategi handiak zuzenean erabiltzaile-interfazetik",
   "gs_step_3_bullet_1": "Doako bertsioak zure etxeko direktorio osoa eskaneatzen du",
   "gs_step_3_bullet_2": "Pro bertsioak edozein karpeta pertsonalizatu edo kanpoko bolumen eskaneatzeko aukera ematen dizu",
-  "gs_step_3_bullet_3": "Eskaneatu disko gogor osoa biltegiratzearen analisi bisual osorako"
+  "gs_step_3_bullet_3": "Eskaneatu disko gogor osoa biltegiratzearen analisi bisual osorako",
+  "safety_first_title": "Segurtasuna lehenik",
+  "safety_first_desc": "Aplikazioak sistemako fitxategi garrantzitsuak nahi gabe ezabatzeaz babesten zaitu."
 }

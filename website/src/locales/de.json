@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Große Caches und Dateien direkt aus der Benutzeroberfläche löschen",
   "gs_step_3_bullet_1": "Die kostenlose Version scannt Ihren gesamten Benutzerordner",
   "gs_step_3_bullet_2": "Die Pro-Version ermöglicht das Scannen beliebiger Ordner oder externer Volumes",
-  "gs_step_3_bullet_3": "Scannen Sie Ihre gesamte Festplatte für eine vollständige visuelle Speicheranalyse"
+  "gs_step_3_bullet_3": "Scannen Sie Ihre gesamte Festplatte für eine vollständige visuelle Speicheranalyse",
+  "safety_first_title": "Sicherheit zuerst",
+  "safety_first_desc": "Die App schützt Sie vor dem versehentlichen Löschen wichtiger Systemdateien."
 }

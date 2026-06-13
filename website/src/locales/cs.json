@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Mazání velkých mezipamětí a souborů přímo z uživatelského rozhraní",
   "gs_step_3_bullet_1": "Bezplatná verze skenuje celou vaši domovskou složku",
   "gs_step_3_bullet_2": "Verze Pro umožňuje skenovat jakoukoli vlastní složku nebo externí svazek",
-  "gs_step_3_bullet_3": "Skenujte celý pevný disk pro kompletní vizuální analýzu úložiště"
+  "gs_step_3_bullet_3": "Skenujte celý pevný disk pro kompletní vizuální analýzu úložiště",
+  "safety_first_title": "Bezpečnost na prvním místě",
+  "safety_first_desc": "Aplikace vás chrání před nechtěným smazáním důležitých systémových souborů."
 }

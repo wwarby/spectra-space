@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Büyük önbellekleri ve dosyaları doğrudan kullanıcı arayüzünden sil",
   "gs_step_3_bullet_1": "Ücretsiz sürüm tüm ana klasörünüzü tarar",
   "gs_step_3_bullet_2": "Pro sürüm, herhangi bir özel klasörü veya harici birimi taramanıza olanak tanır",
-  "gs_step_3_bullet_3": "Depolama alanının tam görsel analizi için tüm sabit diskinizi tarayın"
+  "gs_step_3_bullet_3": "Depolama alanının tam görsel analizi için tüm sabit diskinizi tarayın",
+  "safety_first_title": "Önce Güvenlik",
+  "safety_first_desc": "Uygulama, önemli sistem dosyalarını yanlışlıkla silmenizi engeller."
 }

@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Ħassar caches u fajls kbar direttament mill-interface tal-utent",
   "gs_step_3_bullet_1": "Il-verżjoni b'xejn tiskennja d-direttorju tad-dar kollu tiegħek",
   "gs_step_3_bullet_2": "Il-verżjoni Pro tippermettilek tiskennja kwalunkwe folder personalizzat jew volum estern",
-  "gs_step_3_bullet_3": "Skennja l-hard drive kollha tiegħek għal analiżi viżiva sħiħa tal-ħażna"
+  "gs_step_3_bullet_3": "Skennja l-hard drive kollha tiegħek għal analiżi viżiva sħiħa tal-ħażna",
+  "safety_first_title": "Is-Sigurtà l-Ewwel",
+  "safety_first_desc": "L-app tipproteġik milli tħassar fajls importanti tas-sistema bi żball."
 }

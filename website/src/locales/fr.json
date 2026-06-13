@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Supprimez les caches volumineux et les fichiers directement depuis l'interface utilisateur",
   "gs_step_3_bullet_1": "La version gratuite analyse l'intégralité de votre dossier de départ",
   "gs_step_3_bullet_2": "La version Pro vous permet d'analyser n'importe quel dossier personnalisé ou volume externe",
-  "gs_step_3_bullet_3": "Analysez l'intégralité de votre disque dur pour une analyse visuelle complète du stockage"
+  "gs_step_3_bullet_3": "Analysez l'intégralité de votre disque dur pour une analyse visuelle complète du stockage",
+  "safety_first_title": "La sécurité d'abord",
+  "safety_first_desc": "L'application vous protège contre la suppression accidentelle de fichiers système importants."
 }

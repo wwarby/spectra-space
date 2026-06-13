@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Ištrinti didelius talpyklos failus ir failus tiesiai iš naudotojo sąsajos",
   "gs_step_3_bullet_1": "Nemokama versija nuskaito visą jūsų namų katalogą",
   "gs_step_3_bullet_2": "„Pro“ versija leidžia nuskaityti bet kurį pasirinktinį aplanką arba išorinį tomą",
-  "gs_step_3_bullet_3": "Nuskaitykite visą diską, kad atliktumėte išsamią vizualinę saugyklos analizę"
+  "gs_step_3_bullet_3": "Nuskaitykite visą diską, kad atliktumėte išsamią vizualinę saugyklos analizę",
+  "safety_first_title": "Saugumas pirmiausia",
+  "safety_first_desc": "Programėlė apsaugo jus nuo atsitiktinio svarbių sistemos failų ištrynimo."
 }

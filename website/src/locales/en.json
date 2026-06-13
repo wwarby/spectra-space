@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Delete large caches and files directly from the user interface",
   "gs_step_3_bullet_1": "Free version scans your entire home directory",
   "gs_step_3_bullet_2": "Pro version allows you to scan any custom folder or external volume",
-  "gs_step_3_bullet_3": "Scan your entire hard drive for full storage visual analysis"
+  "gs_step_3_bullet_3": "Scan your entire hard drive for full storage visual analysis",
+  "safety_first_title": "Safety First",
+  "safety_first_desc": "The app protects you from accidentally deleting important system files."
 }

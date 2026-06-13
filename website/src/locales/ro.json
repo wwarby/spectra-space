@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Șterge cache-ul și fișierele mari direct din interfața utilizatorului",
   "gs_step_3_bullet_1": "Versiunea gratuită scanează întregul dosar personal",
   "gs_step_3_bullet_2": "Versiunea Pro îți permite să scanezi orice dosar personalizat sau volum extern",
-  "gs_step_3_bullet_3": "Scanează întregul hard disk pentru o analiză vizuală completă a stocării"
+  "gs_step_3_bullet_3": "Scanează întregul hard disk pentru o analiză vizuală completă a stocării",
+  "safety_first_title": "Siguranța pe primul loc",
+  "safety_first_desc": "Aplicația vă protejează împotriva ștergerii accidentale a fișierelor de sistem importante."
 }

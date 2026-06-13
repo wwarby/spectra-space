@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Eliminar cachés e ficheiros grandes directamente desde a interface de usuario",
   "gs_step_3_bullet_1": "A versión gratuíta escanea todo o teu directorio persoal",
   "gs_step_3_bullet_2": "A versión Pro permíteche escanear calquera cartafol personalizado ou volume externo",
-  "gs_step_3_bullet_3": "Escanear todo o disco ríxico para unha análise visual completa do almacenamento"
+  "gs_step_3_bullet_3": "Escanear todo o disco ríxico para unha análise visual completa do almacenamento",
+  "safety_first_title": "A seguridade o primeiro",
+  "safety_first_desc": "A aplicación protéxee de eliminar accidentalmente arquivos importantes do sistema."
 }

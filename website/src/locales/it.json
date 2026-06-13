@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Elimina cache e file di grandi dimensioni direttamente dall'interfaccia utente",
   "gs_step_3_bullet_1": "La versione gratuita scansiona l'intera cartella Inizio",
   "gs_step_3_bullet_2": "La versione Pro consente di scansionare qualsiasi cartella personalizzata o volume esterno",
-  "gs_step_3_bullet_3": "Scansiona l'intero disco rigido per un'analisi visiva completa dello spazio di archiviazione"
+  "gs_step_3_bullet_3": "Scansiona l'intero disco rigido per un'analisi visiva completa dello spazio di archiviazione",
+  "safety_first_title": "La sicurezza prima di tutto",
+  "safety_first_desc": "L'applicazione ti protegge dall'eliminazione accidentale di importanti file di sistema."
 }

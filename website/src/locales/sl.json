@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Brisanje velikih predpomnilnikov in datotek neposredno iz uporabniškega vmesnika",
   "gs_step_3_bullet_1": "Brezplačna različica skenira vaš celotni domači imenik",
   "gs_step_3_bullet_2": "Različica Pro vam omogoča skeniranje katere koli mape po meri ali zunanjega pogona",
-  "gs_step_3_bullet_3": "Skenirajte celoten trdi disk za popolno vizualno analizo shrambe"
+  "gs_step_3_bullet_3": "Skenirajte celoten trdi disk za popolno vizualno analizo shrambe",
+  "safety_first_title": "Varnost na prvem mestu",
+  "safety_first_desc": "Aplikacija vas varuje pred nenamernim brisanjem pomembnih sistemskih datotek."
 }

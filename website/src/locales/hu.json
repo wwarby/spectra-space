@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Nagy gyorsítótárak és fájlok törlése közvetlenül a felhasználói felületről",
   "gs_step_3_bullet_1": "Az ingyenes verzió a teljes saját mappát szkenneli",
   "gs_step_3_bullet_2": "A Pro verzió येथे/többi lehetővé teszi bármely egyéni mappa vagy külső kötet szkennelését",
-  "gs_step_3_bullet_3": "Szkennelje a teljes merevlemezt a teljes tárhely vizuális elemzéséhez"
+  "gs_step_3_bullet_3": "Szkennelje a teljes merevlemezt a teljes tárhely vizuális elemzéséhez",
+  "safety_first_title": "Első a biztonság",
+  "safety_first_desc": "Az alkalmazás megvédi Önt a fontos rendszerfájlok véletlen törlésétől."
 }

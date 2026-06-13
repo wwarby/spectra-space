@@ -15,7 +15,8 @@ import {
   AlertCircle,
   FileText,
   Menu,
-  X
+  X,
+  ShieldAlert
 } from 'lucide-react';
 import { translations } from '../src/i18n';
 import '../src/App.css';
@@ -595,6 +596,41 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                     <li className="gs-bullet-item">{t('gs_step_3_bullet_2')}</li>
                     <li className="gs-bullet-item">{t('gs_step_3_bullet_3')}</li>
                   </ul>
+                </div>
+              </div>
+
+              {/* Safety First Callout */}
+              <div className="safety-callout-panel" style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '1.25rem',
+                background: 'rgba(245, 158, 11, 0.1)',
+                border: '1px solid rgba(245, 158, 11, 0.25)',
+                borderRadius: '12px',
+                padding: '1.25rem',
+                marginTop: '2.5rem',
+                marginBottom: '1.5rem',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  background: 'rgba(245, 158, 11, 0.15)',
+                  borderRadius: '10px',
+                  width: '48px',
+                  height: '48px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}>
+                  <ShieldAlert size={28} color="#f59e0b" />
+                </div>
+                <div>
+                  <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 'bold', color: '#fff', marginBottom: '0.25rem' }}>
+                    {t('safety_first_title')}
+                  </h4>
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
+                    {t('safety_first_desc')}
+                  </p>
                 </div>
               </div>
 

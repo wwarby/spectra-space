@@ -111,5 +111,7 @@
   "gs_col_analysis_bullet_3": "Burahin ang malalaking cache at file nang direkta mula sa user interface",
   "gs_step_3_bullet_1": "Ini-scan ng libreng bersyon ang iyong buong home directory",
   "gs_step_3_bullet_2": "Pinapayagan ka ng bersyong Pro na mag-scan ng anumang custom na folder o panlabas na volume",
-  "gs_step_3_bullet_3": "I-scan ang iyong buong hard drive para sa buong visual na pagsusuri ng storage"
+  "gs_step_3_bullet_3": "I-scan ang iyong buong hard drive para sa buong visual na pagsusuri ng storage",
+  "safety_first_title": "Kaligtasan Muna",
+  "safety_first_desc": "Pinoprotektahan ka ng app mula sa aksidenteng pagbura ng mahahalagang system file."
 }
