@@ -1252,6 +1252,22 @@ const FAKE_DEMO_TREE = {
               <span className="modal-version">{t("about_version")} 0.1.0</span>
               <p>{t("about_description")}</p>
               <span className="modal-credits">{t("about_credits")}</span>
+              
+              <div style={{ marginTop: "15px", borderTop: "1px solid rgba(255, 255, 255, 0.08)", paddingTop: "12px", textAlign: "left" }}>
+                <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", lineHeight: "1.4", marginBottom: "8px" }}>
+                  {t("about_telemetry_desc")}
+                </p>
+                <div style={{ textAlign: "center", marginTop: "10px" }}>
+                  <a 
+                    href="https://wwarby.github.io/spectra-space/privacy.html" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    style={{ color: "#818cf8", fontSize: "0.8rem", textDecoration: "underline", fontWeight: "600" }}
+                  >
+                    {t("about_privacy_link")}
+                  </a>
+                </div>
+              </div>
             </div>
             <button className="modal-close-btn" onClick={() => setShowAboutModal(false)}>
               {t("confirm")}

@@ -391,9 +391,9 @@ const missingInApp = {
 
 // 2. Generate JSON containing App Store Version metadata for all 50 locales.
 const commonUrls = {
-  supportUrl: "https://github.com/wwarby/spectra-space/issues",
-  marketingUrl: "https://github.com/wwarby/spectra-space",
-  privacyPolicyUrl: "https://github.com/wwarby/spectra-space/blob/main/PRIVACY.md"
+  supportUrl: "https://wwarby.github.io/spectra-space/support.html",
+  marketingUrl: "https://wwarby.github.io/spectra-space/index.html",
+  privacyPolicyUrl: "https://wwarby.github.io/spectra-space/privacy.html"
 };
 
 const versionLocalizations = {
