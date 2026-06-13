@@ -6,11 +6,38 @@ import App from "./App";
 const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN;
 if (SENTRY_DSN) {
   const isDev = import.meta.env.DEV;
-  Sentry.init({
-    dsn: SENTRY_DSN,
-    environment: isDev ? "development" : "production",
-    release: `spectra-space@0.1.0`, // Hardcoded app version matching tauri.conf.json
-  });
+  if (isDev) {
+    Sentry.init({
+      dsn: SENTRY_DSN,
+      environment: "development",
+      release: `spectra-space@0.1.0`, // Hardcoded app version matching tauri.conf.json
+    });
+  } else {
+    // Under production builds (App Store or TestFlight), retrieve actual environment from Rust
+    import("@tauri-apps/api/core").then(({ invoke }) => {
+      invoke("get_sentry_environment").then((env) => {
+        Sentry.init({
+          dsn: SENTRY_DSN,
+          environment: env,
+          release: `spectra-space@0.1.0`,
+        });
+      }).catch((err) => {
+        console.error("Failed to retrieve Sentry environment:", err);
+        Sentry.init({
+          dsn: SENTRY_DSN,
+          environment: "production",
+          release: `spectra-space@0.1.0`,
+        });
+      });
+    }).catch((err) => {
+      console.error("Failed to import Tauri core:", err);
+      Sentry.init({
+        dsn: SENTRY_DSN,
+        environment: "production",
+        release: `spectra-space@0.1.0`,
+      });
+    });
+  }
 }
 
 // Intercept browser default context menu in production / release mode

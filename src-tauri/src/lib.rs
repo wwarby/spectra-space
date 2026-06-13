@@ -602,18 +602,45 @@ fn update_demo_data_status(app: AppHandle, is_demo: bool) {
     }
 }
 
+#[tauri::command]
+fn get_sentry_environment() -> String {
+    let is_dev = std::env::var("SPECTRASPACE_DEV").unwrap_or_default() == "1";
+    if is_dev {
+        return "development".into();
+    }
+    
+    #[cfg(target_os = "macos")]
+    {
+        if let Ok(mut exe_path) = std::env::current_exe() {
+            let _ = exe_path.pop(); // Pop binary name
+            let _ = exe_path.pop(); // Pop MacOS directory
+            let receipt_path = exe_path.join("_MASReceipt").join("receipt");
+            if receipt_path.exists() {
+                if let Ok(data) = std::fs::read(&receipt_path) {
+                    let data_str = String::from_utf8_lossy(&data);
+                    if data_str.contains("ProductionSandbox") {
+                        return "beta".into();
+                    }
+                }
+            }
+        }
+    }
+    
+    "production".into()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let dsn = std::env::var("SENTRY_DSN")
         .unwrap_or_else(|_| option_env!("SENTRY_DSN").unwrap_or("https://b0ebea87d2f8afe63275b7ffe5978205@o4511557685084160.ingest.de.sentry.io/4511557769625680").to_string());
     
-    let is_dev = std::env::var("SPECTRASPACE_DEV").unwrap_or_default() == "1";
+    let env = get_sentry_environment();
     let _sentry_guard = if !dsn.is_empty() {
         Some(sentry::init((
             dsn,
             sentry::ClientOptions {
                 release: Some("spectra-space@0.1.0".into()),
-                environment: Some(if is_dev { "development".into() } else { "production".into() }),
+                environment: Some(env.into()),
                 ..Default::default()
             }
         )))
@@ -650,7 +677,8 @@ pub fn run() {
             purchase_pro_appstore,
             restore_purchases_appstore,
             get_system_telemetry,
-            open_url
+            open_url,
+            get_sentry_environment
         ])
         .setup(|app| {
             unsafe {
