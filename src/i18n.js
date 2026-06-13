@@ -48,7 +48,9 @@ const translations = {
     "upgrade_success_desc": "Thank you for upgrading! Custom folder selection and whole disk scanning are now unlocked.",
     "open": "Open",
     "reveal_in_finder": "Reveal in Finder",
-    "quick_view": "Quick View"
+    "quick_view": "Quick View",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "zh": {
     "welcome_tagline": "发现是什么占用您的存储空间。",
@@ -99,7 +101,9 @@ const translations = {
     "upgrade_success_desc": "感谢您的升级！自定义文件夹选择和全盘扫描现已解锁。",
     "open": "打开",
     "reveal_in_finder": "在访达中显示",
-    "quick_view": "快速查看"
+    "quick_view": "快速查看",
+    "about_telemetry_desc": "遥测：我们通过 Sentry 收集匿名系统信息（macOS 版本、设备、屏幕分辨率）和扫描指标，以提高性能和稳定性。绝对不会收集任何个人身份信息（不收集姓名、电子邮件、IP 地址、文件路径或文件夹内容）。",
+    "about_privacy_link": "隐私政策与遥测细节"
   },
   "ja": {
     "welcome_tagline": "何がストレージ容量を消費しているかを発見しましょう。",
@@ -150,7 +154,9 @@ const translations = {
     "upgrade_success_desc": "アップグレードありがとうございます！カスタムフォルダ選択とハードドライブ全体のスキャンがアンロックされました。",
     "open": "開く",
     "reveal_in_finder": "Finderで表示",
-    "quick_view": "クイックルック"
+    "quick_view": "クイックルック",
+    "about_telemetry_desc": "テレメトリ：パフォーマンスと安定性の向上のため、Sentryを介して匿名のシステム情報（macOSバージョン、デバイス、画面解像度）およびスキャンメトリクスを収集します。個人を特定できる情報（名前、メールアドレス、IP、ファイルパス、またはフォルダの内容）は一切収集されません。",
+    "about_privacy_link": "プライバシーポリシーとテレメトリの詳細"
   },
   "de": {
     "welcome_tagline": "Finden Sie heraus, was Ihren Speicherplatz belegt.",
@@ -201,7 +207,9 @@ const translations = {
     "upgrade_success_desc": "Vielen Dank für das Upgrade! Die benutzerdefinierte Ordnerauswahl und das Scannen der gesamten Festplatte sind jetzt freigeschaltet.",
     "open": "Öffnen",
     "reveal_in_finder": "Im Finder anzeigen",
-    "quick_view": "Quick Look"
+    "quick_view": "Quick Look",
+    "about_telemetry_desc": "Telemetrie: Wir erfassen anonyme Systeminformationen (macOS-Version, Gerät, Bildschirmauflösung) und Scan-Metriken über Sentry, um Leistung und Stabilität zu verbessern. Es werden keinerlei personenbezogene Daten (keine Namen, E-Mails, IPs, Dateipfade oder Ordnerinhalte) erhoben.",
+    "about_privacy_link": "Datenschutzerklärung & Telemetrie-Details"
   },
   "fr": {
     "welcome_tagline": "Découvrez ce qui s'approprie votre espace disque.",
@@ -252,7 +260,9 @@ const translations = {
     "upgrade_success_desc": "Merci pour votre mise à niveau ! La sélection de dossiers et l'analyse complète sont maintenant déverrouillées.",
     "open": "Ouvrir",
     "reveal_in_finder": "Afficher dans le Finder",
-    "quick_view": "Coup d'œil"
+    "quick_view": "Coup d'œil",
+    "about_telemetry_desc": "Télémétrie : nous collectons des informations système anonymes (version macOS, appareil, résolution d'écran) et des mesures d'analyse via Sentry pour améliorer les performances et la stabilité. Aucune information personnellement identifiable (pas de nom, d'e-mail, d'IP, de chemin de fichier ou de contenu de dossier) n'est collectée.",
+    "about_privacy_link": "Politique de confidentialité et détails de télémétrie"
   },
   "ko": {
     "welcome_tagline": "저장 공간을 차지하고 있는 요인을 찾아보세요.",
@@ -303,7 +313,9 @@ const translations = {
     "upgrade_success_desc": "업그레이드해 주셔서 감사합니다! 사용자 지정 폴더 선택 및 전체 디스크 스캔이 이제 해제되었습니다.",
     "open": "열기",
     "reveal_in_finder": "Finder에서 보기",
-    "quick_view": "훑어보기"
+    "quick_view": "훑어보기",
+    "about_telemetry_desc": "원격 측정: 성능 및 안정성을 개선하기 위해 Sentry를 통해 익명의 시스템 정보(macOS 버전, 장치, 화면 해상도) 및 스캔 메트릭을 수집합니다. 개인 식별 정보(이름, 이메일, IP, 파일 경로 또는 폴더 내용 없음)는 전혀 수집되지 않습니다.",
+    "about_privacy_link": "개인정보 처리방침 및 원격 측정 세부 정보"
   },
   "es": {
     "welcome_tagline": "Descubre qué está consumiendo tu espacio de almacenamiento.",
@@ -354,7 +366,9 @@ const translations = {
     "upgrade_success_desc": "¡Gracias por actualizar! La selección de carpetas personalizadas y el escaneo de todo el disco están desbloqueados.",
     "open": "Abrir",
     "reveal_in_finder": "Mostrar en Finder",
-    "quick_view": "Vista rápida"
+    "quick_view": "Vista rápida",
+    "about_telemetry_desc": "Telemetría: recopilamos información de sistema anónima (versión de macOS, dispositivo, resolución de pantalla) y métricas de escaneo a través de Sentry para mejorar el rendimiento y la estabilidad. No se recopila información de identificación personal (sin nombres, correos electrónicos, direcciones IP, rutas de archivos o contenido de carpetas).",
+    "about_privacy_link": "Política de privacidad y detalles de telemetría"
   },
   "it": {
     "welcome_tagline": "Scopri cosa sta consumando il tuo spazio di archiviazione.",
@@ -405,7 +419,9 @@ const translations = {
     "upgrade_success_desc": "Grazie per l'aggiornamento! La selezione personalizzata delle cartelle e la scansione dell'intero disco sono ora sbloccate.",
     "open": "Apri",
     "reveal_in_finder": "Mostra nel Finder",
-    "quick_view": "Visualizzazione rapida"
+    "quick_view": "Visualizzazione rapida",
+    "about_telemetry_desc": "Telemetria: raccogliamo informazioni di sistema anonime (versione macOS, dispositivo, risoluzione dello schermo) e metriche di scansione tramite Sentry per migliorare le prestazioni e la stabilità. Non viene raccolta alcuna informazione di identificazione personale (nessun nome, e-mail, IP, percorso del file o contenuto della cartella).",
+    "about_privacy_link": "Informativa sulla privacy e dettagli di telemetria"
   },
   "pt": {
     "welcome_tagline": "Descubra o que está consumindo seu espaço de armazenamento.",
@@ -456,7 +472,9 @@ const translations = {
     "upgrade_success_desc": "Obrigado por atualizar! A seleção de pasta personalizada e o escaneamento de disco completo estão desbloqueados.",
     "open": "Abrir",
     "reveal_in_finder": "Mostrar no Finder",
-    "quick_view": "Visualização Rápida"
+    "quick_view": "Visualização Rápida",
+    "about_telemetry_desc": "Telemetria: coletamos informações anônimas do sistema (versão do macOS, dispositivo, resolução da tela) e métricas de varredura por meio do Sentry para melhorar o desempenho e a estabilidade. Nenhuma informação de identificação pessoal (sem nomes, e-mails, IPs, caminhos de arquivo ou conteúdo de pasta) é coletada.",
+    "about_privacy_link": "Política de privacidade e detalhes de telemetria"
   },
   "ru": {
     "welcome_tagline": "Узнайте, что занимает ваше дисковое пространство.",
@@ -507,7 +525,9 @@ const translations = {
     "upgrade_success_desc": "Спасибо за обновление! Выбор папок и сканирование всего диска разблокированы.",
     "open": "Открыть",
     "reveal_in_finder": "Показать в Finder",
-    "quick_view": "Быстрый просмотр"
+    "quick_view": "Быстрый просмотр",
+    "about_telemetry_desc": "Телеметрия: мы собираем анонимную системную информацию (версию macOS, устройство, разрешение экрана) и показатели сканирования через Sentry для улучшения производительности и стабильности. Личная информация (имена, адреса электронной почты, IP-адреса, пути к файлам или содержимое папок) никогда не собирается.",
+    "about_privacy_link": "Политика конфиденциальности и сведения о телеметрии"
   },
   "nl": {
     "welcome_tagline": "Ontdek wat uw opslagruimte in beslag neemt.",
@@ -558,7 +578,9 @@ const translations = {
     "upgrade_success_desc": "Bedankt voor het upgraden! Aangepaste mapselectie en het scannen van de hele schijf zijn nu ontgrendeld.",
     "open": "Open",
     "reveal_in_finder": "Toon in Finder",
-    "quick_view": "Snelle weergave"
+    "quick_view": "Snelle weergave",
+    "about_telemetry_desc": "Telemetrie: we verzamelen anonieme systeeminformatie (macOS-versie, apparaat, schermresolutie) en scanstatistieken via Sentry om de prestaties en stabiliteit te verbeteren. Er worden nooit persoonlijk identificeerbare gegevens (geen namen, e-mails, IP's, bestandspaden of mapinhoud) verzameld.",
+    "about_privacy_link": "Privacybeleid & Telemetrie details"
   },
   "sv": {
     "welcome_tagline": "Upptäck vad som äter upp ditt lagringsutrymme.",
@@ -609,7 +631,9 @@ const translations = {
     "upgrade_success_desc": "Tack för att du uppgraderar! Anpassat mappval och skanning av hela disken är nu upplåst.",
     "open": "Öppna",
     "reveal_in_finder": "Visa i Finder",
-    "quick_view": "Snabbtitt"
+    "quick_view": "Snabbtitt",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "ar": {
     "welcome_tagline": "اكتشف ما الذي يستهلك مساحة التخزين لديك.",
@@ -660,7 +684,9 @@ const translations = {
     "upgrade_success_desc": "شكراً لك على الترقية! تم فتح ميزة تحديد المجلدات المخصصة ومسح القرص بالكامل الآن.",
     "open": "فتح",
     "reveal_in_finder": "إظهار في Finder",
-    "quick_view": "نظرة سريعة"
+    "quick_view": "نظرة سريعة",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "da": {
     "welcome_tagline": "Find ud af, hvad der spiser din lagerplads.",
@@ -711,7 +737,9 @@ const translations = {
     "upgrade_success_desc": "Tak fordi du opgraderede! Brugerdefineret mappevalg og scanning af hele disken er nu låst op.",
     "open": "Åbn",
     "reveal_in_finder": "Vis i Finder",
-    "quick_view": "Hurtig visning"
+    "quick_view": "Hurtig visning",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "fi": {
     "welcome_tagline": "Selvitä, mikä vie tallennustilasi.",
@@ -762,7 +790,9 @@ const translations = {
     "upgrade_success_desc": "Kiitos päivityksestä! Mukautettu kansion valinta ja koko levyn skannaus on nyt avattu.",
     "open": "Avaa",
     "reveal_in_finder": "Näytä Finderissa",
-    "quick_view": "Pikakatselu"
+    "quick_view": "Pikakatselu",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "no": {
     "welcome_tagline": "Finn ut hva som spiser opp lagringsplassen din.",
@@ -813,7 +843,9 @@ const translations = {
     "upgrade_success_desc": "Takk for at du oppgraderte! Tilpasset mappevalg og skanning av hele disken er nå låst opp.",
     "open": "Åpne",
     "reveal_in_finder": "Vis i Finder",
-    "quick_view": "Hurtigvisning"
+    "quick_view": "Hurtigvisning",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "tr": {
     "welcome_tagline": "Depolama alanınızı neyin tükettiğini keşfedin.",
@@ -864,7 +896,9 @@ const translations = {
     "upgrade_success_desc": "Yükselttiğiniz için teşekkürler! Özel klasör seçimi ve tüm disk tarama kilidi açıldı.",
     "open": "Aç",
     "reveal_in_finder": "Finder'da Göster",
-    "quick_view": "Hızlı Bakış"
+    "quick_view": "Hızlı Bakış",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "pl": {
     "welcome_tagline": "Dowiedz się, co zajmuje Twoje miejsce na dysku.",
@@ -915,7 +949,9 @@ const translations = {
     "upgrade_success_desc": "Dziękujemy za ulepszenie! Wybór folderów i skanowanie całego dysku są już odblokowane.",
     "open": "Otwórz",
     "reveal_in_finder": "Pokaż w Finderze",
-    "quick_view": "Szybki podgląd"
+    "quick_view": "Szybki podgląd",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "th": {
     "welcome_tagline": "ค้นพบว่าอะไรกำลังกินพื้นที่เก็บข้อมูลของคุณอยู่",
@@ -966,7 +1002,9 @@ const translations = {
     "upgrade_success_desc": "ขอบคุณสำหรับการอัปเกรด! การเลือกโฟลเดอร์และการสแกนไดรฟ์ทั้งหมดได้รับการปลดล็อกแล้ว",
     "open": "เปิด",
     "reveal_in_finder": "เปิดเผยใน Finder",
-    "quick_view": "มุมมองด่วน"
+    "quick_view": "มุมมองด่วน",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "vi": {
     "welcome_tagline": "Khám phá những gì đang chiếm dụng dung lượng lưu trữ của bạn.",
@@ -1017,7 +1055,9 @@ const translations = {
     "upgrade_success_desc": "Cảm ơn bạn đã nâng cấp! Chọn thư mục tùy chỉnh và quét toàn bộ đĩa đã được mở khóa.",
     "open": "Mở",
     "reveal_in_finder": "Hiển thị trong Finder",
-    "quick_view": "Xem nhanh"
+    "quick_view": "Xem nhanh",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "id": {
     "welcome_tagline": "Temukan apa yang memakan ruang penyimpanan Anda.",
@@ -1068,7 +1108,9 @@ const translations = {
     "upgrade_success_desc": "Terima kasih telah melakukan upgrade! Pemilihan folder khusus dan pemindaian seluruh disk telah dibuka.",
     "open": "Buka",
     "reveal_in_finder": "Tampilkan di Finder",
-    "quick_view": "Pratinjau Cepat"
+    "quick_view": "Pratinjau Cepat",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "ms": {
     "welcome_tagline": "Ketahui perkara yang menggunakan ruang storan anda.",
@@ -1119,7 +1161,9 @@ const translations = {
     "upgrade_success_desc": "Terima kasih kerana menaik taraf! Pilihan folder tersuai dan imbasan cakera penuh kini dibuka.",
     "open": "Buka",
     "reveal_in_finder": "Tunjukkan dalam Finder",
-    "quick_view": "Pandangan Cepat"
+    "quick_view": "Pandangan Cepat",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "el": {
     "welcome_tagline": "Ανακαλύψτε τι καταλαμβάνει τον αποθηκευτικό σας χώρο.",
@@ -1170,7 +1214,9 @@ const translations = {
     "upgrade_success_desc": "Σας ευχαριστούμε για την αναβάθμιση! Η επιλογή φακέλων και η σάρωση ολόκληρου του δίσκου ξεκλειδώθηκαν.",
     "open": "Άνοιγμα",
     "reveal_in_finder": "Εμφάνιση στο Finder",
-    "quick_view": "Γρήγορη ματιά"
+    "quick_view": "Γρήγορη ματιά",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "hu": {
     "welcome_tagline": "Fedezze fel, mi foglalja a tárhelyét.",
@@ -1221,7 +1267,9 @@ const translations = {
     "upgrade_success_desc": "Köszönjük a frissítést! A mappa választás és a teljes lemezszkennelés sikeresen feloldva.",
     "open": "Megnyitás",
     "reveal_in_finder": "Megjelenítés a Finderben",
-    "quick_view": "Gyorsnézet"
+    "quick_view": "Gyorsnézet",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "cs": {
     "welcome_tagline": "Zjistěte, co vám zabírá místo na disku.",
@@ -1272,7 +1320,9 @@ const translations = {
     "upgrade_success_desc": "Děkujeme za upgrade! Výběr složek a skenování celého disku jsou nyní odemčeny.",
     "open": "Otevřít",
     "reveal_in_finder": "Zobrazit ve Finderu",
-    "quick_view": "Rychlý náhled"
+    "quick_view": "Rychlý náhled",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "ro": {
     "welcome_tagline": "Descoperă ce îți ocupă spațiul de stocare.",
@@ -1323,7 +1373,9 @@ const translations = {
     "upgrade_success_desc": "Vă mulțumim pentru upgrade! Selecția personalizată a dosarelor și scanarea întregului disc sunt deblocate.",
     "open": "Deschide",
     "reveal_in_finder": "Afișează în Finder",
-    "quick_view": "Previzualizare rapidă"
+    "quick_view": "Previzualizare rapidă",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "uk": {
     "welcome_tagline": "Дізнайтеся, що займає ваше сховище.",
@@ -1374,7 +1426,9 @@ const translations = {
     "upgrade_success_desc": "Дякуємо за оновлення! Вибір папок та сканування всього диска розблоковано.",
     "open": "Відкрити",
     "reveal_in_finder": "Показати у Finder",
-    "quick_view": "Швидкий перегляд"
+    "quick_view": "Швидкий перегляд",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "hr": {
     "welcome_tagline": "Otkrijte što vam zauzima prostor za pohranu.",
@@ -1425,7 +1479,9 @@ const translations = {
     "upgrade_success_desc": "Hvala vam na nadogradnji! Prilagođeni odabir mapa i skeniranje cijelog diska sada su otključani.",
     "open": "Otvori",
     "reveal_in_finder": "Prikaži u Finderu",
-    "quick_view": "Brzi pregled"
+    "quick_view": "Brzi pregled",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "sk": {
     "welcome_tagline": "Zistite, čo vám zaberá miesto na disku.",
@@ -1476,7 +1532,9 @@ const translations = {
     "upgrade_success_desc": "Ďakujeme za upgrade! Výber priečinkov a skenovanie celého disku sú teraz odomknuté.",
     "open": "Otvoriť",
     "reveal_in_finder": "Zobraziť vo Finderi",
-    "quick_view": "Rýchly náhľad"
+    "quick_view": "Rýchly náhľad",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "ca": {
     "welcome_tagline": "Descobreix què està consumint el teu espai d'emmagatzematge.",
@@ -1527,7 +1585,9 @@ const translations = {
     "upgrade_success_desc": "Gràcies per actualitzar! La selecció de carpetes personalitzades i l'escaneig de tot el disc estan desbloquejats.",
     "open": "Obrir",
     "reveal_in_finder": "Mostra al Finder",
-    "quick_view": "Vista ràpida"
+    "quick_view": "Vista ràpida",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "he": {
     "welcome_tagline": "גלה מה אוכל את שטח האחסון שלך.",
@@ -1578,7 +1638,9 @@ const translations = {
     "upgrade_success_desc": "תודה על השדרוג! בחירת תיקיות מותאמות אישית וסריקת כל הדיסק פתוחות כעת.",
     "open": "פתח",
     "reveal_in_finder": "הצג ב-Finder",
-    "quick_view": "תצוגה מהירה"
+    "quick_view": "תצוגה מהירה",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "hi": {
     "welcome_tagline": "जानें कि आपके स्टोरेज स्पेस को क्या खा रहा है।",
@@ -1629,7 +1691,9 @@ const translations = {
     "upgrade_success_desc": "अपग्रेड करने के लिए धन्यवाद! कस्टम फ़ोल्डर चयन और संपूर्ण ड्राइव स्कैनिंग अब अनलॉक हैं।",
     "open": "खोलें",
     "reveal_in_finder": "Finder में दिखाएं",
-    "quick_view": "त्वरित दृश्य"
+    "quick_view": "त्वरित दृश्य",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "bg": {
     "welcome_tagline": "Разберете какво заема мястото ви за съхранение.",
@@ -1680,7 +1744,9 @@ const translations = {
     "upgrade_success_desc": "Благодарим ви за надграждането! Изборът на папки и сканирането на целия диск са отключени.",
     "open": "Отвори",
     "reveal_in_finder": "Показване във Finder",
-    "quick_view": "Бърз преглед"
+    "quick_view": "Бърз преглед",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "et": {
     "welcome_tagline": "Uuri välja, mis su salvestusruumi täidab.",
@@ -1731,7 +1797,9 @@ const translations = {
     "upgrade_success_desc": "Täname uuendamise eest! Kohandatud kaustade valik ja kogu ketta skannimine on now avatud.",
     "open": "Ava",
     "reveal_in_finder": "Kuva Finderis",
-    "quick_view": "Kiirvaade"
+    "quick_view": "Kiirvaade",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "lv": {
     "welcome_tagline": "Uzziniet, kas patērē jūsu krātuves vietu.",
@@ -1782,7 +1850,9 @@ const translations = {
     "upgrade_success_desc": "Paldies par jaunināšanu! Pielāgotu mapju izvēle un visa diska skenēšana tagad ir atbloķēta.",
     "open": "Atvērt",
     "reveal_in_finder": "Parādīt Finder",
-    "quick_view": "Ātrais pārskats"
+    "quick_view": "Ātrais pārskats",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "lt": {
     "welcome_tagline": "Sužinokite, kas užima jūsų saugyklos vietą.",
@@ -1833,7 +1903,9 @@ const translations = {
     "upgrade_success_desc": "Ačiū, kad naujovinote! Pasirinktinis aplankų pasirinkimas ir viso disko nuskaitymas jau atrakinti.",
     "open": "Atidaryti",
     "reveal_in_finder": "Rodyti programoje Finder",
-    "quick_view": "Greita peržiūra"
+    "quick_view": "Greita peržiūra",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "sl": {
     "welcome_tagline": "Ugotovite, kaj porablja vaš prostor za shranjevanje.",
@@ -1884,7 +1956,9 @@ const translations = {
     "upgrade_success_desc": "Hvala za nadgradnjo! Izbira map in skeniranje celotnega diska sta sedaj odklenjena.",
     "open": "Odpri",
     "reveal_in_finder": "Prikaži v Finderju",
-    "quick_view": "Hitri pregled"
+    "quick_view": "Hitri pregled",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "sr": {
     "welcome_tagline": "Сазнајте шта заузима ваш простор за складиштење.",
@@ -1935,7 +2009,9 @@ const translations = {
     "upgrade_success_desc": "Хвала вам на надоградњи! Прилагођени одабир фасцикли и скенирање целог диска сада су откључани.",
     "open": "Отвори",
     "reveal_in_finder": "Прикажи у Finder-у",
-    "quick_view": "Брзи преглед"
+    "quick_view": "Брзи преглед",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "is": {
     "welcome_tagline": "Finndu hvað er að gleypa geymsluplássið þitt.",
@@ -1986,7 +2062,9 @@ const translations = {
     "upgrade_success_desc": "Takk fyrir að uppfæra! Nú er hægt að velja eigin möppur og skanna allan diskinn.",
     "open": "Opna",
     "reveal_in_finder": "Sýna í Finder",
-    "quick_view": "Flýtiskoðun"
+    "quick_view": "Flýtiskoðun",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "ga": {
     "welcome_tagline": "Aimsigh cad atá ag ithe do spás stórála.",
@@ -2037,7 +2115,9 @@ const translations = {
     "upgrade_success_desc": "Go raibh maith agat as uasghrádú! Tá roghnú fillteán saincheaptha agus scanadh diosca iomlán díghlasáilte anois.",
     "open": "Oscail",
     "reveal_in_finder": "Taispeáin i Finder",
-    "quick_view": "Mearamharc"
+    "quick_view": "Mearamharc",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "sq": {
     "welcome_tagline": "Zbuloni se çfarë po konsumon hapësirën tuaj të ruajtjes.",
@@ -2088,7 +2168,9 @@ const translations = {
     "upgrade_success_desc": "Faleminderit për azhurnimin! Përzgjedhja e dosjeve dhe skanimi i plotë tani janë zhbllokuar.",
     "open": "E hapur",
     "reveal_in_finder": "Zbulo te gjetësi",
-    "quick_view": "Shikim i Shpejt"
+    "quick_view": "Shikim i Shpejt",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "mk": {
     "welcome_tagline": "Откријте што го троши вашиот простор за складирање.",
@@ -2139,7 +2221,9 @@ const translations = {
     "upgrade_success_desc": "Ви благодариме за надградбата! Изборот на папки и скенирањето на целиот диск се отклучени.",
     "open": "Отворен",
     "reveal_in_finder": "Откријте во Finder",
-    "quick_view": "Брз преглед "
+    "quick_view": "Брз преглед ",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "sw": {
     "welcome_tagline": "Gundua kinachomaliza nafasi yako ya kuhifadhi.",
@@ -2190,7 +2274,9 @@ const translations = {
     "upgrade_success_desc": "Asante kwa kuhamia Pro! Uteuzi wa folda na ukaguzi wa diski nzima sasa umefunguliwa.",
     "open": "Fungua ",
     "reveal_in_finder": "Funua katika Mtafutaji",
-    "quick_view": "Mwonekano wa Haraka"
+    "quick_view": "Mwonekano wa Haraka",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "cy": {
     "welcome_tagline": "Darganfyddwch beth sy'n bwyta eich gofod storio.",
@@ -2241,7 +2327,9 @@ const translations = {
     "upgrade_success_desc": "Diolch am uwchraddio! Mae dewis ffolderi personol a sganio disg cyfan bellach wedi'u datgloi.",
     "open": "Ar Agor",
     "reveal_in_finder": "Datgelu yn Finder",
-    "quick_view": "Golwg Cyflym"
+    "quick_view": "Golwg Cyflym",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "lb": {
     "welcome_tagline": "Entdeck wat Äre Späicherplatz verbraucht.",
@@ -2292,7 +2380,9 @@ const translations = {
     "upgrade_success_desc": "Merci fir den Upgrade! De personaliséierten Ordnerauswahl an de Scanne vun der ganzer Festplack sinn elo fräigeschalt.",
     "open": "Opmaachen",
     "reveal_in_finder": "Am Finder uweisen",
-    "quick_view": "Schnellvisioun"
+    "quick_view": "Schnellvisioun",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "af": {
     "welcome_tagline": "Ontdek wat jou stoorplek opgebruik.",
@@ -2343,7 +2433,9 @@ const translations = {
     "upgrade_success_desc": "Dankie vir die opgradering! Gepasmaakte gidskeuse en skandering van die hele skyf is nou ontsluit.",
     "open": "Maak oop",
     "reveal_in_finder": "Wys in Finder",
-    "quick_view": "Vinnige oorsig"
+    "quick_view": "Vinnige oorsig",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "tl": {
     "welcome_tagline": "Alamin kung ano ang kumakain ng iyong storage space.",
@@ -2394,7 +2486,9 @@ const translations = {
     "upgrade_success_desc": "Salamat sa pag-upgrade! Bukas na ang pagpili ng sariling folder at pag-scan ng buong drive.",
     "open": "Buksan",
     "reveal_in_finder": "Ipakita sa Finder",
-    "quick_view": "Mabilisang Tingin"
+    "quick_view": "Mabilisang Tingin",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "ta": {
     "welcome_tagline": "உங்கள் சேமிப்பிடத்தை எது ஆக்கிரமிக்கிறது என்பதைக் கண்டறியவும்.",
@@ -2445,7 +2539,9 @@ const translations = {
     "upgrade_success_desc": "மேம்படுத்தியதற்கு நன்றி! தனிப்பயன் கோப்புறை தேர்வு மற்றும் முழு வட்டு ஸ்கேனிங் இப்போது திறக்கப்பட்டுள்ளது.",
     "open": "திற",
     "reveal_in_finder": "ஃபைண்டரில் காட்டு",
-    "quick_view": "விரைவுப் பார்வை"
+    "quick_view": "விரைவுப் பார்வை",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "te": {
     "welcome_tagline": "మీ నిల్వ స్థలాన్ని ఏది ఆక్రమిస్తుందో కనుగొనండి.",
@@ -2496,7 +2592,9 @@ const translations = {
     "upgrade_success_desc": "అప్‌గ్రేడ్ చేసినందుకు ధన్యవాదాలు! అనుకూల ఫోల్డర్ ఎంపిక మరియు మొత్తం డిస్క్ స్కాన్ సౌకర్యాలు ఇప్పుడు అందుబాటులోకి వచ్చాయి.",
     "open": "తెరవండి",
     "reveal_in_finder": "ఫైండర్ లో చూపించు",
-    "quick_view": "త్వరిత వీక్షణ"
+    "quick_view": "త్వరిత వీక్షణ",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "eu": {
     "welcome_tagline": "Ezagutu zerk kontsumitzen duen zure biltegiratze lekua.",
@@ -2547,7 +2645,9 @@ const translations = {
     "upgrade_success_desc": "Eskerrik asko berritzeagatik! Karpeta pertsonalizatuak hautatzeko eta disko osoa eskaneatzeko aukerak desblokeatu dira.",
     "open": "Ireki",
     "reveal_in_finder": "Erakutsi Finder-en",
-    "quick_view": "Ikuspegi azkarra"
+    "quick_view": "Ikuspegi azkarra",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "gl": {
     "welcome_tagline": "Descubre que está consumindo o teu espazo de almacenamento.",
@@ -2598,7 +2698,9 @@ const translations = {
     "upgrade_success_desc": "Grazas por actualizar! A selección de cartafoles personalizados e o escaneo de todo o disco xa están dispoñibles.",
     "open": "Abrir",
     "reveal_in_finder": "Mostrar no Finder",
-    "quick_view": "Vista rápida"
+    "quick_view": "Vista rápida",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "mt": {
     "welcome_tagline": "Skopri x'qed jokkupa l-ispazju tal-ħażna tiegħek.",
@@ -2649,7 +2751,9 @@ const translations = {
     "upgrade_success_desc": "Grazzi talli aġġornajt! L-għażla ta' fowlders personalizzati u l-iskannjar tad-diska kollha issa huma miftuħa.",
     "open": "Iftaħ",
     "reveal_in_finder": "Uri fil-Finder",
-    "quick_view": "Dehra mgħaġġla"
+    "quick_view": "Dehra mgħaġġla",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "bn": {
     "welcome_tagline": "আপনার স্টোরেজ স্পেস কী ব্যবহার করছে তা সন্ধান করুন।",
@@ -2700,7 +2804,9 @@ const translations = {
     "upgrade_success_desc": "আপগ্রেড করার জন্য ধন্যবাদ! কাস্টম ফোল্ডার নির্বাচন এবং সম্পূর্ণ ডিস্ক স্ক্যানিং এখন আনলক করা হয়েছে।",
     "open": "খুলুন",
     "reveal_in_finder": "ফাইন্ডারে দেখান",
-    "quick_view": "ঝটপট দেখুন"
+    "quick_view": "কুইক ভিউ",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "gu": {
     "welcome_tagline": "શોધો કે તમારી સ્ટોરેજ સ્પેસ શું વાપરી રહ્યું છે.",
@@ -2750,8 +2856,10 @@ const translations = {
     "upgrade_success_title": "પ્રોમાં સ્વાગત છે!",
     "upgrade_success_desc": "અપગ્રેડ કરવા બદલ આભાર! કસ્ટમ ફોલ્ડર પસંદગી અને આખી ડિસ્ક સ્કેનિંગ હવે અનલોક થઈ ગઈ છે.",
     "open": "ખોલો",
-    "reveal_in_finder": "ફાઇન્ડરમાં બતાવો",
-    "quick_view": "ઝડપી દેખાવ"
+    "reveal_in_finder": "ફાઇન્ડરમાં દર્શાવો",
+    "quick_view": "ઝડપી દૃશ્ય",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "kn": {
     "welcome_tagline": "ನಿಮ್ಮ ಶೇಖರಣಾ ಸ್ಥಳವನ್ನು ಯಾವುದು ಬಳಸುತ್ತಿದೆ ಎಂಬುದನ್ನು ಕಂಡುಕೊಳ್ಳಿ.",
@@ -2802,7 +2910,9 @@ const translations = {
     "upgrade_success_desc": "ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು! ಕಸ್ಟಮ್ ಫೋಲ್ಡರ್ ಆಯ್ಕೆ ಮತ್ತು ಸಂಪೂರ್ಣ ಡಿಸ್ಕ್ ಸ್ಕ್ಯಾನಿಂಗ್ ಈಗ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ.",
     "open": "ತೆರೆಯಿರಿ",
     "reveal_in_finder": "ಫೈಂಡರ್‌ನಲ್ಲಿ ತೋರಿಸಿ",
-    "quick_view": "ತ್ವರಿತ ನೋಟ"
+    "quick_view": "ತ್ವರಿತ ನೋಟ",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "ml": {
     "welcome_tagline": "നിങ്ങളുടെ സ്റ്റോറേജ് സ്പേസ് എന്തിനാണ് ഉപയോഗിക്കുന്നതെന്ന് കണ്ടെത്തുക.",
@@ -2853,7 +2963,9 @@ const translations = {
     "upgrade_success_desc": "അപ്‌ഗ്രേഡ് ചെയ്തതിന് നന്ദി! ഇഷ്‌ടാനുസൃത ഫോൾഡർ തിരഞ്ഞെടുക്കലും മുഴുവൻ ഡിസ്‌ക് സ്‌കാനിംഗും ഇപ്പോൾ അൺലോക്ക് ചെയ്‌തിരിക്കുന്നു.",
     "open": "തുറക്കുക",
     "reveal_in_finder": "ഫൈൻഡറിൽ കാണിക്കുക",
-    "quick_view": "ദ്രുത വീക്ഷണം"
+    "quick_view": "ക്വിക്ക് വ്യൂ",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "mr": {
     "welcome_tagline": "तुमची स्टोरेज जागा काय वापरत आहे ते शोधा.",
@@ -2904,7 +3016,9 @@ const translations = {
     "upgrade_success_desc": "अपग्रेड केल्याबद्दल धन्यवाद! सानुकूल फोल्डर निवड आणि संपूर्ण डिस्क स्कॅनिंग आता अनलॉक झाले आहे.",
     "open": "उघडा",
     "reveal_in_finder": "फाइंडरमध्ये दाखवा",
-    "quick_view": "त्वरित दृश्य"
+    "quick_view": "क्विक व्ह्यू",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "or": {
     "welcome_tagline": "ଆପଣଙ୍କର ଷ୍ଟୋରେଜ୍ ସ୍ପେସ୍ କଣ ବ୍ୟବହାର କରୁଛି ତାହା ସନ୍ଧାନ କରନ୍ତୁ।",
@@ -2955,7 +3069,9 @@ const translations = {
     "upgrade_success_desc": "ଅପଗ્રેଡ୍ କରିଥିବାରୁ ଧନ୍ୟବାද! କଷ୍ଟମ୍ ଫୋଲ୍ଡର୍ ଚୟନ ଏବଂ ସମ୍ପୂର୍ଣ୍ଣ ଡିସ୍କ ସ୍କାନିଂ ବର୍ତ୍ତମାନ ଅନଲକ୍ ହୋଇଛି।",
     "open": "ଖୋଲନ୍ତୁ",
     "reveal_in_finder": "ଫାଇଣ୍ଡର୍‌ରେ ଦେଖାନ୍ତୁ",
-    "quick_view": "ତୁରନ୍ତ ଦେଖନ୍ତୁ"
+    "quick_view": "କ୍ଵିକ୍ ଭ୍ୟୁ",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "pa": {
     "welcome_tagline": "ਲੱਭੋ ਕਿ ਤੁਹਾਡੀ ਸਟੋਰੇਜ ਸਪੇਸ ਕੌਣ ਵਰਤ ਰਿਹਾ ਹੈ।",
@@ -3006,7 +3122,9 @@ const translations = {
     "upgrade_success_desc": "ਅੱਪਗ੍ਰੇਡ ਕਰਨ ਲਈ ਧੰਨਵਾਦ! ਕਸਟਮ ਫੋਲਡਰ ਚੋਣ ਅਤੇ ਸਾਰੀ ਡਿਸਕ ਸਕੈਨਿੰਗ ਹੁਣ ਅਨਲੌਕ ਹੋ ਗਈ ਹੈ।",
     "open": "ਖੋਲ੍ਹੋ",
     "reveal_in_finder": "ਫਾਈਂਡਰ ਵਿੱਚ ਦਿਖਾਓ",
-    "quick_view": "ਤੁਰੰਤ ਵੇਖੋ"
+    "quick_view": "ਤੁਰੰਤ ਝਲਕ",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   },
   "ur": {
     "welcome_tagline": "دریافت کریں کہ آپ کے ڈسک کی جگہ کیا استعمال کر رہا ہے۔",
@@ -3057,18 +3175,11 @@ const translations = {
     "upgrade_success_desc": "اپ گریڈ کرنے کا شکریہ! کسٹم فولڈر کا انتخاب اور پوری ڈسک کی اسکیننگ اب فعال ہو چکی ہے۔",
     "open": "کھولیں",
     "reveal_in_finder": "فائنڈر میں دکھائیں",
-    "quick_view": "فوری منظر"
+    "quick_view": "کوئیک ویو",
+    "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
+    "about_privacy_link": "Privacy Policy & Telemetry Details"
   }
 };
-
-// Simple helper to get user browser language code
-let systemLang = "en";
-if (typeof navigator !== "undefined" && navigator.language) {
-  const code = navigator.language.split("-")[0].toLowerCase();
-  if (translations[code]) {
-    systemLang = code;
-  }
-}
 
 export function setLanguage(langCode) {
   if (translations[langCode]) {
