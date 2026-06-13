@@ -49,5 +49,14 @@
   "reveal_in_finder": "Ipakita sa Finder",
   "quick_view": "Mabilisang Tingin",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Pinigilan ang Pagbura",
+  "deletion_prevented_desc": "Para sa iyong sariling kabutihan, pinigilan ka naming magbura ng mahahalagang system files at folders. Ang pagbura ng system directories ay maaaring magdulot ng malubhang problema sa operating system.",
+  "stern_warning_title": "Babala: System Files",
+  "stern_warning_desc1": "Burahin mo na ang mga system file. Kung hindi mo alam ang iyong ginagawa, maaari itong magdulot ng kawalan ng katatagan sa system.",
+  "stern_warning_desc2": "Ang mga developer ng SpectraSpace ay walang pananagutan sa mga kahihinatnan kung magpapatuloy ka.",
+  "dont_show_again": "Huwag nang ipakita ulit ang babalang ito",
+  "stern_confirm": "Oo, alam ko ang aking ginagawa, magpatuloy",
+  "stern_cancel": "Nagbago ang isip ko",
+  "warnings_reset_msg": "Na-reset na ang mga babalang pangkaligtasan."
 }

@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Elimina archivos y cachés de gran tamanho directamente desde la interfaz de usuario",
   "gs_step_3_bullet_1": "La versión gratuita escanea toda tu carpeta de inicio",
   "gs_step_3_bullet_2": "La versión Pro te permite escanear cualquier carpeta personalizada o volumen externo",
-  "gs_step_3_bullet_3": "Escanea todo tu disco duro para obtener un análisis visual completo del almacenamiento"
+  "gs_step_3_bullet_3": "Escanea todo tu disco duro para obtener un análisis visual completo del almacenamiento",
+  "safety_first_title": "La seguridad es lo primero",
+  "safety_first_desc": "SpectraSpace le protege de la eliminación accidental de archivos importantes del sistema.",
+  "table_feat_protection": "Protección de eliminación del sistema",
+  "table_feat_bulk": "Mover a la papelera en lote",
+  "table_feat_quicklook": "Integración con QuickLook",
+  "table_feat_i18n": "Completamente localizado en 60 idiomas"
 }

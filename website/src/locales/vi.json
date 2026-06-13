@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Xóa bộ nhớ đệm và tệp lớn trực tiếp từ giao diện người dùng",
   "gs_step_3_bullet_1": "Phiên bản miễn phí quét toàn bộ thư mục chính của bạn",
   "gs_step_3_bullet_2": "Phiên bản Pro cho phép bạn quét bất kỳ thư mục tùy chỉnh hoặc ổ đĩa ngoài nào",
-  "gs_step_3_bullet_3": "Quét toàn bộ ổ cứng của bạn để phân tích trực quan toàn bộ dung lượng lưu trữ"
+  "gs_step_3_bullet_3": "Quét toàn bộ ổ cứng của bạn để phân tích trực quan toàn bộ dung lượng lưu trữ",
+  "safety_first_title": "An toàn là trên hết",
+  "safety_first_desc": "SpectraSpace bảo vệ bạn khỏi việc vô tình xóa các tệp hệ thống quan trọng.",
+  "table_feat_protection": "Bảo vệ xóa hệ thống",
+  "table_feat_bulk": "Di chuyển hàng loạt vào Thùng rác",
+  "table_feat_quicklook": "Tích hợp QuickLook",
+  "table_feat_i18n": "Bản dịch đầy đủ sang 60 ngôn ngữ"
 }

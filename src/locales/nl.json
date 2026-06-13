@@ -49,5 +49,14 @@
   "reveal_in_finder": "Toon in Finder",
   "quick_view": "Snelle weergave",
   "about_telemetry_desc": "Telemetrie: we verzamelen anonieme systeeminformatie (macOS-versie, apparaat, schermresolutie) en scanstatistieken via Sentry om de prestaties en stabiliteit te verbeteren. Er worden nooit persoonlijk identificeerbare gegevens (geen namen, e-mails, IP's, bestandspaden of mapinhoud) verzameld.",
-  "about_privacy_link": "Privacybeleid & Telemetrie details"
+  "about_privacy_link": "Privacybeleid & Telemetrie details",
+  "deletion_prevented_title": "Verwijdering voorkomen",
+  "deletion_prevented_desc": "Voor uw eigen veiligheid hebben we voorkomen dat u essentiële systeembestanden en -mappen verwijdert. Het verwijderen van systeemdirectories kan ernstige problemen met het besturingssysteem veroorzaken.",
+  "stern_warning_title": "Waarschuwing: Systeembestanden",
+  "stern_warning_desc1": "U staat op het punt systeembestanden te verwijderen. Als u niet weet wat u doet, kan dit leiden tot systeeminstabiliteit.",
+  "stern_warning_desc2": "De ontwikkelaars van SpectraSpace zijn niet verantwoordelijk voor de gevolgen als u doorgaat.",
+  "dont_show_again": "Toon deze waarschuwing niet meer",
+  "stern_confirm": "Ja, ik weet wat ik doe, doorgaan",
+  "stern_cancel": "Ik ben van gedachten veranderd",
+  "warnings_reset_msg": "Veiligheidswaarschuwingen zijn gereset."
 }

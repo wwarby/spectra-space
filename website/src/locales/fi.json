@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Poista suuret välimuistit ja tiedostot suoraan käyttöliittymästä",
   "gs_step_3_bullet_1": "Ilmaisversio skannaa koko kotihakemistosi",
   "gs_step_3_bullet_2": "Pro-versiolla voit skannata minkä tahansa mukautetun kansion tai ulkoisen taltion",
-  "gs_step_3_bullet_3": "Skannaa koko kovalevy tallennustilan kattavaa visuaalista analyysiä varten"
+  "gs_step_3_bullet_3": "Skannaa koko kovalevy tallennustilan kattavaa visuaalista analyysiä varten",
+  "safety_first_title": "Turvallisuus ensin",
+  "safety_first_desc": "SpectraSpace suojaa sinua tärkeiden järjestelmätiedostojen poistamiselta vahingossa.",
+  "table_feat_protection": "Järjestelmän poistosuojaus",
+  "table_feat_bulk": "Joukkosiirto roskakoriin",
+  "table_feat_quicklook": "QuickLook-integraatio",
+  "table_feat_i18n": "Täysin lokalisoitu 60 kielelle"
 }

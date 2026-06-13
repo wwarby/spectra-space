@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Scrios taiscí agus comhaid mhóra go díreach ón gcomhéadan úsáideora",
   "gs_step_3_bullet_1": "Scantar an fillteán baile ar fad leis an leagan saor in aisce",
   "gs_step_3_bullet_2": "Ligeann an leagan Pro duit aon fhillteán saincheaptha nó toirt sheachtrach a scanadh",
-  "gs_step_3_bullet_3": "Scan do dhiosca crua ar fad le haghaidh anailíse amhairc ar an stóráil iomlán"
+  "gs_step_3_bullet_3": "Scan do dhiosca crua ar fad le haghaidh anailíse amhairc ar an stóráil iomlán",
+  "safety_first_title": "Sábháilteacht ar dTús",
+  "safety_first_desc": "Cosnaíonn SpectraSpace tú ó chomhaid thábhachtacha córais a scriosadh thaisme.",
+  "table_feat_protection": "Cosaint ar Scriosadh Córais",
+  "table_feat_bulk": "Bulc-aistriú go dtí an Bruscar",
+  "table_feat_quicklook": "Comhtháthú QuickLook",
+  "table_feat_i18n": "Lán-aistrithe go 60 teanga"
 }

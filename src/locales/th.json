@@ -49,5 +49,14 @@
   "reveal_in_finder": "เปิดเผยใน Finder",
   "quick_view": "มุมมองด่วน",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "ป้องกันการลบ",
+  "deletion_prevented_desc": "เพื่อความปลอดภัยของคุณ เราได้บล็อกไม่ให้คุณลบไฟล์และโฟลเดอร์ระบบที่สำคัญ การลบไดเรกทอรีระบบอาจทำให้เกิดปัญหาร้ายแรงกับระบบปฏิบัติการได้",
+  "stern_warning_title": "คำเตือน: ไฟล์ระบบ",
+  "stern_warning_desc1": "คุณกำลังจะลบไฟล์ระบบ หากคุณไม่แน่ใจในสิ่งที่คุณกำลังทำ อาจทำให้ระบบไม่เสถียรได้",
+  "stern_warning_desc2": "ผู้พัฒนา SpectraSpace จะไม่รับผิดชอบต่อผลที่ตามมาหากคุณดำเนินการต่อ",
+  "dont_show_again": "ไม่ต้องแสดงคำเตือนนี้อีก",
+  "stern_confirm": "ใช่ ฉันรู้ว่ากำลังทำอะไรอยู่ ดำเนินการต่อ",
+  "stern_cancel": "ฉันเปลี่ยนใจแล้ว",
+  "warnings_reset_msg": "รีเซ็ตคำเตือนเพื่อความปลอดภัยแล้ว"
 }

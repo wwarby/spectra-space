@@ -49,5 +49,14 @@
   "reveal_in_finder": "Показване във Finder",
   "quick_view": "Бърз преглед",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Изтриването е предотвратено",
+  "deletion_prevented_desc": "За ваша собствена безопасност ви предпазихме от изтриване на важни системни файлове и папки. Изтриването на системни директории може да причини сериозни проблеми с операционната система.",
+  "stern_warning_title": "Предупреждение: Системни файлове",
+  "stern_warning_desc1": "На път сте да изтриете системни файлове. Ако не знаете какво правите, това може да причини нестабилност на системата.",
+  "stern_warning_desc2": "Разработчиците на SpectraSpace не носят отговорност за последствията, ако продължите.",
+  "dont_show_again": "Не показвай това предупреждение отново",
+  "stern_confirm": "Да, знам какво правя, продължи",
+  "stern_cancel": "Промених решението си",
+  "warnings_reset_msg": "Предупрежденията за безопасност бяха нулирани."
 }

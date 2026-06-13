@@ -49,5 +49,14 @@
   "reveal_in_finder": "Reveal in Finder",
   "quick_view": "Quick View",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Deletion Prevented",
+  "deletion_prevented_desc": "For your own good, we have prevented you from deleting essential system files and folders. Deleting system directories could cause severe operating system issues.",
+  "stern_warning_title": "Warning: System Files",
+  "stern_warning_desc1": "You are about to delete system files. If you don't know what you are doing, this could cause system instability.",
+  "stern_warning_desc2": "The developers of SpectraSpace are not responsible for the consequences if you continue.",
+  "dont_show_again": "Don't show this warning again",
+  "stern_confirm": "Yes, I know what I am doing, continue",
+  "stern_cancel": "I've changed my mind",
+  "warnings_reset_msg": "Safety warnings have been reset."
 }

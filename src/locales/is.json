@@ -49,5 +49,14 @@
   "reveal_in_finder": "Sýna í Finder",
   "quick_view": "Flýtiskoðun",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Koma í veg fyrir eyðingu",
+  "deletion_prevented_desc": "Þér til heilla höfum við komið í veg fyrir að þú eyðir nauðsynlegum kerfisskrám og -möppum. Eyðing kerfismappa gæti valdið alvarlegum vandamálum í stýrikerfinu.",
+  "stern_warning_title": "Viðvörun: Kerfisskrár",
+  "stern_warning_desc1": "Þú ert alveg að fara að eyða kerfisskrám. Ef þú veist ekki hvað þú ert að gera getur þetta valdið óstöðugleika í kerfinu.",
+  "stern_warning_desc2": "Hönnuðir SpectraSpace bera enga ábyrgð á afleiðingunum ef þú heldur áfram.",
+  "dont_show_again": "Ekki sýna þessa viðvörun aftur",
+  "stern_confirm": "Já, ég veit hvað ég er að gera, halda áfram",
+  "stern_cancel": "Ég hef snúist hugur",
+  "warnings_reset_msg": "Öryggisviðvaranir hafa verið endursettar."
 }

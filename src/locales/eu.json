@@ -49,5 +49,14 @@
   "reveal_in_finder": "Erakutsi Finder-en",
   "quick_view": "Ikuspegi azkarra",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Ezabatzea saihestua",
+  "deletion_prevented_desc": "Zure segurtasunerako, sistemako fitxategi eta karpeta garrantzitsuak ezabatzea saihestu dugu. Sistemako direktorioak ezabatzeak arazo larriak sor ditzake sistema eragilean.",
+  "stern_warning_title": "Abisua: Sistemako fitxategiak",
+  "stern_warning_desc1": "Sistemako fitxategiak ezabatzear zaude. Zer egiten ari zaren ziur ez badakizu, honek sistemaren ezegonkortasuna sor dezake.",
+  "stern_warning_desc2": "SpectraSpace-ren garatzaileak ez dira ondorioen erantzule izango jarraitzen baduzu.",
+  "dont_show_again": "Ez erakutsi abisu hau berriro",
+  "stern_confirm": "Bai, badakit zer egiten ari naizen, jarraitu",
+  "stern_cancel": "Iritziz aldatu dut",
+  "warnings_reset_msg": "Segurtasun abisuak berrezarri dira."
 }

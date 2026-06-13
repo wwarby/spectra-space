@@ -49,5 +49,14 @@
   "reveal_in_finder": "Wys in Finder",
   "quick_view": "Vinnige oorsig",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Skraping Verhoed",
+  "deletion_prevented_desc": "Vir u eie beswil het ons verhoed dat u noodsaaklike stelsellêers en -vouers skrap. Die skrap van stelselgidse kan ernstige probleme met die bedryfstelsel veroorsaak.",
+  "stern_warning_title": "Waarskuwing: Stelsellêers",
+  "stern_warning_desc1": "U is op die punt om stelsellêers te skrap. As u nie weet wat u doen nie, kan dit stelselonstabiliteit veroorsaak.",
+  "stern_warning_desc2": "Die ontwikkelaars van SpectraSpace is nie verantwoordelik vir die gevolge as u voortgaan nie.",
+  "dont_show_again": "Moenie hierdie waarskuwing weer wys nie",
+  "stern_confirm": "Ja, ek weet wat ek doen, gaan voort",
+  "stern_cancel": "Ek het my bedink",
+  "warnings_reset_msg": "Veiligheidswaarskuwings is teruggestel."
 }

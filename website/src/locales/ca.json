@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Elimina memòries cau i arxius grans directament des de la interfície d'usuari",
   "gs_step_3_bullet_1": "La versió gratuïta escaneja toda la teva carpeta personal",
   "gs_step_3_bullet_2": "La versió Pro et permet escanejar qualsevol carpeta personalitzada o volum extern",
-  "gs_step_3_bullet_3": "Escaneja tot el disc dur per fer una anàlisi visual completa de l'emmagatzematge"
+  "gs_step_3_bullet_3": "Escaneja tot el disc dur per fer una anàlisi visual completa de l'emmagatzematge",
+  "safety_first_title": "La Seguretat Primer",
+  "safety_first_desc": "SpectraSpace us protegeix d'eliminar accidentalment fitxers importants del sistema.",
+  "table_feat_protection": "Protecció de supressió del sistema",
+  "table_feat_bulk": "Moure elements a la paperera en lot",
+  "table_feat_quicklook": "Integració amb QuickLook",
+  "table_feat_i18n": "Completament localitzat en 60 idiomes"
 }

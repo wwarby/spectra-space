@@ -49,5 +49,14 @@
   "reveal_in_finder": "Finder에서 보기",
   "quick_view": "훑어보기",
   "about_telemetry_desc": "원격 측정: 성능 및 안정성을 개선하기 위해 Sentry를 통해 익명의 시스템 정보(macOS 버전, 장치, 화면 해상도) 및 스캔 메트릭을 수집합니다. 개인 식별 정보(이름, 이메일, IP, 파일 경로 또는 폴더 내용 없음)는 전혀 수집되지 않습니다.",
-  "about_privacy_link": "개인정보 처리방침 및 원격 측정 세부 정보"
+  "about_privacy_link": "개인정보 처리방침 및 원격 측정 세부 정보",
+  "deletion_prevented_title": "삭제 차단됨",
+  "deletion_prevented_desc": "사용자 보호를 위해 필수 시스템 파일 및 폴더의 삭제를 차단했습니다. 시스템 디렉토리를 삭제하면 운영 체제에 심각한 문제가 발생할 수 있습니다.",
+  "stern_warning_title": "경고: 시스템 파일",
+  "stern_warning_desc1": "시스템 파일을 삭제하려고 합니다. 진행 중인 작업을 잘 모른다면 시스템이 불안정해질 수 있습니다.",
+  "stern_warning_desc2": "계속 진행할 경우 발생하는 모든 결과에 대해 SpectraSpace 개발자는 책임을 지지 않습니다.",
+  "dont_show_again": "이 경고를 다시 표시하지 않음",
+  "stern_confirm": "예, 인지하고 있으며 계속 진행합니다",
+  "stern_cancel": "다시 생각해보겠습니다",
+  "warnings_reset_msg": "안전 경고가 재설정되었습니다."
 }

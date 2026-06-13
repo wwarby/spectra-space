@@ -49,5 +49,14 @@
   "reveal_in_finder": "在访达中显示",
   "quick_view": "快速查看",
   "about_telemetry_desc": "遥测：我们通过 Sentry 收集匿名系统信息（macOS 版本、设备、屏幕分辨率）和扫描指标，以提高性能和稳定性。绝对不会收集任何个人身份信息（不收集姓名、电子邮件、IP 地址、文件路径或文件夹内容）。",
-  "about_privacy_link": "隐私政策与遥测细节"
+  "about_privacy_link": "隐私政策与遥测细节",
+  "deletion_prevented_title": "已阻止删除",
+  "deletion_prevented_desc": "为了您的系统安全，我们已阻止您删除关键系统文件和文件夹。删除系统目录可能会导致严重的操作系统问题。",
+  "stern_warning_title": "警告：系统文件",
+  "stern_warning_desc1": "您正准备删除系统文件。如果您不确定自己在做什么，这可能会导致系统不稳定。",
+  "stern_warning_desc2": "如果您继续操作，SpectraSpace 的开发者对后果不承担任何责任。",
+  "dont_show_again": "不再显示此警告",
+  "stern_confirm": "是的，我知道我在做什么，继续",
+  "stern_cancel": "我改主意了",
+  "warnings_reset_msg": "安全警告已被重置。"
 }

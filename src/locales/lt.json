@@ -49,5 +49,14 @@
   "reveal_in_finder": "Rodyti programoje Finder",
   "quick_view": "Greita peržiūra",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Trinimas užkirstas",
+  "deletion_prevented_desc": "Jūsų pačių labui neleidome jums ištrinti svarbių sistemos failų ir aplankų. Sistemos aplankų ištrynimas gali sukelti rimtų operacinės sistemos problemų.",
+  "stern_warning_title": "Įspėjimas: Sistemos failai",
+  "stern_warning_desc1": "Ketinate ištrinti sistemos failus. Jei nežinote, ką darote, tai gali sukelti sistemos nestabilumą.",
+  "stern_warning_desc2": "„SpectraSpace“ kūrėjai neatsako už pasekmes, jei tęsite.",
+  "dont_show_again": "Daugiau nerodyti šio įspėjimo",
+  "stern_confirm": "Taip, žinau, ką darau, tęsti",
+  "stern_cancel": "Persigalvojau",
+  "warnings_reset_msg": "Saugos įspėjimai buvo nustatyti iš naujo."
 }

@@ -49,5 +49,14 @@
   "reveal_in_finder": "Εμφάνιση στο Finder",
   "quick_view": "Γρήγορη ματιά",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Αποτροπή Διαγραφής",
+  "deletion_prevented_desc": "Για τη δική σας προστασία, σας αποτρέψαμε από τη διαγραφή βασικών αρχείων και φακέλων συστήματος. Η διαγραφή καταλόγων συστήματος θα μπορούσε να προκαλέσει σοβαρά προβλήματα στο λειτουργικό σύστημα.",
+  "stern_warning_title": "Προειδοποίηση: Αρχεία Συστήματος",
+  "stern_warning_desc1": "Πρόκειται να διαγράψετε αρχεία συστήματος. Εάν δεν γνωρίζετε τι κάνετε, αυτό μπορεί να προκαλέσει αστάθεια στο σύστημα.",
+  "stern_warning_desc2": "Οι προγραμματιστές του SpectraSpace δεν φέρουν καμία ευθύνη για τις συνέπειες εάν συνεχίσετε.",
+  "dont_show_again": "Να μην εμφανιστεί ξανά αυτή η προειδοποίηση",
+  "stern_confirm": "Ναι, γνωρίζω τι κάνω, συνέχεια",
+  "stern_cancel": "Άλλαξα γνώμη",
+  "warnings_reset_msg": "Οι προειδοποιήσεις ασφαλείας έχουν επαναφερθεί."
 }

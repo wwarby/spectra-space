@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Obrišite velike privremene datoteke i datoteke izravno iz korisničkog sučelja",
   "gs_step_3_bullet_1": "Besplatna verzija skenira cijelu vašu osobnu mapu",
   "gs_step_3_bullet_2": "Pro verzija omogućuje skeniranje bilo koje prilagođene mape ili vanjskog pogona",
-  "gs_step_3_bullet_3": "Skenirajte cijeli tvrdi disk za potpunu vizualnu analizu pohrane"
+  "gs_step_3_bullet_3": "Skenirajte cijeli tvrdi disk za potpunu vizualnu analizu pohrane",
+  "safety_first_title": "Sigurnost na prvom mjestu",
+  "safety_first_desc": "SpectraSpace vas štiti od slučajnog brisanja važnih sistemskih datoteka.",
+  "table_feat_protection": "Zaštita od brisanja sustava",
+  "table_feat_bulk": "Grupno premještanje u smeće",
+  "table_feat_quicklook": "QuickLook integracija",
+  "table_feat_i18n": "Potpuno lokalizirano na 60 jezika"
 }

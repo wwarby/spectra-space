@@ -49,5 +49,14 @@
   "reveal_in_finder": "Tunjukkan dalam Finder",
   "quick_view": "Pandangan Cepat",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Padam Dihalang",
+  "deletion_prevented_desc": "Untuk keselamatan anda sendiri, kami telah menghalang anda daripada memadam fail dan folder sistem yang penting. Memadam direktori sistem boleh menyebabkan masalah sistem operasi yang serius.",
+  "stern_warning_title": "Amaran: Fail Sistem",
+  "stern_warning_desc1": "Anda hampir memadam fail sistem. Jika anda tidak tahu apa yang anda lakukan, ini boleh menyebabkan ketidakstabilan sistem.",
+  "stern_warning_desc2": "Pembangun SpectraSpace tidak bertanggungjawab terhadap sebarang akibat jika anda meneruskan.",
+  "dont_show_again": "Jangan tunjukkan amaran ini lagi",
+  "stern_confirm": "Ya, saya tahu apa yang saya lakukan, teruskan",
+  "stern_cancel": "Saya telah berubah fikiran",
+  "warnings_reset_msg": "Amaran keselamatan telah ditetapkan semula."
 }

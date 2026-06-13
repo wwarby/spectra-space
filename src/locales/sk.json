@@ -49,5 +49,14 @@
   "reveal_in_finder": "Zobraziť vo Finderi",
   "quick_view": "Rýchly náhľad",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Zamedzené vymazaniu",
+  "deletion_prevented_desc": "Pre vaše vlastné dobro sme vám zabránili vo vymazaní dôležitých systémových súborov a priečinkov. Vymazanie systémových adresárov by mohlo spôsobiť vážne problémy s operačným systémom.",
+  "stern_warning_title": "Varovanie: Systémové súbory",
+  "stern_warning_desc1": "Chystáte sa vymazať systémové súbory. Ak neviete, čo robíte, môže to spôsobiť nestabilitu systému.",
+  "stern_warning_desc2": "Vývojári SpectraSpace nenesú zodpovednosť za následky, ak budete pokračovať.",
+  "dont_show_again": "Toto varovanie nabudúce nezobrazovať",
+  "stern_confirm": "Áno, viem, čo robím, pokračovať",
+  "stern_cancel": "Rozmyslel som si to",
+  "warnings_reset_msg": "Bezpečnostné varovania boli resetované."
 }

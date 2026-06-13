@@ -49,5 +49,14 @@
   "reveal_in_finder": "إظهار في Finder",
   "quick_view": "نظرة سريعة",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "تم منع الحذف",
+  "deletion_prevented_desc": "لحمايتك، قمنا بمنعك من حذف ملفات ومجلدات النظام الأساسية. قد يؤدي حذف مجلدات النظام إلى حدوث مشكلات خطيرة في نظام التشغيل.",
+  "stern_warning_title": "تحذير: ملفات النظام",
+  "stern_warning_desc1": "أنت على وشك حذف ملفات النظام. إذا كنت لا تعرف ما تفعله، فقد يؤدي ذلك إلى عدم استقرار النظام.",
+  "stern_warning_desc2": "مطوروا SpectraSpace ليسوا مسؤولين عن العواقب إذا واصلت.",
+  "dont_show_again": "لا تظهر هذا التحذير مرة أخرى",
+  "stern_confirm": "نعم، أعرف ما أفعله، متابعة",
+  "stern_cancel": "لقد غيرت رأيي",
+  "warnings_reset_msg": "تم إعادة تعيين تحذيرات السلامة."
 }

@@ -49,5 +49,14 @@
   "reveal_in_finder": "Finderで表示",
   "quick_view": "クイックルック",
   "about_telemetry_desc": "テレメトリ：パフォーマンスと安定性の向上のため、Sentryを介して匿名のシステム情報（macOSバージョン、デバイス、画面解像度）およびスキャンメトリクスを収集します。個人を特定できる情報（名前、メールアドレス、IP、ファイルパス、またはフォルダの内容）は一切収集されません。",
-  "about_privacy_link": "プライバシーポリシーとテレメトリの詳細"
+  "about_privacy_link": "プライバシーポリシーとテレメトリの詳細",
+  "deletion_prevented_title": "削除が防止されました",
+  "deletion_prevented_desc": "安全のため、重要なシステムファイルおよびフォルダーの削除を防止しました。システムディレクトリを削除すると、深刻なオペレーティングシステムの問題が発生する可能性があります。",
+  "stern_warning_title": "警告: システムファイル",
+  "stern_warning_desc1": "システムファイルを削除しようとしています。何を操作しているか理解していない場合、システムが不安定になる原因となります。",
+  "stern_warning_desc2": "続行した場合に発生する結果について、SpectraSpaceの開発者は一切の責任を負いません。",
+  "dont_show_again": "この警告を次回から表示しない",
+  "stern_confirm": "はい、理解した上で続行します",
+  "stern_cancel": "キャンセルする",
+  "warnings_reset_msg": "安全警告がリセットされました。"
 }

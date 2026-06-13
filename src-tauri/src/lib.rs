@@ -639,7 +639,7 @@ pub fn run() {
         Some(sentry::init((
             dsn,
             sentry::ClientOptions {
-                release: Some("spectra-space@0.1.4".into()),
+                release: Some("spectra-space@0.1.5".into()),
                 environment: Some(env.into()),
                 ..Default::default()
             }
@@ -710,6 +710,7 @@ pub fn run() {
             let select_folder_item = MenuItem::with_id(app, "select_folder", "Select Folder to Scan...", true, Some("CmdOrCtrl+Shift+O"))?;
             let scan_disk_item = MenuItem::with_id(app, "scan_whole_disk", "Scan Whole Hard Drive", true, Some("CmdOrCtrl+D"))?;
             let move_to_trash_item = MenuItem::with_id(app, "move_to_trash", "Move to Trash", false, Some("CmdOrCtrl+Backspace"))?;
+            let reset_warnings_item = MenuItem::with_id(app, "reset_warnings", "Reset Warnings", true, None::<&str>)?;
             
             // Checkable items for Developer -> User Experience menu
             let mode_free_item = CheckMenuItemBuilder::new("Free")
@@ -751,7 +752,9 @@ pub fn run() {
                     &PredefinedMenuItem::separator(app)?,
                     &scan_home_item,
                     &select_folder_item,
-                    &scan_disk_item
+                    &scan_disk_item,
+                    &PredefinedMenuItem::separator(app)?,
+                    &reset_warnings_item
                 ]
             )?;
 
@@ -887,6 +890,8 @@ pub fn run() {
                     let _ = app_handle.emit("menu-select-all", ());
                 } else if id == "move_to_trash" {
                     let _ = app_handle.emit("menu-move-to-trash", ());
+                } else if id == "reset_warnings" {
+                    let _ = app_handle.emit("menu-reset-warnings", ());
                 } else if id == "experience-free" {
                     let _ = app_handle.emit("menu-set-pro", false);
                 } else if id == "experience-pro" {

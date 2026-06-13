@@ -49,5 +49,14 @@
   "reveal_in_finder": "Am Finder uweisen",
   "quick_view": "Schnellvisioun",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Läschen verhënnert",
+  "deletion_prevented_desc": "Fir Är eege Sécherheet hu mir verhënnert, datt Dir wichteg Systemdateien an -ordner läscht. D'Läschen vu Systemverzeechnisser kann zu schwéiere Problemer mam Betribssystem féieren.",
+  "stern_warning_title": "Warnung: Systemdateien",
+  "stern_warning_desc1": "Dir sidd amgaang, Systemdateien ze läschen. Wann Dir net wësst, wat Dir maacht, kann dat zu Systeminstabilitéit féieren.",
+  "stern_warning_desc2": "D'Entwéckler vu SpectraSpace sinn net fir d'Konsequenze verantwortlech, wann Dir weiderfuerdert.",
+  "dont_show_again": "Dës Warnung net méi weisen",
+  "stern_confirm": "Jo, ech weess, wat ech maachen, weiderfueren",
+  "stern_cancel": "Ech hunn et mir anescht iwwerluecht",
+  "warnings_reset_msg": "D'Sécherheetswarnunge goufen zréckgesat."
 }

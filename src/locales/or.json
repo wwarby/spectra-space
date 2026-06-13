@@ -49,5 +49,14 @@
   "reveal_in_finder": "ଫାଇଣ୍ଡର୍‌ରେ ଦେଖାନ୍ତୁ",
   "quick_view": "କ୍ଵିକ୍ ଭ୍ୟୁ",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "ବିଲୋପ ପ୍ରତିରୋଧ ହେଲା",
+  "deletion_prevented_desc": "ଆପଣଙ୍କର ନିଜର ସୁରକ୍ଷା ପାଇଁ, ଆମେ ଆପଣଙ୍କୁ ଆବଶ୍ୟକୀୟ ସିଷ୍ଟମ୍ ଫାଇଲ୍ ଏବଂ ଫୋଲ୍ଡର୍ ବିଲୋପ କରିବାରୁ ନିବୃତ୍ତ କରିଛୁ। ସିଷ୍ଟମ୍ ଡିରେକ୍ଟୋରୀ ବିଲୋପ କରିବା ଦ୍ୱାରା ଅପରେଟିଂ ସିଷ୍ଟମ୍‌ରେ ଗମ୍ଭୀର ସମସ୍ୟା ଦେଖାଦେଇପାରେ।",
+  "stern_warning_title": "ଚେତାବନୀ: ସିଷ୍ଟମ୍ ଫାଇଲ୍",
+  "stern_warning_desc1": "ଆପଣ ସିଷ୍ଟମ୍ ଫାଇଲ୍ ବିଲୋପ କରିବାକୁ ଯାଉଛନ୍ତି। ଯଦି ଆପଣ କ’ଣ କରୁଛନ୍ତି ଜାଣିନାହାଁନ୍ତି, ଏହା ସିଷ୍ଟମ୍ ଅସ୍ଥିରତାର କାରଣ ହୋଇପାରେ।",
+  "stern_warning_desc2": "ଯଦି ଆପଣ ଜାରି ରଖନ୍ତି, SpectraSpace ର ଡେଭଲପର୍ସ ଫଳାଫଳ ପାଇଁ ଦାୟୀ ନୁହଁନ୍ତି।",
+  "dont_show_again": "ଏହି ଚେତାବନୀ ପୁଣିଥରେ ଦେଖାନ୍ତୁ ନାହିଁ",
+  "stern_confirm": "ହଁ, ମୁଁ ଜାଣିଛି ମୁଁ କ’ଣ କରୁଛି, ଜାରି ରଖନ୍ତୁ",
+  "stern_cancel": "ମୁଁ ମୋର ନିଷ୍ପତ୍ତି ବଦଳାଇଛି",
+  "warnings_reset_msg": "ସୁରକ୍ଷା ଚେତାବନୀଗୁଡ଼ିକ ରିସେଟ୍ କରାଯାଇଛି।"
 }

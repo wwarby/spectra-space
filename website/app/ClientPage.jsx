@@ -15,7 +15,8 @@ import {
   AlertCircle,
   FileText,
   Menu,
-  X
+  X,
+  ShieldAlert
 } from 'lucide-react';
 import { translations } from '../src/i18n';
 import '../src/App.css';
@@ -598,6 +599,46 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                 </div>
               </div>
 
+              {/* Safety First Callout */}
+              <div className="safety-callout-panel" style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '1.75rem',
+                background: 'rgba(10, 10, 18, 0.75)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '20px',
+                padding: '1.5rem 2.25rem',
+                marginTop: '3.5rem',
+                marginBottom: '3.5rem',
+                backdropFilter: 'blur(16px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(16px) saturate(180%)',
+                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  background: 'rgba(245, 158, 11, 0.12)',
+                  borderRadius: '16px',
+                  width: '68px',
+                  height: '68px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)'
+                }}>
+                  <ShieldAlert size={32} color="#f59e0b" />
+                </div>
+                <div>
+                  <h4 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '700', color: '#fff', marginBottom: '0.35rem', letterSpacing: '-0.3px' }}>
+                    {t('safety_first_title')}
+                  </h4>
+                  <p style={{ margin: 0, fontSize: '0.98rem', color: 'rgba(255, 255, 255, 0.7)', lineHeight: '1.55' }}>
+                    {t('safety_first_desc')}
+                  </p>
+                </div>
+              </div>
+
               <div style={{ marginTop: '2.5rem', overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', textAlign: 'left', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', overflow: 'hidden' }}>
                   <thead>
@@ -615,6 +656,26 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                     </tr>
                     <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
                       <td style={{ padding: '1rem' }}>{t('table_feat_sandbox')}</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_bulk')}</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_protection')}</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_quicklook')}</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_i18n')}</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                     </tr>

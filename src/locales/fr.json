@@ -49,5 +49,14 @@
   "reveal_in_finder": "Afficher dans le Finder",
   "quick_view": "Coup d'œil",
   "about_telemetry_desc": "Télémétrie : nous collectons des informations système anonymes (version macOS, appareil, résolution d'écran) et des mesures d'analyse via Sentry pour améliorer les performances et la stabilité. Aucune information personnellement identifiable (pas de nom, d'e-mail, d'IP, de chemin de fichier ou de contenu de dossier) n'est collectée.",
-  "about_privacy_link": "Politique de confidentialité et détails de télémétrie"
+  "about_privacy_link": "Politique de confidentialité et détails de télémétrie",
+  "deletion_prevented_title": "Suppression empêchée",
+  "deletion_prevented_desc": "Pour votre propre sécurité, nous vous avons empêché de supprimer des fichiers et dossiers système essentiels. La suppression de répertoires système pourrait causer de graves problèmes au système d'exploitation.",
+  "stern_warning_title": "Avertissement : Fichiers Système",
+  "stern_warning_desc1": "Vous êtes sur le point de supprimer des fichiers système. Si vous ne savez pas ce que vous faites, cela pourrait causer une instabilité du système.",
+  "stern_warning_desc2": "Les développeurs de SpectraSpace ne sont pas responsables des conséquences si vous continuez.",
+  "dont_show_again": "Ne plus afficher cet avertissement",
+  "stern_confirm": "Oui, je sais ce que je fais, continuer",
+  "stern_cancel": "J'ai changé d'avis",
+  "warnings_reset_msg": "Les avertissements de sécurité ont été réinitialisés."
 }

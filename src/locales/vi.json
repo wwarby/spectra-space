@@ -49,5 +49,14 @@
   "reveal_in_finder": "Hiển thị trong Finder",
   "quick_view": "Xem nhanh",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Đã chặn việc xóa",
+  "deletion_prevented_desc": "Vì sự an toàn của chính bạn, chúng tôi đã chặn bạn xóa các tệp và thư mục hệ thống thiết yếu. Việc xóa các thư mục hệ thống có thể gây ra sự cố nghiêm trọng cho hệ điều hành.",
+  "stern_warning_title": "Cảnh báo: Tệp hệ thống",
+  "stern_warning_desc1": "Bạn chuẩn bị xóa các tệp hệ thống. Nếu bạn không biết mình đang làm gì, việc này có thể gây mất ổn định hệ thống.",
+  "stern_warning_desc2": "Các nhà phát triển SpectraSpace không chịu trách nhiệm về hậu quả nếu bạn tiếp tục.",
+  "dont_show_again": "Không hiển thị lại cảnh báo này",
+  "stern_confirm": "Có, tôi biết mình đang làm gì, tiếp tục",
+  "stern_cancel": "Tôi đã đổi ý",
+  "warnings_reset_msg": "Các cảnh báo an toàn đã được thiết lập lại."
 }

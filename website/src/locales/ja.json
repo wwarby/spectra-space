@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "大容量のキャッシュやファイルをユーザーインターフェイスから直接削除",
   "gs_step_3_bullet_1": "無料版ではホームフォルダ全体をスキャン可能",
   "gs_step_3_bullet_2": "Pro版では、任意のカスタムフォルダや外部ボリュームをスキャン可能",
-  "gs_step_3_bullet_3": "ハードドライブ全体をスキャンして、ストレージの使用状況を視覚的に徹底分析"
+  "gs_step_3_bullet_3": "ハードドライブ全体をスキャンして、ストレージの使用状況を視覚的に徹底分析",
+  "safety_first_title": "安全第一",
+  "safety_first_desc": "SpectraSpaceは、重要なシステムファイルを誤って削除してしまうのを防ぎます。",
+  "table_feat_protection": "システムファイル削除防止機能",
+  "table_feat_bulk": "まとめてゴミ箱へ移動",
+  "table_feat_quicklook": "QuickLook（クイックルック）連携",
+  "table_feat_i18n": "60言語に完全対応"
 }

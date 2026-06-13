@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Hapus cache dan file besar langsung dari antarmuka pengguna",
   "gs_step_3_bullet_1": "Versi gratis memindai seluruh direktori home Anda",
   "gs_step_3_bullet_2": "Versi Pro memungkinkan Anda memindai folder kustom atau volume eksternal apa pun",
-  "gs_step_3_bullet_3": "Pindai seluruh hard drive Anda untuk analisis visual penyimpanan lengkap"
+  "gs_step_3_bullet_3": "Pindai seluruh hard drive Anda untuk analisis visual penyimpanan lengkap",
+  "safety_first_title": "Keamanan Utama",
+  "safety_first_desc": "SpectraSpace melindungi Anda dari penghapusan file sistem penting secara tidak sengaja.",
+  "table_feat_protection": "Perlindungan Penghapusan Sistem",
+  "table_feat_bulk": "Pindahkan ke Tempat Sampah Sekaligus",
+  "table_feat_quicklook": "Integrasi QuickLook",
+  "table_feat_i18n": "Terjemahan lengkap dalam 60 bahasa"
 }

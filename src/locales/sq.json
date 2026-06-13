@@ -49,5 +49,14 @@
   "reveal_in_finder": "Zbulo te gjetësi",
   "quick_view": "Shikim i Shpejt",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Fshirja u parandalua",
+  "deletion_prevented_desc": "Për sigurinë tuaj, ne ju kemi ndaluar të fshini skedarët dhe dosjet thelbësore të sistemit. Fshirja e direktorive të sistemit mund të shkaktojë probleme serioze të sistemit operativ.",
+  "stern_warning_title": "Paralajmërim: Skedarët e sistemit",
+  "stern_warning_desc1": "Jeni duke fshirë skedarë të sistemit. Nëse nuk e dini se çfarë po bëni, kjo mund të shkaktojë paqëndrueshmëri të sistemit.",
+  "stern_warning_desc2": "Zhvilluesit e SpectraSpace nuk janë përgjegjës për pasojat nëse vazhdoni.",
+  "dont_show_again": "Mos e shfaq më këtë paralajmërim",
+  "stern_confirm": "Po, e di se çfarë po bëj, vazhdo",
+  "stern_cancel": "Ndryshova mendje",
+  "warnings_reset_msg": "Paralajmërimet e sigurisë janë rivendosur."
 }

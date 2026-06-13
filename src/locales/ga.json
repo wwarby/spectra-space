@@ -49,5 +49,14 @@
   "reveal_in_finder": "Taispeáin i Finder",
   "quick_view": "Mearamharc",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Cosc ar Scriosadh",
+  "deletion_prevented_desc": "Ar mhaithe le do shábháilteacht féin, chuireamar cosc ort comhaid agus fillteáin riachtanacha an chórais a scriosadh. D'fhéadfadh scriosadh fillteáin an chórais a bheith ina chúis le fadhbanna tromchúiseacha don chóras oibriúcháin.",
+  "stern_warning_title": "Rabhadh: Comhaid Córais",
+  "stern_warning_desc1": "Tá tú ar tí comhaid córais a scriosadh. Mura bhfuil a fhios agat cad atá á dhéanamh agat, d'fhéadfadh sé seo a bheith ina chúis le héagobhsaíocht an chórais.",
+  "stern_warning_desc2": "Níl forbróirí SpectraSpace freagrach as na hiarmhairtí má leanann tú ar aghaidh.",
+  "dont_show_again": "Ná taispeáin an rabhadh seo arís",
+  "stern_confirm": "Tá, tá a fhios agam cad atá á dhéanamh agam, lean ar aghaidh",
+  "stern_cancel": "D'athraigh mé mo intinn",
+  "warnings_reset_msg": "Athshocraíodh na rabhaidh sábháilteachta."
 }

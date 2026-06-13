@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Ezabatu katxe eta fitxategi handiak zuzenean erabiltzaile-interfazetik",
   "gs_step_3_bullet_1": "Doako bertsioak zure etxeko direktorio osoa eskaneatzen du",
   "gs_step_3_bullet_2": "Pro bertsioak edozein karpeta pertsonalizatu edo kanpoko bolumen eskaneatzeko aukera ematen dizu",
-  "gs_step_3_bullet_3": "Eskaneatu disko gogor osoa biltegiratzearen analisi bisual osorako"
+  "gs_step_3_bullet_3": "Eskaneatu disko gogor osoa biltegiratzearen analisi bisual osorako",
+  "safety_first_title": "Segurtasuna lehenik",
+  "safety_first_desc": "SpectraSpacek sistemako fitxategi garrantzitsuak nahi gabe ezabatzeaz babesten zaitu.",
+  "table_feat_protection": "Sistema ezabatzeko babesa",
+  "table_feat_bulk": "Elementuak zakarrontzira multzoan mugitu",
+  "table_feat_quicklook": "QuickLook integrazioa",
+  "table_feat_i18n": "Guztiz lokalizatuta 60 hizkuntzatan"
 }

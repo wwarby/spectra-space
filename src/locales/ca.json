@@ -49,5 +49,14 @@
   "reveal_in_finder": "Mostra al Finder",
   "quick_view": "Vista ràpida",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Supressió Evitada",
+  "deletion_prevented_desc": "Per la seva pròpia seguretat, hem evitat que elimini fitxers i carpetes essencials del sistema. Eliminar directoris del sistema podria causar problemes greus al sistema operatiu.",
+  "stern_warning_title": "Avís: Fitxers del Sistema",
+  "stern_warning_desc1": "Està a punt d'eliminar fitxers del sistema. Si no sap què està fent, això podria provocar inestabilitat al sistema.",
+  "stern_warning_desc2": "Els desenvolupadors de SpectraSpace no es fan responsables de les conseqüències si continua.",
+  "dont_show_again": "No tornis a mostrar aquest avís",
+  "stern_confirm": "Sí, sé què estic fent, continua",
+  "stern_cancel": "He canviat d'opinió",
+  "warnings_reset_msg": "Els avisos de seguretat s'han restablert."
 }

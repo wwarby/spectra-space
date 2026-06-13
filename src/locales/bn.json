@@ -49,5 +49,14 @@
   "reveal_in_finder": "ফাইন্ডারে দেখান",
   "quick_view": "কুইক ভিউ",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "মুছে ফেলা প্রতিরোধ করা হয়েছে",
+  "deletion_prevented_desc": "আপনার নিজের সুরক্ষার জন্য, আমরা আপনাকে প্রয়োজনীয় সিস্টেম ফাইল এবং ফোল্ডারগুলি মুছে ফেলা থেকে বিরত রেখেছি। সিস্টেম ডিরেক্টরি মুছে ফেলা গুরুতর অপারেটিং সিস্টেম সমস্যা সৃষ্টি করতে পারে।",
+  "stern_warning_title": "সতর্কতা: সিস্টেম ফাইল",
+  "stern_warning_desc1": "আপনি সিস্টেম ফাইল মুছে ফেলতে যাচ্ছেন। আপনি কী করছেন তা যদি না জানেন তবে এটি সিস্টেমের অস্থিতিশীলতার কারণ হতে পারে।",
+  "stern_warning_desc2": "আপনি অবিরত রাখলে SpectraSpace-এর বিকাশকারীরা ফলাফলের জন্য দায়ী নয়।",
+  "dont_show_again": "এই সতর্কতা আর দেখাবেন না",
+  "stern_confirm": "হ্যাঁ, আমি জানি আমি কী করছি, চালিয়ে যান",
+  "stern_cancel": "আমি আমার সিদ্ধান্ত পরিবর্তন করেছি",
+  "warnings_reset_msg": "সুরক্ষা সতর্কতা রিসেট করা হয়েছে।"
 }

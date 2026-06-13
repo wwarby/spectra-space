@@ -49,5 +49,14 @@
   "reveal_in_finder": "Funua katika Mtafutaji",
   "quick_view": "Mwonekano wa Haraka",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Ufutaji Umezuiwa",
+  "deletion_prevented_desc": "Kwa usalama wako mwenyewe, tumekuzuia kufuta faili na folda muhimu za mfumo. Kufuta saraka za mfumo kunaweza kusababisha shida kubwa za mfumo wa uendeshaji.",
+  "stern_warning_title": "Onyo: Faili za Mfumo",
+  "stern_warning_desc1": "Unakaribia kufuta faili za mfumo. Ikiwa hujui unachofanya, hii inaweza kusababisha kuyumbayumba kwa mfumo.",
+  "stern_warning_desc2": "Wasanidi programu wa SpectraSpace hawahusiki na matokeo yoyote ukiendelea.",
+  "dont_show_again": "Usionyeshe onyo hili tena",
+  "stern_confirm": "Ndiyo, najua ninachofanya, endelea",
+  "stern_cancel": "Nimebadili mawazo",
+  "warnings_reset_msg": "Maonyo ya usalama yamewekwa upya."
 }

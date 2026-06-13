@@ -49,5 +49,14 @@
   "reveal_in_finder": "Visa i Finder",
   "quick_view": "Snabbtitt",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "Radering förhindrad",
+  "deletion_prevented_desc": "För din egen säkerhet har vi förhindrat dig från att radera viktiga systemfiler och -mappar. Radering av systemkataloger kan leda til allvarliga problem med operativsystemet.",
+  "stern_warning_title": "Varning: Systemfiler",
+  "stern_warning_desc1": "Du är på väg att radera systemfiler. Om du inte vet vad du gör kan detta orsaka instabilitet i systemet.",
+  "stern_warning_desc2": "Utvecklarna av SpectraSpace ansvarar inte för konsekvenserna om du väljer att fortsätta.",
+  "dont_show_again": "Visa inte denna varning igen",
+  "stern_confirm": "Ja, jag vet vad jag gör, fortsätt",
+  "stern_cancel": "Jag har ångrat mig",
+  "warnings_reset_msg": "Säkerhetsvarningar har återställts."
 }

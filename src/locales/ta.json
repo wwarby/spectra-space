@@ -49,5 +49,14 @@
   "reveal_in_finder": "ஃபைண்டரில் காட்டு",
   "quick_view": "விரைவுப் பார்வை",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details"
+  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "deletion_prevented_title": "அழிப்பது தடுக்கப்பட்டது",
+  "deletion_prevented_desc": "உங்கள் சொந்த நலனுக்காக, அத்தியாவசிய கணினி கோப்புகள் மற்றும் கோப்புறைகளை நீங்கள் அழிப்பதைத் தடுத்துள்ளோம். கணினி கோப்பகங்களை அழிப்பது கடுமையான இயக்க முறைமை சிக்கல்களை ஏற்படுத்தக்கூடும்.",
+  "stern_warning_title": "எச்சரிக்கை: கணினி கோப்புகள்",
+  "stern_warning_desc1": "நீங்கள் கணினி கோப்புகளை அழிக்க இருக்கிறீர்கள். நீங்கள் என்ன செய்கிறீர்கள் என்று உங்களுக்குத் தெரியாவிட்டால், இது கணினி உறுதியற்ற தன்மையை ஏற்படுத்தக்கூடும்.",
+  "stern_warning_desc2": "நீங்கள் தொடர்ந்தால் ஏற்படும் விளைவுகளுக்கு SpectraSpace இன் டெவலப்பர்கள் பொறுப்பல்ல.",
+  "dont_show_again": "இந்த எச்சரிக்கையை மீண்டும் காட்ட வேண்டாம்",
+  "stern_confirm": "ஆம், நான் என்ன செய்கிறேன் என்று எனக்குத் தெரியும், தொடரவும்",
+  "stern_cancel": "நான் என் முடிவை மாற்றிக் கொண்டேன்",
+  "warnings_reset_msg": "பாதுகாப்பு எச்சரிக்கைகள் மீட்டமைக்கப்பட்டுள்ளன."
 }

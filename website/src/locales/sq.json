@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Fshini cache-et dhe skedarët e mëdhenj direkt nga ndërfaqja e përdoruesit",
   "gs_step_3_bullet_1": "Versioni falas skanon të gjithë direktorinë tuaj shtëpi",
   "gs_step_3_bullet_2": "Versioni Pro ju lejon të skanoni çdo dosje të personalizuar ose volum të jashtëm",
-  "gs_step_3_bullet_3": "Skanoni të gjithë diskun tuaj për një αnalizë të plotë vizuale të hapësirës ruajtëse"
+  "gs_step_3_bullet_3": "Skanoni të gjithë diskun tuaj për një αnalizë të plotë vizuale të hapësirës ruajtëse",
+  "safety_first_title": "Siguria në Radhë të Parë",
+  "safety_first_desc": "SpectraSpace ju mbron nga fshirja aksidentale e skedarëve të rëndësishëm të sistemit.",
+  "table_feat_protection": "Mbrojtja e fshirjes së sistemit",
+  "table_feat_bulk": "Lëvizja në masë në kosh",
+  "table_feat_quicklook": "Integrimi QuickLook",
+  "table_feat_i18n": "I lokalizuar plotësisht në 60 gjuhë"
 }

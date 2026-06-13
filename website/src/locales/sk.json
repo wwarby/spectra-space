@@ -111,5 +111,11 @@
   "gs_col_analysis_bullet_3": "Vymazanie veľkých vyrovnávacích pamätí a súborov priamo z používateľského rozhrania",
   "gs_step_3_bullet_1": "Bezplatná verzia skenuje celý váš domovský priečinok",
   "gs_step_3_bullet_2": "Verzia Pro umožňuje skenovať akýkoľvek vlastný priečinok alebo externý zväzok",
-  "gs_step_3_bullet_3": "Skenujte celý pevný disk na kompletnú vizuálnu analýzu úložiska"
+  "gs_step_3_bullet_3": "Skenujte celý pevný disk na kompletnú vizuálnu analýzu úložiska",
+  "safety_first_title": "Bezpečnosť na prvom mieste",
+  "safety_first_desc": "SpectraSpace vás chráni pred náhodným vymazaným dôležitých systémových súborov.",
+  "table_feat_protection": "Ochrana pred vymazaním systému",
+  "table_feat_bulk": "Hromadný presun do koša",
+  "table_feat_quicklook": "Integrácia QuickLook",
+  "table_feat_i18n": "Plne lokalizované do 60 jazykov"
 }
