@@ -43,7 +43,7 @@ export async function generateMetadata() {
       description: dict.hero_subtitle,
     },
     verification: {
-      google: 'WMhC2kavkwecw7UX3iCDFzAeGd7k8lNwxBBDW7g96eI',
+      google: 'WMhC2kavkwecw7UX3iCDFzAeGd7k8lNwxBB22hSaR-M',
     }
   };
 }
