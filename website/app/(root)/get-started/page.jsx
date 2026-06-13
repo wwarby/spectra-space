@@ -1,10 +1,11 @@
 import ClientPage from '../../ClientPage';
 import { translations } from '../../../src/i18n';
-import { getSeoDescription } from '../../seo-helper';
+import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
 
 export async function generateMetadata() {
   const dict = translations.en;
   const canonicalUrl = 'https://spectraspace.app/get-started';
+  const title = `Get Started with SpectraSpace | Disk Space Visualizer`;
   const description = getSeoDescription(
     dict,
     'get_started_seo_desc',
@@ -12,7 +13,7 @@ export async function generateMetadata() {
   );
   
   return {
-    title: `Get Started with SpectraSpace | Disk Space Visualizer`,
+    title,
     description,
     alternates: {
       canonical: canonicalUrl,
@@ -25,9 +26,12 @@ export async function generateMetadata() {
         }, {})
       }
     },
-    openGraph: {
-      url: canonicalUrl
-    }
+    ...getBaseMetadata({
+      title,
+      description,
+      url: canonicalUrl,
+      locale: 'en'
+    })
   };
 }
 

@@ -1,10 +1,11 @@
 import ClientPage from '../../ClientPage';
 import { translations } from '../../../src/i18n';
-import { getSeoDescription } from '../../seo-helper';
+import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
 
 export async function generateMetadata() {
   const dict = translations.en;
   const canonicalUrl = 'https://spectraspace.app/terms';
+  const title = `${dict.terms_title} | SpectraSpace`;
   const description = getSeoDescription(
     dict,
     'terms_seo_desc',
@@ -12,7 +13,7 @@ export async function generateMetadata() {
   );
   
   return {
-    title: `${dict.terms_title} | SpectraSpace`,
+    title,
     description,
     alternates: {
       canonical: canonicalUrl,
@@ -25,9 +26,12 @@ export async function generateMetadata() {
         }, {})
       }
     },
-    openGraph: {
-      url: canonicalUrl
-    }
+    ...getBaseMetadata({
+      title,
+      description,
+      url: canonicalUrl,
+      locale: 'en'
+    })
   };
 }
 

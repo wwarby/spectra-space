@@ -1,6 +1,6 @@
 import { translations } from '../../src/i18n';
 import '../../src/App.css';
-import { getSeoDescription } from '../seo-helper';
+import { getSeoDescription, getBaseMetadata } from '../seo-helper';
 
 
 const locales = [
@@ -23,6 +23,8 @@ export async function generateMetadata() {
     languages[loc] = `https://spectraspace.app/${loc}`;
   });
 
+  const title = `SpectraSpace | Disk Space Visualizer for Mac`;
+  const canonicalUrl = 'https://spectraspace.app';
   const description = getSeoDescription(
     dict,
     null,
@@ -30,36 +32,20 @@ export async function generateMetadata() {
   );
 
   return {
-    title: `SpectraSpace | Disk Space Visualizer for Mac`,
+    title,
     description,
     keywords: "disk space, storage, visualizer, mac clean, speed up macOS, folder size",
     metadataBase: new URL('https://spectraspace.app'),
     alternates: {
-      canonical: 'https://spectraspace.app',
+      canonical: canonicalUrl,
       languages
     },
-    openGraph: {
-      title: `SpectraSpace - Disk Space Visualizer`,
-      description: dict.hero_subtitle,
-      url: `https://spectraspace.app`,
-      siteName: 'SpectraSpace',
-      locale: 'en',
-      type: 'website',
-      images: [
-        {
-          url: 'https://spectraspace.app/logo_square.jpg',
-          width: 512,
-          height: 512,
-          alt: 'SpectraSpace Disk Space Visualizer',
-        }
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `SpectraSpace - Disk Space Visualizer`,
-      description: dict.hero_subtitle,
-      images: ['https://spectraspace.app/logo_square.jpg'],
-    }
+    ...getBaseMetadata({
+      title,
+      description,
+      url: canonicalUrl,
+      locale: 'en'
+    })
   };
 }
 
