@@ -515,20 +515,33 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
 
         {tab === 'get-started' && (
           <section className="legal-section">
-            <div className="legal-header">
-              <HardDrive className="legal-icon icon-purple" size={48} />
+            <div className="legal-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+              <img src="/logo_square.jpg" alt="SpectraSpace Logo" style={{ width: '120px', height: '120px', borderRadius: '24px', boxShadow: '0 8px 30px rgba(0,0,0,0.5)', border: '1px solid var(--border-light)' }} />
               <h1>{t('get_started_title')}</h1>
               <span className="last-updated">{t('get_started_subtitle')}</span>
             </div>
             <div className="legal-body glass-panel">
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2.5rem' }}>
+                <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 2rem', fontSize: '1rem' }}>
+                  <HardDrive size={20} />
+                  Download on the Mac App Store
+                </a>
+              </div>
+
               <h3>{t('gs_step_1_title')}</h3>
               <p>{t('gs_step_1_body')}</p>
 
               <h3>{t('gs_step_2_title')}</h3>
               <p>{t('gs_step_2_body')}</p>
+              <div style={{ margin: '1.5rem 0', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--border-light)', background: 'rgba(0,0,0,0.2)' }}>
+                <img src="/screenshot_01.png" alt="SpectraSpace Home Directory Scan View" style={{ width: '100%', display: 'block' }} />
+              </div>
 
               <h3>{t('gs_step_3_title')}</h3>
               <p>{t('gs_step_3_body')}</p>
+              <div style={{ margin: '1.5rem 0', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--border-light)', background: 'rgba(0,0,0,0.2)' }}>
+                <img src="/screenshot_02.png" alt="SpectraSpace Column Analysis View" style={{ width: '100%', display: 'block' }} />
+              </div>
 
               <div style={{ marginTop: '2.5rem', overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', textAlign: 'left', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', overflow: 'hidden' }}>
@@ -560,13 +573,33 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>—</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                     </tr>
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '1rem' }}>Priority Customer Support</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>—</td>
+                      <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
+                    </tr>
                     <tr>
                       <td style={{ padding: '1rem' }}>Annual Pricing</td>
-                      <td style={{ padding: '1rem', textAlign: 'center', fontWeight: 'bold' }}>Free</td>
-                      <td style={{ padding: '1rem', textAlign: 'center', fontWeight: 'bold', color: 'var(--purple)' }}>{t('pro_price_localized')}</td>
+                      <td style={{ padding: '1rem', textAlign: 'center' }}>
+                        <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>
+                          Free Download
+                        </a>
+                      </td>
+                      <td style={{ padding: '1rem', textAlign: 'center' }}>
+                        <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--purple)', fontWeight: 'bold' }}>
+                          {t('pro_price_localized')}
+                        </a>
+                      </td>
                     </tr>
                   </tbody>
                 </table>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'center', marginTop: '3rem' }}>
+                <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 2rem', fontSize: '1rem' }}>
+                  <HardDrive size={20} />
+                  Get SpectraSpace on App Store
+                </a>
               </div>
             </div>
           </section>

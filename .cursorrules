@@ -1,5 +1,0 @@
-# Project Rules
-
-- **Branching Policy**: Always work on a feature branch. Never commit directly to `main`.
-- **Pull Requests**: Merge changes via pull requests.
-- **PR Descriptions**: Write succinct pull request descriptions containing only straight facts about what changed (no showboating or fluff).
