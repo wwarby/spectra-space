@@ -524,17 +524,17 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2.5rem' }}>
                 <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 2rem', fontSize: '1rem' }}>
                   <HardDrive size={20} />
-                  Download on the Mac App Store
+                  {t('btn_download')}
                 </a>
               </div>
 
               <h3>{t('gs_step_1_title')}</h3>
               <p>
-                SpectraSpace is distributed exclusively through Apple's Mac App Store to ensure absolute sandbox integrity.{' '}
+                {t('gs_step_1_body_prefix') || "SpectraSpace is distributed exclusively through Apple's Mac App Store to ensure absolute sandbox integrity."}{' '}
                 <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className="inline-app-link">
-                  Visit the Mac App Store download page
+                  {t('gs_step_1_link_text') || "Visit the Mac App Store download page"}
                 </a>
-                , click Get, and open the application directly from your Launchpad.
+                {t('gs_step_1_body_suffix') || ", click Get, and open the application directly from your Launchpad."}
               </p>
 
               <h3>{t('gs_step_2_title')}</h3>
@@ -550,7 +550,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <p>{t('gs_step_3_body')}</p>
               <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '1.5rem', margin: '1.5rem 0' }}>
                 <div>
-                  <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem', fontWeight: '600' }}>Color-Coded Column Analysis</h4>
+                  <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem', fontWeight: '600' }}>{t('gs_col_analysis_title') || "Color-Coded Column Analysis"}</h4>
                   <div className="screenshot-clip-container" style={{ margin: 0 }}>
                     <div className="clip-wrapper" style={{ height: '240px' }}>
                       <img src="/screenshot_02.png" alt="SpectraSpace Columns" className="clip-columns-only" />
@@ -559,7 +559,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                   </div>
                 </div>
                 <div>
-                  <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem', fontWeight: '600' }}>Item Details View</h4>
+                  <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem', fontWeight: '600' }}>{t('gs_item_details_title') || "Item Details View"}</h4>
                   <div className="screenshot-clip-container" style={{ margin: 0 }}>
                     <div className="clip-wrapper" style={{ height: '240px' }}>
                       <img src="/screenshot_02.png" alt="SpectraSpace Detail Panel" className="clip-details-only" />
@@ -573,42 +573,42 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', textAlign: 'left', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', overflow: 'hidden' }}>
                   <thead>
                     <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
-                      <th style={{ padding: '1rem', color: '#fff' }}>Feature</th>
-                      <th style={{ padding: '1rem', color: '#fff', textAlign: 'center' }}>Free Edition</th>
-                      <th style={{ padding: '1rem', color: '#fff', textAlign: 'center' }}>Pro Subscription</th>
+                      <th style={{ padding: '1rem', color: '#fff' }}>{t('table_header_feature')}</th>
+                      <th style={{ padding: '1rem', color: '#fff', textAlign: 'center' }}>{t('table_header_free')}</th>
+                      <th style={{ padding: '1rem', color: '#fff', textAlign: 'center' }}>{t('table_header_pro')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
-                      <td style={{ padding: '1rem' }}>Visual Storage Charting</td>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_visual')}</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                     </tr>
                     <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
-                      <td style={{ padding: '1rem' }}>Scan Home Directory (Sandbox)</td>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_sandbox')}</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                     </tr>
                     <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
-                      <td style={{ padding: '1rem' }}>Scan Specific Folders (Dialog)</td>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_specific')}</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>—</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                     </tr>
                     <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
-                      <td style={{ padding: '1rem' }}>Scan Whole Hard Drive</td>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_whole')}</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>—</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                     </tr>
                     <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
-                      <td style={{ padding: '1rem' }}>Priority Customer Support</td>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_support')}</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>—</td>
                       <td style={{ padding: '1rem', textAlign: 'center', color: 'var(--green)' }}>✔</td>
                     </tr>
                     <tr>
-                      <td style={{ padding: '1rem' }}>Annual Pricing</td>
+                      <td style={{ padding: '1rem' }}>{t('table_feat_pricing')}</td>
                       <td style={{ padding: '1rem', textAlign: 'center' }}>
                         <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>
-                          Free Download
+                          {t('table_price_free')}
                         </a>
                       </td>
                       <td style={{ padding: '1rem', textAlign: 'center' }}>
@@ -624,7 +624,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <div style={{ display: 'flex', justifyContent: 'center', marginTop: '3rem' }}>
                 <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 2rem', fontSize: '1rem' }}>
                   <HardDrive size={20} />
-                  Get SpectraSpace on App Store
+                  {t('btn_get_app_store')}
                 </a>
               </div>
             </div>
