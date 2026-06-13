@@ -537,34 +537,45 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                 {t('gs_step_1_body_suffix') || ", click Get, and open the application directly from your Launchpad."}
               </p>
 
-              <h3>{t('gs_step_2_title')}</h3>
-              <p>{t('gs_step_2_body')}</p>
-              <div className="screenshot-clip-container">
-                <div className="clip-wrapper">
-                  <img src="/screenshot_01.png" alt="SpectraSpace Welcome Modal" className="clip-welcome-modal" />
+              <div className="gs-step-container">
+                <div className="gs-step-text">
+                  <h3>{t('gs_step_2_title')}</h3>
+                  <p>{t('gs_step_2_body')}</p>
                 </div>
-                <div className="fade-overlay"></div>
+                <div className="gs-screenshot-perspective-card">
+                  <div className="card-glow"></div>
+                  <div className="gs-screenshot-perspective-wrapper">
+                    <img src="/screenshot_01.png" alt="SpectraSpace Welcome Modal" className="gs-crop-welcome" />
+                  </div>
+                  <div className="gs-screenshot-slanted-fade"></div>
+                </div>
               </div>
 
-              <h3>{t('gs_step_3_title')}</h3>
-              <p>{t('gs_step_3_body')}</p>
-              <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '1.5rem', margin: '1.5rem 0' }}>
-                <div>
-                  <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem', fontWeight: '600' }}>{t('gs_col_analysis_title') || "Color-Coded Column Analysis"}</h4>
-                  <div className="screenshot-clip-container" style={{ margin: 0 }}>
-                    <div className="clip-wrapper" style={{ height: '240px' }}>
-                      <img src="/screenshot_02.png" alt="SpectraSpace Columns" className="clip-columns-only" />
-                    </div>
-                    <div className="fade-overlay"></div>
-                  </div>
+              <div className="gs-step-container">
+                <div className="gs-step-text">
+                  <h3>{t('gs_step_3_title')}</h3>
+                  <p>{t('gs_step_3_body')}</p>
                 </div>
-                <div>
-                  <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem', fontWeight: '600' }}>{t('gs_item_details_title') || "Item Details View"}</h4>
-                  <div className="screenshot-clip-container" style={{ margin: 0 }}>
-                    <div className="clip-wrapper" style={{ height: '240px' }}>
-                      <img src="/screenshot_02.png" alt="SpectraSpace Detail Panel" className="clip-details-only" />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                  <div>
+                    <h4 style={{ color: '#fff', fontSize: '0.85rem', marginBottom: '0.4rem', fontWeight: '600', opacity: 0.9 }}>{t('gs_col_analysis_title') || "Color-Coded Column Analysis"}</h4>
+                    <div className="gs-screenshot-perspective-card" style={{ height: '180px' }}>
+                      <div className="card-glow"></div>
+                      <div className="gs-screenshot-perspective-wrapper" style={{ transform: 'rotateY(-10deg) rotateX(6deg) scale(1.02)' }}>
+                        <img src="/screenshot_02.png" alt="SpectraSpace Columns" className="gs-crop-columns" />
+                      </div>
+                      <div className="gs-screenshot-slanted-fade"></div>
                     </div>
-                    <div className="fade-overlay"></div>
+                  </div>
+                  <div>
+                    <h4 style={{ color: '#fff', fontSize: '0.85rem', marginBottom: '0.4rem', fontWeight: '600', opacity: 0.9 }}>{t('gs_item_details_title') || "Item Details View"}</h4>
+                    <div className="gs-screenshot-perspective-card" style={{ height: '180px' }}>
+                      <div className="card-glow"></div>
+                      <div className="gs-screenshot-perspective-wrapper" style={{ transform: 'rotateY(-10deg) rotateX(6deg) scale(1.02)' }}>
+                        <img src="/screenshot_02.png" alt="SpectraSpace Detail Panel" className="gs-crop-details" />
+                      </div>
+                      <div className="gs-screenshot-slanted-fade"></div>
+                    </div>
                   </div>
                 </div>
               </div>
