@@ -8,8 +8,7 @@ export async function generateMetadata() {
   const title = `${dict.terms_title} | SpectraSpace`;
   const description = getSeoDescription(
     dict,
-    'terms_seo_desc',
-    `Read the SpectraSpace terms of service. Review license grants, warranty disclaimers, governing law, and usage limitations of our macOS application.`
+    'terms_seo_desc'
   );
   
   return {
@@ -30,7 +29,8 @@ export async function generateMetadata() {
       title,
       description,
       url: canonicalUrl,
-      locale: 'en'
+      locale: 'en',
+      dict
     })
   };
 }

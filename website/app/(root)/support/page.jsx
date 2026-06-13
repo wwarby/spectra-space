@@ -8,8 +8,7 @@ export async function generateMetadata() {
   const title = `${dict.support_title} | SpectraSpace`;
   const description = getSeoDescription(
     dict,
-    'support_seo_desc',
-    `Contact SpectraSpace support. Submit feature requests, bug reports, and get assistance with disk space visualizer parameters.`
+    'support_seo_desc'
   );
   
   return {
@@ -30,7 +29,8 @@ export async function generateMetadata() {
       title,
       description,
       url: canonicalUrl,
-      locale: 'en'
+      locale: 'en',
+      dict
     })
   };
 }

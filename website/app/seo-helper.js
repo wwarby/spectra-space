@@ -1,18 +1,21 @@
+import { translations } from '../src/i18n';
+
 export function getSeoDescription(dict, pageDescKey, fallbackText) {
-  let desc = (pageDescKey ? dict[pageDescKey] : null) || fallbackText;
+  let desc = (pageDescKey ? dict[pageDescKey] : null) || (pageDescKey ? translations.en[pageDescKey] : null) || fallbackText;
   
-  if (desc.length < 110 && dict.hero_subtitle) {
+  if (desc && desc.length < 110 && dict.hero_subtitle) {
     desc = `${desc} ${dict.hero_subtitle}`.trim();
   }
   
-  if (desc.length > 160) {
+  if (desc && desc.length > 160) {
     desc = desc.substring(0, 157) + '...';
   }
   
   return desc;
 }
 
-export function getBaseMetadata({ title, description, url, locale = 'en' }) {
+export function getBaseMetadata({ title, description, url, locale = 'en', dict }) {
+  const resolvedDict = dict || translations[locale] || translations.en;
   return {
     openGraph: {
       title,
@@ -26,7 +29,7 @@ export function getBaseMetadata({ title, description, url, locale = 'en' }) {
           url: 'https://spectraspace.app/logo_square.jpg',
           width: 512,
           height: 512,
-          alt: 'SpectraSpace Disk Space Visualizer',
+          alt: resolvedDict.about_description || 'SpectraSpace Disk Space Visualizer',
         }
       ],
     },

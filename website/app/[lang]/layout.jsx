@@ -32,8 +32,7 @@ export async function generateMetadata({ params }) {
 
   const description = getSeoDescription(
     dict,
-    'seo_description',
-    `Lightning-fast, beautiful disk space visualizer designed for macOS. Clean storage space and view interactive column folder maps safely.`
+    'hero_subtitle'
   );
 
   const title = `SpectraSpace | ${dict.hero_title.split('.')[0]}`;
@@ -52,7 +51,8 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: canonicalUrl,
-      locale: lang
+      locale: lang,
+      dict
     })
   };
 }

@@ -7,11 +7,10 @@ export async function generateMetadata({ params }) {
   const lang = resolvedParams.lang;
   const dict = translations[lang] || translations.en;
   const canonicalUrl = `https://spectraspace.app/${lang}/get-started`;
-  const title = `${dict.nav_get_started || 'Get Started'} | SpectraSpace`;
+  const title = `${dict.nav_get_started} | SpectraSpace`;
   const description = getSeoDescription(
     dict,
-    'get_started_seo_desc',
-    `Learn how to scan your Mac storage, locate large folders visually, and manage your Free vs Pro subscription.`
+    'get_started_seo_desc'
   );
   
   return {
@@ -32,7 +31,8 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: canonicalUrl,
-      locale: lang
+      locale: lang,
+      dict
     })
   };
 }
