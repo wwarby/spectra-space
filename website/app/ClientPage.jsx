@@ -38,6 +38,7 @@ const languageNames = {
 export default function ClientPage({ lang = 'en', tab = 'home' }) {
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeCarouselTab, setActiveCarouselTab] = useState(0);
   
   // Support Form State
   const [formName, setFormName] = useState('');
@@ -537,45 +538,64 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                 {t('gs_step_1_body_suffix') || ", click Get, and open the application directly from your Launchpad."}
               </p>
 
-              <div className="gs-step-container">
-                <div className="gs-step-text">
-                  <h3>{t('gs_step_2_title')}</h3>
-                  <p>{t('gs_step_2_body')}</p>
-                </div>
-                <div className="gs-screenshot-perspective-card">
-                  <div className="card-glow"></div>
-                  <div className="gs-screenshot-perspective-wrapper">
-                    <img src="/screenshot_01.png" alt="SpectraSpace Welcome Modal" className="gs-crop-welcome" />
-                  </div>
-                  <div className="gs-screenshot-slanted-fade"></div>
-                </div>
-              </div>
+              <div className="gs-carousel-container">
+                <div className="gs-carousel-tabs">
+                  <button 
+                    type="button"
+                    className={`gs-carousel-tab ${activeCarouselTab === 0 ? 'active' : ''}`}
+                    onClick={() => setActiveCarouselTab(0)}
+                  >
+                    <span className="gs-carousel-tab-num">Step 2</span>
+                    <span className="gs-carousel-tab-title">{t('gs_step_2_title')}</span>
+                    <span className="gs-carousel-tab-desc">{t('gs_step_2_body')}</span>
+                  </button>
 
-              <div className="gs-step-container">
-                <div className="gs-step-text">
-                  <h3>{t('gs_step_3_title')}</h3>
-                  <p>{t('gs_step_3_body')}</p>
+                  <button 
+                    type="button"
+                    className={`gs-carousel-tab ${activeCarouselTab === 1 ? 'active' : ''}`}
+                    onClick={() => setActiveCarouselTab(1)}
+                  >
+                    <span className="gs-carousel-tab-num">Visual Scan</span>
+                    <span className="gs-carousel-tab-title">{t('gs_col_analysis_title') || "Color-Coded Column Analysis"}</span>
+                    <span className="gs-carousel-tab-desc">{t('gs_col_analysis_desc') || "Navigate through folders instantly. Color intensity highlights the largest directories eating up your drive."}</span>
+                  </button>
+
+                  <button 
+                    type="button"
+                    className={`gs-carousel-tab ${activeCarouselTab === 2 ? 'active' : ''}`}
+                    onClick={() => setActiveCarouselTab(2)}
+                  >
+                    <span className="gs-carousel-tab-num">Pro Features</span>
+                    <span className="gs-carousel-tab-title">{t('gs_step_3_title')}</span>
+                    <span className="gs-carousel-tab-desc">{t('gs_step_3_body')}</span>
+                  </button>
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <div>
-                    <h4 style={{ color: '#fff', fontSize: '0.85rem', marginBottom: '0.4rem', fontWeight: '600', opacity: 0.9 }}>{t('gs_col_analysis_title') || "Color-Coded Column Analysis"}</h4>
-                    <div className="gs-screenshot-perspective-card" style={{ height: '180px' }}>
-                      <div className="card-glow"></div>
-                      <div className="gs-screenshot-perspective-wrapper" style={{ transform: 'rotateY(-10deg) rotateX(6deg) scale(1.02)' }}>
-                        <img src="/screenshot_02.png" alt="SpectraSpace Columns" className="gs-crop-columns" />
-                      </div>
-                      <div className="gs-screenshot-slanted-fade"></div>
+
+                <div className="gs-mac-window-frame">
+                  <div className="gs-mac-titlebar">
+                    <div className="gs-mac-dots">
+                      <span className="gs-mac-dot red"></span>
+                      <span className="gs-mac-dot yellow"></span>
+                      <span className="gs-mac-dot green"></span>
                     </div>
+                    <span className="gs-mac-address">SpectraSpace - File Scan Viewer</span>
                   </div>
-                  <div>
-                    <h4 style={{ color: '#fff', fontSize: '0.85rem', marginBottom: '0.4rem', fontWeight: '600', opacity: 0.9 }}>{t('gs_item_details_title') || "Item Details View"}</h4>
-                    <div className="gs-screenshot-perspective-card" style={{ height: '180px' }}>
-                      <div className="card-glow"></div>
-                      <div className="gs-screenshot-perspective-wrapper" style={{ transform: 'rotateY(-10deg) rotateX(6deg) scale(1.02)' }}>
-                        <img src="/screenshot_02.png" alt="SpectraSpace Detail Panel" className="gs-crop-details" />
-                      </div>
-                      <div className="gs-screenshot-slanted-fade"></div>
-                    </div>
+                  <div className="gs-mac-content">
+                    <img 
+                      src="/gs_feature_01.png" 
+                      alt="SpectraSpace Home Directory Scan" 
+                      className={`gs-carousel-image ${activeCarouselTab === 0 ? 'active' : ''}`}
+                    />
+                    <img 
+                      src="/gs_feature_02.png" 
+                      alt="SpectraSpace Column Visualizer" 
+                      className={`gs-carousel-image ${activeCarouselTab === 1 ? 'active' : ''}`}
+                    />
+                    <img 
+                      src="/gs_feature_03.png" 
+                      alt="SpectraSpace Item Detail Scanner" 
+                      className={`gs-carousel-image ${activeCarouselTab === 2 ? 'active' : ''}`}
+                    />
                   </div>
                 </div>
               </div>

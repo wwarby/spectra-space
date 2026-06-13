@@ -930,141 +930,162 @@ a {
   }
 }
 
-/* Localized Step-by-Step App Screenshot Clips (Premium 3D Perspective & Slanted Fades) */
-.gs-step-container {
+/* Localized Step-by-Step App Screenshot Clips (Interactive Feature Carousel & macOS Window Mockup) */
+.gs-carousel-container {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 3rem;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3.5rem;
   align-items: center;
-  margin: 4rem 0;
+  margin: 3.5rem 0;
+  background: rgba(18, 18, 29, 0.25);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  padding: 2.5rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
 }
 
 @media (max-width: 900px) {
-  .gs-step-container {
+  .gs-carousel-container {
     grid-template-columns: 1fr;
     gap: 2rem;
-    margin: 3rem 0;
-  }
-  
-  .gs-step-container.reverse {
-    direction: ltr;
+    padding: 1.5rem;
+    margin: 2.5rem 0;
   }
 }
 
-.gs-step-text {
+.gs-carousel-tabs {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
 }
 
-.gs-step-text h3 {
-  font-size: 1.35rem;
+.gs-carousel-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.gs-carousel-tab:hover {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.gs-carousel-tab.active {
+  background: rgba(129, 140, 248, 0.06);
+  border-color: rgba(129, 140, 248, 0.2);
+  box-shadow: 0 10px 30px -10px rgba(129, 140, 248, 0.15);
+}
+
+.gs-carousel-tab-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--primary);
+}
+
+.gs-carousel-tab-title {
+  font-size: 1.15rem;
   font-weight: 700;
   color: #fff;
-  margin-top: 0 !important;
-  margin-bottom: 0.75rem;
 }
 
-.gs-step-text p {
+.gs-carousel-tab-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 0;
 }
 
-/* 3D Perspective Card Container */
-.gs-screenshot-perspective-card {
-  position: relative;
+/* Premium macOS Window Frame */
+.gs-mac-window-frame {
   width: 100%;
-  height: 320px;
-  perspective: 1200px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #14141f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 35px 70px -15px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(129, 140, 248, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gs-carousel-container:hover .gs-mac-window-frame {
+  transform: translateY(-4px) scale(1.01);
+}
+
+.gs-mac-titlebar {
+  height: 36px;
+  background: #191929;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 16px;
-  background: radial-gradient(circle at center, #11111d 0%, #06060a 100%);
-  border: 1px solid var(--border-light);
-  box-shadow: 
-    0 25px 60px -15px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: 0 1rem;
+  position: relative;
 }
 
-.gs-screenshot-perspective-card .card-glow {
+.gs-mac-dots {
+  display: flex;
+  gap: 6px;
   position: absolute;
+  left: 1rem;
   top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at center, rgba(129, 140, 248, 0.12) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 1;
+  transform: translateY(-50%);
 }
 
-.gs-screenshot-perspective-wrapper {
+.gs-mac-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.gs-mac-dot.red { background: #ff5f56; }
+.gs-mac-dot.yellow { background: #ffbd2e; }
+.gs-mac-dot.green { background: #27c93f; }
+
+.gs-mac-address {
+  margin: 0 auto;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  opacity: 0.4;
+  font-family: var(--font-sans);
+}
+
+.gs-mac-content {
   position: relative;
   width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateY(-14deg) rotateX(8deg) rotateZ(-1.5deg) scale(1.02);
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 2;
+  aspect-ratio: 16 / 10;
+  background: #08080c;
+  overflow: hidden;
 }
 
-.gs-screenshot-perspective-card:hover .gs-screenshot-perspective-wrapper {
-  transform: rotateY(-8deg) rotateX(5deg) rotateZ(-1deg) scale(1.06);
-}
-
-/* Slanted fade overlays to soften cut-off edges */
-.gs-screenshot-slanted-fade {
+.gs-carousel-image {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  z-index: 3;
-  background: linear-gradient(135deg, transparent 35%, rgba(6, 6, 10, 0.6) 70%, #06060a 96%);
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
 }
 
-/* 3D Crops of High-Res Screenshots */
-.gs-crop-welcome {
-  position: absolute;
-  width: 1440px;
-  height: 900px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -52%) scale(0.68);
-  transform-origin: center center;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
-}
-
-.gs-crop-columns {
-  position: absolute;
-  width: 1440px;
-  height: 900px;
-  left: 0%;
-  top: 50%;
-  transform: translate(-150px, -52%) scale(0.78);
-  transform-origin: left center;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
-}
-
-.gs-crop-details {
-  position: absolute;
-  width: 1440px;
-  height: 900px;
-  right: 0%;
-  top: 50%;
-  transform: translate(150px, -52%) scale(0.78);
-  transform-origin: right center;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+.gs-carousel-image.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
 }
 
 .inline-app-link {
@@ -1078,5 +1099,6 @@ a {
   color: var(--purple);
   border-bottom-color: var(--purple);
 }
+
 
 
