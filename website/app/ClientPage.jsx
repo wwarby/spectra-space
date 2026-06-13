@@ -603,32 +603,37 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <div className="safety-callout-panel" style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '1.25rem',
-                background: 'rgba(245, 158, 11, 0.1)',
-                border: '1px solid rgba(245, 158, 11, 0.25)',
-                borderRadius: '12px',
-                padding: '1.25rem',
-                marginTop: '2.5rem',
-                marginBottom: '1.5rem',
+                gap: '1.75rem',
+                background: 'rgba(10, 10, 18, 0.75)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '20px',
+                padding: '1.5rem 2.25rem',
+                marginTop: '3.5rem',
+                marginBottom: '3.5rem',
+                backdropFilter: 'blur(16px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(16px) saturate(180%)',
+                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
                 textAlign: 'left'
               }}>
                 <div style={{
-                  background: 'rgba(245, 158, 11, 0.15)',
-                  borderRadius: '10px',
-                  width: '48px',
-                  height: '48px',
+                  background: 'rgba(245, 158, 11, 0.12)',
+                  borderRadius: '16px',
+                  width: '68px',
+                  height: '68px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  flexShrink: 0
+                  flexShrink: 0,
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)'
                 }}>
-                  <ShieldAlert size={28} color="#f59e0b" />
+                  <ShieldAlert size={32} color="#f59e0b" />
                 </div>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 'bold', color: '#fff', marginBottom: '0.25rem' }}>
+                  <h4 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '700', color: '#fff', marginBottom: '0.35rem', letterSpacing: '-0.3px' }}>
                     {t('safety_first_title')}
                   </h4>
-                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
+                  <p style={{ margin: 0, fontSize: '0.98rem', color: 'rgba(255, 255, 255, 0.7)', lineHeight: '1.55' }}>
                     {t('safety_first_desc')}
                   </p>
                 </div>
