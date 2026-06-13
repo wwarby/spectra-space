@@ -137,7 +137,7 @@ export default function Page() {
   };
 
   const handleLanguageChange = (newLang) => {
-    router.push(`/${newLang}`);
+    window.location.href = `/${newLang}`;
   };
 
   const handleFormSubmit = async (e) => {
@@ -476,7 +476,7 @@ export default function Page() {
               <p>SpectraSpace uses Sentry, an open-source application monitoring platform, to capture error logs, performance metrics, and stability reports. We collect this data strictly to find bugs, fix crashes, and optimize scanning speed.</p>
 
               <h3>2. Verified Zero-PII Collection</h3>
-              <p>We believe your directories and files are your personal domain. Our telemetry payload is strictly anonymized. We explicitly verify and guarantee that the following information **is never collected, stored, or transmitted**:</p>
+              <p>We believe your directories and files are your personal domain. Our telemetry payload is strictly anonymized. We explicitly verify and guarantee that the following information <strong>is never collected, stored, or transmitted</strong>:</p>
               <ul>
                 <li>Usernames, directories, file paths, or file contents.</li>
                 <li>Email addresses, phone numbers, or account names.</li>

@@ -181,6 +181,12 @@ body {
   cursor: pointer;
 }
 
+.lang-switcher select option {
+  background: #121214;
+  color: var(--text-main);
+}
+
+
 .mobile-menu-toggle {
   display: none;
   background: none;
