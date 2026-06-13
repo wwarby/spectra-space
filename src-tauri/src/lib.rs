@@ -460,7 +460,7 @@ fn purchase_pro_appstore() {
     #[cfg(target_os = "macos")]
     {
         use std::ffi::CString;
-        let product_id = CString::new("com.wwarby.spectraspace.pro").unwrap();
+        let product_id = CString::new("com.wwarby.spectraspace.pro_annual").unwrap();
         unsafe {
             storekit_purchase(product_id.as_ptr());
         }
@@ -639,7 +639,7 @@ pub fn run() {
         Some(sentry::init((
             dsn,
             sentry::ClientOptions {
-                release: Some("spectra-space@0.1.2".into()),
+                release: Some("spectra-space@0.1.3".into()),
                 environment: Some(env.into()),
                 ..Default::default()
             }
