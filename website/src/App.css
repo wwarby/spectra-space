@@ -930,3 +930,73 @@ a {
   }
 }
 
+/* Localized Step-by-Step App Screenshot Clips (Non-rectangular mask & fade effects) */
+.screenshot-clip-container {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: #0d0d15;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  margin: 1.5rem 0;
+}
+
+.clip-wrapper {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+/* welcome screen mask to show only the center modal element */
+.clip-welcome-modal {
+  width: 1440px;
+  height: 900px;
+  transform: scale(0.6) translate(-25%, -20%);
+  transform-origin: top left;
+  clip-path: inset(180px 380px 240px 380px round 24px);
+  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.7));
+}
+
+/* column list view mask */
+.clip-columns-only {
+  width: 1440px;
+  height: 900px;
+  transform: scale(0.7) translate(-10%, -5%);
+  transform-origin: top left;
+  clip-path: inset(70px 480px 90px 40px round 16px);
+}
+
+/* detail row panel layout mask */
+.clip-details-only {
+  width: 1440px;
+  height: 900px;
+  transform: scale(0.9) translate(-75%, -15%);
+  transform-origin: top left;
+  clip-path: inset(120px 40px 90px 980px round 16px);
+}
+
+/* fade-out overlays to soften the cut-off clipped edges */
+.fade-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 30%, #0d0d15 95%);
+}
+
+.inline-app-link {
+  color: var(--primary);
+  font-weight: 600;
+  border-bottom: 1px dashed var(--primary);
+  transition: var(--transition);
+}
+
+.inline-app-link:hover {
+  color: var(--purple);
+  border-bottom-color: var(--purple);
+}
+

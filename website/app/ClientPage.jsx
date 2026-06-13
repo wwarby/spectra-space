@@ -529,18 +529,44 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               </div>
 
               <h3>{t('gs_step_1_title')}</h3>
-              <p>{t('gs_step_1_body')}</p>
+              <p>
+                SpectraSpace is distributed exclusively through Apple's Mac App Store to ensure absolute sandbox integrity.{' '}
+                <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className="inline-app-link">
+                  Visit the Mac App Store download page
+                </a>
+                , click Get, and open the application directly from your Launchpad.
+              </p>
 
               <h3>{t('gs_step_2_title')}</h3>
               <p>{t('gs_step_2_body')}</p>
-              <div style={{ margin: '1.5rem 0', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--border-light)', background: 'rgba(0,0,0,0.2)' }}>
-                <img src="/screenshot_01.png" alt="SpectraSpace Home Directory Scan View" style={{ width: '100%', display: 'block' }} />
+              <div className="screenshot-clip-container">
+                <div className="clip-wrapper">
+                  <img src="/screenshot_01.png" alt="SpectraSpace Welcome Modal" className="clip-welcome-modal" />
+                </div>
+                <div className="fade-overlay"></div>
               </div>
 
               <h3>{t('gs_step_3_title')}</h3>
               <p>{t('gs_step_3_body')}</p>
-              <div style={{ margin: '1.5rem 0', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--border-light)', background: 'rgba(0,0,0,0.2)' }}>
-                <img src="/screenshot_02.png" alt="SpectraSpace Column Analysis View" style={{ width: '100%', display: 'block' }} />
+              <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '1.5rem', margin: '1.5rem 0' }}>
+                <div>
+                  <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem', fontWeight: '600' }}>Color-Coded Column Analysis</h4>
+                  <div className="screenshot-clip-container" style={{ margin: 0 }}>
+                    <div className="clip-wrapper" style={{ height: '240px' }}>
+                      <img src="/screenshot_02.png" alt="SpectraSpace Columns" className="clip-columns-only" />
+                    </div>
+                    <div className="fade-overlay"></div>
+                  </div>
+                </div>
+                <div>
+                  <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem', fontWeight: '600' }}>Item Details View</h4>
+                  <div className="screenshot-clip-container" style={{ margin: 0 }}>
+                    <div className="clip-wrapper" style={{ height: '240px' }}>
+                      <img src="/screenshot_02.png" alt="SpectraSpace Detail Panel" className="clip-details-only" />
+                    </div>
+                    <div className="fade-overlay"></div>
+                  </div>
+                </div>
               </div>
 
               <div style={{ marginTop: '2.5rem', overflowX: 'auto' }}>
