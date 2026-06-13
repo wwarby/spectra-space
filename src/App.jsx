@@ -10,7 +10,8 @@ import {
   Folder, 
   File, 
   Info,
-  Home
+  Home,
+  ShieldAlert
 } from "lucide-react";
 import ColumnView from "./components/ColumnView";
 import DistributionChart from "./components/DistributionChart";
@@ -18,7 +19,7 @@ import logoSquare from "./assets/logo_square.jpg";
 import { t, setLanguage, getActiveLanguage } from "./i18n";
 import "./App.css";
 
-import { formatBytes, removePathAndRecalculate, prepareTree } from "./utils";
+import { formatBytes, removePathAndRecalculate, prepareTree, isBlockedPath, shouldShowSternWarning } from "./utils";
 
 function App() {
   const [scanState, setScanState] = useState("welcome"); // welcome | scanning | results
@@ -42,6 +43,10 @@ function App() {
   const [showSandboxModal, setShowSandboxModal] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [showUpgradeSuccessModal, setShowUpgradeSuccessModal] = useState(false);
+  const [showBlockedModal, setShowBlockedModal] = useState(false);
+  const [showSternWarningModal, setShowSternWarningModal] = useState(false);
+  const [skipSternWarning, setSkipSternWarning] = useState(() => localStorage.getItem("spectraspace_skip_stern_warning") === "true");
+  const homePathRef = useRef("");
   const [activeLanguage, setActiveLanguage] = useState(() => {
     const saved = localStorage.getItem("spectra-space-language") || getActiveLanguage();
     setLanguage(saved);
@@ -739,7 +744,7 @@ const FAKE_DEMO_TREE = {
         if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
           const hasRootNode = checkedItemsRef.current.some(x => x.path === scanResultRef.current.path);
           if (!hasRootNode) {
-            setShowTrashModal(true);
+            handleTriggerTrash(checkedItemsRef.current);
           }
         }
       }));
@@ -825,8 +830,38 @@ const FAKE_DEMO_TREE = {
     };
   }, []);
 
-  const handleConfirmTrash = async () => {
+  useEffect(() => {
+    invoke("get_home_dir").then((path) => {
+      homePathRef.current = path;
+    }).catch((err) => {
+      console.error("Failed to get home dir on mount:", err);
+    });
+  }, []);
+
+  const handleTriggerTrash = (items = checkedItems) => {
+    if (items.length === 0) return;
+    const hasBlocked = items.some(item => isBlockedPath(item.path, homePathRef.current));
+    if (hasBlocked) {
+      setShowBlockedModal(true);
+      return;
+    }
+    setShowTrashModal(true);
+  };
+
+  const handleConfirmTrash = () => {
     setShowTrashModal(false);
+    const needsSternWarning = checkedItems.some(item => shouldShowSternWarning(item.path, homePathRef.current));
+    const skipSaved = localStorage.getItem("spectraspace_skip_stern_warning") === "true";
+    
+    if (needsSternWarning && !skipSaved) {
+      setShowSternWarningModal(true);
+    } else {
+      handleExecuteActualTrash();
+    }
+  };
+
+  const handleExecuteActualTrash = async () => {
+    setShowSternWarningModal(false);
     const itemsToDelete = checkedItems;
     if (itemsToDelete.length === 0) return;
 
@@ -921,7 +956,7 @@ const FAKE_DEMO_TREE = {
           const hasRootNode = checkedItems.some(x => x.path === scanResult.path);
           if (!hasRootNode) {
             e.preventDefault();
-            setShowTrashModal(true);
+            handleTriggerTrash(checkedItems);
           }
         }
         return;
@@ -1145,7 +1180,7 @@ const FAKE_DEMO_TREE = {
               checkedItems={checkedItems}
               onSelect={handleColumnSelect} 
               onCheckedChange={setCheckedItems}
-              onTriggerTrash={() => setShowTrashModal(true)}
+              onTriggerTrash={() => handleTriggerTrash(checkedItems)}
             />
 
             {/* Checked items count decide what we render on sidebar */}
@@ -1206,7 +1241,7 @@ const FAKE_DEMO_TREE = {
                 {/* Delete button (block deleting root scan path) */}
                 {checkedItems.every(x => x.path !== scanResult.path) && (
                   <div className="action-buttons">
-                    <button className="trash-btn" onClick={() => setShowTrashModal(true)}>
+                    <button className="trash-btn" onClick={() => handleTriggerTrash(checkedItems)}>
                       <Trash2 size={16} />
                       {checkedItems.length > 1 
                         ? t("move_items_to_trash", { count: checkedItems.length }) 
@@ -1305,6 +1340,72 @@ const FAKE_DEMO_TREE = {
               </button>
               <button className="modal-confirm-btn" onClick={handleConfirmTrash}>
                 {t("confirm")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Blocked Path Modal */}
+      {showBlockedModal && (
+        <div className="custom-modal-overlay" onClick={() => setShowBlockedModal(false)}>
+          <div className="custom-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-about-header">
+              <div className="modal-logo-box" style={{ background: "rgba(239, 68, 68, 0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <ShieldAlert size={36} color="#ef4444" />
+              </div>
+              <h2 className="modal-title">Deletion Prevented</h2>
+            </div>
+            <div className="modal-body">
+              <p>
+                For your own good, we have prevented you from deleting essential system files and folders. Deleting system directories could cause severe operating system issues.
+              </p>
+            </div>
+            <div className="modal-action-row">
+              <button className="modal-close-btn" onClick={() => setShowBlockedModal(false)}>
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Stern Warning Modal */}
+      {showSternWarningModal && (
+        <div className="custom-modal-overlay" onClick={() => setShowSternWarningModal(false)}>
+          <div className="custom-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-about-header">
+              <div className="modal-logo-box" style={{ background: "rgba(245, 158, 11, 0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <ShieldAlert size={36} color="#f59e0b" />
+              </div>
+              <h2 className="modal-title">Warning: System Files</h2>
+            </div>
+            <div className="modal-body">
+              <p>
+                You are about to delete system files. If you don't know what you are doing, this could cause system instability.
+              </p>
+              <p style={{ marginTop: "10px", fontWeight: "bold", color: "#f87171" }}>
+                The developers of SpectraSpace are not responsible for the consequences if you continue.
+              </p>
+              <label className="modal-checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={skipSternWarning}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setSkipSternWarning(checked);
+                    localStorage.setItem("spectraspace_skip_stern_warning", checked ? "true" : "false");
+                  }}
+                />
+                Don't show this warning again
+              </label>
+            </div>
+            <div className="modal-action-row">
+              <button className="modal-cancel-btn" onClick={() => setShowSternWarningModal(false)}>
+                I've changed my mind
+              </button>
+              <button className="modal-confirm-btn" onClick={handleExecuteActualTrash}>
+                Yes, I know what I am doing, continue
               </button>
             </div>
           </div>

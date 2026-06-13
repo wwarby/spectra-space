@@ -1192,5 +1192,25 @@ body {
   color: #fca5a5;
 }
 
+/* Modal Checkbox Row */
+.modal-checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.modal-checkbox-row input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: var(--accent-indigo);
+  width: 14px;
+  height: 14px;
+}
+
 
 

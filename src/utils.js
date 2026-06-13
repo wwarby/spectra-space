@@ -48,3 +48,68 @@ export function prepareTree(node) {
   }
   return node;
 }
+
+export function isBlockedPath(path, homePath) {
+  if (!path) return false;
+  const cleanPath = path.replace(/\/$/, "").toLowerCase();
+  const cleanHome = homePath ? homePath.replace(/\/$/, "").toLowerCase() : "";
+
+  const blockedPaths = [
+    "/system",
+    "/users",
+    "/applications",
+    "/library",
+    "/private",
+    "/usr",
+    "/opt",
+    "/bin",
+    "/sbin",
+    "/volumes",
+    "/system/library",
+    "/users/shared",
+  ];
+
+  if (blockedPaths.includes(cleanPath)) {
+    return true;
+  }
+
+  if (cleanHome && cleanPath === cleanHome) {
+    return true;
+  }
+
+  return false;
+}
+
+export function shouldShowSternWarning(path, homePath) {
+  if (!path) return false;
+  const cleanPath = path.replace(/\/$/, "").toLowerCase();
+  const cleanHome = homePath ? homePath.replace(/\/$/, "").toLowerCase() : "";
+
+  const isInside = (parent, child) => {
+    return child.startsWith(parent + "/");
+  };
+
+  const warningParents = [
+    "/system",
+    "/library",
+    "/usr",
+    "/opt",
+    "/bin",
+    "/sbin",
+  ];
+
+  for (const parent of warningParents) {
+    if (isInside(parent, cleanPath)) {
+      return true;
+    }
+  }
+
+  if (cleanHome) {
+    const homeLibrary = `${cleanHome}/library`;
+    if (cleanPath === homeLibrary || isInside(homeLibrary, cleanPath)) {
+      return true;
+    }
+  }
+
+  return false;
+}
