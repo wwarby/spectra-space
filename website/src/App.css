@@ -853,7 +853,7 @@ a {
   gap: 1.5rem;
 }
 
-.footer-links button {
+.footer-links a {
   background: none;
   border: none;
   color: var(--text-muted);
@@ -863,9 +863,10 @@ a {
   transition: var(--transition);
 }
 
-.footer-links button:hover {
+.footer-links a:hover {
   color: var(--text-main);
 }
+
 
 /* Rotations keyframes */
 @keyframes rotate-clockwise {
