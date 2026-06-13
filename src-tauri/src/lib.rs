@@ -353,31 +353,20 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
 
 #[tauri::command]
 async fn get_disk_space(path: String) -> Result<DiskSpace, String> {
-    use std::process::Command;
-    let output = Command::new("df")
-        .arg("-k")
-        .arg(&path)
-        .output()
-        .map_err(|e| e.to_string())?;
-    
-    let stdout = String::from_utf8_lossy(&output.stdout);
-    let lines: Vec<&str> = stdout.lines().collect();
-    if lines.len() < 2 {
-        return Err("Failed to parse df output".to_string());
+    use std::ffi::CString;
+    use std::mem;
+
+    let c_path = CString::new(path).map_err(|e| e.to_string())?;
+    unsafe {
+        let mut stats: libc::statvfs = mem::zeroed();
+        if libc::statvfs(c_path.as_ptr(), &mut stats) == 0 {
+            let total = stats.f_blocks as u64 * stats.f_frsize as u64;
+            let available = stats.f_bavail as u64 * stats.f_frsize as u64;
+            Ok(DiskSpace { total, available })
+        } else {
+            Err("Failed to query disk space via statvfs".to_string())
+        }
     }
-    
-    let parts: Vec<&str> = lines[1].split_whitespace().collect();
-    if parts.len() < 4 {
-        return Err("Invalid df output format".to_string());
-    }
-    
-    let total_kb = parts[1].parse::<u64>().map_err(|e| e.to_string())?;
-    let available_kb = parts[3].parse::<u64>().map_err(|e| e.to_string())?;
-    
-    Ok(DiskSpace {
-        total: total_kb * 1024,
-        available: available_kb * 1024,
-    })
 }
 
 #[derive(Serialize)]
