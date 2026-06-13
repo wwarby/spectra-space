@@ -268,24 +268,24 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                         <div className="inner-ring">
                           <div className="center-hole">
                             <span className="hole-title">512 GB</span>
-                            <span className="hole-desc">SSD Total</span>
+                            <span className="hole-desc">{t('dash_ssd_total')}</span>
                           </div>
                         </div>
                       </div>
                     </div>
                     <div className="bar-visualizer">
                       <div className="bar-row">
-                        <span className="bar-label">Media</span>
+                        <span className="bar-label">{t('dash_media')}</span>
                         <div className="bar-container"><div className="bar-fill fill-media" style={{ width: '68%' }}></div></div>
                         <span className="bar-val">115.6 GB</span>
                       </div>
                       <div className="bar-row">
-                        <span className="bar-label">Archives</span>
+                        <span className="bar-label">{t('dash_archives')}</span>
                         <div className="bar-container"><div className="bar-fill fill-archives" style={{ width: '45%' }}></div></div>
                         <span className="bar-val">76.2 GB</span>
                       </div>
                       <div className="bar-row">
-                        <span className="bar-label">Code</span>
+                        <span className="bar-label">{t('dash_code')}</span>
                         <div className="bar-container"><div className="bar-fill fill-code" style={{ width: '30%' }}></div></div>
                         <span className="bar-val">51.2 GB</span>
                       </div>
@@ -338,10 +338,10 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                 {formStatus === 'success' ? (
                   <div className="status-container success-msg">
                     <CheckCircle className="status-icon" size={48} />
-                    <h2>Submission Successful!</h2>
+                    <h2>{t('form_success_title')}</h2>
                     <p>{t('form_success').replace('{num}', createdIssue?.issueNumber || '')}</p>
                     <button className="btn btn-secondary btn-sm" onClick={() => setFormStatus('idle')} style={{ marginTop: '10px' }}>
-                      Submit Another Request
+                      {t('form_success_btn')}
                     </button>
                   </div>
                 ) : (
@@ -353,7 +353,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                         id="name" 
                         value={formName} 
                         onChange={(e) => setFormName(e.target.value)} 
-                        placeholder="John Doe"
+                        placeholder={t('placeholder_name')}
                       />
                     </div>
                     <div className="form-group">
@@ -364,7 +364,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                         required 
                         value={formEmail} 
                         onChange={(e) => setFormEmail(e.target.value)} 
-                        placeholder="john@example.com"
+                        placeholder={t('placeholder_email')}
                       />
                     </div>
                     <div className="form-group">
@@ -375,7 +375,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                         required 
                         value={formSubject} 
                         onChange={(e) => setFormSubject(e.target.value)} 
-                        placeholder="How can we help?"
+                        placeholder={t('placeholder_subject')}
                       />
                     </div>
                     <div className="form-group">
@@ -386,7 +386,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                         rows={6}
                         value={formMessage} 
                         onChange={(e) => setFormMessage(e.target.value)} 
-                        placeholder="Tell us what went wrong or suggest a feature request..."
+                        placeholder={t('placeholder_message')}
                       />
                     </div>
 
@@ -453,19 +453,19 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
                 
                 <div className="telemetry-grid">
                   <div className="telemetry-row">
-                    <span className="telemetry-label">OS:</span>
+                    <span className="telemetry-label">{t('tel_os')}</span>
                     <span className="telemetry-value">{telemetry.os}</span>
                   </div>
                   <div className="telemetry-row">
-                    <span className="telemetry-label">Architecture:</span>
+                    <span className="telemetry-label">{t('tel_arch')}</span>
                     <span className="telemetry-value">{telemetry.arch}</span>
                   </div>
                   <div className="telemetry-row">
-                    <span className="telemetry-label">Locale:</span>
+                    <span className="telemetry-label">{t('tel_locale')}</span>
                     <span className="telemetry-value">{telemetry.language}</span>
                   </div>
                   <div className="telemetry-row">
-                    <span className="telemetry-label">Resolution:</span>
+                    <span className="telemetry-label">{t('tel_resolution')}</span>
                     <span className="telemetry-value">{telemetry.screenSize}</span>
                   </div>
                 </div>

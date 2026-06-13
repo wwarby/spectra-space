@@ -41,6 +41,9 @@ export async function generateMetadata() {
       card: 'summary_large_image',
       title: `SpectraSpace - Disk Space Visualizer`,
       description: dict.hero_subtitle,
+    },
+    verification: {
+      google: 'WMhC2kavkwecw7UX3iCDFzAeGd7k8lNwxBBDW7g96eI',
     }
   };
 }
