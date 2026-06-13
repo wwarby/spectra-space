@@ -483,6 +483,11 @@ struct SystemTelemetryInfo {
 }
 
 #[tauri::command]
+fn open_url(url: String) {
+    let _ = open::that(url);
+}
+
+#[tauri::command]
 fn get_system_telemetry() -> SystemTelemetryInfo {
     use std::process::Command;
     
@@ -642,7 +647,8 @@ pub fn run() {
             get_home_dir,
             purchase_pro_appstore,
             restore_purchases_appstore,
-            get_system_telemetry
+            get_system_telemetry,
+            open_url
         ])
         .setup(|app| {
             unsafe {

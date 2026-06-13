@@ -1259,10 +1259,12 @@ const FAKE_DEMO_TREE = {
                 </p>
                 <div style={{ textAlign: "center", marginTop: "10px" }}>
                   <a 
-                    href="https://wwarby.github.io/spectra-space/privacy.html" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    style={{ color: "#818cf8", fontSize: "0.8rem", textDecoration: "underline", fontWeight: "600" }}
+                    href="#" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      invoke("open_url", { url: "https://wwarby.github.io/spectra-space/privacy.html" });
+                    }}
+                    style={{ color: "#818cf8", fontSize: "0.8rem", textDecoration: "underline", fontWeight: "600", cursor: "pointer" }}
                   >
                     {t("about_privacy_link")}
                   </a>
