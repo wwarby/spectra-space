@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 
+// Supported locales excluding the default 'en'
 const locales = [
-  'en', 'zh', 'ja', 'de', 'fr', 'ko', 'es', 'it', 'pt', 'ru', 'nl', 'sv', 'ar', 
+  'zh', 'ja', 'de', 'fr', 'ko', 'es', 'it', 'pt', 'ru', 'nl', 'sv', 'ar', 
   'da', 'fi', 'no', 'tr', 'pl', 'th', 'vi', 'id', 'ms', 'el', 'hu', 'cs', 'ro', 
   'uk', 'hr', 'sk', 'ca', 'he', 'hi', 'bg', 'et', 'lv', 'lt', 'sl', 'sr', 'is', 
   'ga', 'sq', 'mk', 'sw', 'cy', 'lb', 'af', 'tl', 'ta', 'te', 'eu', 'gl', 'mt', 
@@ -12,7 +13,6 @@ function getLocale(request) {
   const acceptLanguage = request.headers.get('accept-language');
   if (!acceptLanguage) return 'en';
 
-  // Basic header parser
   const preferenceList = acceptLanguage
     .split(',')
     .map(lang => {
@@ -28,6 +28,9 @@ function getLocale(request) {
     if (locales.includes(preference.code)) {
       return preference.code;
     }
+    if (preference.code === 'en') {
+      return 'en';
+    }
   }
 
   return 'en';
@@ -36,18 +39,29 @@ function getLocale(request) {
 export function middleware(request) {
   const { pathname } = request.nextUrl;
 
-  // Check if pathname has a supported locale prefix
+  // 1. Redirect '/en' or '/en/xxx' to canonical root (no '/en')
+  if (pathname === '/en') {
+    request.nextUrl.pathname = '/';
+    return NextResponse.redirect(request.nextUrl);
+  }
+  if (pathname.startsWith('/en/')) {
+    request.nextUrl.pathname = pathname.substring(3);
+    return NextResponse.redirect(request.nextUrl);
+  }
+
+  // 2. Check if pathname has a non-English locale prefix
   const pathnameHasLocale = locales.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 
   if (pathnameHasLocale) return;
 
-  // Redirect if there is no locale
+  // 3. Negotiate root visits based on locale preference
   const locale = getLocale(request);
-  request.nextUrl.pathname = `/${locale}${pathname}`;
-  
-  return NextResponse.redirect(request.nextUrl);
+  if (locale !== 'en') {
+    request.nextUrl.pathname = `/${locale}${pathname}`;
+    return NextResponse.redirect(request.nextUrl);
+  }
 }
 
 export const config = {
@@ -56,3 +70,4 @@ export const config = {
     '/((?!api|_next/static|_next/image|favicon.svg|icons.svg|assets).*)',
   ],
 };
+

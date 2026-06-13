@@ -1,7 +1,7 @@
 import { translations } from '../../src/i18n';
 
 const locales = [
-  'en', 'zh', 'ja', 'de', 'fr', 'ko', 'es', 'it', 'pt', 'ru', 'nl', 'sv', 'ar', 
+  'zh', 'ja', 'de', 'fr', 'ko', 'es', 'it', 'pt', 'ru', 'nl', 'sv', 'ar', 
   'da', 'fi', 'no', 'tr', 'pl', 'th', 'vi', 'id', 'ms', 'el', 'hu', 'cs', 'ro', 
   'uk', 'hr', 'sk', 'ca', 'he', 'hi', 'bg', 'et', 'lv', 'lt', 'sl', 'sr', 'is', 
   'ga', 'sq', 'mk', 'sw', 'cy', 'lb', 'af', 'tl', 'ta', 'te', 'eu', 'gl', 'mt', 
@@ -19,7 +19,10 @@ export async function generateMetadata({ params }) {
   const dict = translations[lang] || translations.en;
   
   // Construct canonical search mapping (hreflang)
-  const languages = {};
+  const languages = {
+    'en': 'https://spectraspace.app',
+    'x-default': 'https://spectraspace.app'
+  };
   locales.forEach((loc) => {
     languages[loc] = `https://spectraspace.app/${loc}`;
   });
@@ -30,11 +33,8 @@ export async function generateMetadata({ params }) {
     keywords: "disk space, storage, visualizer, mac clean, speed up macOS, folder size",
     metadataBase: new URL('https://spectraspace.app'),
     alternates: {
-      canonical: `/${lang}`,
-      languages: {
-        ...languages,
-        'x-default': '/en'
-      }
+      canonical: `https://spectraspace.app/${lang}`,
+      languages
     },
     openGraph: {
       title: `SpectraSpace - Disk Space Visualizer`,
@@ -67,3 +67,4 @@ export default async function LocaleLayout({ children, params }) {
     </html>
   );
 }
+
