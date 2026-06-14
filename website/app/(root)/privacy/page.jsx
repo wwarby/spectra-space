@@ -36,5 +36,5 @@ export async function generateMetadata() {
 }
 
 export default function Privacy() {
-  return <ClientPage lang="en" tab="privacy" />;
+  return <ClientPage lang="en" tab="privacy" dict={translations.en} />;
 }

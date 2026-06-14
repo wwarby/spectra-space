@@ -40,5 +40,6 @@ export async function generateMetadata({ params }) {
 export default async function Privacy({ params }) {
   const resolvedParams = await params;
   const lang = resolvedParams.lang;
-  return <ClientPage lang={lang} tab="privacy" />;
+  const dict = { ...translations.en, ...(translations[lang] || {}) };
+  return <ClientPage lang={lang} tab="privacy" dict={dict} />;
 }

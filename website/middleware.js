@@ -39,14 +39,14 @@ function getLocale(request) {
 export function middleware(request) {
   const { pathname } = request.nextUrl;
 
-  // 1. Redirect '/en' or '/en/xxx' to canonical root (no '/en')
+  // 1. Redirect '/en' or '/en/xxx' to canonical root (no '/en') permanently for caching
   if (pathname === '/en') {
     request.nextUrl.pathname = '/';
-    return NextResponse.redirect(request.nextUrl);
+    return NextResponse.redirect(request.nextUrl, 308);
   }
   if (pathname.startsWith('/en/')) {
     request.nextUrl.pathname = pathname.substring(3);
-    return NextResponse.redirect(request.nextUrl);
+    return NextResponse.redirect(request.nextUrl, 308);
   }
 
   // 2. Check if pathname has a non-English locale prefix
@@ -66,8 +66,8 @@ export function middleware(request) {
 
 export const config = {
   matcher: [
-    // Skip all internal paths (_next), public assets, favicon etc.
-    '/((?!api|_next/static|_next/image|favicon.svg|icons.svg|assets).*)',
+    // Skip all internal paths (_next), API routes, and static files in the root folder with extensions
+    '/((?!api|_next/static|_next/image|[^/]+\\.[^/]+$).*)',
   ],
 };
 
