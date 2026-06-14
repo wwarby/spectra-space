@@ -74,7 +74,7 @@ export function isBlockedPath(path, homePath) {
     "/[system overhead]",
   ];
 
-  if (blockedPaths.includes(cleanPath)) {
+  if (cleanPath.endsWith("/[other]") || blockedPaths.includes(cleanPath)) {
     return true;
   }
 
