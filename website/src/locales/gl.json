@@ -129,5 +129,22 @@
   "license_sec_3_body": "Non está permitido descompilar, aplicar enxeñaría inversa, desmontar, tentar obter o código fonte, modificar ou crear obras derivadas do software.",
   "license_sec_4_title": "4. Propiedade e propiedade intelectual",
   "license_sec_4_body": "Todos os dereitos de propiedade intelectual, dereitos de autor e titularidade do software pertencen ao desenvolvedor. O software concédese baixo licenza, non se vende.",
-  "license_seo_desc": "Lea o Contrato de licenza de usuario final (EULA) de SpectraSpace. Revise o ámbito da licenza, as restricións e a propiedade intelectual."
+  "license_seo_desc": "Lea o Contrato de licenza de usuario final (EULA) de SpectraSpace. Revise o ámbito da licenza, as restricións e a propiedade intelectual.",
+  "nav_faq": "Preguntas frecuentes",
+  "faq_title": "Preguntas frecuentes",
+  "faq_subtitle": "Ten algunha pregunta sobre SpectraSpace? Atope aquí as respostas.",
+  "faq_q1_title": "Que é SpectraSpace?",
+  "faq_q1_body": "SpectraSpace é un visualizador de espazo en disco deseñado para macOS. Axúdalle a atopar e limpar os ficheiros que ocupan moito espazo mapeando cartafois e ficheiros como gráficos interactivos codificados por cores.",
+  "faq_q2_title": "É seguro usar SpectraSpace?",
+  "faq_q2_body": "Si. SpectraSpace funciona nun contorno illado (sandboxed), o que significa que se executa dentro do modelo de seguridade de macOS. Non pode modificar nin acceder a ficheiros fóra dos cartafois que autorice. Ademais, a aplicación está construída con regras de protección de eliminación do sistema que lle impiden eliminar ficheiros críticos do sistema macOS, directorios do sistema ou binarios de aplicacións activas, garantindo que non poida danar accidentalmente o seu sistema operativo.",
+  "faq_q3_title": "Cal é a diferenza entre as edicións Free e Pro?",
+  "faq_q3_body": "A edición Free permítelle escanear o seu directorio de inicio (Home ~). A actualización á subscrición Pro desbloquea o escaneo de cartafois personalizados, unidades externas e todo o seu disco duro.",
+  "faq_q4_title": "Recolle SpectraSpace datos persoais?",
+  "faq_q4_body": "Non. Temos unha garantía verificada de telemetría sen recolleita de datos persoais (zero-PII). Monitorizamos os erros da aplicação de forma anónima, pero nunca capturamos nomes de usuario, nomes de ficheiros, contido de ficheiros ou rutas.",
+  "faq_q5_title": "Que rapidez ten o escaneo de almacenamento?",
+  "faq_q5_body": "A velocidade de escaneo depende do número total de ficheiros e cartafois do seu disco, así como da velocidade do hardware de almacenamento. Con todo, o motor de escaneo está altamente optimizado para ler directorios tan rápido como o seu hardware permite, mapeando centos de miles de ficheiros nun palpebrar de ollos.",
+  "faq_q6_title": "Por que SpectraSpace é un modelo de subscrición?",
+  "faq_q6_body": "Eliximos un modelo de subscrición para garantir a sustentabilidade e o soporte a longo prazo da aplicación. Manter o software operativo nos sistemas e hardware de macOS en evolución ten un custo continuo, do mesmo xeito que proporcionar soporte técnico prioritario. Un modelo de compra única adoita provocar unha diminución das vendas, o que pode dar lugar ao abandono do proxecto. Queremos que SpectraSpace siga sendo fiable, actualizado e activo durante moitos anos.",
+  "faq_q7_title": "Onde van os ficheiros eliminados?",
+  "faq_q7_body": "Cando elimina elementos, estes móvense de forma segura ao Lixo (Trash) nativo de macOS. Non se eliminan permanentemente ata que baleira o Lixo, o que lle permite recuperalos facilmente se é necesario."
 }

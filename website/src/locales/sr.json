@@ -129,5 +129,22 @@
   "license_sec_3_body": "Ne smete dekompilirati, vršiti reverse engineering (povratni inženjering), rastavljati, pokušavati da izdvojite izvorni kod, menjati ili praviti izvedena dela od ovog softvera.",
   "license_sec_4_title": "4. Vlasništvo i intelektualna svojina",
   "license_sec_4_body": "Sva prava intelektualne svojine, autorska prava i vlasništvo nad softverom pripadaju programeru. Softver se licencira, a ne prodaje.",
-  "license_seo_desc": "Pročitajte Ugovor o licenci sa krajnjim korisnikom (EULA) za SpectraSpace. Pregledajte obim licence, ograničenja i vlasništvo nad intelektualnom svojinom."
+  "license_seo_desc": "Pročitajte Ugovor o licenci sa krajnjim korisnikom (EULA) za SpectraSpace. Pregledajte obim licence, ograničenja i vlasništvo nad intelektualnom svojinom.",
+  "nav_faq": "FAQ",
+  "faq_title": "Često postavljana pitanja",
+  "faq_subtitle": "Imate pitanje o SpectraSpace-u? Ovde pronađite odgovore.",
+  "faq_q1_title": "Šta je SpectraSpace?",
+  "faq_q1_body": "SpectraSpace je vizuelizator diskovnog prostora dizajniran za macOS. Pomaže vam da pronađete i očistite velike datoteke tako što mapira fascikle i datoteke kao interaktivne grafikone u boji.",
+  "faq_q2_title": "Da li je SpectraSpace bezbedan za upotrebu?",
+  "faq_q2_body": "Da. SpectraSpace je u sandboxu, što znači da radi unutar bezbednosnog modela macOS-a. Ne može da menja niti pristupa datotekama izvan fascikli koje autorizujete. Pored toga, aplikacija je napravljena sa sistemskim pravilima za zaštitu od brisanja koja vas sprečavaju da izbrišete kritične sistemske datoteke macOS-a, sistemske direktorijume ili aktivne binarne datoteke aplikacija, osiguravajući da ne možete slučajno oštetiti svoj operativni sistem.",
+  "faq_q3_title": "Koja je razlika između Free i Pro izdanja?",
+  "faq_q3_body": "Besplatno (Free) izdanje vam omogućava da skenirate svoj početni (Home) direktorijum (~). Nadogradnja na pretplatu Pro otključava skeniranje prilagođenih fascikli, spoljnih diskova i celog čvrstog diska.",
+  "faq_q4_title": "Da li SpectraSpace prikuplja lične podatke?",
+  "faq_q4_body": "Ne. Imamo verifikovanu garanciju telemetrije bez prikupljanja ličnih podataka (zero-PII). Anonimno pratimo rušenja aplikacije, ali nikada ne prikupljamo korisnička imena, nazive datoteka, sadržaj datoteka niti putanje.",
+  "faq_q5_title": "Koliko je brzo skeniranje skladišta?",
+  "faq_q5_body": "Brzina skeniranja zavisi od ukupnog broja datoteka i fascikli na vašem disku, kao i od brzine vašeg hardvera za skladištenje. Međutim, mehanizam za skeniranje je visoko optimizovan da čita direktorijume onoliko brzo koliko to vaš hardver dozvoljava, mapirajući stotine hiljada datoteka u tren oka.",
+  "faq_q6_title": "Zašto SpectraSpace koristi model pretplate?",
+  "faq_q6_body": "Izabrali smo model pretplate kako bismo osigurali dugoročnu održivost i podršku aplikacije. Održavanje funkcionalnosti softvera na novim macOS sistemima i hardveru stvara stalne troškove, kao i pružanje prioritetne tehničke podrške. Model jednokratne kupovine često dovodi do pada prodaje, što može rezultirati napuštanjem projekta. Želimo da SpectraSpace ostane pouzdan, ažuriran i aktivan godinama koje dolaze.",
+  "faq_q7_title": "Gde idu izbrisane datoteke?",
+  "faq_q7_body": "Kada izbrišete stavke, one se bezbedno premeštaju u izvornu macOS Kantu (Trash). One se ne brišu trajno sve dok ne ispraznite Kantu, što vam omogućava da ih lako vratite ako je potrebno."
 }

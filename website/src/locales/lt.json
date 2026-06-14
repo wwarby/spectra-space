@@ -129,5 +129,22 @@
   "license_sec_3_body": "Jums draudžiama dekompiliuoti, atlikti atvirkštinę inžineriją, išardyti, bandyti gauti programinės įrangos pirminį kodą, keisti ar kurti išvestinius programinės įrangos kūrinius.",
   "license_sec_4_title": "4. Nuosavybė ir intelektinė nuosavybė",
   "license_sec_4_body": "Visos intelektinės nuosavybės teisės, autorinės teisės ir nuosavybės teisės į programinę įrangą priklauso kūrėjui. Programinė įranga yra licencijuojama, o ne parduodama.",
-  "license_seo_desc": "Perskaitykite „SpectraSpace“ galutinio vartotojo licencinę sutartį (EULA). Peržiūrėkite licencijos apimtį, apribojimus ir intelektinės nuosavybės teises."
+  "license_seo_desc": "Perskaitykite „SpectraSpace“ galutinio vartotojo licencinę sutartį (EULA). Peržiūrėkite licencijos apimtį, apribojimus ir intelektinės nuosavybės teises.",
+  "nav_faq": "DUK",
+  "faq_title": "Dažnai užduodami klausimai",
+  "faq_subtitle": "Turite klausimų apie SpectraSpace? Raskite atsakymus čia.",
+  "faq_q1_title": "Kas yra SpectraSpace?",
+  "faq_q1_body": "SpectraSpace yra diskų vietos vizualizavimo įrankis, sukurtas macOS. Jis padeda rasti ir išvalyti daug vietos užimančius failus, atvaizduodamas aplankus ir failus kaip interaktyvias, spalvomis užkoduotas diagramas.",
+  "faq_q2_title": "Ar saugu naudoti SpectraSpace?",
+  "faq_q2_body": "Taip. SpectraSpace veikia smėlio dėžėje (sandboxed), o tai reiškia, kad ji veikia macOS saugumo modelyje. Ji negali keisti ar pasiekti failų už jūsų patvirtintų aplankų ribų. Be to, programoje yra įdiegtos sistemos trynimo apsaugos taisyklės, kurios neleidžia ištrinti svarbių macOS sisteminių failų, sisteminių katalogų ar aktyvių programų dvejetainių failų, užtikrindamos, kad netyčia nesugadinsite operacinės sistemos.",
+  "faq_q3_title": "Kuo skiriasi Free ir Pro versijos?",
+  "faq_q3_body": "Nemokama (Free) versija leidžia skenuoti savo namų (Home) katalogą (~). Pro prenumerata atrakina pasirinktinių aplankų, išorinių diskų ir viso kietojo disko skenavimą.",
+  "faq_q4_title": "Ar SpectraSpace renka asmens duomenis?",
+  "faq_q4_body": "Ne. Mes turime patvirtintą telemetrijos garantiją be asmenį identifikuojančios informacijos rinkimo (zero-PII). Anonimiškai stebime programos strigtis, tačiau niekada nerenkame vartotojų vardų, failų pavadinimų, failų turinio ar kelių.",
+  "faq_q5_title": "Kaip greitai veikia saugyklos skenavimas?",
+  "faq_q5_body": "Skenavimo greitis priklauso nuo bendro diske esančių failų ir aplankų skaičiaus bei jūsų saugyklos aparatūros greičio. Tačiau skenavimo variklis yra labai optimizuotas skaityti katalogus taip greitai, kaip leidžia jūsų aparatinė įranga, akimirksniu atvaizduodamas šimtus tūkstančių failų.",
+  "faq_q6_title": "Kodėl SpectraSpace naudoja prenumeratos modelį?",
+  "faq_q6_body": "Pasirinkome prenumeratos modelį, kad užtikrintume ilgalaikį programos tvarumą ir palaikymą. Programinės įrangos funkcionalumo palaikymas besikeičiančiose macOS sistemose ir aparatinėje įrangoje reikalauja nuolatinių išlaidų, kaip ir pirmenybinės techninės pagalbos teikimas. Vienkartinio pirkimo modelis dažnai lemia mažėjančius pardavimus, dėl ko projektas gali būti apleistas. Norime, kad SpectraSpace išliktų patikima, atnaujinama ir aktyvi dar ilgus metus.",
+  "faq_q7_title": "Kur patenka ištrinti failai?",
+  "faq_q7_body": "Kai ištrinate elementus, jie saugiai perkeliami į vietinę macOS šiukšlinę (Trash). Jie nėra ištrinami visam laikui, kol neišvalysite šiukšlinės, todėl prireikus galite juos lengvai susigrąžinti."
 }

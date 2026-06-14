@@ -129,5 +129,22 @@
   "license_sec_3_body": "Nuk mund të dekompiloni, të bëni inxhinieri të kundërt, të çmontoni, të përpiqeni të nxirrni kodin burimor, të modifikoni ose të krijoni vepra të rrjedhura nga softueri.",
   "license_sec_4_title": "4. Pronësia & Pronësia Intelektuale",
   "license_sec_4_body": "Të gjitha të drejtat e pronësisë intelektuale, e drejta e autorit dhe titulli mbi softuerin i takojnë zhvilluesit. Softueri licencohet, nuk shitet.",
-  "license_seo_desc": "Lexoni Marrëveshjen e Licencës së Përdoruesit Fundor (EULA) të SpectraSpace. Rishikoni fushën e licencës, kufizimet dhe pronësinë intelektuale."
+  "license_seo_desc": "Lexoni Marrëveshjen e Licencës së Përdoruesit Fundor (EULA) të SpectraSpace. Rishikoni fushën e licencës, kufizimet dhe pronësinë intelektuale.",
+  "nav_faq": "FAQ",
+  "faq_title": "Pyetjet e shpeshta",
+  "faq_subtitle": "Keni ndonjë pyetje rreth SpectraSpace? Gjeni përgjigjet këtu.",
+  "faq_q1_title": "Çfarë është SpectraSpace?",
+  "faq_q1_body": "SpectraSpace është një vizualizues i hapësirës së diskut i projektuar për macOS. Ai ju ndihmon të gjeni dhe të pastroni skedarët e mëdhenj duke mapuar dosjet dhe skedarët si grafiqe interaktive me kode ngjyrash.",
+  "faq_q2_title": "A është SpectraSpace i sigurt për t'u përdorur?",
+  "faq_q2_body": "Po. SpectraSpace funksionon në një mjedis të izoluar (sandboxed), që do të thotë se funksionon brenda modelit të sigurisë së macOS. Ai nuk mund të modifikojë ose të ketë qasje në skedarë jashtë dosjeve që ju autorizoni. Për më tepër, aplikacioni është ndërtuar me rregulla të mbrojtjes nga fshirja e sistemit që ju pengojnë të fshini skedarët kritikë të sistemit macOS, direktoritë e sistemit ose binarët aktivë të aplikacioneve, duke siguruar që të mos dëmtoni aksidentalisht sistemin tuaj operativ.",
+  "faq_q3_title": "Cili është ndryshimi midis edicioneve Free dhe Pro?",
+  "faq_q3_body": "Edicioni Free (falas) ju lejon të skanoni direktorinë tuaj Shtëpi (~). Kalimi në pajtimin Pro zhbllokon skanimin e dosjeve të personalizuara, disqeve të jashtme dhe të gjithë hard diskut tuaj.",
+  "faq_q4_title": "A mbledh SpectraSpace të dhëna personale?",
+  "faq_q4_body": "Jo. Ne kemi një garanci të verifikuar të telemetrisë pa të dhëna të identifikueshme personale (zero-PII). Ne monitorojmë dështimet e aplikacionit në mënyrë anonime, por kurrë nuk marrim emra përdoruesish, emra skedarësh, përmbajtje skedarësh ose shtigje.",
+  "faq_q5_title": "Sa i shpejtë është skanimi i hapësirës ruajtëse?",
+  "faq_q5_body": "Shpejtësia e skanimit varet nga numri i përgjithshëm i skedarëve dhe dosjeve në diskun tuaj, si dhe nga shpejtësia e pajisjeve tuaja ruajtëse. Sidoqoftë, motori i skanimit është i optimizuar shumë për të lexuar direktoritë aq shpejt sa lejon pajisja juaj, duke mapuar qindra mijëra skedarë në një hapje dhe mbyllje sysh.",
+  "faq_q6_title": "Pse SpectraSpace është me model pajtimi?",
+  "faq_q6_body": "Ne zgjodhëm një model pajtimi (subscription) për të siguruar qëndrueshmërinë dhe mbështetjen afatgjatë të aplikacionit. Mbajtja e softuerit funksional në sistemet dhe pajisjet macOS që zhvillohen ka një kosto të vazhdueshme, ashtu si dhe ofrimi i mbështetjes teknike prioritare. Një model blerjeje njëherësh shpesh çon në rënie të shitjeve, gjë që mund të rezultojë në braktisjen e projektit. Ne duam që SpectraSpace të mbetet i besueshëm, i përditësuar dhe aktiv për vitet në vijim.",
+  "faq_q7_title": "Ku shkojnë skedarët e fshirë?",
+  "faq_q7_body": "Kur fshini artikuj, ata zhvendosen me siguri në Koshin e mbeturinave (Trash) vendas të macOS. Ata nuk fshihen përgjithmonë derisa të zbrazni Koshin tuaj, duke ju lejuar t'i rikuperoni lehtësisht nëse është e nevojshme."
 }

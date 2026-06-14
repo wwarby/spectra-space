@@ -129,5 +129,22 @@
   "license_sec_3_body": "Þér er óheimilt að afþýða, bakgreina, taka í sundur, reyna að finna upprunakóða hugbúnaðarins, breyta honum eða búa til afleidd verk úr honum.",
   "license_sec_4_title": "4. Eignarhald og hugverk",
   "license_sec_4_body": "Allur hugverkaréttur, höfundarréttur og eignarréttur á hugbúnaðinum tilheyrir þróunaraðilanum. Hugbúnaðurinn er seldur með leyfi, ekki eignarrétti.",
-  "license_seo_desc": "Lestu leyfissamning SpectraSpace fyrir lokanotendur (EULA). Skoðaðu gildissvið leyfisins, takmarkanir og eignarhald á hugverkum."
+  "license_seo_desc": "Lestu leyfissamning SpectraSpace fyrir lokanotendur (EULA). Skoðaðu gildissvið leyfisins, takmarkanir og eignarhald á hugverkum.",
+  "nav_faq": "Algengar spurningar",
+  "faq_title": "Algengar spurningar",
+  "faq_subtitle": "Ertu með spurningu um SpectraSpace? Finndu svörin hér.",
+  "faq_q1_title": "Hvað er SpectraSpace?",
+  "faq_q1_body": "SpectraSpace er hugbúnaður til að sjá geymslupláss á diski, hannaður fyrir macOS. Hann hjálpar þér að finna og hreinsa stórar skrár með því að sýna möppur og skrár sem gagnvirk litakóðuð línurit.",
+  "faq_q2_title": "Er öruggt að nota SpectraSpace?",
+  "faq_q2_body": "Já. SpectraSpace keyrir í sandkassa (sandboxed), sem þýðir að það starfar innan öryggislíkans macOS. Það getur ekki breytt eða fengið aðgang að skrám utan þeirra mappa sem þú leyfir. Að auki forritið er byggt með kerfiseyðingarvarnarreglum sem koma í veg fyrir að þú eyðir mikilvægum macOS kerfisskrám, kerfismöppum eða virkum keyrsluskrám forrita, og tryggir þannig að þú skemmir ekki stýrikerfið þitt fyrir slysni.",
+  "faq_q3_title": "Hver er munurinn á Free og Pro útgáfunum?",
+  "faq_q3_body": "Free (ókeypis) útgáfan gerir þér kleift að skanna heimamöppuna þína (~). Uppfærsla í Pro áskrift opnar á skönnun á sérsniðnum möppum, ytri drifum og öllum harða disknum þínum.",
+  "faq_q4_title": "Safnar SpectraSpace persónuupplýsingum?",
+  "faq_q4_body": "Nei. Við erum með staðfesta ábyrgð á því að engar persónugreinanlegar upplýsingar séu safnaðar (zero-PII). Við fylgjumst með hruni forritsins nafnlaust, en við skráum aldrei notendanöfn, skráarheiti, innihald skráa eða slóðir.",
+  "faq_q5_title": "Hversu hröð er skönnun á geymsluplássi?",
+  "faq_q5_body": "Skönnunarhraði fer eftir heildarfjölda skráa og mappa á drifinu þínu, sem og hraða geymsluvélbúnaðarins. Skönnunarvélin er hins vegar mjög bjartsýn til að lesa möppur eins hratt og vélbúnaðurinn leyfir, og kortleggur mörg hundruð þúsund skrár á augabragði.",
+  "faq_q6_title": "Af hverju er SpectraSpace með áskriftarlíkan?",
+  "faq_q6_body": "Við völdum áskriftarlíkan til að tryggja sjálfbærni og stuðning forritsins til langs tíma. Það fylgir því áframhaldandi kostnaður að halda hugbúnaði virkum á nýjum macOS kerfum og vélbúnaði, sem og að veita forgangs tækniaðstoð. Líkan þar sem greitt er í eitt skipti leiðir oft til minnkandi sölu, sem getur valdið því að verkefninu sé hætt. Við viljum að SpectraSpace haldist áreiðanlegt, uppfært og virkt um ókomin ár.",
+  "faq_q7_title": "Hvert fara eyddar skrár?",
+  "faq_q7_body": "Þegar þú eyðir hlutum eru þeir færðir á öruggan hátt í macOS ruslatinnuna (Trash). Þeim er nem eytt varanlega fyrr en þú tæmir ruslatinnuna, sem gerir þér kleift að endurheimta þá auðveldlega ef þörf krefur."
 }

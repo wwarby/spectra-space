@@ -129,5 +129,22 @@
   "license_sec_3_body": "Nesmíte dekompilovat, provádět zpětné analyzování, rozebírat, pokoušet se získat zdrojový kód, upravovat ani vytvářet odvozená díla z tohoto softwaru.",
   "license_sec_4_title": "4. Vlastnictví a duševní vlastnictví",
   "license_sec_4_body": "Všechna práva duševního vlastnictví, autorská práva a vlastnické nároky k softwaru náleží vývojáři. Software je licencován, nikoli prodáván.",
-  "license_seo_desc": "Přečtěte si licenční smlouvu s koncovým uživatelem (EULA) pro SpectraSpace. Projděte si rozsah licence, omezení a vlastnictví duševního vlastnictví."
+  "license_seo_desc": "Přečtěte si licenční smlouvu s koncovým uživatelem (EULA) pro SpectraSpace. Projděte si rozsah licence, omezení a vlastnictví duševního vlastnictví.",
+  "nav_faq": "Časté dotazy",
+  "faq_title": "Často kladené otázky",
+  "faq_subtitle": "Máte dotaz ohledně SpectraSpace? Zde najdete odpovědi.",
+  "faq_q1_title": "Co je to SpectraSpace?",
+  "faq_q1_body": "SpectraSpace je nástroj pro vizualizaci diskového prostoru navržený pro macOS. Pomůže vám najít a uklidit soubory zabírající nejvíce místa tím, že složky a soubory zobrazí jako interaktivní, barevně rozlišené grafy.",
+  "faq_q2_title": "Je používání SpectraSpace bezpečné?",
+  "faq_q2_body": "Ano. SpectraSpace běží v sandboxu, což znamená, že funguje v rámci bezpečnostního modelu macOS. Nemůže upravovat ani přistupovat k souborům mimo složky, které autorizujete. Aplikace má navíc integrovaná pravidla ochrany proti smazání systémových souborů, která vám brání v odstranění kritických systémových souborů macOS, systémových adresářů nebo aktivních binárních souborů aplikací, což zajišťuje, že nemůžete omylem poškodit operační systém.",
+  "faq_q3_title": "Jaký je rozdíl mezi verzí Free a Pro?",
+  "faq_q3_body": "Verze Free umožňuje skenovat domovský adresář (~). Upgrade na předplatné Pro odemkne možnost skenování vlastních složek, externích disků a celého pevného disku.",
+  "faq_q4_title": "Sbírá SpectraSpace osobní údaje?",
+  "faq_q4_body": "Ne. Máme ověřenou záruku telemetrie s nulovým sběrem osobně identifikovatelných údajů (zero-PII). Pád aplikace monitorujeme anonymně, ale nikdy nezaznamenáváme uživatelská jména, názvy souborů, obsah souborů ani cesty.",
+  "faq_q5_title": "Jak rychlé je skenování úložiště?",
+  "faq_q5_body": "Rychlost skenování závisí na celkovém počtu souborů a složek na vašem disku a také na rychlosti vašeho úložiště. Skenovací jádro je však vysoce optimalizované, aby četlo adresáře tak rychle, jak to váš hardware dovolí, a zmapovalo stovky tisíc souborů během okamžiku.",
+  "faq_q6_title": "Proč SpectraSpace využívá model předplatného?",
+  "faq_q6_body": "Model předplatného jsme zvolili, abychom zajistili dlouhodobou udržitelnost a podporu aplikace. Udržování funkčnosti softwaru na vyvíjejících se systémech a hardwaru macOS přináší trvalé náklady, stejně jako poskytování prioritní technické podpory. Model jednorázového nákupu často vede k klesajícím prodejům, což může mít za následek opuštění projektu. Chceme, aby SpectraSpace zůstal spolehlivý, aktualizovaný a aktivní i v nadcházejících letech.",
+  "faq_q7_title": "Kam odcházejí smazané soubory?",
+  "faq_q7_body": "Když smažete položky, jsou bezpečně přesunuty do systémového Koše (Trash) v macOS. Trvale smazány jsou až po vysypání Koše, takže je v případě potřeby můžete snadno obnovit."
 }

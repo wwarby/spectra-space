@@ -58,6 +58,114 @@ export async function generateMetadata() {
 }
 
 export default function RootLayout({ children }) {
+  const dict = translations.en;
+  const description = getSeoDescription(dict, 'hero_subtitle');
+  const allLanguages = ['en', ...locales];
+
+  const schemaGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://spectraspace.app/#website",
+        "url": "https://spectraspace.app/",
+        "name": "SpectraSpace",
+        "alternateName": ["Spectra Space"],
+        "publisher": {
+          "@id": "https://spectraspace.app/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://spectraspace.app/#organization",
+        "name": "SpectraSpace",
+        "url": "https://spectraspace.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://spectraspace.app/icon-512.png",
+          "width": 512,
+          "height": 512,
+          "caption": "SpectraSpace Logo"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "support@spectraspace.app",
+          "url": "https://spectraspace.app/support"
+        },
+        "sameAs": [
+          "https://apps.apple.com/app/id6779937344"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://spectraspace.app/#software",
+        "name": "SpectraSpace",
+        "operatingSystem": "macOS 12.0 or later",
+        "applicationCategory": "UtilitiesApplication",
+        "downloadUrl": "https://apps.apple.com/app/id6779937344",
+        "softwareVersion": "0.1.7",
+        "description": description,
+        "inLanguage": allLanguages,
+        "applicationSuite": "SpectraSpace",
+        "screenshot": [
+          "https://spectraspace.app/gs_feature_01.webp",
+          "https://spectraspace.app/gs_feature_02.webp",
+          "https://spectraspace.app/gs_feature_03.webp",
+          "https://spectraspace.app/screenshot_01.webp",
+          "https://spectraspace.app/screenshot_02.webp"
+        ],
+        "featureList": [
+          `${dict.feat_1_title}: ${dict.feat_1_desc}`,
+          `${dict.feat_2_title}: ${dict.feat_2_desc}`,
+          `${dict.feat_3_title}: ${dict.feat_3_desc}`,
+          `${dict.feat_4_title}: ${dict.feat_4_desc}`
+        ],
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "lowPrice": "0.00",
+          "highPrice": "4.99",
+          "offerCount": "2",
+          "offers": [
+            {
+              "@type": "Offer",
+              "price": "0.00",
+              "priceCurrency": "USD",
+              "name": dict.table_price_free || "Free Edition",
+              "category": "Free",
+              "description": dict.license_sec_2_body ? dict.license_sec_2_body.split('.')[0] : "Scan Home Directory under Sandbox model",
+              "url": "https://apps.apple.com/app/id6779937344"
+            },
+            {
+              "@type": "Offer",
+              "price": "4.99",
+              "priceCurrency": "USD",
+              "name": dict.table_header_pro || "Pro Subscription",
+              "category": "Paid",
+              "description": dict.license_sec_2_body ? dict.license_sec_2_body.split('.')[1]?.trim() || "Unlock custom folders and entire disks scanning" : "Unlock custom folders and entire disks scanning",
+              "url": "https://apps.apple.com/app/id6779937344",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "4.99",
+                "priceCurrency": "USD",
+                "referenceQuantity": {
+                  "@type": "QuantitativeValue",
+                  "value": "1",
+                  "unitCode": "ANN"
+                }
+              }
+            }
+          ]
+        },
+        "publisher": {
+          "@id": "https://spectraspace.app/#organization"
+        }
+      }
+    ]
+  };
+
   return (
     <html lang="en" className={plusJakartaSans.variable}>
       <head>
@@ -66,13 +174,7 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "name": "SpectraSpace",
-              "alternateName": ["Spectra Space"],
-              "url": "https://spectraspace.app/"
-            })
+            __html: JSON.stringify(schemaGraph)
           }}
         />
       </head>

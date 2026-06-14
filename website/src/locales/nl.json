@@ -129,5 +129,22 @@
   "license_sec_3_body": "Het is niet toegestaan de software te decompileren, te reverse-engineeren, te demonteren, te proberen de broncode te achterhalen, te wijzigen of er afgeleide werken van te maken.",
   "license_sec_4_title": "4. Eigendom & intellectueel eigendom",
   "license_sec_4_body": "Alle intellectuele eigendomsrechten, auteursrechten en eigendomstitels van de software behoren toe aan de ontwikkelaar. De software wordt in licentie gegeven, niet verkocht.",
-  "license_seo_desc": "Lees de SpectraSpace Licentieovereenkomst voor Eindgebruikers (EULA). Bekijk de licentieomvang, beperkingen en intellectueel eigendomsrecht."
+  "license_seo_desc": "Lees de SpectraSpace Licentieovereenkomst voor Eindgebruikers (EULA). Bekijk de licentieomvang, beperkingen en intellectueel eigendomsrecht.",
+  "nav_faq": "FAQ",
+  "faq_title": "Veelgestelde vragen",
+  "faq_subtitle": "Heeft u een vraag over SpectraSpace? Vind hier de antwoorden.",
+  "faq_q1_title": "Wat is SpectraSpace?",
+  "faq_q1_body": "SpectraSpace is een visualisatieprogramma voor schijfruimte, ontworpen voor macOS. Het helpt u grote bestanden op te sporen en op te ruimen door mappen en bestanden weer te geven als interactieve, kleurgecodeerde diagrammen.",
+  "faq_q2_title": "Is SpectraSpace veilig te gebruiken?",
+  "faq_q2_body": "Ja. SpectraSpace is sandboxed, wat betekent dat het binnen het beveiligingsmodel van macOS draait. Het kan geen bestanden wijzigen of openen buiten de mappen die u autoriseert. Bovendien is de applicatie gebouwd met ingebouwde regels voor systeembescherming bij het verwijderen. Deze voorkomen dat u kritieke macOS-systeembestanden, systeemmappen of actieve programmabestanden verwijdert, zodat u uw besturingssysteem niet per ongeluk kunt beschadigen.",
+  "faq_q3_title": "Wat is het verschil tussen de Free- en Pro-editie?",
+  "faq_q3_body": "Met de Free-editie kunt u uw thuismap (~) scannen. Een upgrade naar het Pro-abonnement ontgrendelt het scannen van aangepaste mappen, externe schijven en uw volledige harde schijf.",
+  "faq_q4_title": "Verzamelt SpectraSpace persoonlijke gegevens?",
+  "faq_q4_body": "Nee. Wij garanderen een geverifieerde telemetrie zonder persoonlijk identificeerbare informatie (zero-PII). We monitoren app-crashes anoniem, maar we registreren nooit gebruikersnamen, bestandsnamen, bestandsinhoud of paden.",
+  "faq_q5_title": "Hoe snel is de opslagscan?",
+  "faq_q5_body": "De scansnelheid is afhankelijk van het totale aantal bestanden en mappen op uw schijf, evenals de snelheid van uw opslaghardware. De scan-engine is echter sterk geoptimaliseerd om mappen zo snel te lezen als uw hardware toelaat, waardoor honderdduizenden bestanden in een oogwenk in kaart worden gebracht.",
+  "faq_q6_title": "Waarom is SpectraSpace een abonnementmodel?",
+  "faq_q6_body": "We hebben gekozen voor een abonnementsmodel om de duurzaamheid en ondersteuning van de applicatie op de lange termijn te garanderen. Het functioneel houden van software op veranderende macOS-systemen en -hardware brengt doorlopende kosten met zich mee, evenals het bieden van prioritaire technische ondersteuning. Een eenmalig aankoopmodel leidt vaak tot dalende inkomsten, wat kan leiden tot het stopzetten van het project. We willen dat SpectraSpace nog jarenlang betrouwbaar, up-to-date en actief blijft.",
+  "faq_q7_title": "Waar gaan verwijderde bestanden heen?",
+  "faq_q7_body": "Wanneer u items verwijdert, worden deze veilig verplaatst naar de ingebouwde macOS-prullenbak. Ze worden pas definitief verwijderd wanneer u uw prullenbak leegt, zodat u ze indien nodig eenvoudig kunt herstellen."
 }

@@ -129,5 +129,22 @@
   "license_sec_3_body": "Você não pode descompilar, fazer engenharia reversa, desmontar, tentar derivar o código-fonte, modificar ou criar obras derivadas do software.",
   "license_sec_4_title": "4. Propriedade e Propriedade Intelectual",
   "license_sec_4_body": "Todos os direitos de propriedade intelectual, direitos autorais e títulos sobre o software pertencem ao desenvolvedor. O software é licenciado, não vendido.",
-  "license_seo_desc": "Leia o Contrato de Licença de Usuário Final (EULA) do SpectraSpace. Revise o escopo da licença, restrições e propriedade intelectual."
+  "license_seo_desc": "Leia o Contrato de Licença de Usuário Final (EULA) do SpectraSpace. Revise o escopo da licença, restrições e propriedade intelectual.",
+  "nav_faq": "FAQ",
+  "faq_title": "Perguntas Frequentes",
+  "faq_subtitle": "Tem alguma dúvida sobre o SpectraSpace? Encontre as respostas aqui.",
+  "faq_q1_title": "O que é o SpectraSpace?",
+  "faq_q1_body": "O SpectraSpace é um visualizador de espaço em disco concebido para o macOS. Ajuda-o a encontrar e limpar ficheiros volumosos mapeando pastas e ficheiros como gráficos interativos codificados por cores.",
+  "faq_q2_title": "O SpectraSpace é seguro de usar?",
+  "faq_q2_body": "Sim. O SpectraSpace funciona em sandbox (sandboxed), o que significa que é executado dentro do modelo de segurança do macOS. Não pode modificar ou aceder a ficheiros fora das pastas que autorizar. Além disso, a aplicação foi concebida com regras de proteção contra eliminação do sistema que o impedem de eliminar ficheiros cruciais do sistema macOS, diretórios do sistema ou binários de aplicações ativas, garantindo que não danifica acidentalmente o seu sistema operativo.",
+  "faq_q3_title": "Qual é a diferença entre as edições Free e Pro?",
+  "faq_q3_body": "A edição Free permite-lhe analisar a sua pasta pessoal (~). A atualização para a subscrição Pro desbloqueia a análise de pastas personalizadas, unidades externas e todo o seu disco rígido.",
+  "faq_q4_title": "O SpectraSpace recolhe dados pessoais?",
+  "faq_q4_body": "Não. Garantimos uma telemetria com zero recolha de dados pessoais (zero-PII). Monitorizamos falhas na aplicação de forma anónima, mas nunca capturamos nomes de utilizador, nomes de ficheiros, conteúdo de ficheiros ou caminhos.",
+  "faq_q5_title": "Quão rápida é a análise do armazenamento?",
+  "faq_q5_body": "A velocidade de análise depende do número total de ficheiros e pastas na sua unidade, bem como da velocidade do seu hardware de armazenamento. No entanto, o motor de análise está altamente otimizado para ler diretórios tão rápido quanto o seu hardware permitir, mapeando centenas de milhares de ficheiros num piscar de olhos.",
+  "faq_q6_title": "Porque é que o SpectraSpace utiliza um modelo de subscrição?",
+  "faq_q6_body": "Escolhemos um modelo de subscrição para garantir a sustentabilidade e o suporte a prazo da aplicação. Manter o software funcional em sistemas macOS e hardware em constante evolução tem um custo contínuo, assim como fornecer suporte técnico prioritário. Um modelo de compra única muitas vezes leva a um declínio nas vendas, o que pode resultar no abandono do projeto. Queremos que o SpectraSpace permaneça fiável, atualizado e ativo nos próximos anos.",
+  "faq_q7_title": "Para onde vão os ficheiros eliminados?",
+  "faq_q7_body": "Quando elimina itens, estes são movidos em segurança para o Lixo nativo do macOS. Não são eliminados permanentemente até que esvazie o Lixo, permitindo-lhe recuperá-los facilmente se necessário."
 }

@@ -129,5 +129,22 @@
   "license_sec_3_body": "Dir däerft d'Software net dekompiléieren, reverse-engineer-en, disassembléieren, versichen de Quellcode ze deduzéieren, änneren oder ofgeleet Wierker vun der Software erstellen.",
   "license_sec_4_title": "4. Eegentum & geischtegt Eegentum",
   "license_sec_4_body": "All intellektuell Eegentumsrechter, Copyright an Titel an der Software gehéieren dem Entwéckler. D'Software gëtt lizenséiert, net verkaaft.",
-  "license_seo_desc": "Liest de SpectraSpace Endbenotzer-Lizenzvertrag (EULA). Iwwerpréift de Lizenzëmfang, Aschränkungen an d'Eegentum vum geischtegen Eegentum."
+  "license_seo_desc": "Liest de SpectraSpace Endbenotzer-Lizenzvertrag (EULA). Iwwerpréift de Lizenzëmfang, Aschränkungen an d'Eegentum vum geischtegen Eegentum.",
+  "nav_faq": "FAQ",
+  "faq_title": "Häufig gestallte Froen",
+  "faq_subtitle": "Hutt Dir eng Fro iwwer SpectraSpace? Fannt hei d'Äntwerten.",
+  "faq_q1_title": "Wat ass SpectraSpace?",
+  "faq_q1_body": "SpectraSpace ass e Festplackespäicher-Visualiséierer fir macOS. En hëlleft Iech, grouss Fichieren ze fannen an ze läschen, andeems e Ordneren a Fichieren als interaktiv, faarweg codéiert Diagrammer duerstellt.",
+  "faq_q2_title": "Ass SpectraSpace sécher ze benotzen?",
+  "faq_q2_body": "Jo. SpectraSpace ass sandboxed, dat heescht, en leeft am Sécherheetsmodell vu macOS. En kann keng Fichieren ausserhalb vun den Ordneren, déi Dir autoriséiert hutt, änneren oder dorop zougräifen. Des weideren ass d'Applikatioun mat Systemläschschutzregele gebaut, déi verhënneren, datt Dir kritesch macOS-Systemfichieren, Systemverzeechnisser oder aktiv Applikatiounsbinäre läscht, fir sicherzestellen, datt Dir Äre Betribssystem net versehentlech beschiedegt.",
+  "faq_q3_title": "Wat ass den Ënnerscheed tëscht der Free an der Pro Versioun?",
+  "faq_q3_body": "Mat der Free Versioun kënnt Dir Äert Heemverzeechnes (~) scannen. En Upgrade op de Pro Abonnement erméiglecht d'Scannen vu personaliséierten Ordneren, externen Driveuren an Ärer ganzer Festplack.",
+  "faq_q4_title": "Sammelt SpectraSpace perséinlech Donnéeën?",
+  "faq_q4_body": "Nee. Mir hunn eng verifizéiert Null-PII Telemetriegarantie. Mir iwwerwaachen App-Crashs anonym, awer mir erfaassen ni Benotzernimm, Dateinimm, Fichierinhalter oder Fichierweeër.",
+  "faq_q5_title": "Wéi séier ass de Späicherscan?",
+  "faq_q5_body": "D'Scangeschwindegkeet hänkt vun der Gesamtzuel vu Fichieren an Ordneren op Ärem Drive of, souwéi vun der Geschwindegkeet vun Ärer Späicherhardware. Den Scan-Engine ass awer staark optimiséiert fir Verzeechnisser esou séier ze liesen wéi Är Hardware et erlaabt, a mappt Honnertdausende vu Fichieren an engem Ament.",
+  "faq_q6_title": "Firwat ass SpectraSpace e Modell mat Abonnement?",
+  "faq_q6_body": "Mir hunn en Abonnementsmodell gewielt fir d'laangfristeg Nohaltegkeet an den Support vun der Applikatioun ze garantieren. Software op sech weiderentwéckelende macOS-Systemer an Hardware operationell ze halen, bréngt lafend Käschte mat sech, genee wéi de prioritären techneschen Support. En eemolege Kafmodell féiert dacks zu réckgängege Verkafszuelen, wat dozou féiere kann, datt de Projet opginn gëtt. Mir wëllen, datt SpectraSpace och an de kommende Joren zouverlässeg, aktualiséiert an aktiv bleift.",
+  "faq_q7_title": "Wou kommen déi geläschte Fichieren hin?",
+  "faq_q7_body": "Wann Dir Elementer läscht, ginn se sécher an déi native macOS-Dreckskëscht (Trash) verréckelt. Si ginn net permanent geläscht, bis Dir Är Dreckskëscht eidel maacht, wat Iech erlaabt, se bei Bedarf einfach erëmzestellen."
 }

@@ -129,5 +129,22 @@
   "license_sec_3_body": "Hauruhusiwi kutengua, kubadilisha uhandisi, kufungua, kujaribu kupata msimbo wa chanzo wa, kurekebisha, au kuunda kazi zinazotokana na programu hii.",
   "license_sec_4_title": "4. Umiliki na Mali ya Akili",
   "license_sec_4_body": "Haki zote za mali ya akili, hakimiliki, na umiliki wa programu hii ni za msanidi programu. Programu hii inatolewa kwa leseni, haiuzwi.",
-  "license_seo_desc": "Soma Mkataba wa Leseni ya Mtumiaji wa Mwisho (EULA) wa SpectraSpace. Pitia upeo wa leseni, vizuizi, na umiliki wa mali ya akili."
+  "license_seo_desc": "Soma Mkataba wa Leseni ya Mtumiaji wa Mwisho (EULA) wa SpectraSpace. Pitia upeo wa leseni, vizuizi, na umiliki wa mali ya akili.",
+  "nav_faq": "FAQ",
+  "faq_title": "Maswali Yanayoulizwa Sana",
+  "faq_subtitle": "Una swali kuhusu SpectraSpace? Pata majibu hapa.",
+  "faq_q1_title": "SpectraSpace ni nini?",
+  "faq_q1_body": "SpectraSpace ni kionyeshi cha nafasi ya diski kilichoundwa kwa ajili ya macOS. Kinakusaidia kupata na kusafisha faili zinazochukua nafasi kubwa kwa kuonyesha folda na faili kama chati shirikishi zenye rangi mbalimbali.",
+  "faq_q2_title": "Je, SpectraSpace ni salama kutumia?",
+  "faq_q2_body": "Ndiyo. SpectraSpace imewekwa kwenye sandbox, kumaanisha inaendesha ndani ya mfumo wa usalama wa macOS. Haiwezi kurekebisha au kufikia faili zilizo nje ya folda unazoidhinisha. Zaidi ya hayo, programu imeundwa na sheria za ulinzi wa ufutaji wa mfumo ambazo zinakuzuia kufuta faili muhimu za mfumo wa macOS, saraka za mfumo, au faili za programu zinazofanya kazi, kuhakikisha kwamba huwezi kuharibu mfumo wako wa uendeshaji kwa bahati mbaya.",
+  "faq_q3_title": "Kuna tofauti gani kati ya toleo la Free na Pro?",
+  "faq_q3_body": "Toleo la Free linakuwezesha kuchanganua saraka yako ya Nyumbani (~). Kusasisha hadi Usajili wa Pro kunafungua uwezo wa kuchanganua folda maalum, anatoa za nje, na diski kuu yako yote.",
+  "faq_q4_title": "Je, SpectraSpace inakusanya data ya kibinafsi?",
+  "faq_q4_body": "Hapana. Tuna dhamana iliyothibitishwa ya kutokusanya data yoyote ya kibinafsi (zero-PII). Tunafuatilia hitilafu za programu bila majina, lakini hatuwahi kukusanya majina ya watumiaji, majina ya faili, yaliyomo kwenye faili, au njia za faili.",
+  "faq_q5_title": "Uchanganuzi wa diski una kasi gani?",
+  "faq_q5_body": "Kasi ya kuchanganua inategemea jumla ya idadi ya faili na folda kwenye diski yako, pamoja na kasi ya maunzi yako ya kuhifadhi. Hata hivyo, injini ya kuchanganua imeboreshwa sana kusoma saraka haraka iwezekanavyo kulingana na maunzi yako, ikionyesha mamia ya maelfu ya faili kwa kufumba na kufumbua jicho.",
+  "faq_q6_title": "Kwa nini SpectraSpace inatumia mfumo wa usajili?",
+  "faq_q6_body": "Tulichagua mfumo wa usajili ili kuhakikisha uendelevu wa muda mrefu na usaidizi wa programu. Kuweka programu ikifanya kazi kwenye mifumo na maunzi yanayobadilika ya macOS kuna gharama inayoendelea, sawa na kutoa usaidizi wa kiufundi wa kipaumbele. Mfumo wa ununuzi wa mara moja mara nyingi husababisha kupungua kwa mauzo, ambayo inaweza kusababisha kutelekezwa kwa mradi. Tunataka SpectraSpace isalie thabiti, iliyosasishwa, na hai kwa miaka mingi ijayo.",
+  "faq_q7_title": "Faili zilizofutwa huenda wapi?",
+  "faq_q7_body": "Unapofuta vitu, vinahamishwa salama hadi kwenye Kikapu cha Taka cha macOS. Havifutwi kabisa hadi umwage Kikapu chako cha Taka, na kukuruhusu kuvirejesha kwa urahisi ikihitajika."
 }

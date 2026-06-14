@@ -129,5 +129,22 @@
   "license_sec_3_body": "Ezin duzu softwarea deskonpilatu, alderantzizko ingeniaritza egin, desmuntatu, bere iturburu-kodea lortzen saiatu, aldatu edo horren lan eratorriak sortu.",
   "license_sec_4_title": "4. Jabetza eta jabetza intelektuala",
   "license_sec_4_body": "Softwarearen jabetza intelektualeko eskubide guztiak, egile-eskubideak eta tituluak garatzailearenak dira. Softwarea lizentziatu egiten da, ez saldu.",
-  "license_seo_desc": "Irakurri SpectraSpace-ren Azken Erabiltzailearentzako Lizentzia Kontratua (EULA). Berrikusi lizentziaren esparrua, mugak eta jabetza intelektuala."
+  "license_seo_desc": "Irakurri SpectraSpace-ren Azken Erabiltzailearentzako Lizentzia Kontratua (EULA). Berrikusi lizentziaren esparrua, mugak eta jabetza intelektuala.",
+  "nav_faq": "Ohiko galderak",
+  "faq_title": "Ohiko galderak",
+  "faq_subtitle": "SpectraSpace-ri buruzko galderaren bat duzu? Aurkitu erantzunak hemen.",
+  "faq_q1_title": "Zer da SpectraSpace?",
+  "faq_q1_body": "SpectraSpace macOSerako diseinatutako disko-espazioaren bistaratzaile bat da. Leku asko hartzen duten karpetak eta fitxategiak bilatzen eta garbitzen laguntzen dizu, horiek kolorez kodetutako taula interaktibo gisa mapatuz.",
+  "faq_q2_title": "Segurua al da SpectraSpace erabiltzea?",
+  "faq_q2_body": "Bai. SpectraSpace sandboxed dago, hau da, macOSen segurtasun-ereduaren barruan exekutatzen da. Ezin du fitxategirik aldatu edo atzitu baimendutako karpetetatik kanpo. Gainera, aplikazioa sistema ezabatzeko babes-arauekin eraikita dago, macOS sistemako fitxategi kritikoak, sistemaren direktorioak edo aplikazio aktiboen bitarrak ezabatzea eragozten dizutenak, zure sistema eragilea kasualitatez ez kaltetzea ziurtatuz.",
+  "faq_q3_title": "Zein da Free eta Pro edizioen arteko aldea?",
+  "faq_q3_body": "Free edizioak zure fitxategi-direktorio nagusia (Home ~) eskaneratzeko aukera ematen dizu. Pro harpidetzara (Pro Subscription) berritzeak karpeta pertsonalizatuak, kanpoko unitateak eta zure disko gogor osoa eskaneratzeko aukera ematen du.",
+  "faq_q4_title": "SpectraSpace-k datu pertsonalik biltzen al du?",
+  "faq_q4_body": "Ez. Zero-PII telemetria berme egiaztatua dugu. Aplikazioen akatsak modu anonimoan kontrolatzen ditugu, baina ez ditugu inoiz erabiltzaile-izenak, fitxategi-izenak, fitxategien edukiak edo bideak jasotzen.",
+  "faq_q5_title": "Zenbateko azkarra da biltegiratze-eskaneratzea?",
+  "faq_q5_body": "Eskaneatze-abiadura zure unitateko fitxategi eta karpeta kopuru osoaren eta biltegiratze-hardwarearen abiaduraren araberakoa da. Hala ere, eskaner-motorra oso optimizatuta dago direktorioak zure hardwareak ahalbidetzen duen bezain azkar irakurtzeko, ehunka mila fitxategi begi-bistan mapatuz.",
+  "faq_q6_title": "Zergatik da SpectraSpace harpidetza-eredu bat?",
+  "faq_q6_body": "Harpidetza-eredu bat aukeratu dugu aplikazioaren epe luzerako jasangarritasuna eta laguntza bermatzeko. Softwarea macOS sistema eta hardware berrietan erabilgarri mantentzeak etengabeko kostua du, baita lehentasunezko laguntza teknikoa emateak ere. Erosketa bakarreko ereduak salmentak jaistea dakar askotan, eta horrek proiektua bertan behera uztea eragin dezake. SpectraSpace fidagarria, eguneratua eta aktiboa izaten jarraitzea nahi dugu datozen urteetan.",
+  "faq_q7_title": "Nora joaten dira ezabatutako fitxategiak?",
+  "faq_q7_body": "Elementuak ezabatzen dituzunean, macOSen jatorrizko Zakarontzira (Trash) eramaten dira modu seguruan. Ez dira betiko ezabatzen Zakarontzia hustu arte; horrela, behar izanez gero, erraz berreskura ditzakezu."
 }

@@ -129,5 +129,22 @@
   "license_sec_3_body": "Jy mag nie the sagteware dekompileer, rugwaarts analiseer, demonteer, probeer om die bronkode daarvan te verkry, wysig of afgeleide werke daarvan skep nie.",
   "license_sec_4_title": "4. Eienaarskap en intellektuele eiendom",
   "license_sec_4_body": "Alle intellektuele eiendomsregte, kopiereg en eiendomsreg op die sagteware behoort aan die ontwikkelaar. Die sagteware word gelisensieer, nie verkoop nie.",
-  "license_seo_desc": "Lees die SpectraSpace Eindgebruiker-lisensie-ooreenkoms (EULA). Hersien lisensie-omvang, beperkings en eienaarskap van intellektuele eiendom."
+  "license_seo_desc": "Lees die SpectraSpace Eindgebruiker-lisensie-ooreenkoms (EULA). Hersien lisensie-omvang, beperkings en eienaarskap van intellektuele eiendom.",
+  "nav_faq": "Gereelde Vrae",
+  "faq_title": "Gereelde Vrae",
+  "faq_subtitle": "Het jy 'n vraag oor SpectraSpace? Vind antwoorde hier.",
+  "faq_q1_title": "Wat is SpectraSpace?",
+  "faq_q1_body": "SpectraSpace is 'n skyfspasie-visualiseerder wat vir macOS ontwerp is. Dit help jou om groot lêers en vouers te vind en skoon te maak deur vouers en lêers as interaktiewe, kleurgekodeerde kaarte voor te stel.",
+  "faq_q2_title": "Is SpectraSpace veilig om te gebruik?",
+  "faq_q2_body": "Ja. SpectraSpace is in 'n sandput (sandboxed), wat beteken dit loop binne die macOS-sekuriteitsmodel. Dit can nie lêers buite die vouers wat jy magtig, wysig of toegang daartoe verkry nie. Verder is die toepassing gebou met stelselskrapbeskermingsreëls wat verhoed dat jy kritieke macOS-stelsellêers, stelselgidse of aktiewe toepassingslêers uitvee, om te verseker dat jy nie per ongeluk jou bedryfstelsel beskadig nie.",
+  "faq_q3_title": "Wat is die verskil tussen die Free- en Pro-uitgawes?",
+  "faq_q3_body": "Die Free-uitgawe laat jou toe om jou Tuisgids (~) te skandeer. Opgradering na die Pro-intekening ontsluit die skandering van pasgemaakte vouers, eksterne dryf en jou hele hardeskyf.",
+  "faq_q4_title": "Versamel SpectraSpace persoonlike data?",
+  "faq_q4_body": "Nee. Ons het 'n geverifieerde nul-PII-telemetriewaarborg. Ons monitor toepassingsfoute anoniem, maar ons neem nooit gebruikersname, lêername, lêerinhoud of lêerpaaie vas nie.",
+  "faq_q5_title": "Hoe vinnig is die berging-skandering?",
+  "faq_q5_body": "Skanderingspoed hang af van die totale aantal lêers en vouers op jou skyf, sowel as die spoed van jou berginghardeware. Die skandeerenjin is egter hoogs geoptimaliseer om gidse so vinnig te lees as wat jou hardeware toelaat, en karteer honderdduisende lêers in 'n oogwink.",
+  "faq_q6_title": "Waarom is SpectraSpace 'n intekenmodel?",
+  "faq_q6_body": "Ons het 'n intekenmodel gekies om die langtermyn-volhoubaarheid en ondersteuning van die toepassing te sureer. Om sagteware op ontwikkelende macOS-stelsels en -hardeware funksioneel te hou het 'n deurlopende koste, net soos die verskaffing van prioriteit tegniese ondersteuning. 'n Eenmalige aankoopmodel lei dikwels tot dalende verkope, wat kan lei tot die laat vaar van die projek. Ons wil hê SpectraSpace moet vir jare betroubaar, bygewerk en aktief bly.",
+  "faq_q7_title": "Waarheen gaan geskrapte lêers?",
+  "faq_q7_body": "Wanneer jy items uitvee, word hulle veilig na die inheemse macOS-Prullik (Trash) geskuif. Hulle word nie permanent geskrap totdat jy jou Prullik leegmaak nie, wat jou toelaat om hulle maklik te herstel indien nodig."
 }

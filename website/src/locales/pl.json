@@ -129,5 +129,22 @@
   "license_sec_3_body": "Użytkownikowi nie wolno dekompilować, odtwarzać kodu źródłowego, dezasemblować, próbować uzyskać kodu źródłowego, modyfikować ani tworzyć dzieł zależnych na podstawie tego oprogramowania.",
   "license_sec_4_title": "4. Własność i własność intelektualna",
   "license_sec_4_body": "Wszelkie prawa własności intelektualnej, prawa autorskie oraz tytuł prawny do oprogramowania należą do programisty. Oprogramowanie jest licencjonowane, a nie sprzedawane.",
-  "license_seo_desc": "Przeczytaj Umowę licencyjną użytkownika końcowego (EULA) programu SpectraSpace. Zapoznaj się z zakresem licencji, ograniczeniami i własnością intelektualną."
+  "license_seo_desc": "Przeczytaj Umowę licencyjną użytkownika końcowego (EULA) programu SpectraSpace. Zapoznaj się z zakresem licencji, ograniczeniami i własnością intelektualną.",
+  "nav_faq": "FAQ",
+  "faq_title": "Najczęściej zadawane pytania",
+  "faq_subtitle": "Masz pytania dotyczące SpectraSpace? Znajdź odpowiedzi tutaj.",
+  "faq_q1_title": "Co to jest SpectraSpace?",
+  "faq_q1_body": "SpectraSpace to wizualizator przestrzeni dyskowej zaprojektowany dla systemu macOS. Pomaga znaleźć i wyczyścić pliki zajmujące dużo miejsca, mapując foldery i pliki jako interaktywne, kolorowe wykresy.",
+  "faq_q2_title": "Czy SpectraSpace jest bezpieczny w użyciu?",
+  "faq_q2_body": "Tak. SpectraSpace działa w piaskownicy (sandboxed), co oznacza, że działa w ramach modelu bezpieczeństwa macOS. Nie może modyfikować ani uzyskiwać dostępu do plików poza folderami, które autoryzujesz. Ponadto aplikacja jest zbudowana z regułami ochrony przed usuwaniem plików systemowych, które uniemożliwiają usunięcie krytycznych plików systemowych macOS, katalogów systemowych lub aktywnych plików binarnych aplikacji, co daje pewność, że przypadkowo nie uszkodzisz systemu operacyjnego.",
+  "faq_q3_title": "Jaka jest różnica między wersją Free a Pro?",
+  "faq_q3_body": "Wersja Free pozwala na skanowanie katalogu domowego (~). Przejście na subskrypcję Pro odblokowuje skanowanie niestandardowych folderów, dysków zewnętrznych oraz całego dysku twardego.",
+  "faq_q4_title": "Czy SpectraSpace zbiera dane osobowe?",
+  "faq_q4_body": "Nie. Gwarantujemy zweryfikowany brak zbierania danych osobowych (zero-PII). Monitorujemy awarie aplikacji anonimowo, ale nigdy nie przechwytujemy nazw użytkowników, nazw plików, ich zawartości ani ścieżek.",
+  "faq_q5_title": "Jak szybkie jest skanowanie pamięci masowej?",
+  "faq_q5_body": "Szybkość skanowania zależy od łącznej liczby plików i folderów na dysku, a także od szybkości sprzętu pamięci masowej. Jednak silnik skanujący jest wysoce zoptymalizowany pod kątem odczytu katalogów tak szybko, jak pozwala na to sprzęt, mapując setki tysięcy plików w mgnieniu oka.",
+  "faq_q6_title": "Dlaczego SpectraSpace działa w modelu subskrypcyjnym?",
+  "faq_q6_body": "Wybraliśmy model subskrypcyjny, aby zapewnić długoterminową żywotność i wsparcie dla aplikacji. Utrzymanie funkcjonalności oprogramowania na rozwijających się systemach i sprzęcie macOS wiąże się ze stałymi kosztami, podobnie jak zapewnienie priorytetowego wsparcia technicznego. Model jednorazowego zakupu często prowadzi do spadku sprzedaży, co może skutkować porzuceniem projektu. Chcemy, aby SpectraSpace pozostał niezawodny, zaktualizowany i aktywny przez nadchodzące lata.",
+  "faq_q7_title": "Gdzie trafiają usunięte pliki?",
+  "faq_q7_body": "Po usunięciu elementy są bezpiecznie przenoszone do systemowego Kosza (Trash) systemu macOS. Nie są trwale usuwane, dopóki nie opróżnisz Kosza, co pozwala na ich łatwe odzyskanie w razie potrzeby."
 }

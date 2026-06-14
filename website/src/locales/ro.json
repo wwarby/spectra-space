@@ -129,5 +129,22 @@
   "license_sec_3_body": "Nu aveți dreptul să decompilați, să reconstituiți codul sursă (reverse engineer), să dezasamblați, să încercați să obțineți codul sursă, să modificați sau să creați opere derivate din acest software.",
   "license_sec_4_title": "4. Dreptul de proprietate și proprietatea intelectuală",
   "license_sec_4_body": "Toate drepturile de proprietate intelectuală, drepturile de autor și titlurile asupra software-ului aparțin dezvoltatorului. Software-ul este licențiat, nu vândut.",
-  "license_seo_desc": "Citiți Acordul de licență pentru utilizatorul final (EULA) SpectraSpace. Consultați domeniul de aplicare al licenței, restricțiile și proprietatea intelectuală."
+  "license_seo_desc": "Citiți Acordul de licență pentru utilizatorul final (EULA) SpectraSpace. Consultați domeniul de aplicare al licenței, restricțiile și proprietatea intelectuală.",
+  "nav_faq": "Întrebări frecvente",
+  "faq_title": "Întrebări frecvente",
+  "faq_subtitle": "Aveți o întrebare despre SpectraSpace? Găsiți răspunsurile aici.",
+  "faq_q1_title": "Ce este SpectraSpace?",
+  "faq_q1_body": "SpectraSpace este un vizualizator de spațiu pe disc conceput pentru macOS. Vă ajută să găsiți și să curățați fișierele care ocupă mult spațiu, mapând dosarele și fișierele ca diagrame interactive, codificate prin culori.",
+  "faq_q2_title": "Este SpectraSpace sigur de utilizat?",
+  "faq_q2_body": "Da. SpectraSpace este izolat întrun sandbox, ceea ce înseamnă că rulează în cadrul modelului de securitate macOS. Nu poate modifica sau accesa fișiere din afara dosarelor pe care le autorizați. În plus, aplicația este construită cu reguli de protecție împotriva ștergerii sistemului care vă împiedică să ștergeți fișiere de sistem critice macOS, directoare de sistem sau binare de aplicații active, asigurânduvă că nu puteți deteriora accidental sistemul de operare.",
+  "faq_q3_title": "Care este diferența dintre edițiile Free și Pro?",
+  "faq_q3_body": "Ediția Free vă permite să scanați directorul Acasă (~). Trecerea la Abonamentul Pro deblochează scanarea dosarelor personalizate, a unităților externe și a întregului hard disk.",
+  "faq_q4_title": "Colectează SpectraSpace date personale?",
+  "faq_q4_body": "Nu. Avem o garanție verificată de telemetrie cu zero date de identificare personală (zero-PII). Monitorizăm blocările aplicației în mod anonim, dar nu înregistrăm niciodată nume de utilizator, nume de fișiere, conținutul fișierelor sau căi.",
+  "faq_q5_title": "Cât de rapidă este scanarea stocării?",
+  "faq_q5_body": "Viteza de scanare depinde de numărul total de fișiere și dosare de pe unitate, precum și de viteza hardwareului de stocare. Cu toate acestea, motorul de scanare este extrem de optimizat pentru a citi directoarele cât de repede permite hardwareul dvs., mapând sute de mii de fișiere întro clipită.",
+  "faq_q6_title": "De ce este SpectraSpace un model de abonament?",
+  "faq_q6_body": "Am ales un model de abonament pentru a asigura sustenabilitatea și suportul pe termen lung al aplicației. Menținerea funcționării softwareului pe sisteme și hardware macOS în continuă evoluție implică un cost continuu, la fel ca și furnizarea de suport tehnic prioritar. Un model de achiziție unică duce adesea la scăderea vânzărilor, ceea ce poate duce la abandonarea proiectului. Vrem ca SpectraSpace să rămână fiabil, actualizat și activ pentru mulți ani de acum încolo.",
+  "faq_q7_title": "Unde se duc fișierele șterse?",
+  "faq_q7_body": "Când ștergeți elemente, acestea sunt mutate în siguranță în Coșul de gunoi (Trash) nativ din macOS. Acestea nu sunt șterse definitiv până când nu goliți Coșul de gunoi, permițânduvă să le recuperați cu ușurință dacă este necesar."
 }
