@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from 'react';
-import { FolderOpen, Send, CheckCircle, AlertCircle, X } from 'lucide-react';
+import { FolderOpen, Send, CheckCircle, AlertCircle, X, LifeBuoy } from 'lucide-react';
 import TelemetryCard from '../../molecules/TelemetryCard/TelemetryCard';
+import Button from '../../atoms/Button/Button';
 import styles from './SupportPage.module.css';
 
-export default function SupportPage({ t }) {
+export default function SupportPage({ dict }) {
+  const t = (key) => dict?.[key] || key;
   const [formName, setFormName] = useState('');
   const [formEmail, setFormEmail] = useState('');
   const [formSubject, setFormSubject] = useState('');
@@ -122,6 +124,15 @@ export default function SupportPage({ t }) {
       if (fileInput) {
         fileInput.click();
       }
+    },
+    telemetryReady(data) {
+      setTelemetry(data);
+    },
+    dragDropKeyDown(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handle.triggerFileInput();
+      }
     }
   };
 
@@ -142,6 +153,7 @@ export default function SupportPage({ t }) {
   return (
     <section className={styles['support-section']}>
       <div className={styles['support-header']}>
+        <LifeBuoy className={`${styles['support-icon']} ${styles['icon-blue']}`} size={48} aria-hidden="true" />
         <h1>{t('support_title')}</h1>
         <p>{t('support_subtitle')}</p>
       </div>
@@ -150,15 +162,17 @@ export default function SupportPage({ t }) {
         <div className={`${styles['support-card']} ${styles['glass-panel']}`}>
           {formStatus === 'success' ? (
             <div className={`${styles['status-container']} ${styles['success-msg']}`}>
-              <CheckCircle className={styles['status-icon']} size={48} />
+              <CheckCircle className={styles['status-icon']} size={48} aria-hidden="true" />
               <h2>{t('form_success_title')}</h2>
               <p>{t('form_success')}</p>
-              <button 
-                className="btn btn-secondary btn-sm success-reset-btn" 
+              <Button 
+                variant="secondary" 
+                size="sm" 
+                className={styles['success-reset-btn']} 
                 onClick={handle.resetStatus}
               >
                 {t('form_success_btn')}
-              </button>
+              </Button>
             </div>
           ) : (
             <form onSubmit={handle.submit} className={styles['support-form']}>
@@ -214,8 +228,12 @@ export default function SupportPage({ t }) {
                   onDragLeave={handle.dragLeave}
                   onDrop={handle.drop}
                   onClick={handle.triggerFileInput}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={handle.dragDropKeyDown}
+                  aria-label={t('drag_drop_text')}
                 >
-                  <FolderOpen size={24} />
+                  <FolderOpen size={24} aria-hidden="true" />
                   <span>{t('drag_drop_text')}</span>
                   <input 
                     type="file" 
@@ -236,24 +254,25 @@ export default function SupportPage({ t }) {
 
               {formStatus === 'error' && (
                 <div className={`${styles['status-container']} ${styles['error-msg']}`}>
-                  <AlertCircle className={styles['status-icon']} size={20} />
+                  <AlertCircle className={styles['status-icon']} size={20} aria-hidden="true" />
                   <span>{t('form_error')}</span>
                 </div>
               )}
 
-              <button 
+              <Button 
                 type="submit" 
-                className="btn btn-primary submit-btn" 
+                variant="primary" 
+                className={styles['submit-btn']} 
                 disabled={formStatus === 'loading'}
               >
-                <Send size={16} />
+                <Send size={16} aria-hidden="true" />
                 {formStatus === 'loading' ? t('form_submitting') : t('form_submit')}
-              </button>
+              </Button>
             </form>
           )}
         </div>
 
-        <TelemetryCard t={t} onTelemetryReady={(data) => setTelemetry(data)} />
+        <TelemetryCard t={t} onTelemetryReady={handle.telemetryReady} />
       </div>
     </section>
   );

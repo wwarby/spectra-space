@@ -1,0 +1,14 @@
+/* ResultsScreen CSS Module */
+
+.resultsWorkspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.workspacePanels {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}

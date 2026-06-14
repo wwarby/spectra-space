@@ -1,4 +1,5 @@
-import ClientPage from '../ClientPage';
+import HomePage from '../components/pages/HomePage/HomePage';
+import PageLayout from '../components/organisms/PageLayout/PageLayout';
 import { translations } from '../../src/i18n';
 import { notFound } from 'next/navigation';
 
@@ -19,6 +20,11 @@ export default async function Page({ params }) {
   }
   
   const dict = { ...translations.en, ...(translations[lang] || {}) };
+  const t = (key) => dict?.[key] || key;
   
-  return <ClientPage lang={lang} tab="home" dict={dict} />;
+  return (
+    <PageLayout lang={lang} dict={dict}>
+      <HomePage lang={lang} dict={dict} />
+    </PageLayout>
+  );
 }

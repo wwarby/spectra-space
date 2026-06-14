@@ -41,7 +41,7 @@ export default function LanguageSwitcher({ lang, onChange }) {
 
   return (
     <div className={styles['lang-switcher']}>
-      <Languages size={16} />
+      <Languages size={16} aria-hidden="true" />
       <select 
         value={lang} 
         onChange={handle.change}

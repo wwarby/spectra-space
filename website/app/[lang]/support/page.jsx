@@ -1,4 +1,5 @@
-import ClientPage from '../../ClientPage';
+import SupportPage from '../../components/pages/SupportPage/SupportPage';
+import PageLayout from '../../components/organisms/PageLayout/PageLayout';
 import { translations } from '../../../src/i18n';
 import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
 
@@ -41,5 +42,9 @@ export default async function Support({ params }) {
   const resolvedParams = await params;
   const lang = resolvedParams.lang;
   const dict = { ...translations.en, ...(translations[lang] || {}) };
-  return <ClientPage lang={lang} tab="support" dict={dict} />;
+  return (
+    <PageLayout lang={lang} dict={dict}>
+      <SupportPage dict={dict} />
+    </PageLayout>
+  );
 }

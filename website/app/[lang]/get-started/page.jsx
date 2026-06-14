@@ -1,4 +1,5 @@
-import ClientPage from '../../ClientPage';
+import GetStartedPage from '../../components/pages/GetStartedPage/GetStartedPage';
+import PageLayout from '../../components/organisms/PageLayout/PageLayout';
 import { translations } from '../../../src/i18n';
 import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
 
@@ -41,5 +42,9 @@ export default async function GetStarted({ params }) {
   const resolvedParams = await params;
   const lang = resolvedParams.lang;
   const dict = { ...translations.en, ...(translations[lang] || {}) };
-  return <ClientPage lang={lang} tab="get-started" dict={dict} />;
+  return (
+    <PageLayout lang={lang} dict={dict}>
+      <GetStartedPage dict={dict} />
+    </PageLayout>
+  );
 }

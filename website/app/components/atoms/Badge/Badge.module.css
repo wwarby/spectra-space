@@ -1,7 +1,7 @@
 .badge-primary {
   display: inline-block;
-  background: rgba(129, 140, 248, 0.1);
-  border: 1px solid rgba(129, 140, 248, 0.2);
+  background: rgb(129 140 248 / 10%);
+  border: 1px solid rgb(129 140 248 / 20%);
   color: #a5b4fc;
   padding: 0.4rem 0.8rem;
   border-radius: 99px;

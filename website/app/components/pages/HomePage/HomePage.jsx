@@ -1,11 +1,12 @@
 "use client";
 
-import Link from 'next/link';
 import { HardDrive, FolderOpen, Trash2, ShieldCheck, Lock } from 'lucide-react';
 import Badge from '../../atoms/Badge/Badge';
+import Button from '../../atoms/Button/Button';
 import styles from './HomePage.module.css';
 
-export default function HomePage({ lang, t }) {
+export default function HomePage({ lang, dict }) {
+  const t = (key) => dict?.[key] || key;
   const getLocalizedLink = (targetTab) => {
     let path = targetTab === 'home' ? '' : `/${targetTab}`;
     return lang === 'en' ? (path || '/') : `/${lang}${path}`;
@@ -19,18 +20,13 @@ export default function HomePage({ lang, t }) {
           <h1 className={styles['hero-title']}>{t('hero_title')}</h1>
           <p className={styles['hero-subtitle']}>{t('hero_subtitle')}</p>
           <div className={styles['hero-actions']}>
-            <a 
-              href="https://apps.apple.com/app/id6779937344" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn btn-primary"
-            >
+            <Button href="https://apps.apple.com/app/id6779937344" variant="primary">
               <HardDrive size={18} />
               {t('btn_download')}
-            </a>
-            <Link href={getLocalizedLink('get-started')} className="btn btn-secondary">
+            </Button>
+            <Button href={getLocalizedLink('get-started')} variant="secondary">
               {t('btn_get_started')}
-            </Link>
+            </Button>
           </div>
         </div>
 

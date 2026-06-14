@@ -1,17 +1,7 @@
 import { translations } from '../src/i18n';
 
 export function getSeoDescription(dict, pageDescKey, fallbackText) {
-  let desc = (pageDescKey ? dict[pageDescKey] : null) || (pageDescKey ? translations.en[pageDescKey] : null) || fallbackText;
-  
-  if (desc && desc.length < 110 && dict.hero_subtitle) {
-    desc = `${desc} ${dict.hero_subtitle}`.trim();
-  }
-  
-  if (desc && desc.length > 160) {
-    desc = desc.substring(0, 157) + '...';
-  }
-  
-  return desc;
+  return (pageDescKey ? dict[pageDescKey] : null) || (pageDescKey ? translations.en[pageDescKey] : null) || fallbackText;
 }
 
 export function getBaseMetadata({ title, description, url, locale = 'en', dict }) {

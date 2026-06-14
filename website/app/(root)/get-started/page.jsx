@@ -1,4 +1,5 @@
-import ClientPage from '../../ClientPage';
+import GetStartedPage from '../../components/pages/GetStartedPage/GetStartedPage';
+import PageLayout from '../../components/organisms/PageLayout/PageLayout';
 import { translations } from '../../../src/i18n';
 import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
 
@@ -36,5 +37,10 @@ export async function generateMetadata() {
 }
 
 export default function GetStarted() {
-  return <ClientPage lang="en" tab="get-started" dict={translations.en} />;
+  const dict = translations.en;
+  return (
+    <PageLayout lang="en" dict={dict}>
+      <GetStartedPage dict={dict} />
+    </PageLayout>
+  );
 }

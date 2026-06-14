@@ -3,14 +3,25 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import Logo from '../../atoms/Logo/Logo';
 import LanguageSwitcher from '../../molecules/LanguageSwitcher/LanguageSwitcher';
 import styles from './Header.module.css';
 
-export default function Header({ lang, tab, t }) {
+export default function Header({ lang, t }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Determine active tab from pathname
+  let tab = 'home';
+  if (pathname) {
+    const segments = pathname.split('/').filter(Boolean);
+    const lastSegment = segments[segments.length - 1];
+    if (lastSegment && ['get-started', 'faq', 'support', 'privacy', 'terms', 'license'].includes(lastSegment)) {
+      tab = lastSegment;
+    }
+  }
 
   const getLocalizedLink = (targetTab) => {
     let path = targetTab === 'home' ? '' : `/${targetTab}`;
@@ -70,7 +81,7 @@ export default function Header({ lang, tab, t }) {
           <span className={styles['logo-text']}>SpectraSpace</span>
         </Link>
 
-        <nav className={styles['desktop-nav']}>
+        <nav className={styles['desktop-nav']} aria-label="Main Navigation">
           {desktopNavElements}
         </nav>
 
@@ -81,6 +92,7 @@ export default function Header({ lang, tab, t }) {
             className={styles['mobile-menu-toggle']} 
             onClick={handle.toggleMobileMenu}
             aria-label="Toggle Menu"
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -88,9 +100,9 @@ export default function Header({ lang, tab, t }) {
       </div>
 
       {isMobileMenuOpen && (
-        <div className={styles['mobile-nav-drawer']}>
+        <nav className={styles['mobile-nav-drawer']} aria-label="Mobile Navigation">
           {mobileNavElements}
-        </div>
+        </nav>
       )}
     </header>
   );

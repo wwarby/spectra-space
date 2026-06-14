@@ -1,4 +1,5 @@
-import ClientPage from '../../ClientPage';
+import FAQPage from '../../components/pages/FAQPage/FAQPage';
+import PageLayout from '../../components/organisms/PageLayout/PageLayout';
 import { translations } from '../../../src/i18n';
 import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
 
@@ -36,5 +37,10 @@ export async function generateMetadata() {
 }
 
 export default function FAQ() {
-  return <ClientPage lang="en" tab="faq" dict={translations.en} />;
+  const dict = translations.en;
+  return (
+    <PageLayout lang="en" dict={dict}>
+      <FAQPage dict={dict} />
+    </PageLayout>
+  );
 }

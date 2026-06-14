@@ -1,4 +1,5 @@
-import ClientPage from '../../ClientPage';
+import LicensePage from '../../components/pages/LicensePage/LicensePage';
+import PageLayout from '../../components/organisms/PageLayout/PageLayout';
 import { translations } from '../../../src/i18n';
 import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
 
@@ -37,9 +38,13 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function LicensePage({ params }) {
+export default async function LicenseRoute({ params }) {
   const resolvedParams = await params;
   const lang = resolvedParams.lang;
   const dict = { ...translations.en, ...(translations[lang] || {}) };
-  return <ClientPage lang={lang} tab="license" dict={dict} />;
+  return (
+    <PageLayout lang={lang} dict={dict}>
+      <LicensePage dict={dict} />
+    </PageLayout>
+  );
 }

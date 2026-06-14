@@ -1,5 +1,5 @@
 import { translations } from '../../src/i18n';
-import '../../src/App.css';
+import '../globals.css';
 import { getSeoDescription, getBaseMetadata } from '../seo-helper';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';

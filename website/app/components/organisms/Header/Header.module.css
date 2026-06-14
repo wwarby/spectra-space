@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(7, 7, 12, 0.7);
+  background: rgb(7 7 12 / 70%);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
 }
@@ -29,6 +29,7 @@
   letter-spacing: -0.5px;
   background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -51,7 +52,7 @@
 
 .nav-link:hover, .nav-link.active {
   color: var(--text-main);
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  text-shadow: 0 0 10px rgb(255 255 255 / 30%);
 }
 
 .header-actions {
@@ -98,10 +99,11 @@
   font-weight: 600;
 }
 
-@media (max-width: 800px) {
+@media (width <= 800px) {
   .desktop-nav {
     display: none;
   }
+
   .mobile-menu-toggle {
     display: block;
   }

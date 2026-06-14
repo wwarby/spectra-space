@@ -1,0 +1,85 @@
+/* SpectraSpace Global Styles & Variables - Deep Cosmic Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+
+  /* Colors */
+  --bg-deep: #07070c;
+  --bg-cosmic: rgb(13 13 27 / 70%);
+  --bg-card: rgb(22 22 45 / 45%);
+  --bg-card-hover: rgb(35 35 68 / 60%);
+  --bg-card-selected: rgb(99 102 241 / 25%);
+  --border-glow: rgb(99 102 241 / 20%);
+  --border-glow-focus: rgb(139 92 246 / 50%);
+  --accent-cyan: #06b6d4;
+  --accent-purple: #8b5cf6;
+  --accent-indigo: #6366f1;
+  --accent-pink: #ec4899;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --glass-blur: blur(20px);
+  --glass-shadow: 0 8px 32px 0 rgb(0 0 0 / 37%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Background animated stars & nebulas */
+.cosmic-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(circle at 20% 30%, rgb(99 102 241 / 15%) 0%, transparent 40%),
+              radial-gradient(circle at 80% 70%, rgb(236 72 153 / 10%) 0%, transparent 45%),
+              #07070c;
+  overflow: hidden;
+}
+
+/* Global animations for modals, loading spinners, etc. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-up {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

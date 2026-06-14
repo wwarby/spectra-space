@@ -1,0 +1,114 @@
+/* Header CSS Module */
+
+.appHeader {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border-glow);
+  background: rgb(10 10 20 / 50%);
+  backdrop-filter: var(--glass-blur);
+  z-index: 10;
+}
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.appLogo {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.ringOuter {
+  width: 100%;
+  height: 100%;
+  border-color: var(--accent-purple);
+  border-top-color: transparent;
+  animation: rotate-clockwise 4s linear infinite;
+}
+
+.ringInner {
+  width: 70%;
+  height: 70%;
+  top: 15%;
+  left: 15%;
+  border-color: var(--accent-cyan);
+  border-bottom-color: transparent;
+  animation: rotate-counter-clockwise 3s linear infinite;
+}
+
+@keyframes rotate-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-counter-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.logoText {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+  background: linear-gradient(to right, #fff, #a5b4fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.scanSummary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.path {
+  background: rgb(255 255 255 / 5%);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.backBtn {
+  padding: 6px 12px;
+  background: rgb(239 68 68 / 12%);
+  border: none;
+  border-radius: 8px;
+  color: #f87171;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  align-self: center;
+  box-shadow: 0 4px 10px rgb(239 68 68 / 10%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.backBtn:hover {
+  background: rgb(239 68 68 / 25%);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgb(239 68 68 / 25%);
+}

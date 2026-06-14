@@ -2,10 +2,13 @@
 
 import Image from 'next/image';
 import { HardDrive, ShieldAlert } from 'lucide-react';
+import InfoPageLayout from '../../organisms/InfoPageLayout/InfoPageLayout';
 import Badge from '../../atoms/Badge/Badge';
+import Button from '../../atoms/Button/Button';
 import styles from './GetStartedPage.module.css';
 
-export default function GetStartedPage({ t }) {
+export default function GetStartedPage({ dict }) {
+  const t = (key) => dict?.[key] || key;
   const tableRows = [
     { name: t('table_feat_visual'), free: '✔', pro: '✔', isProOnly: false },
     { name: t('table_feat_sandbox'), free: '✔', pro: '✔', isProOnly: false },
@@ -31,8 +34,8 @@ export default function GetStartedPage({ t }) {
   });
 
   return (
-    <section className={styles['legal-section']}>
-      <div className={styles['legal-header']}>
+    <InfoPageLayout
+      visual={
         <Image 
           src="/logo_square_240.webp" 
           alt="SpectraSpace Logo" 
@@ -40,163 +43,169 @@ export default function GetStartedPage({ t }) {
           height={120} 
           className={styles['logo-image']}
         />
-        <h1>{t('get_started_title')}</h1>
-        <span className={styles['last-updated']}>{t('get_started_subtitle')}</span>
+      }
+      title={t('get_started_title')}
+      subtitle={t('get_started_subtitle')}
+      hideFrameOnMobile={true}
+    >
+      <div className={styles['download-btn-container']}>
+        <Button 
+          href="https://apps.apple.com/app/id6779937344" 
+          variant="primary" 
+          size="lg"
+        >
+          <HardDrive size={20} aria-hidden="true" />
+          {t('btn_download')}
+        </Button>
       </div>
-      <div className={`${styles['legal-body']} ${styles['glass-panel']}`}>
-        <div className={styles['download-btn-container']}>
-          <a 
-            href="https://apps.apple.com/app/id6779937344" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className={`btn btn-primary btn-lg ${styles['action-btn']}`}
-          >
-            <HardDrive size={20} />
-            {t('btn_download')}
-          </a>
+
+      <h3>{t('gs_step_1_title')}</h3>
+      <p>
+        {t('gs_step_1_body_prefix') || "SpectraSpace is distributed exclusively through Apple's Mac App Store to ensure absolute sandbox integrity."}{' '}
+        <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className={styles['inline-app-link']}>
+          {t('gs_step_1_link_text') || "Visit the Mac App Store download page"}
+        </a>
+        {t('gs_step_1_body_suffix') || ", click Get, and open the application directly from your Launchpad."}
+      </p>
+
+      {/* Step 2: Scan Home Directory */}
+      <div className={styles['gs-feature-row']}>
+        <div className={styles['gs-feature-text-card']}>
+          <Badge variant="featured">Scan your Home Dir Free</Badge>
+          <h3>{t('gs_step_2_title')}</h3>
+          <ul className={styles['gs-bullet-list']}>
+            <li className={styles['gs-bullet-item']}>{t('gs_step_2_bullet_1')}</li>
+            <li className={styles['gs-bullet-item']}>{t('gs_step_2_bullet_2')}</li>
+            <li className={styles['gs-bullet-item']}>{t('gs_step_2_bullet_3')}</li>
+          </ul>
         </div>
 
-        <h3>{t('gs_step_1_title')}</h3>
-        <p>
-          {t('gs_step_1_body_prefix') || "SpectraSpace is distributed exclusively through Apple's Mac App Store to ensure absolute sandbox integrity."}{' '}
-          <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className={styles['inline-app-link']}>
-            {t('gs_step_1_link_text') || "Visit the Mac App Store download page"}
-          </a>
-          {t('gs_step_1_body_suffix') || ", click Get, and open the application directly from your Launchpad."}
-        </p>
-
-        {/* Step 2: Scan Home Directory */}
-        <div className={styles['gs-feature-row']}>
-          <div className={styles['gs-screenshot-frame']}>
-            <Image 
-              src="/gs_feature_03.webp" 
-              alt="SpectraSpace Home Directory Scan View" 
-              width={856}
-              height={902}
-              priority
-            />
-          </div>
-
-          <div className={styles['gs-feature-text-card']}>
-            <Badge variant="featured">Scan your Home Dir Free</Badge>
-            <h3>{t('gs_step_2_title')}</h3>
-            <ul className={styles['gs-bullet-list']}>
-              <li className={styles['gs-bullet-item']}>{t('gs_step_2_bullet_1')}</li>
-              <li className={styles['gs-bullet-item']}>{t('gs_step_2_bullet_2')}</li>
-              <li className={styles['gs-bullet-item']}>{t('gs_step_2_bullet_3')}</li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Step 3: Column Analysis */}
-        <div className={`${styles['gs-feature-row']} ${styles.reverse}`}>
-          <div className={styles['gs-feature-text-card']}>
-            <Badge variant="featured">Visual Inspector</Badge>
-            <h3>{t('gs_col_analysis_title')}</h3>
-            <ul className={styles['gs-bullet-list']}>
-              <li className={styles['gs-bullet-item']}>{t('gs_col_analysis_bullet_1')}</li>
-              <li className={styles['gs-bullet-item']}>{t('gs_col_analysis_bullet_2')}</li>
-              <li className={styles['gs-bullet-item']}>{t('gs_col_analysis_bullet_3')}</li>
-            </ul>
-          </div>
-
-          <div className={styles['gs-screenshot-frame']}>
-            <Image 
-              src="/gs_feature_01.webp" 
-              alt="SpectraSpace Storage Breakdown View" 
-              width={856}
-              height={902}
-            />
-          </div>
-        </div>
-
-        {/* Step 4: Choose Folders / Pro Features */}
-        <div className={styles['gs-feature-row']}>
-          <div className={styles['gs-screenshot-frame']}>
-            <Image 
-              src="/gs_feature_02.webp" 
-              alt="SpectraSpace Welcome Scan Mode Selection" 
-              width={856}
-              height={902}
-            />
-          </div>
-
-          <div className={styles['gs-feature-text-card']}>
-            <Badge variant="featured">Pro Features</Badge>
-            <h3>{t('gs_step_3_title')}</h3>
-            <ul className={styles['gs-bullet-list']}>
-              <li className={styles['gs-bullet-item']}>{t('gs_step_3_bullet_1')}</li>
-              <li className={styles['gs-bullet-item']}>{t('gs_step_3_bullet_2')}</li>
-              <li className={styles['gs-bullet-item']}>{t('gs_step_3_bullet_3')}</li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Safety First Callout */}
-        <div className={styles['safety-callout-panel']}>
-          <div className={styles['safety-icon-wrapper']}>
-            <ShieldAlert size={32} color="#f59e0b" />
-          </div>
-          <div>
-            <h4 className={styles['safety-title']}>
-              {t('safety_first_title')}
-            </h4>
-            <p className={styles['safety-desc']}>
-              {t('safety_first_desc')}
-            </p>
-          </div>
-        </div>
-
-        <div className={styles['table-wrapper']}>
-          <table className={styles['comparison-table']}>
-            <thead>
-              <tr className={styles['table-header-row']}>
-                <th>{t('table_header_feature')}</th>
-                <th className={styles['text-center']}>{t('table_header_free')}</th>
-                <th className={styles['text-center']}>{t('table_header_pro')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tableRowElements}
-              <tr className={styles['table-row-last']}>
-                <td>{t('table_feat_pricing')}</td>
-                <td className={styles['text-center']}>
-                  <a 
-                    href="https://apps.apple.com/app/id6779937344" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className={styles['price-free-link']}
-                  >
-                    {t('table_price_free')}
-                  </a>
-                </td>
-                <td className={styles['text-center']}>
-                  <a 
-                    href="https://apps.apple.com/app/id6779937344" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className={styles['price-pro-link']}
-                  >
-                    {t('pro_price_localized')}
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div className={styles['bottom-btn-container']}>
-          <a 
-            href="https://apps.apple.com/app/id6779937344" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className={`btn btn-primary btn-lg ${styles['action-btn']}`}
-          >
-            <HardDrive size={20} />
-            {t('btn_get_app_store')}
-          </a>
+        <div className={styles['gs-screenshot-frame']}>
+          <Image 
+            src="/gs_feature_03.webp" 
+            alt="SpectraSpace Home Directory Scan View" 
+            width={856}
+            height={902}
+            priority
+          />
         </div>
       </div>
-    </section>
+
+      {/* Step 3: Column Analysis */}
+      <div className={`${styles['gs-feature-row']} ${styles.reverse}`}>
+        <div className={styles['gs-feature-text-card']}>
+          <Badge variant="featured">Visual Inspector</Badge>
+          <h3>{t('gs_col_analysis_title')}</h3>
+          <ul className={styles['gs-bullet-list']}>
+            <li className={styles['gs-bullet-item']}>{t('gs_col_analysis_bullet_1')}</li>
+            <li className={styles['gs-bullet-item']}>{t('gs_col_analysis_bullet_2')}</li>
+            <li className={styles['gs-bullet-item']}>{t('gs_col_analysis_bullet_3')}</li>
+          </ul>
+        </div>
+
+        <div className={styles['gs-screenshot-frame']}>
+          <Image 
+            src="/gs_feature_01.webp" 
+            alt="SpectraSpace Storage Breakdown View" 
+            width={856}
+            height={902}
+          />
+        </div>
+      </div>
+
+      {/* Step 4: Choose Folders / Pro Features */}
+      <div className={styles['gs-feature-row']}>
+        <div className={styles['gs-feature-text-card']}>
+          <Badge variant="featured">Pro Features</Badge>
+          <h3>{t('gs_step_3_title')}</h3>
+          <ul className={styles['gs-bullet-list']}>
+            <li className={styles['gs-bullet-item']}>{t('gs_step_3_bullet_1')}</li>
+            <li className={styles['gs-bullet-item']}>{t('gs_step_3_bullet_2')}</li>
+            <li className={styles['gs-bullet-item']}>{t('gs_step_3_bullet_3')}</li>
+          </ul>
+        </div>
+
+        <div className={styles['gs-screenshot-frame']}>
+          <Image 
+            src="/gs_feature_02.webp" 
+            alt="SpectraSpace Welcome Scan Mode Selection" 
+            width={856}
+            height={902}
+          />
+        </div>
+      </div>
+
+      {/* Safety First Callout */}
+      <div className={styles['safety-callout-panel']}>
+        <div className={styles['safety-icon-wrapper']}>
+          <ShieldAlert size={32} color="#f59e0b" aria-hidden="true" />
+        </div>
+        <div>
+          <h4 className={styles['safety-title']}>
+            {t('safety_first_title')}
+          </h4>
+          <p className={styles['safety-desc']}>
+            {t('safety_first_desc')}
+          </p>
+        </div>
+      </div>
+
+      <div className={styles['table-wrapper']}>
+        <table className={styles['comparison-table']}>
+          <thead>
+            <tr className={styles['table-header-row']}>
+              <th>{t('table_header_feature')}</th>
+              <th className={styles['text-center']}>
+                <span className={styles['desktop-label']}>{t('table_header_free')}</span>
+                <span className={styles['mobile-label']}>{t('table_header_free_mobile')}</span>
+              </th>
+              <th className={styles['text-center']}>
+                <span className={styles['desktop-label']}>{t('table_header_pro')}</span>
+                <span className={styles['mobile-label']}>{t('table_header_pro_mobile')}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {tableRowElements}
+            <tr className={styles['table-row-last']}>
+              <td>{t('table_feat_pricing')}</td>
+              <td className={styles['text-center']}>
+                <a 
+                  href="https://apps.apple.com/app/id6779937344" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className={styles['price-free-link']}
+                >
+                  <span className={styles['desktop-label']}>{t('table_price_free')}</span>
+                  <span className={styles['mobile-label']}>{t('table_price_free_mobile')}</span>
+                </a>
+              </td>
+              <td className={styles['text-center']}>
+                <a 
+                  href="https://apps.apple.com/app/id6779937344" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className={styles['price-pro-link']}
+                >
+                  <span className={styles['desktop-label']}>{t('pro_price_localized')}</span>
+                  <span className={styles['mobile-label']}>{t('table_price_pro_mobile_localized')}</span>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div className={styles['bottom-btn-container']}>
+        <Button 
+          href="https://apps.apple.com/app/id6779937344" 
+          variant="primary" 
+          size="lg"
+        >
+          <HardDrive size={20} aria-hidden="true" />
+          {t('btn_get_app_store')}
+        </Button>
+      </div>
+    </InfoPageLayout>
   );
 }
