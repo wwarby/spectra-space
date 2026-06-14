@@ -1,0 +1,118 @@
+import { describe, it, expect } from "vitest";
+import { makeGenerateMetadata, getPageProps, getSchemaGraph } from "../../website/app/route-helpers";
+import { getSeoDescription, getBaseMetadata } from "../../website/app/seo-helper";
+import { translations } from "../../website/src/i18n";
+
+describe("Website SEO and Route Helpers", () => {
+  describe("getSeoDescription", () => {
+    it("returns localized text when key exists", () => {
+      const dict = { my_key: "Localized Title" };
+      expect(getSeoDescription(dict, "my_key")).toBe("Localized Title");
+    });
+
+    it("falls back to English when key is missing in localized dict", () => {
+      const dict = {}; // empty
+      const fallback = translations.en.hero_subtitle;
+      expect(getSeoDescription(dict, "hero_subtitle")).toBe(fallback);
+    });
+
+    it("returns fallbackText if key is not found anywhere", () => {
+      expect(getSeoDescription({}, "non_existent_key", "Default")).toBe("Default");
+    });
+  });
+
+  describe("getBaseMetadata", () => {
+    it("returns expected openGraph and twitter structure", () => {
+      const meta = getBaseMetadata({
+        title: "Test Title",
+        description: "Test Desc",
+        url: "https://spectraspace.app/test",
+        locale: "fr",
+        dict: translations.fr
+      });
+      
+      expect(meta.openGraph.title).toBe("Test Title");
+      expect(meta.openGraph.locale).toBe("fr");
+      expect(meta.openGraph.localeAlternate).toContain("en");
+      expect(meta.openGraph.localeAlternate).toContain("de");
+      expect(meta.openGraph.localeAlternate).not.toContain("fr");
+      expect(meta.openGraph.url).toBe("https://spectraspace.app/test");
+      expect(meta.openGraph.images[0].url).toBe("https://spectraspace.app/logo_square_240.webp");
+      expect(meta.twitter.card).toBe("summary_large_image");
+      expect(meta.robots.index).toBe(true);
+      expect(meta.robots.googleBot.index).toBe(true);
+    });
+  });
+
+  describe("getPageProps", () => {
+    it("returns English (en) dictionary when no params are provided", () => {
+      const props = getPageProps();
+      expect(props.lang).toBe("en");
+      expect(props.dict.hero_title).toBe(translations.en.hero_title);
+    });
+
+    it("returns merged dictionary when localized params are provided", () => {
+      const props = getPageProps({ lang: "fr" });
+      expect(props.lang).toBe("fr");
+      expect(props.dict.hero_title).toBe(translations.fr.hero_title);
+      expect(props.dict.non_existent_key).toBeUndefined();
+    });
+  });
+
+  describe("makeGenerateMetadata", () => {
+    it("generates correct metadata for root path (en)", async () => {
+      const generator = makeGenerateMetadata({
+        path: "get-started",
+        titleKey: "nav_get_started",
+        descKey: "get_started_seo_desc",
+        fallbackTitle: "Get Started"
+      });
+      
+      const metadata = await generator();
+      
+      expect(metadata.title).toContain(translations.en.nav_get_started);
+      expect(metadata.alternates.canonical).toBe("https://spectraspace.app/get-started");
+      expect(metadata.alternates.languages.en).toBe("https://spectraspace.app/get-started");
+      expect(metadata.alternates.languages.fr).toBe("https://spectraspace.app/fr/get-started");
+    });
+
+    it("generates correct metadata for localized path (fr)", async () => {
+      const generator = makeGenerateMetadata({
+        path: "faq",
+        titleKey: "faq_title",
+        descKey: "faq_subtitle",
+        fallbackTitle: "FAQ"
+      });
+      
+      const metadata = await generator({ params: Promise.resolve({ lang: "fr" }) });
+      
+      expect(metadata.title).toContain(translations.fr.faq_title);
+      expect(metadata.alternates.canonical).toBe("https://spectraspace.app/fr/faq");
+      expect(metadata.alternates.languages.en).toBe("https://spectraspace.app/faq");
+      expect(metadata.alternates.languages.de).toBe("https://spectraspace.app/de/faq");
+    });
+  });
+
+  describe("getSchemaGraph", () => {
+    it("generates schema structures correctly for en", () => {
+      const schema = getSchemaGraph({ lang: "en", dict: translations.en });
+      
+      expect(schema["@context"]).toBe("https://schema.org");
+      const website = schema["@graph"].find(item => item["@type"] === "WebSite");
+      const organization = schema["@graph"].find(item => item["@type"] === "Organization");
+      const software = schema["@graph"].find(item => item["@type"] === "SoftwareApplication");
+      
+      expect(website.name).toBe("SpectraSpace");
+      expect(organization.contactPoint.email).toBe("support@spectraspace.app");
+      expect(software.softwareVersion).toBe("0.1.7");
+      expect(software.offers.offers.length).toBe(2);
+    });
+
+    it("generates schema structures correctly for localized language", () => {
+      const schema = getSchemaGraph({ lang: "fr", dict: translations.fr });
+      const software = schema["@graph"].find(item => item["@type"] === "SoftwareApplication");
+      
+      expect(software.inLanguage).toContain("fr");
+    });
+  });
+});

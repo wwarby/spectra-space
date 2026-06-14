@@ -1,47 +1,17 @@
 import PrivacyPage from '../../components/pages/PrivacyPage/PrivacyPage';
 import PageLayout from '../../components/organisms/PageLayout/PageLayout';
-import { translations } from '../../../src/i18n';
-import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
+import { makeGenerateMetadata, getPageProps } from '../../route-helpers';
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const lang = resolvedParams.lang;
-  const dict = translations[lang] || translations.en;
-  const canonicalUrl = `https://spectraspace.app/${lang}/privacy`;
-  const title = `${dict.privacy_title} | SpectraSpace`;
-  const description = getSeoDescription(
-    dict,
-    'privacy_seo_desc'
-  );
-  
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'en': 'https://spectraspace.app/privacy',
-        'x-default': 'https://spectraspace.app/privacy',
-        ...Object.keys(translations).reduce((acc, loc) => {
-          if (loc !== 'en') acc[loc] = `https://spectraspace.app/${loc}/privacy`;
-          return acc;
-        }, {})
-      }
-    },
-    ...getBaseMetadata({
-      title,
-      description,
-      url: canonicalUrl,
-      locale: lang,
-      dict
-    })
-  };
-}
+export const generateMetadata = makeGenerateMetadata({
+  path: 'privacy',
+  titleKey: 'privacy_title',
+  descKey: 'privacy_seo_desc',
+  fallbackTitle: 'Privacy Policy'
+});
 
-export default async function Privacy({ params }) {
+export default async function PrivacyRoute({ params }) {
   const resolvedParams = await params;
-  const lang = resolvedParams.lang;
-  const dict = { ...translations.en, ...(translations[lang] || {}) };
+  const { lang, dict } = getPageProps(resolvedParams);
   return (
     <PageLayout lang={lang} dict={dict}>
       <PrivacyPage dict={dict} />

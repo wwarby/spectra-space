@@ -42,6 +42,7 @@ export default function GetStartedPage({ dict }) {
           width={120} 
           height={120} 
           className={styles['logo-image']}
+          priority
         />
       }
       title={t('get_started_title')}
