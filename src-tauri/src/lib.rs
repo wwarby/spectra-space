@@ -506,41 +506,43 @@ async fn open_item(path: String) -> Result<(), String> {
 }
 
 #[tauri::command]
-async fn quicklook_item(path: String) {
+async fn quicklook_item(path: String, app: AppHandle) {
     #[cfg(target_os = "macos")]
     {
         use objc::{msg_send, sel, sel_impl};
         use std::ffi::CString;
 
         let path_c = CString::new(path).unwrap();
-        unsafe {
-            let ns_workspace: *mut objc::runtime::Object = msg_send![objc::class!(NSWorkspace), sharedWorkspace];
-            if !ns_workspace.is_null() {
-                let ns_string_class = objc::class!(NSString);
-                
-                let ns_path: *mut objc::runtime::Object = msg_send![ns_string_class, alloc];
-                let ns_path: *mut objc::runtime::Object = msg_send![
-                    ns_path,
-                    initWithUTF8String: path_c.as_ptr()
-                ];
-                
-                let empty_c = CString::new("").unwrap();
-                let ns_empty: *mut objc::runtime::Object = msg_send![ns_string_class, alloc];
-                let ns_empty: *mut objc::runtime::Object = msg_send![
-                    ns_empty,
-                    initWithUTF8String: empty_c.as_ptr()
-                ];
+        let _ = app.run_on_main_thread(move || {
+            unsafe {
+                let ns_workspace: *mut objc::runtime::Object = msg_send![objc::class!(NSWorkspace), sharedWorkspace];
+                if !ns_workspace.is_null() {
+                    let ns_string_class = objc::class!(NSString);
+                    
+                    let ns_path: *mut objc::runtime::Object = msg_send![ns_string_class, alloc];
+                    let ns_path: *mut objc::runtime::Object = msg_send![
+                        ns_path,
+                        initWithUTF8String: path_c.as_ptr()
+                    ];
+                    
+                    let empty_c = CString::new("").unwrap();
+                    let ns_empty: *mut objc::runtime::Object = msg_send![ns_string_class, alloc];
+                    let ns_empty: *mut objc::runtime::Object = msg_send![
+                        ns_empty,
+                        initWithUTF8String: empty_c.as_ptr()
+                    ];
 
-                let _: bool = msg_send![
-                    ns_workspace,
-                    selectFile: ns_path
-                    inFileViewerRootedAtPath: ns_empty
-                ];
-                
-                let _: () = msg_send![ns_path, release];
-                let _: () = msg_send![ns_empty, release];
+                    let _: bool = msg_send![
+                        ns_workspace,
+                        selectFile: ns_path
+                        inFileViewerRootedAtPath: ns_empty
+                    ];
+                    
+                    let _: () = msg_send![ns_path, release];
+                    let _: () = msg_send![ns_empty, release];
+                }
             }
-        }
+        });
     }
 }
 
