@@ -1,14 +1,14 @@
 "use client";
 
-import Header from './components/Header/Header';
-import Footer from './components/Footer/Footer';
-import HomeTab from './components/HomeTab/HomeTab';
-import GetStartedTab from './components/GetStartedTab/GetStartedTab';
-import FAQTab from './components/FAQTab/FAQTab';
-import SupportTab from './components/SupportTab/SupportTab';
-import PrivacyTab from './components/PrivacyTab/PrivacyTab';
-import TermsTab from './components/TermsTab/TermsTab';
-import LicenseTab from './components/LicenseTab/LicenseTab';
+import Header from './components/organisms/Header/Header';
+import Footer from './components/organisms/Footer/Footer';
+import HomePage from './components/pages/HomePage/HomePage';
+import GetStartedPage from './components/pages/GetStartedPage/GetStartedPage';
+import FAQPage from './components/pages/FAQPage/FAQPage';
+import SupportPage from './components/pages/SupportPage/SupportPage';
+import PrivacyPage from './components/pages/PrivacyPage/PrivacyPage';
+import TermsPage from './components/pages/TermsPage/TermsPage';
+import LicensePage from './components/pages/LicensePage/LicensePage';
 
 import '../src/App.css';
 
@@ -183,13 +183,13 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
       <Header lang={lang} tab={tab} t={t} />
 
       <main className="main-content">
-        {tab === 'home' && <HomeTab lang={lang} t={t} />}
-        {tab === 'get-started' && <GetStartedTab t={t} />}
-        {tab === 'faq' && <FAQTab t={t} />}
-        {tab === 'support' && <SupportTab t={t} />}
-        {tab === 'privacy' && <PrivacyTab t={t} />}
-        {tab === 'terms' && <TermsTab t={t} />}
-        {tab === 'license' && <LicenseTab t={t} />}
+        {tab === 'home' && <HomePage lang={lang} t={t} />}
+        {tab === 'get-started' && <GetStartedPage t={t} />}
+        {tab === 'faq' && <FAQPage t={t} />}
+        {tab === 'support' && <SupportPage t={t} />}
+        {tab === 'privacy' && <PrivacyPage t={t} />}
+        {tab === 'terms' && <TermsPage t={t} />}
+        {tab === 'license' && <LicensePage t={t} />}
       </main>
 
       <Footer lang={lang} t={t} />

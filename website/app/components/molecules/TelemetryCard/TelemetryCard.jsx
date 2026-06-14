@@ -1,0 +1,72 @@
+"use client";
+
+import { useState, useEffect } from 'react';
+import { ShieldCheck, Lock } from 'lucide-react';
+import styles from './TelemetryCard.module.css';
+
+export default function TelemetryCard({ t, onTelemetryReady }) {
+  // Telemetry gathered automatically
+  const [telemetry, setTelemetry] = useState({
+    os: 'Detecting...',
+    userAgent: '',
+    language: '',
+    screenSize: '',
+    arch: 'Detecting...'
+  });
+
+  useEffect(() => {
+    const userAgent = navigator.userAgent;
+    const language = navigator.language;
+    const screenSize = `${window.screen.width}x${window.screen.height}`;
+    
+    let os = 'macOS (Likely)';
+    if (userAgent.indexOf('Win') !== -1) os = 'Windows';
+    if (userAgent.indexOf('Linux') !== -1) os = 'Linux';
+    if (userAgent.indexOf('Android') !== -1) os = 'Android';
+    if (userAgent.indexOf('iPhone') !== -1 || userAgent.indexOf('iPad') !== -1) os = 'iOS';
+
+    let arch = 'Unknown';
+    if (userAgent.indexOf('Intel') !== -1) arch = 'Intel x86_64';
+    if (userAgent.indexOf('Apple') !== -1 || userAgent.indexOf('ARM') !== -1) arch = 'Apple Silicon (ARM64)';
+
+    const telemetryData = { os, userAgent, language, screenSize, arch };
+    setTelemetry(telemetryData);
+    if (onTelemetryReady) {
+      onTelemetryReady(telemetryData);
+    }
+  }, [onTelemetryReady]);
+
+  return (
+    <div className={`${styles['telemetry-info-card']} ${styles['glass-panel']}`}>
+      <div className={styles['card-header']}>
+        <ShieldCheck size={24} color="#10b981" />
+        <h3>{t('telemetry_title')}</h3>
+      </div>
+      <p>{t('telemetry_desc')}</p>
+      
+      <div className={styles['telemetry-grid']}>
+        <div className={styles['telemetry-row']}>
+          <span className={styles['telemetry-label']}>{t('tel_os')}</span>
+          <span className={styles['telemetry-value']}>{telemetry.os}</span>
+        </div>
+        <div className={styles['telemetry-row']}>
+          <span className={styles['telemetry-label']}>{t('tel_arch')}</span>
+          <span className={styles['telemetry-value']}>{telemetry.arch}</span>
+        </div>
+        <div className={styles['telemetry-row']}>
+          <span className={styles['telemetry-label']}>{t('tel_locale')}</span>
+          <span className={styles['telemetry-value']}>{telemetry.language}</span>
+        </div>
+        <div className={styles['telemetry-row']}>
+          <span className={styles['telemetry-label']}>{t('tel_resolution')}</span>
+          <span className={styles['telemetry-value']}>{telemetry.screenSize}</span>
+        </div>
+      </div>
+
+      <div className={styles['security-guarantee']}>
+        <Lock size={16} />
+        <span><strong>{t('telemetry_guarantee_title')}</strong> {t('telemetry_guarantee_body')}</span>
+      </div>
+    </div>
+  );
+}
