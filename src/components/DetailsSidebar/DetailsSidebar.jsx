@@ -1,17 +1,9 @@
 import React from "react";
-import { Folder, File, Trash2 } from "lucide-react";
+import { Folder, File, Trash2, HardDrive } from "lucide-react";
 import { t } from "../../i18n";
+import { formatBytes } from "../../utils";
 import DistributionChart from "../DistributionChart/DistributionChart";
 import styles from "./DetailsSidebar.module.css";
-
-// Helper to format bytes
-function formatBytes(bytes) {
-  if (bytes === 0) return "0 B";
-  const k = 1024;
-  const sizes = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
-}
 
 export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTrash }) {
   if (!checkedItems || checkedItems.length === 0) return null;
@@ -27,13 +19,45 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
     ? checkedItems.reduce((acc, item) => acc + item.size, 0)
     : checkedItems[0].size;
 
+  const isOverhead = !isMultiSelect && checkedItems[0].path === "/[System Overhead]";
+
   return (
     <div className={styles.detailsSidebar}>
       <div className={styles.sidebarTitle}>
         {isMultiSelect ? t("selected_items") : t("item_details")}
       </div>
 
-      {isMultiSelect ? (
+      {isOverhead ? (
+        /* System Overhead Special Details */
+        <div>
+          <div className={styles.itemDetailCardCompact}>
+            <div className={styles.itemDetailLeft}>
+              <HardDrive size={24} color="var(--accent-cyan)" aria-hidden="true" />
+            </div>
+            <div className={styles.itemDetailRight}>
+              <div className={styles.itemDetailName} title={checkedItems[0].name}>
+                {checkedItems[0].name}
+              </div>
+              <div className={styles.itemDetailMeta}>
+                <span>System Reserve</span>
+                <span className={styles.bullet}>•</span>
+                <span className={styles.itemDetailSizeVal}>{formatBytes(totalSize)}</span>
+              </div>
+            </div>
+          </div>
+          <div className={styles.itemDetailPath} style={{ fontStyle: "italic", color: "var(--text-muted)" }}>
+            System Reserved Area
+          </div>
+          <div className={styles.overheadExplanationCard}>
+            <p>
+              This represents storage space used by the macOS operating system and other APFS volumes sharing the same container.
+            </p>
+            <p style={{ marginTop: "8px" }}>
+              It includes swap space, preboot/recovery partitions, local snapshots, and files protected by macOS System Integrity Protection (SIP) or sandbox restrictions.
+            </p>
+          </div>
+        </div>
+      ) : isMultiSelect ? (
         /* Multi-select Details */
         <div className={styles.itemDetailCardCompact}>
           <div className={styles.itemDetailLeft}>
@@ -78,11 +102,11 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
         </div>
       )}
 
-      {/* Show breakdown chart for selected items */}
-      <DistributionChart selectedItems={checkedItems} />
+      {/* Show breakdown chart for selected items, except for system overhead */}
+      {!isOverhead && <DistributionChart selectedItems={checkedItems} />}
 
-      {/* Delete button (block deleting root scan path) */}
-      {checkedItems.every(x => x.path !== scanResult.path) && (
+      {/* Delete button (block deleting root scan path or system overhead) */}
+      {checkedItems.every(x => x.path !== scanResult.path && x.path !== "/[System Overhead]") && (
         <div className={styles.actionButtons}>
           <button className={styles.trashBtn} onClick={handle.triggerTrash}>
             <Trash2 size={16} aria-hidden="true" />

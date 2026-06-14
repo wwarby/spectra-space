@@ -8,11 +8,11 @@ describe("formatBytes", () => {
 
   it("formats standard byte sizes correctly", () => {
     expect(formatBytes(500)).toBe("500 B");
-    expect(formatBytes(1024)).toBe("1 KB");
-    expect(formatBytes(1536)).toBe("1.5 KB");
-    expect(formatBytes(1048576)).toBe("1 MB");
-    expect(formatBytes(1073741824)).toBe("1 GB");
-    expect(formatBytes(1099511627776)).toBe("1 TB");
+    expect(formatBytes(1000)).toBe("1 KB");
+    expect(formatBytes(1500)).toBe("1.5 KB");
+    expect(formatBytes(1000000)).toBe("1 MB");
+    expect(formatBytes(1000000000)).toBe("1 GB");
+    expect(formatBytes(1000000000000)).toBe("1 TB");
   });
 });
 
