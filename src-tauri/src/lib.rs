@@ -49,7 +49,7 @@ struct FileNode {
     is_dir: bool,
     size: u64,
     children: Vec<FileNode>,
-    file_type: String,
+    file_type: &'static str,
 }
 
 #[derive(Serialize, Clone)]
@@ -61,26 +61,59 @@ struct ScanProgress {
     top_level_done: usize,
 }
 
-fn classify_file(path: &Path) -> String {
-    let ext = path.extension()
-        .and_then(|s| s.to_str())
-        .map(|s| s.to_lowercase())
-        .unwrap_or_default();
+fn classify_file(path: &Path) -> &'static str {
+    let ext = match path.extension().and_then(|s| s.to_str()) {
+        Some(e) => e,
+        None => return "Other",
+    };
     
-    match ext.as_str() {
-        "mp4" | "mkv" | "avi" | "mov" | "mp3" | "wav" | "flac" | "heic" | "webp" | "ogg" => "Media".to_string(),
-        "png" | "jpg" | "jpeg" | "gif" | "svg" | "bmp" | "tiff" => "Media".to_string(),
-        "pdf" | "docx" | "doc" | "xlsx" | "xls" | "pptx" | "txt" | "md" | "rtf" | "csv" | "pages" | "numbers" | "key" => "Document".to_string(),
-        "zip" | "tar" | "gz" | "rar" | "7z" | "dmg" | "iso" | "pkg" | "tgz" => "Archive".to_string(),
-        "rs" | "js" | "ts" | "jsx" | "tsx" | "py" | "go" | "cpp" | "c" | "h" | "html" | "css" | "java" | "swift" | "json" | "yaml" | "xml" | "sh" | "rb" | "php" => "Code".to_string(),
-        "sys" | "dll" | "so" | "dylib" | "app" | "ini" | "plist" | "config" | "bin" => "System".to_string(),
-        _ => "Other".to_string(),
+    let mut buf = [0u8; 16];
+    if ext.len() > 0 && ext.len() < 16 {
+        for (i, byte) in ext.as_bytes().iter().enumerate() {
+            buf[i] = byte.to_ascii_lowercase();
+        }
+        let ext_lower = match std::str::from_utf8(&buf[..ext.len()]) {
+            Ok(s) => s,
+            Err(_) => return "Other",
+        };
+        
+        match ext_lower {
+            "mp4" | "mkv" | "avi" | "mov" | "mp3" | "wav" | "flac" | "heic" | "webp" | "ogg" |
+            "png" | "jpg" | "jpeg" | "gif" | "svg" | "bmp" | "tiff" => "Media",
+            
+            "pdf" | "docx" | "doc" | "xlsx" | "xls" | "pptx" | "txt" | "md" | "rtf" | "csv" | "pages" | "numbers" | "key" => "Document",
+            
+            "zip" | "tar" | "gz" | "rar" | "7z" | "dmg" | "iso" | "pkg" | "tgz" => "Archive",
+            
+            "rs" | "js" | "ts" | "jsx" | "tsx" | "py" | "go" | "cpp" | "c" | "h" | "html" | "css" | "java" | "swift" | "json" | "yaml" | "xml" | "sh" | "rb" | "php" => "Code",
+            
+            "sys" | "dll" | "so" | "dylib" | "app" | "ini" | "plist" | "config" | "bin" => "System",
+            
+            _ => "Other",
+        }
+    } else {
+        let ext_lower = ext.to_ascii_lowercase();
+        match ext_lower.as_str() {
+            "mp4" | "mkv" | "avi" | "mov" | "mp3" | "wav" | "flac" | "heic" | "webp" | "ogg" |
+            "png" | "jpg" | "jpeg" | "gif" | "svg" | "bmp" | "tiff" => "Media",
+            
+            "pdf" | "docx" | "doc" | "xlsx" | "xls" | "pptx" | "txt" | "md" | "rtf" | "csv" | "pages" | "numbers" | "key" => "Document",
+            
+            "zip" | "tar" | "gz" | "rar" | "7z" | "dmg" | "iso" | "pkg" | "tgz" => "Archive",
+            
+            "rs" | "js" | "ts" | "jsx" | "tsx" | "py" | "go" | "cpp" | "c" | "h" | "html" | "css" | "java" | "swift" | "json" | "yaml" | "xml" | "sh" | "rb" | "php" => "Code",
+            
+            "sys" | "dll" | "so" | "dylib" | "app" | "ini" | "plist" | "config" | "bin" => "System",
+            
+            _ => "Other",
+        }
     }
 }
 
 // Recursive helper for scanning
 fn scan_path<R: tauri::Runtime>(
     path: &Path,
+    metadata: Option<fs::Metadata>,
     depth: usize,
     progress_bytes: &Arc<AtomicU64>,
     progress_files: &Arc<AtomicU64>,
@@ -94,9 +127,12 @@ fn scan_path<R: tauri::Runtime>(
         return None;
     }
 
-    let metadata = match fs::symlink_metadata(path) {
-        Ok(m) => m,
-        Err(_) => return None,
+    let metadata = match metadata {
+        Some(m) => m,
+        None => match fs::symlink_metadata(path) {
+            Ok(m) => m,
+            Err(_) => return None,
+        },
     };
 
     let is_dir = metadata.is_dir();
@@ -156,7 +192,7 @@ fn scan_path<R: tauri::Runtime>(
                 is_dir: true,
                 size: 0,
                 children: Vec::new(),
-                file_type: "Folder".to_string(),
+                file_type: "Folder",
             });
         }
     }
@@ -174,7 +210,7 @@ fn scan_path<R: tauri::Runtime>(
                 is_dir: true,
                 size: 0,
                 children: Vec::new(),
-                file_type: "Folder".to_string(),
+                file_type: "Folder",
             });
         }
     }
@@ -188,7 +224,7 @@ fn scan_path<R: tauri::Runtime>(
                 is_dir: true,
                 size: 0,
                 children: Vec::new(),
-                file_type: "Folder".to_string(),
+                file_type: "Folder",
             });
         }
     };
@@ -196,23 +232,25 @@ fn scan_path<R: tauri::Runtime>(
     let mut paths = Vec::new();
     for entry in entries {
         if let Ok(entry) = entry {
-            let entry_path = entry.path();
-            if let Ok(meta) = fs::symlink_metadata(&entry_path) {
+            if let Ok(meta) = entry.metadata() {
                 if meta.file_type().is_symlink() {
                     continue;
                 }
+                paths.push((entry.path(), meta));
             }
-            paths.push(entry_path);
         }
     }
 
     progress_files.fetch_add(1, Ordering::Relaxed);
 
-    // Use sequential walk to prevent thread pool starvation of main rendering thread
-    let children: Vec<FileNode> = paths.into_iter()
-        .filter_map(|p| {
+    use rayon::prelude::*;
+
+    // Use parallel walk to speed up traversal on multi-core systems
+    let children: Vec<FileNode> = paths.into_par_iter()
+        .filter_map(|(p, meta)| {
             scan_path(
                 &p,
+                Some(meta),
                 depth + 1,
                 progress_bytes,
                 progress_files,
@@ -220,7 +258,7 @@ fn scan_path<R: tauri::Runtime>(
                 last_emit,
                 top_level_total,
                 top_level_done,
-                &visited_dirs,
+                visited_dirs,
             )
         })
         .collect();
@@ -240,7 +278,7 @@ fn scan_path<R: tauri::Runtime>(
         is_dir: true,
         size,
         children: sorted_children,
-        file_type: "Folder".to_string(),
+        file_type: "Folder",
     })
 }
 
@@ -294,13 +332,12 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
     let mut top_level_paths = Vec::new();
     for entry in entries {
         if let Ok(entry) = entry {
-            let entry_path = entry.path();
-            if let Ok(meta) = fs::symlink_metadata(&entry_path) {
+            if let Ok(meta) = entry.metadata() {
                 if meta.file_type().is_symlink() {
                     continue;
                 }
+                top_level_paths.push((entry.path(), meta));
             }
-            top_level_paths.push(entry_path);
         }
     }
 
@@ -313,11 +350,14 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
         visited_dirs.lock().unwrap().insert((dev, ino));
     }
 
-    // Scan sequentially to avoid UI thread CPU starvation
-    let children: Vec<FileNode> = top_level_paths.into_iter()
-        .filter_map(|p| {
+    use rayon::prelude::*;
+
+    // Scan in parallel using Rayon
+    let children: Vec<FileNode> = top_level_paths.into_par_iter()
+        .filter_map(|(p, meta)| {
             scan_path(
                 &p,
+                Some(meta),
                 1,
                 &progress_bytes,
                 &progress_files,
@@ -351,7 +391,7 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
                     is_dir: false,
                     size: unscanned_bytes,
                     children: Vec::new(),
-                    file_type: "System".to_string(),
+                    file_type: "System",
                 });
                 total_size = used_bytes;
             }
@@ -379,7 +419,7 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
         is_dir: true,
         size: total_size,
         children: sorted_children,
-        file_type: "Folder".to_string(),
+        file_type: "Folder",
     }))
 }
 
