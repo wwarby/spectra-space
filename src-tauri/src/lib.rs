@@ -52,6 +52,40 @@ struct FileNode {
     file_type: &'static str,
 }
 
+#[derive(Serialize)]
+struct ScanResponse {
+    tree: Option<FileNode>,
+    blocked_time_ms: u64,
+}
+
+fn calculate_blocked_time(intervals: &mut [(u64, u64)]) -> u64 {
+    if intervals.is_empty() {
+        return 0;
+    }
+    // Sort intervals by start time
+    intervals.sort_by_key(|k| k.0);
+    
+    let mut total_blocked = 0;
+    let mut current_start = intervals[0].0;
+    let mut current_end = intervals[0].1;
+    
+    for &(start, end) in intervals.iter().skip(1) {
+        if start <= current_end {
+            // Overlapping intervals, extend current_end
+            if end > current_end {
+                current_end = end;
+            }
+        } else {
+            // Disjoint intervals, add previous interval duration
+            total_blocked += current_end - current_start;
+            current_start = start;
+            current_end = end;
+        }
+    }
+    total_blocked += current_end - current_start;
+    total_blocked
+}
+
 #[derive(Serialize, Clone)]
 struct ScanProgress {
     current_path: String,
@@ -76,37 +110,46 @@ fn classify_file(path: &Path) -> &'static str {
             Ok(s) => s,
             Err(_) => return "Other",
         };
-        
-        match ext_lower {
-            "mp4" | "mkv" | "avi" | "mov" | "mp3" | "wav" | "flac" | "heic" | "webp" | "ogg" |
-            "png" | "jpg" | "jpeg" | "gif" | "svg" | "bmp" | "tiff" => "Media",
-            
-            "pdf" | "docx" | "doc" | "xlsx" | "xls" | "pptx" | "txt" | "md" | "rtf" | "csv" | "pages" | "numbers" | "key" => "Document",
-            
-            "zip" | "tar" | "gz" | "rar" | "7z" | "dmg" | "iso" | "pkg" | "tgz" => "Archive",
-            
-            "rs" | "js" | "ts" | "jsx" | "tsx" | "py" | "go" | "cpp" | "c" | "h" | "html" | "css" | "java" | "swift" | "json" | "yaml" | "xml" | "sh" | "rb" | "php" => "Code",
-            
-            "sys" | "dll" | "so" | "dylib" | "app" | "ini" | "plist" | "config" | "bin" => "System",
-            
-            _ => "Other",
-        }
+        match_ext(ext_lower)
     } else {
-        let ext_lower = ext.to_ascii_lowercase();
-        match ext_lower.as_str() {
-            "mp4" | "mkv" | "avi" | "mov" | "mp3" | "wav" | "flac" | "heic" | "webp" | "ogg" |
-            "png" | "jpg" | "jpeg" | "gif" | "svg" | "bmp" | "tiff" => "Media",
-            
-            "pdf" | "docx" | "doc" | "xlsx" | "xls" | "pptx" | "txt" | "md" | "rtf" | "csv" | "pages" | "numbers" | "key" => "Document",
-            
-            "zip" | "tar" | "gz" | "rar" | "7z" | "dmg" | "iso" | "pkg" | "tgz" => "Archive",
-            
-            "rs" | "js" | "ts" | "jsx" | "tsx" | "py" | "go" | "cpp" | "c" | "h" | "html" | "css" | "java" | "swift" | "json" | "yaml" | "xml" | "sh" | "rb" | "php" => "Code",
-            
-            "sys" | "dll" | "so" | "dylib" | "app" | "ini" | "plist" | "config" | "bin" => "System",
-            
-            _ => "Other",
-        }
+        match_ext(&ext.to_ascii_lowercase())
+    }
+}
+
+fn match_ext(ext_lower: &str) -> &'static str {
+    match ext_lower {
+        // Media files
+        "mp4" | "mkv" | "avi" | "mov" | "webm" | "m4v" | "flv" | "3gp" | "wmv" | "mpeg" | "mpg" | "ogv" |
+        "mp3" | "wav" | "flac" | "m4a" | "aac" | "wma" | "ogg" | "mid" | "midi" | "aif" | "aiff" | "opus" |
+        "png" | "jpg" | "jpeg" | "gif" | "webp" | "heic" | "heif" | "bmp" | "tiff" | "tif" | "svg" | "ico" |
+        "psd" | "ai" | "raw" | "nef" | "cr2" | "eps" | "exr" | "hdr" | "tga" | "dds" | "sketch" | "fig" => "Media",
+        
+        // Document files
+        "pdf" | "docx" | "doc" | "xlsx" | "xls" | "pptx" | "ppt" | "pages" | "numbers" | "key" |
+        "txt" | "md" | "rtf" | "csv" | "epub" | "mobi" | "azw" | "odt" | "ods" | "odp" |
+        "tex" | "log" | "rtfd" | "rst" | "asciidoc" | "adoc" | "pages-tef" | "numbers-tef" | "key-tef" => "Document",
+        
+        // Archive files
+        "zip" | "tar" | "gz" | "rar" | "7z" | "dmg" | "iso" | "pkg" | "tgz" | "bz2" | "xz" |
+        "z" | "lz" | "lzma" | "cab" | "ar" | "wim" | "img" | "cdr" | "toast" | "vcd" |
+        "sparseimage" | "sparsebundle" | "txz" | "tbz2" | "tar-gz" | "tar-bz2" | "tar-xz" => "Archive",
+        
+        // Code files
+        "rs" | "js" | "ts" | "jsx" | "tsx" | "py" | "go" | "cpp" | "c" | "h" | "hpp" | "cc" |
+        "html" | "css" | "java" | "swift" | "json" | "yaml" | "yml" | "xml" | "sh" | "rb" |
+        "php" | "vue" | "svelte" | "less" | "sass" | "scss" | "wasm" | "cs" | "fs" | "kt" |
+        "kts" | "scala" | "pl" | "pm" | "t" | "lua" | "r" | "ex" | "exs" | "erl" | "hrl" |
+        "hs" | "clj" | "cljs" | "cljc" | "edn" | "groovy" | "gradle" | "properties" | "toml" |
+        "sql" | "sqlite" | "dockerfile" | "makefile" | "mk" | "cmake" | "ps1" | "bat" | "cmd" |
+        "bash" | "zsh" | "diff" | "patch" => "Code",
+        
+        // System files
+        "sys" | "dll" | "so" | "dylib" | "app" | "ini" | "plist" | "config" | "bin" | "exe" |
+        "msi" | "deb" | "rpm" | "run" | "elf" | "dat" | "tmp" | "bak" | "lock" | "pid" |
+        "sock" | "swap" | "swp" | "lnk" | "desktop" | "manifest" | "local" | "env" | "prefs" |
+        "ttf" | "otf" | "woff" | "woff2" | "eot" | "fon" | "theme" | "masreceipt" => "System",
+        
+        _ => "Other",
     }
 }
 
@@ -122,6 +165,8 @@ fn scan_path<R: tauri::Runtime>(
     top_level_total: usize,
     top_level_done: &Arc<AtomicU64>,
     visited_dirs: &Arc<Mutex<HashSet<(u64, u64)>>>,
+    scan_start: std::time::Instant,
+    blocked_intervals: &Arc<Mutex<Vec<(u64, u64)>>>,
 ) -> Option<FileNode> {
     if CANCEL.load(Ordering::Relaxed) {
         return None;
@@ -215,6 +260,7 @@ fn scan_path<R: tauri::Runtime>(
         }
     }
 
+    let read_start = std::time::Instant::now();
     let entries = match fs::read_dir(path) {
         Ok(read) => read,
         Err(_) => {
@@ -228,6 +274,16 @@ fn scan_path<R: tauri::Runtime>(
             });
         }
     };
+    let elapsed = read_start.elapsed().as_millis() as u64;
+    if elapsed > 400 {
+        let start_ms = if read_start >= scan_start {
+            read_start.duration_since(scan_start).as_millis() as u64
+        } else {
+            0
+        };
+        let end_ms = start_ms + elapsed;
+        blocked_intervals.lock().unwrap().push((start_ms, end_ms));
+    }
 
     let mut paths = Vec::new();
     for entry in entries {
@@ -259,6 +315,8 @@ fn scan_path<R: tauri::Runtime>(
                 top_level_total,
                 top_level_done,
                 visited_dirs,
+                scan_start,
+                blocked_intervals,
             )
         })
         .collect();
@@ -312,7 +370,7 @@ async fn trash_items(paths: Vec<String>) -> Result<(), String> {
 }
 
 #[tauri::command]
-async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNode>, String> {
+async fn start_scan(path: String, app_handle: AppHandle) -> Result<ScanResponse, String> {
     CANCEL.store(false, Ordering::Relaxed);
     let root_path = PathBuf::from(&path);
     if !root_path.exists() {
@@ -352,6 +410,9 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
         visited_dirs.lock().unwrap().insert((dev, ino));
     }
 
+    let scan_start = std::time::Instant::now();
+    let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
+
     use rayon::prelude::*;
 
     // Scan in parallel using Rayon
@@ -368,13 +429,18 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
                 top_level_total,
                 &top_level_done,
                 &visited_dirs,
+                scan_start,
+                &blocked_intervals,
             )
         })
         .collect();
 
     // Check if cancelled
     if CANCEL.load(Ordering::Relaxed) {
-        return Ok(None);
+        return Ok(ScanResponse {
+            tree: None,
+            blocked_time_ms: 0,
+        });
     }
 
     let mut total_size: u64 = children.iter().map(|c| c.size).sum();
@@ -415,14 +481,20 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
         top_level_done: top_level_total,
     });
 
-    Ok(Some(FileNode {
-        name: root_name,
-        path,
-        is_dir: true,
-        size: total_size,
-        children: sorted_children,
-        file_type: "Folder",
-    }))
+    let mut intervals = blocked_intervals.lock().unwrap();
+    let blocked_time_ms = calculate_blocked_time(&mut intervals);
+
+    Ok(ScanResponse {
+        tree: Some(FileNode {
+            name: root_name,
+            path,
+            is_dir: true,
+            size: total_size,
+            children: sorted_children,
+            file_type: "Folder",
+        }),
+        blocked_time_ms,
+    })
 }
 
 #[tauri::command]
