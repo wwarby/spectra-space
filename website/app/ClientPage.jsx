@@ -184,6 +184,30 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
             "@type": "Answer",
             "text": t('faq_q4_body')
           }
+        },
+        {
+          "@type": "Question",
+          "name": t('faq_q5_title'),
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": t('faq_q5_body')
+          }
+        },
+        {
+          "@type": "Question",
+          "name": t('faq_q6_title'),
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": t('faq_q6_body')
+          }
+        },
+        {
+          "@type": "Question",
+          "name": t('faq_q7_title'),
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": t('faq_q7_body')
+          }
         }
       ]
     });
@@ -661,6 +685,15 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
 
               <h3>{t('faq_q4_title')}</h3>
               <p>{t('faq_q4_body')}</p>
+
+              <h3>{t('faq_q5_title')}</h3>
+              <p>{t('faq_q5_body')}</p>
+
+              <h3>{t('faq_q6_title')}</h3>
+              <p>{t('faq_q6_body')}</p>
+
+              <h3>{t('faq_q7_title')}</h3>
+              <p>{t('faq_q7_body')}</p>
             </div>
           </section>
         )}

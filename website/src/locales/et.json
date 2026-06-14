@@ -132,13 +132,19 @@
   "license_seo_desc": "Lugege SpectraSpace'i lõppkasutaja litsentsilepingut (EULA). Vaadake üle litsentsi ulatus, piirangud ja intellektuaalomandi kuuluvus.",
   "nav_faq": "KKK",
   "faq_title": "Korduma kippuvad küsimused",
-  "faq_subtitle": "Kas teil on SpectraSpace'i kohta küsimusi? Leiate vastused siit.",
+  "faq_subtitle": "Kas teil on SpectraSpace'i kohta küsimusi? Leia vastused siit.",
   "faq_q1_title": "Mis on SpectraSpace?",
-  "faq_q1_body": "SpectraSpace on macOS-i jaoks loodud kettaruumi visualiseerija. See aitab teil leida ja puhastada kettaruumi raiskavaid faile, kaardistades kaustad ja failid interaktiivsete, värvikoodidega diagrammidena.",
+  "faq_q1_body": "SpectraSpace on macOS-i jaoks loodud kettaruumi visualiseerija. See aitab teil leida ja puhastada suuri faile, kaardistades kaustad ja failid interaktiivsete värvikoodidega diagrammidena.",
   "faq_q2_title": "Kas SpectraSpace'i on turvaline kasutada?",
-  "faq_q2_body": "Jah. SpectraSpace töötab liivakastis (sandboxed), mis tähendab, et see toimib macOS-i turvamudeli raames. See ei saa muuta ega kasutada faile väljaspool kaustu, mille olete autoriseerinud, kaitstes nii teie süsteemiandmeid.",
+  "faq_q2_body": "Jah. SpectraSpace on liivakastis (sandboxed), mis tähendab, et see töötab macOS-i turvamudeli raames. See ei saa muuta ega pääseda ligi failidele väljaspool teie volitatud kaustu. Lisaks on rakendusel sisseehitatud süsteemi kustutamiskaitse reeglid, mis takistavad teil kriitiliste macOS-i süsteemifailide, süsteemikataloogide või aktiivsete rakenduste binaarfailide kustutamist, tagades, et te ei saa oma operatsioonisüsteemi kogemata kahjustada.",
   "faq_q3_title": "Mis vahe on Free ja Pro versioonidel?",
   "faq_q3_body": "Tasuta (Free) versioon võimaldab teil skannida oma kodukataloogi (~). Pro-tellimusele üleminek avab kohandatud kaustade, väliste draivide ja kogu kõvaketta skannimise.",
   "faq_q4_title": "Kas SpectraSpace kogub isikuandmeid?",
-  "faq_q4_body": "Ei. Meil on kinnitatud null-PII (isikuandmete kogumise puudumise) telemeetria garantii. Jälgime rakenduse krahhe anonüümselt, kuid me ei salvesta kunagi kasutajanimesid, failinimesid, failide sisu ega teid."
+  "faq_q4_body": "Ei. Meil on kinnitatud zero-PII telemeetria garantii. Jälgime rakenduse krahhe anonüümselt, kuid me ei salvesta kunagi kasutajanimesid, failinimesid, failide sisu ega teid.",
+  "faq_q5_title": "Kui kiire on salvestusruumi skannimine?",
+  "faq_q5_body": "Skannimiskiirus sõltub failide ja kaustade koguarvust teie kettal ning teie andmekandja kiirusest. Skannimismootor on aga ülimalt optimeeritud lugema katalooge nii kiiresti, kui teie riistvara võimaldab, kaardistades sajad tuhanded failid silmapilguga.",
+  "faq_q6_title": "Miks SpectraSpace on tellimuspõhine mudel?",
+  "faq_q6_body": "Valisime tellimusmudeli, et tagada rakenduse pikaajaline jätkusuutlikkus ja tugi. Tarkvara funktsionaalsuse säilitamine arenevatel macOS-süsteemidel ja riistvaral toob kaasa pidevaid kulusid, nagu ka eelisjärjekorras tehnilise toe pakkumine. Ühekordne ostumudel viib sageli müügi vähenemiseni, mis võib kaasa tuua projekti hülgamise. Soovime, et SpectraSpace jääks usaldusväärseks, värskendatuks ja aktiivseks ka aastateks.",
+  "faq_q7_title": "Kuhu kustutatud failid lähevad?",
+  "faq_q7_body": "Kui kustutate üksusi, viiakse need turvaliselt macOS-i Prügikasti (Trash). Neid ei kustutata jäädavalt enne, kui olete prügikasti tühjendanud, mis võimaldab teil need vajadusel hõlpsasti taastada."
 }

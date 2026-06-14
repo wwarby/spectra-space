@@ -134,11 +134,17 @@
   "faq_title": "Mga Madalas Itanong",
   "faq_subtitle": "May tanong ka ba tungkol sa SpectraSpace? Hanapin ang mga sagot dito.",
   "faq_q1_title": "Ano ang SpectraSpace?",
-  "faq_q1_body": "Ang SpectraSpace ay isang disk space visualizer na dinisenyo para sa macOS. Tinutulungan ka nitong mahanap at linisin ang mga file na kumakain ng espasyo sa pamamagitan ng pagmamapa ng mga folder at file bilang mga interactive at color-coded na chart.",
+  "faq_q1_body": "Ang SpectraSpace ay isang disk space visualizer na idinisenyo para sa macOS. Tinutulungan ka nitong mahanap at linisin ang mga nagpapabigat sa espasyo sa pamamagitan ng pagmamapa ng mga folder at file bilang mga interactive at color-coded na chart.",
   "faq_q2_title": "Ligtas bang gamitin ang SpectraSpace?",
-  "faq_q2_body": "Oo. Ang SpectraSpace ay naka-sandbox (sandboxed), na nangangahulugang gumagana ito sa loob ng modelo ng seguridad ng macOS. Hindi nito maaaring baguhin o i-access ang mga file sa labas ng mga folder na pinahintulutan mo, kaya protektado ang data ng iyong system.",
-  "faq_q3_title": "Ano ang pagkakaiba ng Free at Pro edition?",
-  "faq_q3_body": "Pinapayagan ka ng Free edition na i-scan ang iyong Home directory (~). Ang pag-upgrade sa Pro Subscription ay nagbibigay-daan sa pag-scan ng mga custom folder, external drive, at ng iyong buong hard drive.",
+  "faq_q2_body": "Oo. Ang SpectraSpace ay sandboxed, ibig sabihin ay tumatakbo ito sa loob ng modelo ng seguridad ng macOS. Hindi nito maaaring baguhin o i-access ang mga file sa labas ng mga folder na pinapahintulutan mo. Bukod dito, ang application ay binuo gamit ang mga panuntunan sa proteksyon ng system sa pagbura na humahadlang sa iyo na burahin ang mga kritikal na system file ng macOS, mga direktoryo ng system, o aktibong binary ng application, na tinitiyak na hindi mo aksidenteng mapipinsala ang iyong operating system.",
+  "faq_q3_title": "Ano ang pagkakaiba ng Free at Pro na edisyon?",
+  "faq_q3_body": "Pinapayagan ka ng Free na edisyon na i-scan ang iyong Home directory (~). Ang pag-upgrade sa Pro Subscription ay nagbubukas ng pag-scan ng mga custom na folder, external drive, at ng buong hard drive mo.",
   "faq_q4_title": "Nangongolekta ba ng personal na data ang SpectraSpace?",
-  "faq_q4_body": "Hindi. Mayroon kaming na-verify na zero-PII telemetry guarantee. Sinusubaybayan namin ang mga crash ng app nang hindi nagpapakilala, ngunit hindi kami kailanman kumukuha ng mga username, pangalan ng file, nilalaman ng file, o mga path."
+  "faq_q4_body": "Hindi. Mayroon kaming na-verify na garantiya ng zero-PII telemetry. Sinusubaybayan namin ang mga crash ng app nang hindi nagpapakilala, ngunit hindi kami kailanman kumukuha ng mga username, pangalan ng file, nilalaman ng file, o mga path.",
+  "faq_q5_title": "Gaano kabilis ang pag-scan ng storage?",
+  "faq_q5_body": "Ang bilis ng pag-scan ay depende sa kabuuang bilangan ng mga file at folder sa iyong drive, pati na rin sa bilis ng iyong storage hardware. Gayunpaman, ang scan engine ay lubos na na-optimize na basahin ang mga direktoryo sa bilis na kakayanin ng iyong hardware, na nagmamapa ng daan-daang libong mga file sa isang kisap-mata.",
+  "faq_q6_title": "Bakit isang subscription model ang SpectraSpace?",
+  "faq_q6_body": "Pinili namin ang isang subscription model upang matiyak ang pangmatagalang pagpapanatili at suporta ng application. Ang pagpapanatiling gumagana ng software sa nagbabagong mga system at hardware ng macOS ay may patuloy na gastos, gayundin ang pagbibigay ng priyoridad na teknikal na suporta. Ang one-off purchase model ay madalas na humahantong sa pagbaba ng mga benta, na maaaring magresulta sa pag-abandona sa proyekto. Nais naming manatiling maaasahan, updated, at aktibo ang SpectraSpace sa mga susunod na taon.",
+  "faq_q7_title": "Saan napupunta ang mga binurang file?",
+  "faq_q7_body": "Kapag nagbura ka ng mga item, ligtas silang inililipat sa katutubong macOS Trash. Hindi sila permanenteng mabubura hangga't hindi mo tinatapon ang laman ng iyong Trash, na nagbibigay-daan sa iyo na madali silang mabawi kung kinakailangan."
 }

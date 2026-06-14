@@ -134,11 +134,17 @@
   "faq_title": "Cwestiynau Cyffredin",
   "faq_subtitle": "Oes gennych chi gwestiwn am SpectraSpace? Dewch o hyd i atebion yma.",
   "faq_q1_title": "Beth yw SpectraSpace?",
-  "faq_q1_body": "Mae SpectraSpace yn offeryn delweddu gofod disg sydd wedi'i ddylunio ar gyfer macOS. Mae'n eich helpu i ddod o hyd i ffeiliau a ffolderi sy'n cymryd gormod o ofod a'u glanhau trwy eu mapio fel siartiau rhyngweithiol sydd wedi'u codio â lliwiau.",
+  "faq_q1_body": "Mae SpectraSpace yn offeryn delweddu gofod disg a ddyluniwyd ar gyfer macOS. Mae'n eich helpu i ddod o hyd i ffeiliau a ffolderi sy'n cymryd gormod o ofod a'u glanhau trwy eu mapio fel siartiau rhyngweithiol wedi'u lliwio.",
   "faq_q2_title": "A yw SpectraSpace yn ddiogel i'w ddefnyddio?",
-  "faq_q2_body": "Ydy. Mae SpectraSpace wedi'i ffinio (sandboxed), sy'n golygu ei fod yn rhedeg o fewn model diogelwch macOS. Ni all addasu na chael mynediad at ffeiliau y tu allan i'r ffolderi rydych chi'n eu hawdurdodi, gan ddiogelu data eich system.",
+  "faq_q2_body": "Ydy. Mae SpectraSpace wedi'i sandbocsio, sy'n golygu ei fod yn rhedeg o fewn model diogelwch macOS. Ni all addasu na chael mynediad at ffeiliau y tu allan i'r ffolderi rydych chi'n eu hawdurdodi. Ymhellach, mae'r rhaglen wedi'i hadeiladu gyda rheolau amddiffyn rhag dileu system sy'n eich atal rhag dileu ffeiliau system macOS critigol, cyfeiriaduron system, neu ffeiliau gweithredadwy cymwysiadau gweithredol, gan sicrhau na allwch niweidio eich system weithredu ar ddamwain.",
   "faq_q3_title": "Beth yw'r gwahaniaeth rhwng y rhifynnau Free a Pro?",
-  "faq_q3_body": "Mae'r rhifyn Free yn gadael i chi sganio eich cyfeiriadur Home (~). Mae uwchraddio i'r Tanysgrifiad Pro yn datgloi sganio ffolderi personol, gyriannau allanol, a'ch disg galed gyfan.",
+  "faq_q3_body": "Mae'r rhifyn Free yn caniatáu i chi sganio eich cyfeiriadur Cartref (~). Mae uwchraddio i Danysgrifiad Pro yn datgloi sganio ffolderi arferol, gyriannau allanol, a'ch disg galed gyfan.",
   "faq_q4_title": "A yw SpectraSpace yn casglu data personol?",
-  "faq_q4_body": "Na. Mae gennym warant telemetri sero-PII wedi'i dilysu. Rydym yn monitro chwalfeydd ap yn ddienw, ond nid ydym byth yn casglu enwau defnyddwyr, enwau ffeiliau, cynnwys ffeiliau, na llwybrau."
+  "faq_q4_body": "Na. Mae gennym warant delemetreg dim-PII wedi'i gwirio. Rydym yn monitro chwalfeydd apiau yn ddienw, ond nid ydym byth yn cipio enwau defnyddwyr, enwau ffeiliau, cynnwys ffeiliau, na llwybrau.",
+  "faq_q5_title": "Pa mor gyflym yw'r sganio storfa?",
+  "faq_q5_body": "Mae cyflymder sganio yn dibynnu ar gyfanswm y ffeiliau a'r ffolderi ar eich gyriant, yn ogystal â chyflymder eich caledwedd storio. Fodd bynnag, mae'r injan sganio wedi'i optimeiddio'n fawr i ddarllen cyfeiriaduron mor gyflym ag y bydd eich caledwedd yn ei ganiatáu, gan fapio cannoedd o filoedd o ffeiliau mewn chrant llygad.",
+  "faq_q6_title": "Pam mae SpectraSpace yn fodel tanysgrifio?",
+  "faq_q6_body": "Fe wnaethom ddewis model tanysgrifio i sicrhau cynaliadwyedd a chefnogaeth hirdymor i't cymhwysiad. Mae cadw meddalwedd yn weithredol ar systemau a chaledwedd macOS sy'n esblygu yn golygu cost barhaus, fel y mae darparu cymorth technegol â blaenoriaeth. Mae model prynu un-tro yn aml yn arwain at ddirywiad mewn gwerthiant, a all arwain at roi'r gorau i'r prosiect. Rydym am i SpectraSpace aros yn ddibynadwy, yn gyfredol ac yn weithredol am flynyddoedd i ddod.",
+  "faq_q7_title": "I ble mae ffeiliau sydd wedi'u dileu yn mynd?",
+  "faq_q7_body": "Pan fyddwch yn dileu eitemau, cânt eu symud yn ddiogel i Sbwriel (Trash) brodorol macOS. Nid ydynt yn cael eu dileu yn barhaol nes i chi wagio eich Sbwriel, gan ganiatáu i chi eu hadfer yn hawdd os oes angen."
 }

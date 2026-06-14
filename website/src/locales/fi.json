@@ -134,11 +134,17 @@
   "faq_title": "Usein kysytyt kysymykset",
   "faq_subtitle": "Onko sinulla kysyttävää SpectraSpacesta? Löydät vastaukset täältä.",
   "faq_q1_title": "Mikä on SpectraSpace?",
-  "faq_q1_body": "SpectraSpace on macOS-käyttöjärjestelmälle suunniteltu levytilan visualisointityökalu. Se auttaa sinua löytämään ja siivoamaan tilaa vievät tiedostot ja kansiot kartoittamalla ne vuorovaikutteisiksi, värikoodatuiksi kaavioiksi.",
+  "faq_q1_body": "SpectraSpace on macOS-käyttöjärjestelmälle suunniteltu levytilan visualisointityökalu. Se auttaa löytämään ja siivoamaan tilaa vievät tiedostot esittämällä kansiot ja tiedostot interaktiivisina, värikoodattuina kaavioina.",
   "faq_q2_title": "Onko SpectraSpacen käyttö turvallista?",
-  "faq_q2_body": "Kyllä. SpectraSpace on hiekkalaatikoitu (sandboxed), eli se toimii macOS-tietoturvamallin sisällä. Se ei voi muokata tiedostoja tai käyttää tiedostoja valtuuttamiesi kansioiden ulkopuolella, mikä suojaa järjestelmäsi tietoja.",
+  "faq_q2_body": "Kyllä. SpectraSpace on hiekkalaatikossa (sandboxed), eli se toimii macOS-turvamallin mukaisesti. Se ei voi muokata tai käyttää tiedostoja niiden kansioiden ulkopuolella, joihin annat luvan. Lisäksi sovellukseen on sisäänrakennettu järjestelmän poistosuojaussäännöt, jotka estävät sinua poistamasta kriittisiä macOS-järjestelmätiedostoja, järjestelmähakemistoja tai aktiivisia sovellustiedostoja, varmistaen ettet vahingoita käyttöjärjestelmääsi vahingossa.",
   "faq_q3_title": "Mitä eroa on Free- ja Pro-versioilla?",
-  "faq_q3_body": "Free-versiolla voit skannata kotihakemistosi (~). Pro-tilaukseen päivittäminen avaa mukautettujen kansioiden, ulkoisten asemien ja koko kiintolevyn skannauksen.",
+  "faq_q3_body": "Free-versiolla voit skannata kotihakemistosi (~). Päivittäminen Pro-tilaukseen avaa mukautettujen kansioiden, ulkoisten asemien ja koko kiintolevysi skannauksen.",
   "faq_q4_title": "Kerääkö SpectraSpace henkilötietoja?",
-  "faq_q4_body": "Ei. Meillä on vahvistettu nollatason PII-telemetriatakuu (ei henkilötietojen keruuta). Seuraamme sovelluksen kaatumisia nimettömästi, mutta emme koskaan kerää käyttäjänimiä, tiedostonimiä, tiedostojen sisältöä tai polkuja."
+  "faq_q4_body": "Ei. Meillä on vahvistettu nollan henkilötiedon (zero-PII) telemetriatakuu. Seuraamme sovelluksen kaatumisia nimettömästi, mutta emme koskaan kerää käyttäjänimiä, tiedostonimiä, tiedostojen sisältöä tai polkuja.",
+  "faq_q5_title": "Kuinka nopeaa tallennustilan skannaus on?",
+  "faq_q5_body": "Skannausnopeus riippuu asemallasi olevien tiedostojen ja kansioiden kokonaismäärästä sekä tallennuslaitteistosi nopeudesta. Skannaustekniikka on kuitenkin erittäin optimoitu lukemaan hakemistoja niin nopeasti kuin laitteistosi sallii, ja se kartoittaa sadat tuhannet tiedostot käden käänteessä.",
+  "faq_q6_title": "Miksi SpectraSpace perustuu tilausmalliin?",
+  "faq_q6_body": "Valitsimme tilausmallin varmistaaksemme sovelluksen pitkäaikaisen kestävyyden ja tuen. Ohjelmiston pitäminen toimivana kehittyvissä macOS-järjestelmissä ja -laitteissa aiheuttaa jatkuvia kustannuksia, kuten myös ensisijaisen teknisen tuen tarjoaminen. Kertaostomalli johtaa usein myynnin laskuun, mikä voi johtaa projektin hylkäämiseen. Haluamme, että SpectraSpace pysyy luotettavana, päivitettynä ja aktiivisena tulevinakin vuosina.",
+  "faq_q7_title": "Mihin poistetut tiedostot menevät?",
+  "faq_q7_body": "Kun poistat kohteita, ne siirretään turvallisesti macOS:n omaan roskakoriin (Trash). Niitä ei poisteta pysyvästi ennen kuin tyhjennät roskakorin, joten voit helposti palauttaa ne tarvittaessa."
 }

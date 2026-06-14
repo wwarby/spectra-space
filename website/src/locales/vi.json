@@ -134,11 +134,17 @@
   "faq_title": "Câu hỏi thường gặp",
   "faq_subtitle": "Bạn có câu hỏi về SpectraSpace? Tìm câu trả lời tại đây.",
   "faq_q1_title": "SpectraSpace là gì?",
-  "faq_q1_body": "SpectraSpace là trình trực quan hóa dung lượng đĩa được thiết kế cho macOS. Ứng dụng giúp bạn tìm và dọn dẹp các tệp chiếm nhiều dung lượng bằng cách hiển thị các thư mục và tệp dưới dạng biểu đồ tương tác được mã hóa bằng màu sắc.",
-  "faq_q2_title": "SpectraSpace có an toàn khi sử dụng không?",
-  "faq_q2_body": "Có. SpectraSpace được đặt trong hộp cát (sandboxed), nghĩa là ứng dụng chạy trong mô hình bảo mật của macOS. Ứng dụng không thể sửa đổi hoặc truy cập các tệp bên ngoài các thư mục mà bạn cấp quyền, giúp bảo vệ dữ liệu hệ thống của bạn.",
+  "faq_q1_body": "SpectraSpace là công cụ trực quan hóa dung lượng ổ đĩa được thiết kế cho macOS. Công cụ này giúp bạn tìm và dọn dẹp các tệp chiếm dụng không gian bằng cách lập bản đồ các thư mục và tệp dưới dạng biểu đồ mã màu tương tác.",
+  "faq_q2_title": "SpectraSpace có an toàn để sử dụng không?",
+  "faq_q2_body": "Có. SpectraSpace được chạy trong chế độ hộp cát (sandboxed), nghĩa là nó hoạt động trong mô hình bảo mật của macOS. Ứng dụng không thể sửa đổi hoặc truy cập các tệp bên ngoài thư mục bạn ủy quyền. Hơn nữa, ứng dụng được xây dựng với các quy tắc bảo vệ xóa hệ thống nhằm ngăn bạn xóa các tệp hệ thống macOS quan trọng, thư mục hệ thống hoặc các tệp nhị phân ứng dụng đang hoạt động, đảm bảo bạn không vô tình làm hỏng hệ điều hành của mình.",
   "faq_q3_title": "Sự khác biệt giữa phiên bản Free và Pro là gì?",
-  "faq_q3_body": "Phiên bản Free cho phép bạn quét thư mục Cá nhân (Home directory ~). Việc nâng cấp lên Gói đăng ký Pro sẽ mở khóa tính năng quét các thư mục tùy chỉnh, ổ đĩa ngoài và toàn bộ ổ cứng của bạn.",
+  "faq_q3_body": "Phiên bản Free cho phép bạn quét thư mục Cá nhân (~) của mình. Nâng cấp lên đăng ký Pro sẽ mở khóa tính năng quét các thư mục tùy chỉnh, ổ đĩa ngoài và toàn bộ ổ cứng của bạn.",
   "faq_q4_title": "SpectraSpace có thu thập dữ liệu cá nhân không?",
-  "faq_q4_body": "Không. Chúng tôi đảm bảo truyền số liệu từ xa không chứa thông tin định danh cá nhân (zero-PII telemetry) đã được xác minh. Chúng tôi theo dõi các sự cố ứng dụng một cách ẩn danh nhưng không bao giờ ghi lại tên người dùng, tên tệp, nội dung tệp hoặc đường dẫn."
+  "faq_q4_body": "Không. Chúng tôi đảm bảo việc thu thập dữ liệu từ xa không chứa thông tin định danh cá nhân (zero-PII) đã được xác minh. Chúng tôi theo dõi các lỗi sự cố của ứng dụng một cách ẩn danh nhưng không bao giờ ghi lại tên người dùng, tên tệp, nội dung tệp hoặc đường dẫn.",
+  "faq_q5_title": "Tốc độ quét ổ lưu trữ nhanh như thế nào?",
+  "faq_q5_body": "Tốc độ quét phụ thuộc vào tổng số lượng tệp và thư mục trên ổ đĩa của bạn, cũng như tốc độ của phần cứng lưu trữ. Tuy nhiên, công cụ quét được tối ưu hóa cao để đọc các thư mục nhanh nhất có thể theo giới hạn phần cứng của bạn, lập bản đồ hàng trăm nghìn tệp chỉ trong nháy mắt.",
+  "faq_q6_title": "Tại sao SpectraSpace lại sử dụng mô hình đăng ký gói thành viên?",
+  "faq_q6_body": "Chúng tôi chọn mô hình đăng ký (subscription) để đảm bảo tính bền vững và sự hỗ trợ lâu dài cho ứng dụng. Việc duy trì phần mềm hoạt động ổn định trên các hệ thống macOS và phần cứng ngày càng phát triển luôn có chi phí liên tục, cũng như việc cung cấp dịch vụ hỗ trợ kỹ thuật ưu tiên. Mô hình mua một lần thường dẫn đến doanh số giảm dần, có thể khiến dự án bị hủy bỏ. Chúng tôi muốn SpectraSpace luôn đáng tin cậy, được cập nhật và hoạt động tích cực trong nhiều năm tới.",
+  "faq_q7_title": "Các tệp bị xóa sẽ đi đâu?",
+  "faq_q7_body": "Khi bạn xóa các mục, chúng sẽ được di chuyển an toàn vào Thùng rác (Trash) gốc của macOS. Chúng không bị xóa vĩnh viễn cho đến khi bạn dọn sạch Thùng rác, cho phép bạn dễ dàng khôi phục lại chúng nếu cần."
 }

@@ -134,11 +134,17 @@
   "faq_title": "Biežāk uzdotie jautājumi",
   "faq_subtitle": "Vai jums ir jautājums par SpectraSpace? Atrodiet atbildes šeit.",
   "faq_q1_title": "Kas ir SpectraSpace?",
-  "faq_q1_body": "SpectraSpace ir diska vietas vizualizācijas rīks, kas izstrādāts macOS. Tas palīdz atrast un iztīrīt liekos failus, kartējot mapes un failus kā interaktīvas, krāsainas diagrammas.",
+  "faq_q1_body": "SpectraSpace ir diska vietas vizualizators, kas izstrādāts operētājsistēmai macOS. Tas palīdz atrast un iztīrīt lielus failus, attēlojot mapes un failus kā interaktīvas, krāsainas diagrammas.",
   "faq_q2_title": "Vai SpectraSpace ir droši lietot?",
-  "faq_q2_body": "Jā. SpectraSpace darbojas smilškastes režīmā (sandboxed), kas nozīmē, ka tas darbojas macOS drošības modeļa ietvaros. Tas nevar modificēt vai piekļūt failiem ārpus jūsu autorizētajām mapēm, aizsargājot jūsu sistēmas datus.",
-  "faq_q3_title": "Kāda ir atšķirība starp bezmaksas (Free) un Pro versiju?",
-  "faq_q3_body": "Bezmaksas versija ļauj skenēt jūsu mājas (Home) direktoriju (~). Jaunināšana uz Pro abonementu atbloķē pielāgotu mapju, ārējo disku un visa cietā diska skenēšanu.",
+  "faq_q2_body": "Jā. SpectraSpace darbojas smilškastes (sandboxed) režīmā, kas nozīmē, ka tas darbojas macOS drošības modeļa ietvaros. Tas nevar modificēt vai piekļūt failiem ārpus jūsu autorizētajām mapēm. Turklāt lietotnē ir iebūvēti sistēmas dzēšanas aizsardzības noteikumi, kas neļauj izdzēst svarīgus macOS sistēmas failus, sistēmas direktorijus vai aktīvās lietotņu binārās datnes, nodrošinot, ka nevarat nejauši sabojāt operētājsistēmu.",
+  "faq_q3_title": "Kāda ir atšķirība starp Free un Pro versijām?",
+  "faq_q3_body": "Bezmaksas (Free) versija ļauj skenēt jūsu mājas (Home) direktoriju (~). Jaunināšana uz Pro abonementu atbloķē pielāgotu mapju, ārējo disku un visa cietā diska skenēšanu.",
   "faq_q4_title": "Vai SpectraSpace vāc personas datus?",
-  "faq_q4_body": "Nē. Mums ir verificēta nulle-PII (personas identificējošas informācijas) telemetrijas garantija. Mēs anonīmi uzraugām lietotnes avārijas, bet nekad neiegūstam lietotājvārdus, failu nosaukumus, failu saturu vai ceļus."
+  "faq_q4_body": "Nē. Mums ir verificēta garantija, ka telemetrija neievāc nekādus personu identificējošus datus (zero-PII). Mēs anonīmi pārraugām lietotnes avārijas, taču nekad neierakstām lietotājvārdus, failu nosaukumus, failu saturu vai ceļus.",
+  "faq_q5_title": "Cik ātra ir diska skenēšana?",
+  "faq_q5_body": "Skenēšanas ātrums ir atkarīgs no kopējā failu un mapju skaita jūsu diskā, kā arī no jūsu krātuves aparatūras ātruma. Tomēr skenēšanas dzinējs ir ļoti optimizēts, lai lasītu direktorijus tik ātri, cik atļauj jūsu aparatūra, acumirklī kartējot simtiem tūkstošu failu.",
+  "faq_q6_title": "Kāpēc SpectraSpace izmanto abonēšanas modeli?",
+  "faq_q6_body": "Mēs izvēlējāmies abonēšanas modeli, lai nodrošinātu lietojumprogrammas ilgtermiņa ilgtspējību un atbalstu. Programmatūras funkcionalitātes uzturēšanai operētājsistēmā macOS un uz jaunām aparatūrām ir pastāvīgas izmaksas, tāpat kā prioritāra tehniskā atbalsta nodrošināšanai. Vienreizēja pirkuma modelis bieži noved pie pārdošanas apjoma samazināšanās, kā rezultātā projekts var tikt pamests. Mēs vēlamies, lai SpectraSpace paliktu uzticams, atjaunināts un aktīvs arī turpmākajos gados.",
+  "faq_q7_title": "Kur paliek izdzēstie faili?",
+  "faq_q7_body": "Kad izdzēšat vienumus, tie tiek droši pārvietoti uz macOS atkritni (Trash). Tie netiek neatgriezeniski izdzēsti, kamēr neiztukšojat atkritni, kas ļauj tos viegli atgūt, ja nepieciešams."
 }

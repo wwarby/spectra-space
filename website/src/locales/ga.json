@@ -133,12 +133,18 @@
   "nav_faq": "CCanna",
   "faq_title": "Ceisteanna Coitianta",
   "faq_subtitle": "An bhfuil ceist agat faoi SpectraSpace? Faigh freagraí anseo.",
-  "faq_q1_title": "Cad is SpectraSpace ann?",
-  "faq_q1_body": "Is uirlis léirshamhlaithe spáis díosca é SpectraSpace atá deartha do macOS. Cabhraíonn sé leat comhaid mhóra a aimsiú agus a ghlanadh trí fhillteáin agus comhaid a mhapáil mar chairteacha idirghníomhacha daite.",
+  "faq_q1_title": "Cad é SpectraSpace?",
+  "faq_q1_body": "Is uirlis léirshamhlaithe spáis diosca é SpectraSpace atá deartha le haghaidh macOS. Cabhraíonn sé leat comhaid mhóra a aimsiú agus a ghlanadh trí fhillteáin agus comhaid a mhapáil mar chairteacha idirghníomhacha daite.",
   "faq_q2_title": "An bhfuil SpectraSpace sábháilte le húsáid?",
-  "faq_q2_body": "Tá. Tá SpectraSpace i mbosca gainimh (sandboxed), rud a chiallaíonn go ritheann sé laistigh de mhúnla slándála macOS. Ní féidir leis comhaid a mhodhnú ná rochtain a fháil orthu lasmuigh de na fillteáin a údaraíonn tú, rud a chosnaíonn do chuid sonraí córais.",
+  "faq_q2_body": "Sea. Tá SpectraSpace i mbosca gainimh (sandboxed), rud a chiallaíonn go ritheann sé laistigh de mhúnla slándála macOS. Ní féidir leis comhaid a mhodhnú nó rochtain a fháil orthu lasmuigh de na fillteáin a údaraíonn tú. Ina theannta sin, tógtar an feidhmchlár le rialacha cosanta scriosta córais a chuireann cosc ort comhaid chórais ríthábhachtacha macOS, eolairí córais nó binaries feidhmchláir ghníomhacha a scriosadh, ag cinntiú nach féidir leat damáiste a dhéanamh do do chóras oibriúcháin trí thaisme.",
   "faq_q3_title": "Cad é an difríocht idir na heagráin Free agus Pro?",
-  "faq_q3_body": "Ligeann an t-eagrán Free duit do chomhadlann Baile (Home) (~) a scanadh. Scaoileann uasghrádú go dtí an Síntiús Pro scanadh fillteán saincheaptha, thiomántáin sheachtracha, agus do dhiosca crua ar fad.",
+  "faq_q3_body": "Ligeann an t-eagrán Free (saor in aisce) duit do threoirbhealach Baile (Home) a scanadh (~). Trí uasghrádú go dtí an Síntiús Pro díghlasáiltear scanadh fillteán saincheaptha, tiomántán seachtrach agus do thiomántán crua ar fad.",
   "faq_q4_title": "An mbailíonn SpectraSpace sonraí pearsanta?",
-  "faq_q4_body": "Níl. Tá ráthaíocht teileiméadrachta nialas-PII (gan faisnéis in-aithnithe phearsanta) fíoraithe againn. Déanaimid monatóireacht gan ainm ar theipeanna den aip, ach ní bhailímid riamh ainmneacha úsáideora, ainmneacha comhad, ábhar comhad, ná conairí."
+  "faq_q4_body": "Níl. Tá ráthaíocht teileiméadrachta nialas-PII (gan faisnéis in-aithnithe phearsanta) deimhnithe againn. Déanaimid monatóireacht ar thubaistí feidhmchláir gan ainm, ach ní bhailímid ainmneacha úsáideoirí, ainmneacha comhad, ábhar comhad ná conairí riamh.",
+  "faq_q5_title": "Cé chomh tapa is atá the scanadh stórála?",
+  "faq_q5_body": "Braitheann luas an scanta ar líon iomlán na gcomhad agus na bhfillteán ar do thiomántán, chomh maith le luas do chrua-earraí stórála. Mar sin féin, tá an t-inneall scanta an-optamaithe chun eolairí a léamh chomh tapa agus a cheadaíonn do chrua-earraí, ag mapáil na céadta míle comhad i bpreabadh na súl.",
+  "faq_q6_title": "Cén fáth gur múnla síntiúis é SpectraSpace?",
+  "faq_q6_body": "Roghnaigh muid múnla síntiúis chun inbhuanaitheacht agus tacaíocht fhadtéarmach an fheidhmchláir a chinntiú. Tá costas leanúnach ag baint le bogearraí a choinneáil ag feidhmiú ar chórais agus ar chrua-earraí macOS atá ag forbairt, mar atá le tacaíocht theicniúil tosaíochta a sholáthar. Is minic go dtiocfadh laghdú ar dhíolacháin mar thoradh ar mhúnla ceannaigh aonuaire, rud a d'fhéadfadh tréigean an tionscadail a bheith mar thoradh air. Teastaíonn uainn go bhfanfaidh SpectraSpace iontaofa, nuashonraithe agus gníomhach ar feadh na mblianta atá le teacht.",
+  "faq_q7_title": "Cá dtéann comhaid scriosta?",
+  "faq_q7_body": "Nuair a scriosann tú míreanna, aistrítear go sábháilte iad chuig an mBruscar (Trash) dúchasach macOS. Ní scriostar go buan iad go dtí go bhfolamhaíonn tú do Bhruscar, rud a ligeann duit iad a ghnóthú go héasca más gá."
 }

@@ -134,11 +134,17 @@
   "faq_title": "Pertanyaan Umum",
   "faq_subtitle": "Punya pertanyaan tentang SpectraSpace? Temukan jawabannya di sini.",
   "faq_q1_title": "Apa itu SpectraSpace?",
-  "faq_q1_body": "SpectraSpace adalah visualisator ruang penyimpanan disk yang dirancang untuk macOS. Aplikasi ini membantu Anda menemukan dan membersihkan file yang menghabiskan ruang penyimpanan dengan memetakan folder dan file menjadi bagan interaktif berkode warna.",
+  "faq_q1_body": "SpectraSpace adalah visualisator ruang penyimpanan disk yang dirancang untuk macOS. Aplikasi ini membantu Anda menemukan dan membersihkan file besar yang menyita ruang penyimpanan dengan memetakan folder dan file sebagai bagan interaktif berkode warna.",
   "faq_q2_title": "Apakah SpectraSpace aman digunakan?",
-  "faq_q2_body": "Ya. SpectraSpace berada dalam sandbox (sandboxed), yang berarti berjalan dalam model keamanan macOS. Aplikasi ini tidak dapat memodifikasi atau mengakses file di luar folder yang Anda izinkan, sehingga melindungi data sistem Anda.",
+  "faq_q2_body": "Ya. SpectraSpace berada di dalam sandbox (sandboxed), yang berarti aplikasi ini berjalan dalam model keamanan macOS. Aplikasi ini tidak dapat mengubah atau mengakses file di luar folder yang Anda izinkan. Selain itu, aplikasi ini dibuat dengan aturan perlindungan penghapusan sistem yang mencegah Anda menghapus file sistem macOS penting, direktori sistem, atau biner aplikasi aktif, memastikan Anda tidak merusak sistem operasi Anda secara tidak sengaja.",
   "faq_q3_title": "Apa perbedaan antara edisi Free dan Pro?",
-  "faq_q3_body": "Edisi Free memungkinkan Anda memindai direktori Home (~). Peningkatan ke Langganan Pro membuka kemampuan pemindaian folder khusus, drive eksternal, dan seluruh hard drive Anda.",
+  "faq_q3_body": "Edisi Free memungkinkan Anda memindai direktori Home (~) Anda. Peningkatan ke Langganan Pro membuka kemampuan memindai folder khusus, drive eksternal, dan seluruh hard drive Anda.",
   "faq_q4_title": "Apakah SpectraSpace mengumpulkan data pribadi?",
-  "faq_q4_body": "Tidak. Kami memiliki jaminan telemetri nol-PII (Informasi Identifikasi Pribadi) yang terverifikasi. Kami memantau crash aplikasi secara anonim, tetapi kami tidak pernah merekam nama pengguna, nama file, konten file, atau jalur file."
+  "faq_q4_body": "Tidak. Kami memiliki jaminan telemetri tanpa informasi identitas pribadi (zero-PII) yang terverifikasi. Kami memantau crash aplikasi secara anonim, tetapi kami tidak pernah merekam nama pengguna, nama file, konten file, atau jalur file.",
+  "faq_q5_title": "Seberapa cepat pemindaian penyimpanan?",
+  "faq_q5_body": "Kecepatan pemindaian bergantung pada jumlah total file dan folder di drive Anda, serta kecepatan perangkat keras penyimpanan Anda. Namun, mesin pemindaian sangat dioptimalkan untuk membaca direktori secepat yang diizinkan oleh perangkat keras Anda, memetakan ratusan ribu file dalam sekejap mata.",
+  "faq_q6_title": "Mengapa SpectraSpace menggunakan model langganan?",
+  "faq_q6_body": "Kami memilih model langganan untuk memastikan keberlanjutan dan dukungan jangka panjang dari aplikasi. Menjaga agar perangkat lunak tetap berfungsi pada sistem dan perangkat keras macOS yang terus berkembang memerlukan biaya berkelanjutan, seperti halnya menyediakan dukungan teknis prioritas. Model pembelian satu kali sering kali menyebabkan penurunan penjualan, yang dapat mengakibatkan proyek ditinggalkan. Kami ingin SpectraSpace tetap andal, diperbarui, dan aktif selama bertahun-tahun yang akan datang.",
+  "faq_q7_title": "Ke mana perginya file yang dihapus?",
+  "faq_q7_body": "Saat Anda menghapus item, item tersebut akan dipindahkan dengan aman ke Tong Sampah (Trash) bawaan macOS. File tidak akan dihapus secara permanen hingga Anda mengosongkan Tong Sampah, sehingga Anda dapat memulihkannya dengan mudah jika diperlukan."
 }

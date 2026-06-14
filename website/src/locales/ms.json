@@ -134,11 +134,17 @@
   "faq_title": "Soalan Lazim",
   "faq_subtitle": "Mempunyai soalan tentang SpectraSpace? Cari jawapan di sini.",
   "faq_q1_title": "Apakah itu SpectraSpace?",
-  "faq_q1_body": "SpectraSpace ialah visualisasi ruang cakera yang direka untuk macOS. Ia membantu anda mencari dan membersihkan pembolos ruang dengan memetakan folder dan fail sebagai carta berkod warna yang interaktif.",
+  "faq_q1_body": "SpectraSpace ialah visualisasi ruang cakera yang direka untuk macOS. Ia membantu anda mencari dan membersihkan fail besar dengan memetakan folder dan fail sebagai carta berkod warna yang interaktif.",
   "faq_q2_title": "Adakah SpectraSpace selamat untuk digunakan?",
-  "faq_q2_body": "Ya. SpectraSpace adalah sandboxed, bermakna ia berjalan di dalam model keselamatan macOS. Ia tidak boleh mengubah suai atau mengakses fail di luar folder yang anda benarkan, sekali gus melindungi data sistem anda.",
+  "faq_q2_body": "Ya. SpectraSpace adalah dalam sandbox (sandboxed), bermakna ia berjalan dalam model keselamatan macOS. Ia tidak boleh mengubah suai atau mengakses fail di luar folder yang anda benarkan. Selain itu, aplikasi ini dibina dengan peraturan perlindungan pemadaman sistem yang menghalang anda daripada pemadamkan fail sistem macOS yang kritikal, direktori sistem atau binari aplikasi aktif, memastikan anda tidak merosakkan sistem operasi anda secara tidak sengaja.",
   "faq_q3_title": "Apakah perbezaan antara edisi Percuma dan Pro?",
-  "faq_q3_body": "Edisi Percuma membolehkan anda mengimbas direktori Rumah (Home) anda (~). Naik taraf ke Langganan Pro membolehkan anda mengimbas folder tersuai, pemacu luaran dan keseluruhan cakera keras anda.",
+  "faq_q3_body": "Edisi Percuma membolehkan anda mengimbas direktori Utama (Home) anda (~). Menaik taraf ke Langganan Pro membolehkan pengimbasan folder tersuai, pemacu luaran dan keseluruhan cakera keras anda.",
   "faq_q4_title": "Adakah SpectraSpace mengumpul data peribadi?",
-  "faq_q4_body": "Tidak. Kami mempunyai jaminan telemetri sifar PII yang disahkan. Kami memantau ranapan aplikasi secara tanpa nama, tetapi kami tidak pernah menangkap nama pengguna, nama fail, kandungan fail atau laluan fail."
+  "faq_q4_body": "Tidak. Kami mempunyai jaminan telemetri sifar PII yang disahkan. Kami memantau ranapan aplikasi secara tanpa nama, tetapi kami tidak pernah menangkap nama pengguna, nama fail, kandungan fail atau laluan fail.",
+  "faq_q5_title": "Berapakah kelajuan pengimbasan storan?",
+  "faq_q5_body": "Kelajuan pengimbasan bergantung pada jumlah bilangan fail dan folder pada pemacu anda, serta kelajuan perkakasan storan anda. Walau bagaimanapun, enjin pengimbasan sangat dioptimumkan untuk membaca direktori sepantas yang dibenarkan oleh perkakasan anda, memetakan ratusan ribu fail dalam sekelip mata.",
+  "faq_q6_title": "Mengapakah SpectraSpace menggunakan model langganan?",
+  "faq_q6_body": "Kami memilih model langganan untuk memastikan kelestarian jangka panjang dan sokongan berterusan untuk aplikasi ini. Memastikan perisian berfungsi pada sistem dan perkakasan macOS yang terus berkembang memerlukan kos yang berterusan, begitu juga dengan penyediaan sokongan teknikal keutamaan. Model pembelian sekali sahaja sering membawa kepada penurunan jualan, yang boleh menyebabkan projek diabaikan. Kami mahu SpectraSpace kekal boleh dipercayai, dikemas kini dan aktif untuk tahun-tahun akan datang.",
+  "faq_q7_title": "Ke manakah perginya fail yang dipadam?",
+  "faq_q7_body": "Apabila anda memadamkan item, ia dipindahkan dengan selamat ke Tong Sampah (Trash) macOS asli. Fail tersebut tidak dipadamkan secara kekal sehingga anda mengosongkan Tong Sampah anda, membolehkan anda memulihkannya dengan mudah jika perlu."
 }
