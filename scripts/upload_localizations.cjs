@@ -8,7 +8,7 @@ const jwt = require('jsonwebtoken');
 // ==========================================
 const ISSUER_ID = "69a6de6e-53e0-47e3-e053-5b8c7c11a4d1"; // Found in App Store Connect -> Users & Access -> Integrations
 const KEY_ID = "H4THVVDRTA";       // Found on the same page next to the downloaded .p8 key
-const PRIVATE_KEY_PATH = "/Users/wwarby/GIT/spectra-space/scripts/AuthKey_H4THVVDRTA.p8"; // Path to the downloaded .p8 private key file
+const PRIVATE_KEY_PATH = require('path').join(__dirname, '../private_keys/AuthKey_H4THVVDRTA.p8'); // Path to the downloaded .p8 private key file
 const SUBSCRIPTION_INTERNAL_ID = "6779937606"; // Retrieve this from the URL when viewing your subscription page in App Store Connect
 
 // Subscription Name & Localized Descriptions Map

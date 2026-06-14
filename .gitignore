@@ -34,3 +34,7 @@ credentials/
 
 # App Store private keys
 private_keys/
+
+# Local developer scratch directory
+scratch/
+

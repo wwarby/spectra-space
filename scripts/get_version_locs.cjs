@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 
 const ISSUER_ID = "69a6de6e-53e0-47e3-e053-5b8c7c11a4d1";
 const KEY_ID = "H4THVVDRTA";
-const PRIVATE_KEY_PATH = "/Users/wwarby/GIT/spectra-space/scripts/AuthKey_H4THVVDRTA.p8";
+const PRIVATE_KEY_PATH = require('path').join(__dirname, '../private_keys/AuthKey_H4THVVDRTA.p8');
 const APP_STORE_APP_ID = "6779937344";
 
 function generateJWT() {
