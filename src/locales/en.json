@@ -58,5 +58,20 @@
   "dont_show_again": "Don't show this warning again",
   "stern_confirm": "Yes, I know what I am doing, continue",
   "stern_cancel": "I've changed my mind",
-  "warnings_reset_msg": "Safety warnings have been reset."
+  "warnings_reset_msg": "Safety warnings have been reset.",
+  "unscanned_space": "Unscanned Space & System Overhead",
+  "system_reserve": "System Reserve",
+  "system_reserved_area": "System Reserved Area",
+  "system_overhead_desc1": "This represents storage space used by the macOS operating system and other APFS volumes sharing the same container.",
+  "system_overhead_desc2": "It includes swap space, preboot/recovery partitions, local snapshots, and files protected by macOS System Integrity Protection (SIP) or sandbox restrictions.",
+  "sandbox_title": "macOS Sandbox",
+  "sandbox_desc": "App Store Sandboxing restricts direct access to the root drive. To scan your disk, please click below to select a folder or drive.",
+  "restoring": "Restoring...",
+  "restore_purchases": "Restore Purchases",
+  "err_resolve_home": "Failed to resolve home directory.",
+  "err_open_picker": "Failed to open folder picker.",
+  "err_purchase_failed": "StoreKit purchase failed: {error}",
+  "err_restore_failed": "StoreKit restore failed: {error}",
+  "err_no_purchases": "No previous Pro purchases found for this Apple Account.",
+  "err_purchase_cancelled": "Purchase failed or was cancelled."
 }

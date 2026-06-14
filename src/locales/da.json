@@ -58,5 +58,20 @@
   "dont_show_again": "Vis ikke denne advarsel igen",
   "stern_confirm": "Ja, jeg ved, hvad jeg gør, fortsæt",
   "stern_cancel": "Jeg har ombestemt mig",
-  "warnings_reset_msg": "Sikkerhedsadvarsler er blevet nulstillet."
+  "warnings_reset_msg": "Sikkerhedsadvarsler er blevet nulstillet.",
+  "unscanned_space": "Ikke-scannet plads & systemomkostninger",
+  "system_reserve": "Systemreserve",
+  "system_reserved_area": "Systemreserveret område",
+  "system_overhead_desc1": "Dette repræsenterer lagerplads brugt af macOS-operativsystemet og andre APFS-diskenheder, der deler den samme beholder.",
+  "system_overhead_desc2": "Det inkluderer swap-plads, preboot-/gendannelsespartitioner, lokale snapshots og filer, der er beskyttet av macOS System Integrity Protection (SIP) eller sandbox-restriktioner.",
+  "sandbox_title": "macOS-sandkasse",
+  "sandbox_desc": "App Store-sandkassen begrænser direkte adgang til rod-disken. For at scanne din disk skal du klikke nedenfor for at vælge en mappe eller disk.",
+  "restoring": "Gendanner...",
+  "restore_purchases": "Gendan køb",
+  "err_resolve_home": "Kunne ikke finde hjemmemappen.",
+  "err_open_picker": "Kunne ikke åbne mappevælgeren.",
+  "err_purchase_failed": "StoreKit-køb mislykkedes: {error}",
+  "err_restore_failed": "StoreKit-gendannelse mislykkedes: {error}",
+  "err_no_purchases": "Der blev ikke fundet nogen tidligere Pro-køb til denne Apple-konto.",
+  "err_purchase_cancelled": "Køb mislykkedes eller blev annulleret."
 }

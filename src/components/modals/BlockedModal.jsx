@@ -20,7 +20,7 @@ export default function BlockedModal({ isOpen, onClose }) {
       </div>
       <div className={styles.actionRow}>
         <button className={styles.closeBtn} onClick={onClose}>
-          OK
+          {t("confirm")}
         </button>
       </div>
     </Modal>

@@ -221,8 +221,8 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
                         <File className={`${styles.itemIcon} ${styles.file}`} size={16} aria-hidden="true" />
                       )}
                       
-                      <span className={styles.itemName} title={child.name}>
-                        {child.name}
+                      <span className={styles.itemName} title={child.path === "/[System Overhead]" ? t("unscanned_space") : child.name}>
+                        {child.path === "/[System Overhead]" ? t("unscanned_space") : child.name}
                       </span>
                     </div>
                     

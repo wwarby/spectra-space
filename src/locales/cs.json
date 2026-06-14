@@ -58,5 +58,20 @@
   "dont_show_again": "Příště toto varování nezobrazovat",
   "stern_confirm": "Ano, vím, co dělám, pokračovat",
   "stern_cancel": "Rozmyslel jsem si to",
-  "warnings_reset_msg": "Bezpečnostní varování byla resetována."
+  "warnings_reset_msg": "Bezpečnostní varování byla resetována.",
+  "unscanned_space": "Nenaskenované místo a režie systému",
+  "system_reserve": "Systémová rezerva",
+  "system_reserved_area": "Systémem vyhrazená oblast",
+  "system_overhead_desc1": "To představuje úložný prostor využívaný operačním systémem macOS a dalšími svazky APFS sdílejícími stejný kontejner.",
+  "system_overhead_desc2": "Zahrnuje odkládací prostor (swap), zaváděcí/obnovovací oddíly, lokální snímky a soubory chráněné ochranou integrity systému macOS (SIP) nebo omezeními sandboxu.",
+  "sandbox_title": "macOS Sandbox",
+  "sandbox_desc": "App Store Sandbox omezuje přímý přístup k hlavnímu disku. Chcete-li disk naskenovat, klikněte níže a vyberte složku nebo disk.",
+  "restoring": "Obnovování...",
+  "restore_purchases": "Obnovit nákupy",
+  "err_resolve_home": "Nepodařilo se nalézt domovskou složku.",
+  "err_open_picker": "Nepodařilo se otevřít výběr složky.",
+  "err_purchase_failed": "Nákup přes StoreKit selhal: {error}",
+  "err_restore_failed": "Obnovení přes StoreKit selhalo: {error}",
+  "err_no_purchases": "Pro tento účet Apple nebyly nalezeny žádné předchozí nákupy verze Pro.",
+  "err_purchase_cancelled": "Nákup selhal nebo byl zrušen."
 }

@@ -58,5 +58,20 @@
   "dont_show_again": "Ná taispeáin an rabhadh seo arís",
   "stern_confirm": "Tá, tá a fhios agam cad atá á dhéanamh agam, lean ar aghaidh",
   "stern_cancel": "D'athraigh mé mo intinn",
-  "warnings_reset_msg": "Athshocraíodh na rabhaidh sábháilteachta."
+  "warnings_reset_msg": "Athshocraíodh na rabhaidh sábháilteachta.",
+  "unscanned_space": "Spás Neamhscanta & Riarachán Córais",
+  "system_reserve": "Cúlchiste Córais",
+  "system_reserved_area": "Limistéar Coinnithe don Chóras",
+  "system_overhead_desc1": "Léiríonn sé seo spás stórála a úsáideann an córas oibriúcháin macOS agus toirteanna APFS eile a roinneann an coimeádán céanna.",
+  "system_overhead_desc2": "Áirítear leis spás babhtála (swap), críochdheighiltí réamh-tosaithe/aisghabhála, snapshots áitiúla, agus comhaid atá cosanta ag Cosaint Sláine Córais (SIP) macOS nó srianta sandbox.",
+  "sandbox_title": "Sandbox macOS",
+  "sandbox_desc": "Cuireann Sandbox an App Store srian le rochtain dhíreach ar an bpríomhdhiosca. Chun do dhiosca a scanadh, cliceáil thíos chun fillteán nó tiomántán a roghnú.",
+  "restoring": "Ag athchóiriú...",
+  "restore_purchases": "Athchóirigh Ceannacháin",
+  "err_resolve_home": "Theip ar aimsiú an eolaire baile.",
+  "err_open_picker": "Theip ar oscailt roghnóir na bhfillteán.",
+  "err_purchase_failed": "Theip ar cheannachán StoreKit: {error}",
+  "err_restore_failed": "Theip ar athchóiriú StoreKit: {error}",
+  "err_no_purchases": "Ní bhfuarthas aon cheannachán Pro roimhe seo don chuntas Apple seo.",
+  "err_purchase_cancelled": "Theip ar an gceannachán nó cuireadh ar ceal é."
 }

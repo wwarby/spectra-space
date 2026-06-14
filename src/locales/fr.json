@@ -58,5 +58,20 @@
   "dont_show_again": "Ne plus afficher cet avertissement",
   "stern_confirm": "Oui, je sais ce que je fais, continuer",
   "stern_cancel": "J'ai changé d'avis",
-  "warnings_reset_msg": "Les avertissements de sécurité ont été réinitialisés."
+  "warnings_reset_msg": "Les avertissements de sécurité ont été réinitialisés.",
+  "unscanned_space": "Espace non scanné et surcharge système",
+  "system_reserve": "Réserve système",
+  "system_reserved_area": "Zone réservée au système",
+  "system_overhead_desc1": "Cela représente l'espace de stockage utilisé par le système d'exploitation macOS et les autres volumes APFS partageant le même conteneur.",
+  "system_overhead_desc2": "Il comprend l'espace d'échange (swap), les partitions de pré-démarrage/restauration, os instantanés locaux et les fichiers protégés par la protection de l'intégrité du système (SIP) de macOS ou les restrictions du bac à sable.",
+  "sandbox_title": "Bac à sable macOS",
+  "sandbox_desc": "Le bac à sable de l'App Store restreint l'accès direct au disque racine. Pour analyser votre disque, veuillez cliquer ci-dessous pour sélectionner un dossier ou un disque.",
+  "restoring": "Restauration...",
+  "restore_purchases": "Restaurer les achats",
+  "err_resolve_home": "Impossible de localiser le dossier personnel.",
+  "err_open_picker": "Impossible d'ouvrir le sélecteur de dossier.",
+  "err_purchase_failed": "Échec de l'achat StoreKit : {error}",
+  "err_restore_failed": "Échec de la restauration StoreKit : {error}",
+  "err_no_purchases": "Aucun achat Pro précédent trouvé pour ce compte Apple.",
+  "err_purchase_cancelled": "L'achat a échoué ou a été annulé."
 }

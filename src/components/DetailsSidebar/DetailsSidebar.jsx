@@ -35,25 +35,25 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
               <HardDrive size={24} color="var(--accent-cyan)" aria-hidden="true" />
             </div>
             <div className={styles.itemDetailRight}>
-              <div className={styles.itemDetailName} title={checkedItems[0].name}>
-                {checkedItems[0].name}
+              <div className={styles.itemDetailName} title={t("unscanned_space")}>
+                {t("unscanned_space")}
               </div>
               <div className={styles.itemDetailMeta}>
-                <span>System Reserve</span>
+                <span>{t("system_reserve")}</span>
                 <span className={styles.bullet}>•</span>
                 <span className={styles.itemDetailSizeVal}>{formatBytes(totalSize)}</span>
               </div>
             </div>
           </div>
           <div className={styles.itemDetailPath} style={{ fontStyle: "italic", color: "var(--text-muted)" }}>
-            System Reserved Area
+            {t("system_reserved_area")}
           </div>
           <div className={styles.overheadExplanationCard}>
             <p>
-              This represents storage space used by the macOS operating system and other APFS volumes sharing the same container.
+              {t("system_overhead_desc1")}
             </p>
             <p style={{ marginTop: "8px" }}>
-              It includes swap space, preboot/recovery partitions, local snapshots, and files protected by macOS System Integrity Protection (SIP) or sandbox restrictions.
+              {t("system_overhead_desc2")}
             </p>
           </div>
         </div>

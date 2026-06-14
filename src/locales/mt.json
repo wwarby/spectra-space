@@ -58,5 +58,20 @@
   "dont_show_again": "Turix din it-twissija aktar",
   "stern_confirm": "Iva, naf x'qed nagħmel, kompli",
   "stern_cancel": "Biddilt fehmti",
-  "warnings_reset_msg": "It-twissijiet tas-sigurtà ġew irrisettjati."
+  "warnings_reset_msg": "It-twissijiet tas-sigurtà ġew irrisettjati.",
+  "unscanned_space": "Spazju mhux skannjat u overhead tas-sistema",
+  "system_reserve": "Riserva tas-sistema",
+  "system_reserved_area": "Żona Riservata tas-Sistema",
+  "system_overhead_desc1": "Dan jirrappreżenta l-ispazju tal-ħażna użat mis-sistema operattiva macOS u volumi APFS oħra li jaqsmu l-istess kontenitur.",
+  "system_overhead_desc2": "Jinkludi spazju ta' swap, partizzjonijiet ta' preboot/rkupru, snapshots lokali, u fajls protetti mill-Protezzjoni tal-Integrità tas-Sistema (SIP) tal-macOS u restrizzjonijiet tas-sandbox.",
+  "sandbox_title": "macOS Sandbox",
+  "sandbox_desc": "Is-Sandbox tal-App Store tirrestrinġi l-aċċess dirett għad-drajv prinċipali. Biex tiskennja d-diska tiegħek, jekk jogħġbok ikklikkja hawn taħt biex tagħżel folder jew drajv.",
+  "restoring": "Qed jiġi restawrat...",
+  "restore_purchases": "Irrestawra x-Xiri",
+  "err_resolve_home": "Nuqqas fl-identifikazzjoni tal-folder personali.",
+  "err_open_picker": "Nuqqas fil-ftuħ tal-għażla tal-folder.",
+  "err_purchase_failed": "Ix-xiri permezz ta' StoreKit falla: {error}",
+  "err_restore_failed": "Ir-restawr permezz ta' StoreKit falla: {error}",
+  "err_no_purchases": "Ma nstab l-ebda xiri Pro preċedenti għal dan il-kont tal-Apple.",
+  "err_purchase_cancelled": "Ix-xiri falla jew ġie kkanċellat."
 }

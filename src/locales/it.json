@@ -58,5 +58,20 @@
   "dont_show_again": "Non mostrare più questo avviso",
   "stern_confirm": "Sì, so cosa sto facendo, continua",
   "stern_cancel": "Ho cambiato idea",
-  "warnings_reset_msg": "Gli avvisi di sicurezza sono stati reimpostati."
+  "warnings_reset_msg": "Gli avvisi di sicurezza sono stati reimpostati.",
+  "unscanned_space": "Spazio non scansionato e overhead di sistema",
+  "system_reserve": "Riserva di sistema",
+  "system_reserved_area": "Area riservata del sistema",
+  "system_overhead_desc1": "Rappresenta lo spazio di archiviazione utilizzato dal sistema operativo macOS e da altri volumi APFS che condividono lo stesso contenitore.",
+  "system_overhead_desc2": "Include lo spazio di swap, le partizioni di pre-avvio/ripristino, le istantanee locali e i file protetti dalla protezione dell'integrità del sistema macOS (SIP) o dalle restrizioni della sandbox.",
+  "sandbox_title": "Sandbox di macOS",
+  "sandbox_desc": "La sandbox di App Store limita l'accesso diretto all'unità root. Per scansionare il disco, fai clic qui sotto per selezionare una cartella o un'unità.",
+  "restoring": "Ripristino in corso...",
+  "restore_purchases": "Ripristina acquisti",
+  "err_resolve_home": "Impossibile trovare la cartella Inizio.",
+  "err_open_picker": "Impossibile aprire il selettore di cartelle.",
+  "err_purchase_failed": "Acquisto StoreKit fallito: {error}",
+  "err_restore_failed": "Ripristino StoreKit fallito: {error}",
+  "err_no_purchases": "Nessun acquisto Pro precedente trovato per questo account Apple.",
+  "err_purchase_cancelled": "Acquisto fallito o annullato."
 }

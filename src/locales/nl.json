@@ -58,5 +58,20 @@
   "dont_show_again": "Toon deze waarschuwing niet meer",
   "stern_confirm": "Ja, ik weet wat ik doe, doorgaan",
   "stern_cancel": "Ik ben van gedachten veranderd",
-  "warnings_reset_msg": "Veiligheidswaarschuwingen zijn gereset."
+  "warnings_reset_msg": "Veiligheidswaarschuwingen zijn gereset.",
+  "unscanned_space": "Niet gescande ruimte & systeembelasting",
+  "system_reserve": "Systeemreserve",
+  "system_reserved_area": "Gereserveerd systeemgebied",
+  "system_overhead_desc1": "Dit vertegenwoordigt de opslagruimte die wordt gebruikt door het macOS-besturingssysteem en andere APFS-volumes in dezelfde container.",
+  "system_overhead_desc2": "Het omvat swapruimte, preboot-/herstelpartities, lokale snapshots en bestanden die zijn beveiligd met macOS System Integrity Protection (SIP) of sandbox-beperkingen.",
+  "sandbox_title": "macOS-sandbox",
+  "sandbox_desc": "De App Store-sandbox beperkt directe toegang tot de hoofdschijf. Klik hieronder om een map of schijf te selecteren om te scannen.",
+  "restoring": "Herstellen...",
+  "restore_purchases": "Aankopen herstellen",
+  "err_resolve_home": "Kan thuismap niet vinden.",
+  "err_open_picker": "Kan mapkiezer niet openen.",
+  "err_purchase_failed": "StoreKit-aankoop mislukt: {error}",
+  "err_restore_failed": "StoreKit-herstel mislukt: {error}",
+  "err_no_purchases": "Geen eerdere Pro-aankopen gevonden voor dit Apple-account.",
+  "err_purchase_cancelled": "Aankoop mislukt of geannuleerd."
 }

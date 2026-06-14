@@ -58,5 +58,20 @@
   "dont_show_again": "Usionyeshe onyo hili tena",
   "stern_confirm": "Ndiyo, najua ninachofanya, endelea",
   "stern_cancel": "Nimebadili mawazo",
-  "warnings_reset_msg": "Maonyo ya usalama yamewekwa upya."
+  "warnings_reset_msg": "Maonyo ya usalama yamewekwa upya.",
+  "unscanned_space": "Nafasi Isiyochanganuliwa & Overhead ya Mfumo",
+  "system_reserve": "Hifadhi ya Mfumo",
+  "system_reserved_area": "Eneo Lililotengwa la Mfumo",
+  "system_overhead_desc1": "Hii inawakilisha nafasi ya kuhifadhi inayotumiwa na mfumo wa uendeshaji wa macOS na sauti zingine za APFS zinazoshiriki kontena moja.",
+  "system_overhead_desc2": "Inajumuisha nafasi ya swap, sehemu za preboot/kurejesha, snapshots za kienyeji, na faili zilizolindwa na Ulinzi wa Uadilifu wa Mfumo wa macOS (SIP) ou vizuizi vya sandbox.",
+  "sandbox_title": "Sandbox ya macOS",
+  "sandbox_desc": "Uwekaji Sandbox wa App Store huzuia ufikiaji wa moja kwa moja kwenye gari kuu. Ili kuchanganua diski yako, tafadhali bonyeza hapa chini kuchagua folda au gari.",
+  "restoring": "Inarejesha...",
+  "restore_purchases": "Rejesha Ununuzi",
+  "err_resolve_home": "Imeshindwa kupata saraka ya nyumbani.",
+  "err_open_picker": "Imeshindwa kufungua kiteuzi cha folda.",
+  "err_purchase_failed": "Ununuzi wa StoreKit umeshindwa: {error}",
+  "err_restore_failed": "Urejeshaji wa StoreKit umeshindwa: {error}",
+  "err_no_purchases": "Hakuna ununuzi wa awali wa Pro uliopatikana kwa Akaunti hii ya Apple.",
+  "err_purchase_cancelled": "Ununuzi umeshindwa au ulighansishwa."
 }

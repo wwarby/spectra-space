@@ -58,5 +58,20 @@
   "dont_show_again": "Ne prikazuj više ovo upozorenje",
   "stern_confirm": "Da, znam što radim, nastavi",
   "stern_cancel": "Predomislio sam se",
-  "warnings_reset_msg": "Sigurnosna upozorenja su ponovno postavljena."
+  "warnings_reset_msg": "Sigurnosna upozorenja su ponovno postavljena.",
+  "unscanned_space": "Nenaskenirani prostor i režija sustava",
+  "system_reserve": "Rezerva sustava",
+  "system_reserved_area": "Sustavno rezervirano područje",
+  "system_overhead_desc1": "To predstavlja prostor za pohranu koji koristi operacijski sustav macOS i drugi APFS svesci koji dijele isti spremnik.",
+  "system_overhead_desc2": "Uključuje swap prostor, particije za preboot/oporavak, lokalne snimke i datoteke zaštićene macOS zaštitom integriteta sustava (SIP) ili ograničenjima sandboxa.",
+  "sandbox_title": "macOS Sandbox",
+  "sandbox_desc": "App Store Sandbox ograničava izravan pristup glavnom disku. Da biste skenirali svoj disk, kliknite ispod kako biste odabrali mapu ili pogon.",
+  "restoring": "Obnavljanje...",
+  "restore_purchases": "Obnovi kupnje",
+  "err_resolve_home": "Nije uspjelo pronalaženje početne mape.",
+  "err_open_picker": "Nije uspjelo otvaranje odabira mape.",
+  "err_purchase_failed": "Kupnja putem StoreKita nije uspjela: {error}",
+  "err_restore_failed": "Obnova putem StoreKita nije uspjela: {error}",
+  "err_no_purchases": "Nisu pronađene prethodne kupnje Pro verzije za ovaj Apple račun.",
+  "err_purchase_cancelled": "Kupnja nije uspjela ili je otkazana."
 }

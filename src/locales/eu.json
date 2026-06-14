@@ -58,5 +58,20 @@
   "dont_show_again": "Ez erakutsi abisu hau berriro",
   "stern_confirm": "Bai, badakit zer egiten ari naizen, jarraitu",
   "stern_cancel": "Iritziz aldatu dut",
-  "warnings_reset_msg": "Segurtasun abisuak berrezarri dira."
+  "warnings_reset_msg": "Segurtasun abisuak berrezarri dira.",
+  "unscanned_space": "Eskaneatu gabeko lekua eta sistemaren gainkarga",
+  "system_reserve": "Sistemaren erreserba",
+  "system_reserved_area": "Sistemarentzat erreserbatutako eremua",
+  "system_overhead_desc1": "Horrek macOS sistema eragileak eta edukiontzi bera partekatzen duten APFS beste bolumen batzuek erabiltzen duten biltegiratze lekua adierazten du.",
+  "system_overhead_desc2": "Swap lekua, abiarazi aurreko/berreskuratzeko partizioak, tokiko argazkiak eta macOS Sistemaren Osotasun Babesak (SIP) edo sandbox mugek babestutako fitxategiak barne hartzen ditu.",
+  "sandbox_title": "macOS Sandbox",
+  "sandbox_desc": "App Store Sandbox-ak disko nagusirako sarbide zuzena mugatzen du. Zure diskoa eskaneatzeko, egin klik behean karpeta edo disko bat hautatzeko.",
+  "restoring": "Leheneratzen...",
+  "restore_purchases": "Leheneratu erosketak",
+  "err_resolve_home": "Ezin izan da erabiltzailearen karpeta nagusia aurkitu.",
+  "err_open_picker": "Ezin izan da karpeta-hautatzailea ireki.",
+  "err_purchase_failed": "StoreKit erosketak huts egin du: {error}",
+  "err_restore_failed": "StoreKit leheneratzeak huts egin du: {error}",
+  "err_no_purchases": "Ez da aurreko Pro erosketarik aurkitu Apple kontu honetan.",
+  "err_purchase_cancelled": "Erosketak huts egin du edo bertan behera utzi da."
 }

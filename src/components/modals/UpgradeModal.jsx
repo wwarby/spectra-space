@@ -64,7 +64,7 @@ export default function UpgradeModal({
           disabled={isRestoring}
           onClick={handle.restore}
         >
-          {isRestoring ? "Restoring..." : "Restore Purchases"}
+          {isRestoring ? t("restoring") : t("restore_purchases")}
         </button>
         <button 
           className={styles.cancelBtn} 

@@ -17,11 +17,11 @@ export default function SandboxModal({ isOpen, onClose, onConfirm }) {
         <div className={styles.logoBox} style={{ background: "rgba(245, 158, 11, 0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Info size={36} color="#f59e0b" aria-hidden="true" />
         </div>
-        <h2 className={styles.title}>macOS Sandbox</h2>
+        <h2 className={styles.title}>{t("sandbox_title")}</h2>
       </div>
       <div className={styles.body}>
         <p>
-          App Store Sandboxing restricts direct access to the root drive. To scan your disk, please click below to select a folder or drive.
+          {t("sandbox_desc")}
         </p>
       </div>
       <div className={styles.actionRow}>

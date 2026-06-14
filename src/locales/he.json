@@ -58,5 +58,20 @@
   "dont_show_again": "אל תציג אזהרה זו שוב",
   "stern_confirm": "כן, אני יודע מה אני עושה, המשך",
   "stern_cancel": "שיניתי את דעתי",
-  "warnings_reset_msg": "אזהרות הבטיחות אופסו בהצלחה."
+  "warnings_reset_msg": "אזהרות הבטיחות אופסו בהצלחה.",
+  "unscanned_space": "שטח שלא נסרק ותקורה של המערכת",
+  "system_reserve": "עתודת מערכת",
+  "system_reserved_area": "אזור שמור למערכת",
+  "system_overhead_desc1": "זה מייצг שטח אחסון המשמש את מערכת ההפעלה macOS וכונני APFS אחרים השותפים לאותו מכולה.",
+  "system_overhead_desc2": "זה כולל שטח החלפה (swap), מחיצות קדם-אתחול/שחזור, צילומי מצב מקומיים וקבצים המוגנים על ידי הגנת שלמות המערכת (SIP) של macOS או הגבלות ארגז חול (sandbox).",
+  "sandbox_title": "ארגז חול של macOS",
+  "sandbox_desc": "ארגז החול של App Store מגביל גישה ישירה לכונן השורש. כדי לסרוק את הדיסק, אנא לחץ למטה כדי לבחור תיקייה או כונן.",
+  "restoring": "משחזר...",
+  "restore_purchases": "שחזר רכישות",
+  "err_resolve_home": "כשל באיתור תיקיית הבית.",
+  "err_open_picker": "כשל בפתיחת בורר התיקיות.",
+  "err_purchase_failed": "הרכישה באמצעות StoreKit נכשלה: {error}",
+  "err_restore_failed": "השחזור באמצעות StoreKit נכשל: {error}",
+  "err_no_purchases": "לא נמצאו רכישות Pro קודמות עבור חשבון Apple זה.",
+  "err_purchase_cancelled": "הרכישה נכשלה או בוטלה."
 }

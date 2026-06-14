@@ -58,5 +58,20 @@
   "dont_show_again": "Bu uyarıyı bir daha gösterme",
   "stern_confirm": "Evet, ne yaptığımı biliyorum, devam et",
   "stern_cancel": "Vazgeçtim",
-  "warnings_reset_msg": "Güvenlik uyarıları sıfırlandı."
+  "warnings_reset_msg": "Güvenlik uyarıları sıfırlandı.",
+  "unscanned_space": "Taranmamış Alan ve Sistem Yükü",
+  "system_reserve": "Sistem Rezervi",
+  "system_reserved_area": "Sistem Ayrılmış Alanı",
+  "system_overhead_desc1": "Bu, macOS işletim sistemi ve aynı konteyneri paylaşan diğer APFS birimleri tarafından kullanılan depolama alanını temsil eder.",
+  "system_overhead_desc2": "Takas alanı, ön yükleme/kurtarma bölümleri, yerel anlık görüntüler ve macOS Sistem Bütünlüğü Koruması (SIP) veya korumalı alan (sandbox) kısıtlamaları tarafından korunan dosyaları içerir.",
+  "sandbox_title": "macOS Korumalı Alan",
+  "sandbox_desc": "App Store Korumalı Alan kısıtlamaları kök sürücüye doğrudan erişimi engeller. Diskinizi taramak için lütfen aşağıya tıklayarak bir klasör veya sürücü seçin.",
+  "restoring": "Geri yükleniyor...",
+  "restore_purchases": "Satın Alımları Geri Yükle",
+  "err_resolve_home": "Ana dizin çözülemedi.",
+  "err_open_picker": "Klasör seçici açılamadı.",
+  "err_purchase_failed": "StoreKit satın alma başarısız oldu: {error}",
+  "err_restore_failed": "StoreKit geri yükleme başarısız oldu: {error}",
+  "err_no_purchases": "Bu Apple Hesabı için önceden yapılmış Pro satın alımı bulunamadı.",
+  "err_purchase_cancelled": "Satın alma başarısız oldu veya iptal edildi."
 }

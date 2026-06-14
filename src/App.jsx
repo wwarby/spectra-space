@@ -618,7 +618,7 @@ function App() {
           handle.startScanWithPath(homePath);
         }
       } catch {
-        setErrorMsg("Failed to resolve home directory.");
+        setErrorMsg(t("err_resolve_home"));
       }
     },
 
@@ -639,7 +639,7 @@ function App() {
           handle.startScanWithPath(path);
         }
       } catch {
-        setErrorMsg("Failed to open folder picker.");
+        setErrorMsg(t("err_open_picker"));
       }
     },
 
@@ -818,7 +818,7 @@ function App() {
         });
       });
       invoke("purchase_pro_appstore").catch((err) => {
-        setErrorMsg("StoreKit Purchase failed: " + err);
+        setErrorMsg(t("err_purchase_failed", { error: err }));
       });
     },
 
@@ -826,7 +826,7 @@ function App() {
       setErrorMsg("");
       setIsRestoring(true);
       invoke("restore_purchases_appstore").catch((err) => {
-        setErrorMsg("StoreKit Restore failed: " + err);
+        setErrorMsg(t("err_restore_failed", { error: err }));
         setIsRestoring(false);
       });
     }
@@ -868,7 +868,7 @@ function App() {
       });
 
       unlistenFailed = await listen("pro-purchased-failed", (event) => {
-        const errorMsg = event.payload || "Purchase failed or was cancelled.";
+        const errorMsg = event.payload || t("err_purchase_cancelled");
         setErrorMsg(errorMsg);
         setIsRestoring(false);
       });
@@ -877,7 +877,7 @@ function App() {
         setIsRestoring(false);
         setIsPro((currentPro) => {
           if (!currentPro) {
-            setErrorMsg("No previous Pro purchases found for this Apple Account.");
+            setErrorMsg(t("err_no_purchases"));
           }
           return currentPro;
         });
