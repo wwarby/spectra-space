@@ -3,6 +3,8 @@ import '../../src/App.css';
 import { getSeoDescription, getBaseMetadata } from '../seo-helper';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { Analytics } from '@vercel/analytics/react';
+
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -193,6 +195,7 @@ export default async function LocaleLayout({ children, params }) {
       <body>
         {children}
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
