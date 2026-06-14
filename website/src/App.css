@@ -150,6 +150,7 @@ a {
   cursor: pointer;
   padding: 0.25rem 0.5rem;
   transition: var(--transition);
+  white-space: nowrap;
 }
 
 .nav-link:hover, .nav-link.active {
@@ -895,7 +896,7 @@ a {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 800px) {
   .desktop-nav {
     display: none;
   }
