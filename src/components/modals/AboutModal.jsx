@@ -22,7 +22,7 @@ export default function AboutModal({ isOpen, onClose }) {
         <h2 className={styles.title}>{t("about_title")}</h2>
       </div>
       <div className={styles.body}>
-        <span className={styles.version}>{t("about_version")} 0.1.7</span>
+        <span className={styles.version}>{t("about_version")} {import.meta.env.VITE_APP_VERSION || "0.0.0"}</span>
         <p>{t("about_description")}</p>
         <span className={styles.credits}>{t("about_credits")}</span>
         

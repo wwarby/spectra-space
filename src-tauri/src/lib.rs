@@ -800,7 +800,7 @@ pub fn run() {
         Some(sentry::init((
             dsn,
             sentry::ClientOptions {
-                release: Some("spectra-space@0.1.7".into()),
+                release: Some(concat!("spectra-space@", env!("CARGO_PKG_VERSION")).into()),
                 environment: Some(env.into()),
                 ..Default::default()
             }
