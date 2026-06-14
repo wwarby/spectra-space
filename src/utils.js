@@ -49,21 +49,25 @@ export function prepareTree(node) {
   return node;
 }
 
+const SYSTEM_DIRECTORIES = [
+  "/system",
+  "/library",
+  "/usr",
+  "/opt",
+  "/bin",
+  "/sbin",
+];
+
 export function isBlockedPath(path, homePath) {
   if (!path) return false;
   const cleanPath = path.replace(/\/$/, "").toLowerCase();
   const cleanHome = homePath ? homePath.replace(/\/$/, "").toLowerCase() : "";
 
   const blockedPaths = [
-    "/system",
+    ...SYSTEM_DIRECTORIES,
     "/users",
     "/applications",
-    "/library",
     "/private",
-    "/usr",
-    "/opt",
-    "/bin",
-    "/sbin",
     "/volumes",
     "/system/library",
     "/users/shared",
@@ -90,14 +94,7 @@ export function shouldShowSternWarning(path, homePath) {
     return child.startsWith(parent + "/");
   };
 
-  const warningParents = [
-    "/system",
-    "/library",
-    "/usr",
-    "/opt",
-    "/bin",
-    "/sbin",
-  ];
+  const warningParents = SYSTEM_DIRECTORIES;
 
   for (const parent of warningParents) {
     if (isInside(parent, cleanPath)) {
