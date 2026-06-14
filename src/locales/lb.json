@@ -58,5 +58,20 @@
   "dont_show_again": "Dës Warnung net méi weisen",
   "stern_confirm": "Jo, ech weess, wat ech maachen, weiderfueren",
   "stern_cancel": "Ech hunn et mir anescht iwwerluecht",
-  "warnings_reset_msg": "D'Sécherheetswarnunge goufen zréckgesat."
+  "warnings_reset_msg": "D'Sécherheetswarnunge goufen zréckgesat.",
+  "unscanned_space": "Net gescannten Rumm & System-Overhead",
+  "system_reserve": "System-Reserv",
+  "system_reserved_area": "System-reservéiert Zone",
+  "system_overhead_desc1": "Dëst representéiert de Späicherplatz dee vum macOS Betribssystem an aneren APFS Volumen am selwechte Container benotzt gëtt.",
+  "system_overhead_desc2": "Et enthält Swap-Speicher, Preboot-/Erstellungspartitiounen, lokal Schnappschëss a Dateien déi duerch de macOS Systemintegritéitsschutz (SIP) oder Sandbox-Restriktiounen geschützt sinn.",
+  "sandbox_title": "macOS Sandbox",
+  "sandbox_desc": "App Store Sandboxing beschränkt den direkten Zougrëff op d'Haaptlaufwierk. Fir Ären Disk ze scannen, klickt wgl. hei drënner fir en Dossier oder Laufwierk auszewielen.",
+  "restoring": "Restauréiert...",
+  "restore_purchases": "Käif restauréieren",
+  "err_resolve_home": "Konnt den Heemdossier net fannen.",
+  "err_open_picker": "Konnt den Dossier-Auswieldialog net opmaachen.",
+  "err_purchase_failed": "StoreKit-Kaf feelgeschloen: {error}",
+  "err_restore_failed": "StoreKit-Restauratioun feelgeschloen: {error}",
+  "err_no_purchases": "Keng fréier Pro-Käif fir dësen Apple-Account fonnt.",
+  "err_purchase_cancelled": "Kaf feelgeschloen oder ofgebrach."
 }

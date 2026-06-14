@@ -42,6 +42,14 @@ body {
   width: 100vw;
 }
 
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
 /* Background animated stars & nebulas */
 .cosmic-bg {
   position: fixed;

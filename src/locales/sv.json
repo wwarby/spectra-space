@@ -58,5 +58,20 @@
   "dont_show_again": "Visa inte denna varning igen",
   "stern_confirm": "Ja, jag vet vad jag gör, fortsätt",
   "stern_cancel": "Jag har ångrat mig",
-  "warnings_reset_msg": "Säkerhetsvarningar har återställts."
+  "warnings_reset_msg": "Säkerhetsvarningar har återställts.",
+  "unscanned_space": "Oskannat utrymme & systemkostnad",
+  "system_reserve": "Systemreserv",
+  "system_reserved_area": "Systemreserverat område",
+  "system_overhead_desc1": "Detta representerar lagringsutrymme som används av macOS-operativsystemet och andra APFS-volymer som delar samma behållare.",
+  "system_overhead_desc2": "Det inkluderar växlingsutrymme, preboot-/återställningspartitioner, lokala ögonblicksbilder och filer som skyddas av macOS System Integrity Protection (SIP) eller sandbox-begränsningar.",
+  "sandbox_title": "macOS-sandbox",
+  "sandbox_desc": "App Store-sandbox begränsar direkt åtkomst till rotkatalogen. För att skanna din disk, klicka nedan för att välja en mapp eller enhet.",
+  "restoring": "Återställer...",
+  "restore_purchases": "Återställ köp",
+  "err_resolve_home": "Misslyckades med att hitta hemkatalogen.",
+  "err_open_picker": "Misslyckades med att öppna mappväljaren.",
+  "err_purchase_failed": "StoreKit-köp misslyckades: {error}",
+  "err_restore_failed": "StoreKit-återställning misslyckades: {error}",
+  "err_no_purchases": "Inga tidigare Pro-köp hittades för detta Apple-konto.",
+  "err_purchase_cancelled": "Köp misslyckades eller avbröts."
 }

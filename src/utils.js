@@ -1,7 +1,7 @@
 // Helper to format bytes
 export function formatBytes(bytes) {
   if (bytes === 0) return "0 B";
-  const k = 1024;
+  const k = 1000;
   const sizes = ["B", "KB", "MB", "GB", "TB"];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
@@ -49,24 +49,29 @@ export function prepareTree(node) {
   return node;
 }
 
+const SYSTEM_DIRECTORIES = [
+  "/system",
+  "/library",
+  "/usr",
+  "/opt",
+  "/bin",
+  "/sbin",
+];
+
 export function isBlockedPath(path, homePath) {
   if (!path) return false;
   const cleanPath = path.replace(/\/$/, "").toLowerCase();
   const cleanHome = homePath ? homePath.replace(/\/$/, "").toLowerCase() : "";
 
   const blockedPaths = [
-    "/system",
+    ...SYSTEM_DIRECTORIES,
     "/users",
     "/applications",
-    "/library",
     "/private",
-    "/usr",
-    "/opt",
-    "/bin",
-    "/sbin",
     "/volumes",
     "/system/library",
     "/users/shared",
+    "/[system overhead]",
   ];
 
   if (blockedPaths.includes(cleanPath)) {
@@ -89,14 +94,7 @@ export function shouldShowSternWarning(path, homePath) {
     return child.startsWith(parent + "/");
   };
 
-  const warningParents = [
-    "/system",
-    "/library",
-    "/usr",
-    "/opt",
-    "/bin",
-    "/sbin",
-  ];
+  const warningParents = SYSTEM_DIRECTORIES;
 
   for (const parent of warningParents) {
     if (isInside(parent, cleanPath)) {

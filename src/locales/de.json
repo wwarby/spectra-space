@@ -58,5 +58,20 @@
   "dont_show_again": "Diese Warnung nicht mehr anzeigen",
   "stern_confirm": "Ja, ich weiß, was ich tue, fortfahren",
   "stern_cancel": "Ich habe es mir anders überlegt",
-  "warnings_reset_msg": "Sicherheitswarnungen wurden zurückgesetzt."
+  "warnings_reset_msg": "Sicherheitswarnungen wurden zurückgesetzt.",
+  "unscanned_space": "Nicht gescannter Speicherplatz & System-Overhead",
+  "system_reserve": "Systemreserve",
+  "system_reserved_area": "Systemreservierter Bereich",
+  "system_overhead_desc1": "Dies stellt den Speicherplatz dar, der vom macOS-Betriebssystem und anderen APFS-Volumes im selben Container verwendet wird.",
+  "system_overhead_desc2": "Dazu gehören Swap-Speicher, Preboot-/Wiederherstellungspartitionen, lokale Schnappschüsse und Dateien, die durch den macOS-Systemintegritätsschutz (SIP) oder Sandbox-Einschränkungen geschützt sind.",
+  "sandbox_title": "macOS-Sandbox",
+  "sandbox_desc": "Die App Store-Sandbox schränkt den direkten Zugriff auf das Root-Laufwerk ein. Um Ihre Festplatte zu scannen, klicken Sie bitte unten, um einen Ordner oder ein Laufwerk auszuwählen.",
+  "restoring": "Wiederherstellung läuft...",
+  "restore_purchases": "Käufe wiederherstellen",
+  "err_resolve_home": "Das Home-Verzeichnis konnte nicht aufgelöst werden.",
+  "err_open_picker": "Der Ordner-Auswahldialog konnte nicht geöffnet werden.",
+  "err_purchase_failed": "StoreKit-Kauf fehlgeschlagen: {error}",
+  "err_restore_failed": "StoreKit-Wiederherstellung fehlgeschlagen: {error}",
+  "err_no_purchases": "Keine vorherigen Pro-Käufe für diesen Apple-Account gefunden.",
+  "err_purchase_cancelled": "Kauf fehlgeschlagen oder abgebrochen."
 }

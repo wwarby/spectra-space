@@ -2,16 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { Folder, File, ChevronRight, FolderOpen, ExternalLink, Eye, Trash2 } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../../i18n";
+import { formatBytes } from "../../utils";
 import styles from "./ColumnView.module.css";
-
-// Helper to format bytes
-function formatBytes(bytes) {
-  if (bytes === 0) return "0 B";
-  const k = 1024;
-  const sizes = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
-}
 
 export default function ColumnView({ path, checkedItems, onSelect, onCheckedChange, onTriggerTrash }) {
   const containerRef = useRef(null);
@@ -80,6 +72,10 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
       // Set clicked item as the primary active selection
       onSelect(colIdx, item);
       onCheckedChange([item]);
+
+      if (item.path === "/[System Overhead]") {
+        return;
+      }
 
       // Position menu near cursor
       setContextMenu({
@@ -225,8 +221,8 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
                         <File className={`${styles.itemIcon} ${styles.file}`} size={16} aria-hidden="true" />
                       )}
                       
-                      <span className={styles.itemName} title={child.name}>
-                        {child.name}
+                      <span className={styles.itemName} title={child.path === "/[System Overhead]" ? t("unscanned_space") : child.name}>
+                        {child.path === "/[System Overhead]" ? t("unscanned_space") : child.name}
                       </span>
                     </div>
                     

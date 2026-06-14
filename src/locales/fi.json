@@ -58,5 +58,20 @@
   "dont_show_again": "Älä näytä tätä varoitusta uudelleen",
   "stern_confirm": "Kyllä, tiedän mitä teen, jatka",
   "stern_cancel": "Olen muuttanut mieleni",
-  "warnings_reset_msg": "Turvallisuusvaroitukset on nollattu."
+  "warnings_reset_msg": "Turvallisuusvaroitukset on nollattu.",
+  "unscanned_space": "Skannaamaton tila & järjestelmän kulut",
+  "system_reserve": "Järjestelmän varaus",
+  "system_reserved_area": "Järjestelmän varattu alue",
+  "system_overhead_desc1": "Tämä edustaa tallennustilaa, jota macOS-käyttöjärjestelmä ja muut saman säiliön jakavat APFS-taltiot käyttävät.",
+  "system_overhead_desc2": "Se sisältää sivutustilan, käynnistystä edeltävät/palautusosiot, paikalliset vedokset sekä tiedostot, jotka on suojattu macOS-järjestelmän eheyden suojauksella (SIP) tai hiekkalaatikkorajoituksilla.",
+  "sandbox_title": "macOS-hiekkalaatikko",
+  "sandbox_desc": "App Storen hiekkalaatikkorajoitukset estävät suoran pääsyn juurilevylle. Skannaa levy napsauttamalla alta valitaksesi kansion tai aseman.",
+  "restoring": "Palautetaan...",
+  "restore_purchases": "Palauta ostokset",
+  "err_resolve_home": "Kotihakemiston selvittäminen epäonnistui.",
+  "err_open_picker": "Kansionvalitsimen avaaminen epäonnistui.",
+  "err_purchase_failed": "StoreKit-osto epäonnistui: {error}",
+  "err_restore_failed": "StoreKit-palautus epäonnistui: {error}",
+  "err_no_purchases": "Tälle Apple-tilille ei löytynyt aikaisempia Pro-ostoja.",
+  "err_purchase_cancelled": "Osto epäonnistui tai peruutettiin."
 }

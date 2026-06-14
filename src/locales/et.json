@@ -58,5 +58,20 @@
   "dont_show_again": "Ära näita seda hoiatust enam",
   "stern_confirm": "Jah, ma tean, mida teen, jätka",
   "stern_cancel": "Muutsin meelt",
-  "warnings_reset_msg": "Ohutushoiatused on lähtestatud."
+  "warnings_reset_msg": "Ohutushoiatused on lähtestatud.",
+  "unscanned_space": "Skannimata ruum ja süsteemi overhead",
+  "system_reserve": "Süsteemi reserv",
+  "system_reserved_area": "Süsteemi reserveeritud ala",
+  "system_overhead_desc1": "See esindab salvestusruumi, mida kasutavad macOS-operatsioonisüsteem ja teised sama konteinerit jagavad APFS-kettad.",
+  "system_overhead_desc2": "See sisaldab saaleala (swap), eelkäivitus-/taastepartitsioone, kohalikke kopeerimistõmmiseid (snapshots) ning faile, mis on kaitstud macOS-i süsteemitervikluse kaitse (SIP) või liivakasti piirangutega.",
+  "sandbox_title": "macOS-i liivakast",
+  "sandbox_desc": "App Store-i liivakast piirab otsest juurdepääsu juurkettale. Ketta skannimiseks klõpsake allpool kausta või ketta valimiseks.",
+  "restoring": "Taastamine...",
+  "restore_purchases": "Taasta ostud",
+  "err_resolve_home": "Kodukataloogi tuvastamine ebaõnnestus.",
+  "err_open_picker": "Kaustavalija avamine ebaõnnestus.",
+  "err_purchase_failed": "StoreKit ost ebaõnnestus: {error}",
+  "err_restore_failed": "StoreKit taastamine ebaõnnestus: {error}",
+  "err_no_purchases": "Selle Apple'i konto alt ei leitud varasemaid Pro ostud.",
+  "err_purchase_cancelled": "Ost ebaõnnestus või tühistati."
 }

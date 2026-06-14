@@ -58,5 +58,20 @@
   "dont_show_again": "Ne jelenjen meg többé ez a figyelmeztetés",
   "stern_confirm": "Igen, tudom, mit csinálok, folytatás",
   "stern_cancel": "Meggondoltam magam",
-  "warnings_reset_msg": "A biztonsági figyelmeztetések visszaállítása megtörtént."
+  "warnings_reset_msg": "A biztonsági figyelmeztetések visszaállítása megtörtént.",
+  "unscanned_space": "Nem szkennelt terület és rendszermaradványok",
+  "system_reserve": "Rendszer tartalék",
+  "system_reserved_area": "Rendszer által fenntartott terület",
+  "system_overhead_desc1": "Ez a macOS operációs rendszer és az azonos konténeren osztozó egyéb APFS kötetek által használt tárhelyet jelenti.",
+  "system_overhead_desc2": "Magában foglalja a swap területet, az előindítási/helyreállítási partíciókat, a helyi pillanatképeket, valamint a macOS Rendszerintegritás-védelem (SIP) vagy sandbox korlátozások által védett fájlokat.",
+  "sandbox_title": "macOS Sandbox",
+  "sandbox_desc": "Az App Store Sandbox korlátozza a közvetlen hozzáférést a főmeghajtóhoz. A lemez szkenneléséhez kattintson az alábbi gombra egy mappa vagy meghajtó kiválasztásához.",
+  "restoring": "Visszaállítás...",
+  "restore_purchases": "Vásárlások visszaállítása",
+  "err_resolve_home": "Nem sikerült meghatározni a saját mappát.",
+  "err_open_picker": "Nem sikerült megnyitni a mappaválasztót.",
+  "err_purchase_failed": "A StoreKit vásárlás sikertelen: {error}",
+  "err_restore_failed": "A StoreKit visszaállítás sikertelen: {error}",
+  "err_no_purchases": "Nem található korábbi Pro vásárlás ehhez az Apple fiókhoz.",
+  "err_purchase_cancelled": "A vásárlás sikertelen volt, vagy megszakadt."
 }

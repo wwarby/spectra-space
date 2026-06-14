@@ -139,10 +139,11 @@ fn scan_path<R: tauri::Runtime>(
         });
     }
 
-    // Exclude loop/virtual filesystem paths at depth > 0
+    // Exclude loop/virtual filesystem paths at depth > 0.
+    // Note: We do NOT skip directories starting with '.' (hidden folders like .cargo, .npm, .Trash, .git)
+    // because they contain real files and occupy substantial physical disk space.
     if depth > 0 {
-        let is_virtual_dir = name.starts_with('.') 
-            || name == "dev" 
+        let is_virtual_dir = name == "dev" 
             || name == "proc" 
             || name == "sys"
             || name == "Volumes"
@@ -258,12 +259,18 @@ async fn cancel_scan() {
 }
 
 #[tauri::command]
-async fn trash_item(path: String) -> Result<(), String> {
-    let path_buf = PathBuf::from(&path);
-    if !path_buf.exists() {
-        return Err("Path does not exist".to_string());
+async fn trash_items(paths: Vec<String>) -> Result<(), String> {
+    let mut path_bufs = Vec::new();
+    for p in paths {
+        let pb = PathBuf::from(p);
+        if pb.exists() {
+            path_bufs.push(pb);
+        }
     }
-    trash::delete(&path_buf).map_err(|e| format!("Failed to move to Trash: {}", e))
+    if path_bufs.is_empty() {
+        return Ok(());
+    }
+    trash::delete_all(&path_bufs).map_err(|e| format!("Failed to move to Trash: {}", e))
 }
 
 #[tauri::command]
@@ -328,8 +335,29 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
         return Ok(None);
     }
 
-    let total_size: u64 = children.iter().map(|c| c.size).sum();
+    let mut total_size: u64 = children.iter().map(|c| c.size).sum();
     let mut sorted_children = children;
+
+    // If scanning the root drive, account for other APFS volumes, local snapshots,
+    // and permission-denied directories as "System Overhead & Unscanned Space"
+    if path == "/" {
+        if let Ok(disk_space) = get_disk_space("/".to_string()).await {
+            let used_bytes = disk_space.total.saturating_sub(disk_space.available);
+            if used_bytes > total_size {
+                let unscanned_bytes = used_bytes - total_size;
+                sorted_children.push(FileNode {
+                    name: "Unscanned Space & System Overhead".to_string(),
+                    path: "/[System Overhead]".to_string(),
+                    is_dir: false,
+                    size: unscanned_bytes,
+                    children: Vec::new(),
+                    file_type: "System".to_string(),
+                });
+                total_size = used_bytes;
+            }
+        }
+    }
+
     sorted_children.sort_by(|a, b| b.size.cmp(&a.size));
 
     let root_name = root_path.file_name()
@@ -357,18 +385,107 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
 
 #[tauri::command]
 async fn get_disk_space(path: String) -> Result<DiskSpace, String> {
-    use std::ffi::CString;
-    use std::mem;
+    #[cfg(target_os = "macos")]
+    {
+        use objc::{msg_send, sel, sel_impl};
+        use objc::runtime::Object;
+        use std::ffi::CString;
+        use std::mem;
 
-    let c_path = CString::new(path).map_err(|e| e.to_string())?;
-    unsafe {
-        let mut stats: libc::statvfs = mem::zeroed();
-        if libc::statvfs(c_path.as_ptr(), &mut stats) == 0 {
-            let total = stats.f_blocks as u64 * stats.f_frsize as u64;
-            let available = stats.f_bavail as u64 * stats.f_frsize as u64;
+        let path_c = CString::new(path.clone()).map_err(|e| e.to_string())?;
+        unsafe {
+            let ns_url_class = objc::class!(NSURL);
+            let ns_string_class = objc::class!(NSString);
+            let ns_array_class = objc::class!(NSArray);
+
+            // 1. Create NSString for the path
+            let ns_path: *mut Object = msg_send![ns_string_class, alloc];
+            let ns_path: *mut Object = msg_send![ns_path, initWithUTF8String: path_c.as_ptr()];
+            if ns_path.is_null() {
+                return Err("Failed to allocate NSString path".to_string());
+            }
+
+            // 2. Create NSURL using fileURLWithPath:
+            let ns_url: *mut Object = msg_send![ns_url_class, fileURLWithPath: ns_path];
+            if ns_url.is_null() {
+                let _: () = msg_send![ns_path, release];
+                return Err("Failed to create NSURL".to_string());
+            }
+
+            // 3. Create NSString keys
+            let key_total_c = CString::new("NSURLVolumeTotalCapacityKey").unwrap();
+            let key_total: *mut Object = msg_send![ns_string_class, alloc];
+            let key_total: *mut Object = msg_send![key_total, initWithUTF8String: key_total_c.as_ptr()];
+
+            let key_avail_c = CString::new("NSURLVolumeAvailableCapacityForImportantUsageKey").unwrap();
+            let key_avail: *mut Object = msg_send![ns_string_class, alloc];
+            let key_avail: *mut Object = msg_send![key_avail, initWithUTF8String: key_avail_c.as_ptr()];
+
+            if key_total.is_null() || key_avail.is_null() {
+                let _: () = msg_send![ns_path, release];
+                if !key_total.is_null() { let _: () = msg_send![key_total, release]; }
+                if !key_avail.is_null() { let _: () = msg_send![key_avail, release]; }
+                return Err("Failed to allocate NSString keys".to_string());
+            }
+
+            // 4. Create NSArray of keys
+            let keys_arr: [*const Object; 2] = [key_total, key_avail];
+            let ns_keys: *mut Object = msg_send![ns_array_class, arrayWithObjects:keys_arr.as_ptr() count:2];
+
+            // 5. Call resourceValuesForKeys:error: on the NSURL
+            let error: *mut Object = std::ptr::null_mut();
+            let values_dict: *mut Object = msg_send![ns_url, resourceValuesForKeys:ns_keys error:&error];
+
+            let mut total: u64 = 0;
+            let mut available: u64 = 0;
+
+            if !values_dict.is_null() {
+                let total_val: *mut Object = msg_send![values_dict, objectForKey:key_total];
+                let avail_val: *mut Object = msg_send![values_dict, objectForKey:key_avail];
+
+                if !total_val.is_null() {
+                    total = msg_send![total_val, unsignedLongLongValue];
+                }
+                if !avail_val.is_null() {
+                    available = msg_send![avail_val, unsignedLongLongValue];
+                }
+            }
+
+            // Release allocated NSStrings
+            let _: () = msg_send![ns_path, release];
+            let _: () = msg_send![key_total, release];
+            let _: () = msg_send![key_avail, release];
+
+            // 6. Robust fallback to statvfs in case NSURL returns 0 or fails
+            if total == 0 || available == 0 {
+                let mut stats: libc::statvfs = mem::zeroed();
+                if libc::statvfs(path_c.as_ptr(), &mut stats) == 0 {
+                    total = stats.f_blocks as u64 * stats.f_frsize as u64;
+                    available = stats.f_bavail as u64 * stats.f_frsize as u64;
+                } else {
+                    return Err("Failed to query disk space via statvfs".to_string());
+                }
+            }
+
             Ok(DiskSpace { total, available })
-        } else {
-            Err("Failed to query disk space via statvfs".to_string())
+        }
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    {
+        use std::ffi::CString;
+        use std::mem;
+
+        let c_path = CString::new(path).map_err(|e| e.to_string())?;
+        unsafe {
+            let mut stats: libc::statvfs = mem::zeroed();
+            if libc::statvfs(c_path.as_ptr(), &mut stats) == 0 {
+                let total = stats.f_blocks as u64 * stats.f_frsize as u64;
+                let available = stats.f_bavail as u64 * stats.f_frsize as u64;
+                Ok(DiskSpace { total, available })
+            } else {
+                Err("Failed to query disk space via statvfs".to_string())
+            }
         }
     }
 }
@@ -666,7 +783,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             select_directory,
             cancel_scan,
-            trash_item,
+            trash_items,
             open_item,
             start_scan,
             get_disk_space,

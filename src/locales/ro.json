@@ -58,5 +58,20 @@
   "dont_show_again": "Nu mai afișa acest avertisment",
   "stern_confirm": "Da, știu ce fac, continuă",
   "stern_cancel": "M-am răzgândit",
-  "warnings_reset_msg": "Avertismentele de siguranță au fost resetate."
+  "warnings_reset_msg": "Avertismentele de siguranță au fost resetate.",
+  "unscanned_space": "Spațiu nescanat și overhead de sistem",
+  "system_reserve": "Rezervă de sistem",
+  "system_reserved_area": "Zonă rezervată sistemului",
+  "system_overhead_desc1": "Aceasta reprezintă spațiul de stocare utilizat de sistemul de operare macOS și de alte volume APFS care partajează același container.",
+  "system_overhead_desc2": "Include spațiul de swap, partițiile de preboot/recuperare, instantaneele locale și fișierele protejate de Protecția integrității sistemului macOS (SIP) sau restricțiile de sandbox.",
+  "sandbox_title": "Sandbox macOS",
+  "sandbox_desc": "Sandbox-ul App Store restricționează accesul direct la discul rădăcină. Pentru a scana discul, faceți clic mai jos pentru a selecta un dosar sau o unitate.",
+  "restoring": "Se restabilește...",
+  "restore_purchases": "Restabilire achiziții",
+  "err_resolve_home": "Nu s-a putut localiza dosarul personal.",
+  "err_open_picker": "Nu s-a putut deschide selectorul de dosare.",
+  "err_purchase_failed": "Achiziția StoreKit a eșuat: {error}",
+  "err_restore_failed": "Restabilirea StoreKit a eșuat: {error}",
+  "err_no_purchases": "Nu s-au găsit achiziții anterioare Pro pentru acest cont Apple.",
+  "err_purchase_cancelled": "Achiziția a eșuat sau a fost anulată."
 }

@@ -58,5 +58,20 @@
   "dont_show_again": "Jangan tampilkan peringatan ini lagi",
   "stern_confirm": "Ya, saya tahu apa yang saya lakukan, lanjutkan",
   "stern_cancel": "Saya berubah pikiran",
-  "warnings_reset_msg": "Peringatan keselamatan telah diatur ulang."
+  "warnings_reset_msg": "Peringatan keselamatan telah diatur ulang.",
+  "unscanned_space": "Ruang yang Belum Dipindai & Overhead Sistem",
+  "system_reserve": "Cadangan Sistem",
+  "system_reserved_area": "Area Cadangan Sistem",
+  "system_overhead_desc1": "Ini mewakili ruang penyimpanan yang digunakan oleh sistem operasi macOS dan volume APFS lainnya yang berbagi wadah yang sama.",
+  "system_overhead_desc2": "Ini mencakup ruang swap, partisi pra-boot/pemulihan, snapshot lokal, dan file yang dilindungi oleh Perlindungan Integritas Sistem (SIP) macOS atau pembatasan sandbox.",
+  "sandbox_title": "Sandbox macOS",
+  "sandbox_desc": "Sandbox App Store membatasi akses langsung ke drive root. Untuk memindai disk Anda, silakan klik di bawah untuk memilih folder atau drive.",
+  "restoring": "Memulihkan...",
+  "restore_purchases": "Pulihkan Pembelian",
+  "err_resolve_home": "Gagal mendeteksi direktori asal.",
+  "err_open_picker": "Gagal membuka pemilih folder.",
+  "err_purchase_failed": "Pembelian StoreKit gagal: {error}",
+  "err_restore_failed": "Pemulihan StoreKit gagal: {error}",
+  "err_no_purchases": "Tidak ada pembelian Pro sebelumnya yang ditemukan untuk Akun Apple ini.",
+  "err_purchase_cancelled": "Pembelian gagal atau dibatalkan."
 }

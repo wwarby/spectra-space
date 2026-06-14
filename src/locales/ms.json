@@ -58,5 +58,20 @@
   "dont_show_again": "Jangan tunjukkan amaran ini lagi",
   "stern_confirm": "Ya, saya tahu apa yang saya lakukan, teruskan",
   "stern_cancel": "Saya telah berubah fikiran",
-  "warnings_reset_msg": "Amaran keselamatan telah ditetapkan semula."
+  "warnings_reset_msg": "Amaran keselamatan telah ditetapkan semula.",
+  "unscanned_space": "Ruang yang Belum Diimbas & Overhed Sistem",
+  "system_reserve": "Rizab Sistem",
+  "system_reserved_area": "Kawasan Terpelihara Sistem",
+  "system_overhead_desc1": "Ini mewakili ruang simpanan yang digunakan oleh sistem operasi macOS & volum APFS lain yang berkongsi bekas yang sama.",
+  "system_overhead_desc2": "Ia termasuk ruang swap, partisyen pra-but/pemulihan, paparan snap tempatan, and fail yang dilindungi oleh Perlindungan Integriti Sistem (SIP) macOS atau sekatan sandbox.",
+  "sandbox_title": "Sandbox macOS",
+  "sandbox_desc": "Sandbox App Store mengehadkan akses terus ke pemacu induk. Untuk mengimbas cakera anda, sila klik di bawah untuk memilih folder atau pemacu.",
+  "restoring": "Memulihkan...",
+  "restore_purchases": "Pulihkan Pembelian",
+  "err_resolve_home": "Gagal mendapatkan direktori rumah.",
+  "err_open_picker": "Gagal membuka pemilih folder.",
+  "err_purchase_failed": "Pembelian StoreKit gagal: {error}",
+  "err_restore_failed": "Pemulihan StoreKit gagal: {error}",
+  "err_no_purchases": "Tiada pembelian Pro terdahulu ditemui untuk Akaun Apple ini.",
+  "err_purchase_cancelled": "Pembelian gagal atau dibatalkan."
 }

@@ -1,16 +1,8 @@
 import React from "react";
 import { ArrowLeft } from "lucide-react";
 import { t } from "../../i18n";
+import { formatBytes } from "../../utils";
 import styles from "./Header.module.css";
-
-// Helper to format bytes
-function formatBytes(bytes) {
-  if (bytes === 0) return "0 B";
-  const k = 1024;
-  const sizes = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
-}
 
 export default function Header({ scanState, scanResult, onReset }) {
   if (scanState === "welcome") return null;

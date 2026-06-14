@@ -58,5 +58,20 @@
   "dont_show_again": "Moenie hierdie waarskuwing weer wys nie",
   "stern_confirm": "Ja, ek weet wat ek doen, gaan voort",
   "stern_cancel": "Ek het my bedink",
-  "warnings_reset_msg": "Veiligheidswaarskuwings is teruggestel."
+  "warnings_reset_msg": "Veiligheidswaarskuwings is teruggestel.",
+  "unscanned_space": "Onskande Spasie & Stelselbokoste",
+  "system_reserve": "Stelselreserwe",
+  "system_reserved_area": "Stelselgereserveerde Area",
+  "system_overhead_desc1": "Dit verteenwoordig stoorspasie wat gebruik word deur die macOS-bedryfstelsel en ander APFS-volumes wat dieselfde houer deel.",
+  "system_overhead_desc2": "Dit sluit swap-spasie, voorlaai-/herstelpartisies, plaaslike momentopnames en lêers in wat beskerm word deur macOS Stelselintegriteitsbeskerming (SIP) of sandputbeperkings.",
+  "sandbox_title": "macOS-sandput",
+  "sandbox_desc": "App Store-sandput beperk direkte toegang tot die hoofskyf. Om jou skyf te skandeer, klik asseblief hieronder om 'n gids of skyf te kies.",
+  "restoring": "Herstel tans...",
+  "restore_purchases": "Herstel Aankope",
+  "err_resolve_home": "Kon nie die tuisgids vind nie.",
+  "err_open_picker": "Kon nie die gidskeuser oopmaak nie.",
+  "err_purchase_failed": "StoreKit-aankoop het misluk: {error}",
+  "err_restore_failed": "StoreKit-herstel het misluk: {error}",
+  "err_no_purchases": "Geen vorige Pro-aankope gevind vir hierdie Apple-rekening nie.",
+  "err_purchase_cancelled": "Aankoop het misluk of is gekanselleer."
 }

@@ -58,5 +58,20 @@
   "dont_show_again": "Peidiwch â dangos y rhybudd hwn eto",
   "stern_confirm": "Ydw, rwy'n gwybod beth rwy'n ei wneud, parhau",
   "stern_cancel": "Rwyf wedi newid fy meddwl",
-  "warnings_reset_msg": "Mae rhybuddion diogelwch wedi cael eu hailosod."
+  "warnings_reset_msg": "Mae rhybuddion diogelwch wedi cael eu hailosod.",
+  "unscanned_space": "Gofod heb ei Sganio a Gorbenion System",
+  "system_reserve": "Wrth Gefn System",
+  "system_reserved_area": "Ardal Gadwedig y System",
+  "system_overhead_desc1": "Mae hyn yn cynrychioli gofod storio a ddefnyddir gan system weithredu macOS a chyfrolau APFS eraill sy'n rhannu'r un cynhwysydd.",
+  "system_overhead_desc2": "Mae'n cynnwys gofod cyfnewid (swap), parwydydd cyn-ddechrau/hadfer, cipluniau lleol, a ffeiliau a ddiogelir gan Ddiogelwch Cyfanrwydd System (SIP) macOS neu gyfyngiadau sandbox.",
+  "sandbox_title": "Sandbox macOS",
+  "sandbox_desc": "Mae Sandbox yr App Store yn cyfyngu ar fynediad uniongyrchol i'r prif ddisg. I sganio eich disg, cliciwch isod i ddewis ffolder neu ddisg.",
+  "restoring": "Yn adfer...",
+  "restore_purchases": "Adfer Pryniannau",
+  "err_resolve_home": "Methwyd canfod y ffolder cartref.",
+  "err_open_picker": "Methwyd agor y dewisydd ffolder.",
+  "err_purchase_failed": "Methodd pryniant StoreKit: {error}",
+  "err_restore_failed": "Methodd adferiad StoreKit: {error}",
+  "err_no_purchases": "Ni chafwyd hyd i unrhyw bryniannau Pro blaenorol ar gyfer y cyfrif Apple hwn.",
+  "err_purchase_cancelled": "Methodd y pryniant neu fe'i canslowyd."
 }

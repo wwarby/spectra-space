@@ -58,5 +58,20 @@
   "dont_show_again": "Tega opozorila ne prikazuj več",
   "stern_confirm": "Da, vem, kaj delam, nadaljuj",
   "stern_cancel": "Premislil sem si",
-  "warnings_reset_msg": "Varnostna opozorila so bila ponastavljena."
+  "warnings_reset_msg": "Varnostna opozorila so bila ponastavljena.",
+  "unscanned_space": "Nenaskeniran prostor in sistemski stroški",
+  "system_reserve": "Sistemska rezerva",
+  "system_reserved_area": "Sistemsko rezervirano območje",
+  "system_overhead_desc1": "To predstavlja prostor za shranjevanje, ki ga uporabljata operacijski sistem macOS in drugi APFS nosilci v istem vsebniku.",
+  "system_overhead_desc2": "Vključuje izmenjalni prostor (swap), zagonske/obnovitvene particije, lokalne posnetke stanja in datoteke, zaščitene z macOS zaščito integritete sistema (SIP) ali omejitvami peskovnika (sandbox).",
+  "sandbox_title": "macOS Peskovnik",
+  "sandbox_desc": "App Store peskovnik omejuje neposreden dostop do korenskega pogona. Če želite skenirati disk, kliknite spodaj in izberite mapo ali pogon.",
+  "restoring": "Obnavljanje...",
+  "restore_purchases": "Obnovi nakupovanja",
+  "err_resolve_home": "Ni uspelo najti domačega imenika.",
+  "err_open_picker": "Ni uspelo odpreti izbirnika map.",
+  "err_purchase_failed": "Nakup prek StoreKit ni uspel: {error}",
+  "err_restore_failed": "Obnovitev prek StoreKit ni uspela: {error}",
+  "err_no_purchases": "Za ta Apple račun ni bilo mogoče najti predhodnih nakupov različice Pro.",
+  "err_purchase_cancelled": "Nakup ni uspel ali pa je bil preklican."
 }

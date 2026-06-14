@@ -58,5 +58,20 @@
   "dont_show_again": "Nie pokazuj więcej tego ostrzeżenia",
   "stern_confirm": "Tak, wiem co robię, kontynuuj",
   "stern_cancel": "Rozmyśliłem się",
-  "warnings_reset_msg": "Ostrzeżenia bezpieczeństwa zostały zresetowane."
+  "warnings_reset_msg": "Ostrzeżenia bezpieczeństwa zostały zresetowane.",
+  "unscanned_space": "Nieskanowana przestrzeń i narzut systemowy",
+  "system_reserve": "Rezerwa systemowa",
+  "system_reserved_area": "Obszar zastrzeżony dla systemu",
+  "system_overhead_desc1": "Reprezentuje to przestrzeń dyskową używaną przez system operacyjny macOS i inne woluminy APFS współdzielące ten sam kontener.",
+  "system_overhead_desc2": "Obejmuje przestrzeń wymiany (swap), partycje rozruchowe/odzyskiwania, lokalne migawki oraz pliki chronione przez zabezpieczenie integralności systemu macOS (SIP) lub ograniczenia piaskownicy (sandbox).",
+  "sandbox_title": "Piaskownica macOS",
+  "sandbox_desc": "Piaskownica App Store ogranicza bezpośredni dostęp do dysku głównego. Aby przeskanować dysk, kliknij poniżej, aby wybrać folder lub napęd.",
+  "restoring": "Przywracanie...",
+  "restore_purchases": "Przywróć zakupy",
+  "err_resolve_home": "Nie udało się ustalić katalogu domowego.",
+  "err_open_picker": "Nie udało się otworzyć okna wyboru folderu.",
+  "err_purchase_failed": "Zakup StoreKit nie powiódł się: {error}",
+  "err_restore_failed": "Przywracanie StoreKit nie powiodło się: {error}",
+  "err_no_purchases": "Nie znaleziono wcześniejszych zakupów Pro dla tego konta Apple.",
+  "err_purchase_cancelled": "Zakup nie powiódł się lub został anulowany."
 }

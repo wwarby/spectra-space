@@ -618,7 +618,7 @@ function App() {
           handle.startScanWithPath(homePath);
         }
       } catch {
-        setErrorMsg("Failed to resolve home directory.");
+        setErrorMsg(t("err_resolve_home"));
       }
     },
 
@@ -639,7 +639,7 @@ function App() {
           handle.startScanWithPath(path);
         }
       } catch {
-        setErrorMsg("Failed to open folder picker.");
+        setErrorMsg(t("err_open_picker"));
       }
     },
 
@@ -748,36 +748,38 @@ function App() {
       if (itemsToDelete.length === 0) return;
 
       try {
+        if (!useDemoDataRef.current) {
+          const paths = itemsToDelete.map(item => item.path);
+          try {
+            await invoke("trash_items", { paths });
+          } catch (err) {
+            console.error("Failed to move items to Trash:", err);
+            return;
+          }
+        }
+
         let updatedTree = scanResult;
 
         for (const item of itemsToDelete) {
-          try {
-            if (!useDemoDataRef.current) {
-              await invoke("trash_item", { path: item.path });
-            }
-            updatedTree = removePathAndRecalculate(updatedTree, item.path);
-            
-            let nodeFilesCount = 0;
-            let nodeFoldersCount = 0;
-            const countDeleted = (node) => {
-              if (node.is_dir) {
-                nodeFoldersCount++;
-                if (node.children) {
-                  node.children.forEach(countDeleted);
-                }
-              } else {
-                nodeFilesCount++;
+          updatedTree = removePathAndRecalculate(updatedTree, item.path);
+          
+          let nodeFilesCount = 0;
+          let nodeFoldersCount = 0;
+          const countDeleted = (node) => {
+            if (node.is_dir) {
+              nodeFoldersCount++;
+              if (node.children) {
+                node.children.forEach(countDeleted);
               }
-            };
-            countDeleted(item);
+            } else {
+              nodeFilesCount++;
+            }
+          };
+          countDeleted(item);
 
-            deletedFilesCountRef.current += nodeFilesCount;
-            deletedFoldersCountRef.current += nodeFoldersCount;
-            deletedBytesCountRef.current += item.size;
-
-          } catch (err) {
-            console.error(`Failed to delete "${item.name}":`, err);
-          }
+          deletedFilesCountRef.current += nodeFilesCount;
+          deletedFoldersCountRef.current += nodeFoldersCount;
+          deletedBytesCountRef.current += item.size;
         }
         
         setScanResult(updatedTree);
@@ -816,7 +818,7 @@ function App() {
         });
       });
       invoke("purchase_pro_appstore").catch((err) => {
-        setErrorMsg("StoreKit Purchase failed: " + err);
+        setErrorMsg(t("err_purchase_failed", { error: err }));
       });
     },
 
@@ -824,7 +826,7 @@ function App() {
       setErrorMsg("");
       setIsRestoring(true);
       invoke("restore_purchases_appstore").catch((err) => {
-        setErrorMsg("StoreKit Restore failed: " + err);
+        setErrorMsg(t("err_restore_failed", { error: err }));
         setIsRestoring(false);
       });
     }
@@ -866,7 +868,7 @@ function App() {
       });
 
       unlistenFailed = await listen("pro-purchased-failed", (event) => {
-        const errorMsg = event.payload || "Purchase failed or was cancelled.";
+        const errorMsg = event.payload || t("err_purchase_cancelled");
         setErrorMsg(errorMsg);
         setIsRestoring(false);
       });
@@ -875,7 +877,7 @@ function App() {
         setIsRestoring(false);
         setIsPro((currentPro) => {
           if (!currentPro) {
-            setErrorMsg("No previous Pro purchases found for this Apple Account.");
+            setErrorMsg(t("err_no_purchases"));
           }
           return currentPro;
         });
@@ -998,17 +1000,19 @@ function App() {
         if (scanState === "results" && checkedItems.length > 0) {
           e.preventDefault();
           const targetItem = checkedItems[0];
-          invoke("quicklook_preview", { path: targetItem.path }).catch((err) => {
-            console.error("Failed to run QuickLook:", err);
-          });
+          if (targetItem.path !== "/[System Overhead]") {
+            invoke("quicklook_preview", { path: targetItem.path }).catch((err) => {
+              console.error("Failed to run QuickLook:", err);
+            });
+          }
         }
         return;
       }
 
       if (e.key === "Backspace" || e.key === "Delete") {
         if (scanState === "results" && checkedItems.length > 0) {
-          const hasRootNode = checkedItems.some(x => x.path === scanResult.path);
-          if (!hasRootNode) {
+          const hasBlockedNode = checkedItems.some(x => x.path === scanResult.path || x.path === "/[System Overhead]");
+          if (!hasBlockedNode) {
             e.preventDefault();
             handle.triggerTrash(checkedItems);
           }

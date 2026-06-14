@@ -58,5 +58,20 @@
   "dont_show_again": "この警告を次回から表示しない",
   "stern_confirm": "はい、理解した上で続行します",
   "stern_cancel": "キャンセルする",
-  "warnings_reset_msg": "安全警告がリセットされました。"
+  "warnings_reset_msg": "安全警告がリセットされました。",
+  "unscanned_space": "未スキャン領域とシステムオーバーヘッド",
+  "system_reserve": "システム保留",
+  "system_reserved_area": "システム保留領域",
+  "system_overhead_desc1": "これは、macOS オペレーティングシステムおよび同じコンテナを共有する他の APFS ボリュームによって使用されるストレージ領域を表します。",
+  "system_overhead_desc2": "これには、スワップ領域、プレブート/復元パーティション、ローカルスナップショット、および macOS システム整合性保護 (SIP) またはサンドボックス制限によって保護されているファイルが含まれます。",
+  "sandbox_title": "macOS サンドボックス",
+  "sandbox_desc": "App Store のサンドボックス制限により、ルートドライブへの直接アクセスが制限されています。ディスクをスキャンするには、以下をクリックしてフォルダまたはドライブを選択してください。",
+  "restoring": "復元中...",
+  "restore_purchases": "購入履歴を復元",
+  "err_resolve_home": "ホームディレクトリの解決に失敗しました。",
+  "err_open_picker": "フォルダ選択ダイアログを開けませんでした。",
+  "err_purchase_failed": "StoreKit の購入に失敗しました: {error}",
+  "err_restore_failed": "StoreKit の復元に失敗しました: {error}",
+  "err_no_purchases": "この Apple アカウントに対応する過去の Pro 購入履歴が見つかりません。",
+  "err_purchase_cancelled": "購入が失敗したか、キャンセルされました。"
 }

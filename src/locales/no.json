@@ -58,5 +58,20 @@
   "dont_show_again": "Ikke vis denne advarselen igjen",
   "stern_confirm": "Ja, jeg vet hva jeg gjør, fortsett",
   "stern_cancel": "Jeg har ombestemt meg",
-  "warnings_reset_msg": "Sikkerhetsadvarsler har blitt tilbakestilt."
+  "warnings_reset_msg": "Sikkerhetsadvarsler har blitt tilbakestilt.",
+  "unscanned_space": "Uskannet plass og systemressurser",
+  "system_reserve": "Systemreserve",
+  "system_reserved_area": "Systemreservert område",
+  "system_overhead_desc1": "Dette representerer lagringsplass som brukes av macOS-operativsystemet og andre APFS-volumer som deler samme beholder.",
+  "system_overhead_desc2": "Det inkluderer vekslefilplass (swap), preboot-/gjenopprettingspartisjoner, lokale øyeblikksbilder og filer som er beskyttet av macOS System Integrity Protection (SIP) eller sandkassebegrensninger.",
+  "sandbox_title": "macOS sandkasse",
+  "sandbox_desc": "App Store-sandkassen begrenser direkte tilgang til rotstasjonen. For å skanne disken, vennligst klikk nedenfor for å velge en mappe eller stasjon.",
+  "restoring": "Gjenoppretter...",
+  "restore_purchases": "Gjenopprett kjøp",
+  "err_resolve_home": "Kunne ikke finne hjemmemappen.",
+  "err_open_picker": "Kunne ikke åpne mappevalgeren.",
+  "err_purchase_failed": "StoreKit-kjøp mislyktes: {error}",
+  "err_restore_failed": "StoreKit-gjenoppretting mislyktes: {error}",
+  "err_no_purchases": "Ingen tidligere Pro-kjøp ble funnet for denne Apple-kontoen.",
+  "err_purchase_cancelled": "Kjøp mislyktes eller ble avbrutt."
 }

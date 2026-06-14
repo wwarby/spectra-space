@@ -58,5 +58,20 @@
   "dont_show_again": "Turpmāk nerādīt šo brīdinājumu",
   "stern_confirm": "Jā, es zinu, ko daru, turpināt",
   "stern_cancel": "Es pārdomāju",
-  "warnings_reset_msg": "Drošības brīdinājumi ir atiestatīti."
+  "warnings_reset_msg": "Drošības brīdinājumi ir atiestatīti.",
+  "unscanned_space": "Neskaitītā vieta un sistēmas pieskaitījumi",
+  "system_reserve": "Sistēmas rezerve",
+  "system_reserved_area": "Sistēmas rezervētā zona",
+  "system_overhead_desc1": "Tas atspoguļo krātuves vietu, ko izmanto macOS operētājsistēma un citi APFS sējumi, kuriem ir kopīgs viens konteiners.",
+  "system_overhead_desc2": "Tas ietver maiņvietu (swap), pirmslejuplādes/atkopšanas nodalījumus, lokālos uzņēmumus un failus, kurus aizsargā macOS sistēmas integritātes aizsardzība (SIP) vai smilškastes (sandbox) ierobežojumi.",
+  "sandbox_title": "macOS smilškaste",
+  "sandbox_desc": "App Store smilškaste ierobežo tiešu piekļuvi sistēmas diskam. Lai skenētu disku, lūdzu, noklikšķiniet zemāk, lai izvēlētos mapi vai disku.",
+  "restoring": "Atjauno...",
+  "restore_purchases": "Atjaunot pirkumus",
+  "err_resolve_home": "Neizdevās noteikt mājas mapi.",
+  "err_open_picker": "Neizdevās atvērt mapes izvēli.",
+  "err_purchase_failed": "StoreKit pirkums neizdevās: {error}",
+  "err_restore_failed": "StoreKit atjaunošana neizdevās: {error}",
+  "err_no_purchases": "Šim Apple kontam netika atrasti iepriekšējie Pro pirkumi.",
+  "err_purchase_cancelled": "Pirkums neizdevās vai tika atcelts."
 }
