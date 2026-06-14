@@ -502,6 +502,7 @@ function App() {
   const scanTriggerSourceRef = useRef("button");
   const scanTypeRef = useRef("home");
   const scanStartTimeRef = useRef(0);
+  const scanBlockedTimeRef = useRef(0);
   const deletedFilesCountRef = useRef(0);
   const deletedFoldersCountRef = useRef(0);
   const deletedBytesCountRef = useRef(0);
@@ -512,7 +513,8 @@ function App() {
       if (!activeSessionRef.current) return;
       activeSessionRef.current = false;
 
-      const duration = scanStartTimeRef.current > 0 ? Math.round(performance.now() - scanStartTimeRef.current) : 0;
+      const rawDuration = scanStartTimeRef.current > 0 ? Math.round(performance.now() - scanStartTimeRef.current) : 0;
+      const duration = Math.max(0, rawDuration - scanBlockedTimeRef.current);
       const payload = {
         outcome,
         scanType: scanTypeRef.current,
@@ -562,6 +564,7 @@ function App() {
       });
 
       scanStartTimeRef.current = performance.now();
+      scanBlockedTimeRef.current = 0;
       activeSessionRef.current = true;
 
       setTimeout(async () => {
@@ -587,10 +590,11 @@ function App() {
 
         try {
           const result = await invoke("start_scan", { path });
-          if (result) {
-            setScanResult(result);
-            setNavigationPath([result]);
-            setCheckedItems([result]);
+          if (result && result.tree) {
+            scanBlockedTimeRef.current = result.blocked_time_ms || 0;
+            setScanResult(result.tree);
+            setNavigationPath([result.tree]);
+            setCheckedItems([result.tree]);
             setScanState("results");
             
             try {
