@@ -479,18 +479,23 @@ function App() {
   }, []);
 
   useEffect(() => {
-    let unlistenFn;
+    let unlistenProgress;
+    let unlistenStarted;
     
-    async function initListener() {
-      unlistenFn = await listen("scan-progress", (event) => {
+    async function initListeners() {
+      unlistenProgress = await listen("scan-progress", (event) => {
         setProgress(event.payload);
+      });
+      unlistenStarted = await listen("scan-started", () => {
+        scanStartTimeRef.current = performance.now();
       });
     }
     
-    initListener();
+    initListeners();
     
     return () => {
-      if (unlistenFn) unlistenFn();
+      if (unlistenProgress) unlistenProgress();
+      if (unlistenStarted) unlistenStarted();
     };
   }, []);
 
