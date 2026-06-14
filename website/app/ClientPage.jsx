@@ -250,7 +250,11 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
           <div className="header-actions">
             <div className="lang-switcher">
               <Languages size={16} />
-              <select value={lang} onChange={(e) => handleLanguageChange(e.target.value)}>
+              <select 
+                value={lang} 
+                onChange={(e) => handleLanguageChange(e.target.value)}
+                aria-label="Select Language"
+              >
                 {locales.map((l) => (
                   <option key={l} value={l}>
                     {languageNames[l] || l.toUpperCase()}
