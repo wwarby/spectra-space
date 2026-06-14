@@ -9,9 +9,11 @@ export default function PageLayout({ children, lang, dict }) {
 
   return (
     <div className={styles['app-container']}>
-      <div className={`${styles.glow} ${styles['glow-1']}`}></div>
-      <div className={`${styles.glow} ${styles['glow-2']}`}></div>
-      <div className={`${styles.glow} ${styles['glow-3']}`}></div>
+      <div className={styles['glow-wrapper']}>
+        <div className={`${styles.glow} ${styles['glow-1']}`}></div>
+        <div className={`${styles.glow} ${styles['glow-2']}`}></div>
+        <div className={`${styles.glow} ${styles['glow-3']}`}></div>
+      </div>
 
       <Header lang={lang} t={t} />
 

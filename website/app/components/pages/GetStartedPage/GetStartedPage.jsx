@@ -41,6 +41,7 @@ export default function GetStartedPage({ dict }) {
           alt="SpectraSpace Logo" 
           width={120} 
           height={120} 
+          sizes="120px"
           className={styles['logo-image']}
           priority
         />
@@ -87,6 +88,7 @@ export default function GetStartedPage({ dict }) {
             alt="SpectraSpace Home Directory Scan View" 
             width={856}
             height={902}
+            sizes="(max-width: 900px) calc(100vw - 32px), 625px"
             priority
           />
         </div>
@@ -110,6 +112,7 @@ export default function GetStartedPage({ dict }) {
             alt="SpectraSpace Storage Breakdown View" 
             width={856}
             height={902}
+            sizes="(max-width: 900px) calc(100vw - 32px), 512px"
           />
         </div>
       </div>
@@ -132,6 +135,7 @@ export default function GetStartedPage({ dict }) {
             alt="SpectraSpace Welcome Scan Mode Selection" 
             width={856}
             height={902}
+            sizes="(max-width: 900px) calc(100vw - 32px), 625px"
           />
         </div>
       </div>

@@ -1,9 +1,18 @@
 .app-container {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   position: relative;
+  width: 100%;
   overflow-x: hidden;
+}
+
+.glow-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .glow {
