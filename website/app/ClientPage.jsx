@@ -263,7 +263,11 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
               </select>
             </div>
 
-            <button className="mobile-menu-toggle" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+            <button 
+              className="mobile-menu-toggle" 
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle Menu"
+            >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
@@ -938,7 +942,12 @@ function SupportForm({ t }) {
                     {attachments.map((att, idx) => (
                       <div key={idx} className="attachment-item">
                         <span className="attachment-name">{att.name}</span>
-                        <button type="button" className="remove-att-btn" onClick={() => removeAttachment(idx)}>
+                        <button 
+                          type="button" 
+                          className="remove-att-btn" 
+                          onClick={() => removeAttachment(idx)}
+                          aria-label="Remove attachment"
+                        >
                           <X size={14} />
                         </button>
                       </div>
