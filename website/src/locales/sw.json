@@ -129,5 +129,16 @@
   "license_sec_3_body": "Hauruhusiwi kutengua, kubadilisha uhandisi, kufungua, kujaribu kupata msimbo wa chanzo wa, kurekebisha, au kuunda kazi zinazotokana na programu hii.",
   "license_sec_4_title": "4. Umiliki na Mali ya Akili",
   "license_sec_4_body": "Haki zote za mali ya akili, hakimiliki, na umiliki wa programu hii ni za msanidi programu. Programu hii inatolewa kwa leseni, haiuzwi.",
-  "license_seo_desc": "Soma Mkataba wa Leseni ya Mtumiaji wa Mwisho (EULA) wa SpectraSpace. Pitia upeo wa leseni, vizuizi, na umiliki wa mali ya akili."
+  "license_seo_desc": "Soma Mkataba wa Leseni ya Mtumiaji wa Mwisho (EULA) wa SpectraSpace. Pitia upeo wa leseni, vizuizi, na umiliki wa mali ya akili.",
+  "nav_faq": "FAQ",
+  "faq_title": "Maswali Yanayoulizwa Mara kwa Mara",
+  "faq_subtitle": "Una swali kuhusu SpectraSpace? Pata majibu hapa.",
+  "faq_q1_title": "SpectraSpace ni nini?",
+  "faq_q1_body": "SpectraSpace ni zana ya kuonyesha nafasi ya diski iliyoundwa kwa ajili ya macOS. Inakusaidia kupata na kusafisha faili zinazochukua nafasi kubwa kwa kuonyesha folda na faili kama chati shirikishi zenye alama za rangi.",
+  "faq_q2_title": "Je, SpectraSpace ni salama kutumia?",
+  "faq_q2_body": "Ndiyo. SpectraSpace imewekwa kwenye sanduku la usalama (sandboxed), kumaanisha inafanya kazi chini ya mfumo wa usalama wa macOS. Haiwezi kurekebisha au kufikia faili zilizo nje ya folda ulizoidhinisha, na hivyo kulinda data ya mfumo wako.",
+  "faq_q3_title": "Kuna tofauti gani kati ya matoleo ya Free na Pro?",
+  "faq_q3_body": "Toleo la Free linakuwezesha kuchanganua saraka yako ya Home (~). Kusasisha hadi Usajili wa Pro kunafungua uchanganuzi wa folda maalum, diski za nje, na diski yako nzima ngumu.",
+  "faq_q4_title": "Je, SpectraSpace hukusanya data ya kibinafsi?",
+  "faq_q4_body": "Hapana. Tuna dhamana iliyothibitishwa ya kutokusanya kabisa taarifa zinazoweza kumtambulisha mtu (zero-PII). Tunafuatilia hitilafu za programu bila kujulikana, lakini hatuwahi kunakili majina ya watumiaji, majina ya faili, yaliyomo kwenye faili, au njia za faili."
 }

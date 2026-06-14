@@ -99,20 +99,6 @@ export default function RootLayout({ children }) {
         ]
       },
       {
-        "@type": "WebPage",
-        "@id": "https://spectraspace.app/#webpage",
-        "url": "https://spectraspace.app/",
-        "name": `SpectraSpace | ${dict.hero_title.split('.')[0]}`,
-        "description": description,
-        "inLanguage": "en",
-        "isPartOf": {
-          "@id": "https://spectraspace.app/#website"
-        },
-        "about": {
-          "@id": "https://spectraspace.app/#software"
-        }
-      },
-      {
         "@type": "SoftwareApplication",
         "@id": "https://spectraspace.app/#software",
         "name": "SpectraSpace",

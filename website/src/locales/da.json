@@ -129,5 +129,16 @@
   "license_sec_3_body": "Du må ikke dekompilere, reverse engineere, adskille, forsøge at udlede kildekoden til, ændre eller oprette afledte værker af softwaren.",
   "license_sec_4_title": "4. Ejerskab og immaterielle rettigheder",
   "license_sec_4_body": "Alle immaterielle rettigheder, ophavsret og ejendomsret til softwaren tilhører udvikleren. Softwaren licenseres, sælges ikke.",
-  "license_seo_desc": "Læs SpectraSpace slutbrugerlicensaftalen (EULA). Gennemgå licensens omfang, begrænsninger og ejerskab af immaterielle rettigheder."
+  "license_seo_desc": "Læs SpectraSpace slutbrugerlicensaftalen (EULA). Gennemgå licensens omfang, begrænsninger og ejerskab af immaterielle rettigheder.",
+  "nav_faq": "FAQ",
+  "faq_title": "Ofte stillede spørgsmål",
+  "faq_subtitle": "Har du et spørgsmål om SpectraSpace? Find svar her.",
+  "faq_q1_title": "Hvad er SpectraSpace?",
+  "faq_q1_body": "SpectraSpace er en diskpladsvisualisator designet til macOS. Den hjælper dig med at finde og rydde op i pladsslugere ved at kortlægge mapper og filer som interaktive, farvekodede diagrammer.",
+  "faq_q2_title": "Er SpectraSpace sikkert at bruge?",
+  "faq_q2_body": "Ja. SpectraSpace er sandboxed, hvilket betyder, at det kører inden for macOS-sikkerhedsmodellen. Det kan inte ændre eller få adgang til filer uden for de mapper, du godkender, hvilket beskytter dine systemdata.",
+  "faq_q3_title": "Hvad er forskellen på Free- og Pro-udgaverne?",
+  "faq_q3_body": "Free-udgaven lader dig scanne din hjemmemappe (~). Opgradering til Pro-abonnementet låser op for scanning af brugerdefinerede mapper, eksterne drev og hele din harddisk.",
+  "faq_q4_title": "Indsamler SpectraSpace personlige data?",
+  "faq_q4_body": "Nej. Vi har en verificeret garanti for nul-PII-telemetri. Vi overvåger app-nedbrud anonymt, men vi indsamler aldrig brugernavne, filnavne, filindhold eller stier."
 }

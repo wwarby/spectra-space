@@ -129,5 +129,16 @@
   "license_sec_3_body": "Jums draudžiama dekompiliuoti, atlikti atvirkštinę inžineriją, išardyti, bandyti gauti programinės įrangos pirminį kodą, keisti ar kurti išvestinius programinės įrangos kūrinius.",
   "license_sec_4_title": "4. Nuosavybė ir intelektinė nuosavybė",
   "license_sec_4_body": "Visos intelektinės nuosavybės teisės, autorinės teisės ir nuosavybės teisės į programinę įrangą priklauso kūrėjui. Programinė įranga yra licencijuojama, o ne parduodama.",
-  "license_seo_desc": "Perskaitykite „SpectraSpace“ galutinio vartotojo licencinę sutartį (EULA). Peržiūrėkite licencijos apimtį, apribojimus ir intelektinės nuosavybės teises."
+  "license_seo_desc": "Perskaitykite „SpectraSpace“ galutinio vartotojo licencinę sutartį (EULA). Peržiūrėkite licencijos apimtį, apribojimus ir intelektinės nuosavybės teises.",
+  "nav_faq": "DUK",
+  "faq_title": "Dažniausiai užduodami klausimai",
+  "faq_subtitle": "Turite klausimų apie „SpectraSpace“? Atsakymus rasite čia.",
+  "faq_q1_title": "Kas yra „SpectraSpace“?",
+  "faq_q1_body": "„SpectraSpace“ yra disko vietos vizualizavimo įrankis, sukurtas „macOS“. Jis padeda rasti ir išvalyti daug vietos užimančius failus, atvaizduodamas aplankus ir failus kaip interaktyvias, spalvomis užkoduotas diagramas.",
+  "faq_q2_title": "Ar saugu naudoti „SpectraSpace“?",
+  "faq_q2_body": "Taip. „SpectraSpace“ veikia smėlio dėžėje (sandboxed), o tai reiškia, kad programa veikia pagal „macOS“ saugumo modelį. Ji negali keisti ar pasiekti failų už jūsų autorizuotų aplankų ribų, taip apsaugodama jūsų sistemos duomenis.",
+  "faq_q3_title": "Kuo skiriasi nemokama („Free“) ir „Pro“ versijos?",
+  "faq_q3_body": "Nemokama versija leidžia skenuoti jūsų namų (Home) katalogą (~). Perėjimas prie „Pro“ prenumeratos atrakina pasirinktinių aplankų, išorinių diskų ir viso kietojo disko skenavimą.",
+  "faq_q4_title": "Ar „SpectraSpace“ renka asmens duomenis?",
+  "faq_q4_body": "Ne. Mes taikome patvirtintą nulinės PII (asmeniškai identifikuojamos informacijos) telemetrijos garantiją. Anonimiškai stebime programos strigtis, bet niekada nerenkame vartotojų vardų, failų pavadinimų, failų turinio ar kelių."
 }

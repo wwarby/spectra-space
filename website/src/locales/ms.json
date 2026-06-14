@@ -129,5 +129,16 @@
   "license_sec_3_body": "Anda tidak boleh menyahkompilasi, merekayasa balik, menyahhimpun, cuba menerbitkan kod sumber, mengubah suai, atau mencipta karya terbitan daripada perisian.",
   "license_sec_4_title": "4. Hak Milik & Harta Intelek",
   "license_sec_4_body": "Semua hak harta intelek, hak cipta, dan hak milik dalam perisian ini adalah milik pembangun. Perisian ini dilesenkan, bukan dijual.",
-  "license_seo_desc": "Baca Perjanjian Lesen Pengguna Akhir (EULA) SpectraSpace. Semak skop lesen, sekatan, dan hak milik harta intelek."
+  "license_seo_desc": "Baca Perjanjian Lesen Pengguna Akhir (EULA) SpectraSpace. Semak skop lesen, sekatan, dan hak milik harta intelek.",
+  "nav_faq": "Soalan Lazim",
+  "faq_title": "Soalan Lazim",
+  "faq_subtitle": "Mempunyai soalan tentang SpectraSpace? Cari jawapan di sini.",
+  "faq_q1_title": "Apakah itu SpectraSpace?",
+  "faq_q1_body": "SpectraSpace ialah visualisasi ruang cakera yang direka untuk macOS. Ia membantu anda mencari dan membersihkan pembolos ruang dengan memetakan folder dan fail sebagai carta berkod warna yang interaktif.",
+  "faq_q2_title": "Adakah SpectraSpace selamat untuk digunakan?",
+  "faq_q2_body": "Ya. SpectraSpace adalah sandboxed, bermakna ia berjalan di dalam model keselamatan macOS. Ia tidak boleh mengubah suai atau mengakses fail di luar folder yang anda benarkan, sekali gus melindungi data sistem anda.",
+  "faq_q3_title": "Apakah perbezaan antara edisi Percuma dan Pro?",
+  "faq_q3_body": "Edisi Percuma membolehkan anda mengimbas direktori Rumah (Home) anda (~). Naik taraf ke Langganan Pro membolehkan anda mengimbas folder tersuai, pemacu luaran dan keseluruhan cakera keras anda.",
+  "faq_q4_title": "Adakah SpectraSpace mengumpul data peribadi?",
+  "faq_q4_body": "Tidak. Kami mempunyai jaminan telemetri sifar PII yang disahkan. Kami memantau ranapan aplikasi secara tanpa nama, tetapi kami tidak pernah menangkap nama pengguna, nama fail, kandungan fail atau laluan fail."
 }

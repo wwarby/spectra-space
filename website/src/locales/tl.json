@@ -129,5 +129,16 @@
   "license_sec_3_body": "Hindi mo maaaring i-decompile, i-reverse engineer, i-disassemble, subukang kunin ang source code ng, baguhin, o gumawa ng mga derivative work mula sa software.",
   "license_sec_4_title": "4. Pagmamay-ari at Intelektwal na Ari-arian",
   "license_sec_4_body": "Ang lahat ng karapatan sa intelektwal na ari-arian, copyright, at titulo sa software ay pagmamay-ari ng developer. Ang software ay nililisensyahan, hindi ibinebenta.",
-  "license_seo_desc": "Basahin ang SpectraSpace End User License Agreement (EULA). Suriin ang saklaw ng lisensya, mga paghihigpit, at pagmamay-ari ng intelektwal na ari-arian."
+  "license_seo_desc": "Basahin ang SpectraSpace End User License Agreement (EULA). Suriin ang saklaw ng lisensya, mga paghihigpit, at pagmamay-ari ng intelektwal na ari-arian.",
+  "nav_faq": "FAQ",
+  "faq_title": "Mga Madalas Itanong",
+  "faq_subtitle": "May tanong ka ba tungkol sa SpectraSpace? Hanapin ang mga sagot dito.",
+  "faq_q1_title": "Ano ang SpectraSpace?",
+  "faq_q1_body": "Ang SpectraSpace ay isang disk space visualizer na dinisenyo para sa macOS. Tinutulungan ka nitong mahanap at linisin ang mga file na kumakain ng espasyo sa pamamagitan ng pagmamapa ng mga folder at file bilang mga interactive at color-coded na chart.",
+  "faq_q2_title": "Ligtas bang gamitin ang SpectraSpace?",
+  "faq_q2_body": "Oo. Ang SpectraSpace ay naka-sandbox (sandboxed), na nangangahulugang gumagana ito sa loob ng modelo ng seguridad ng macOS. Hindi nito maaaring baguhin o i-access ang mga file sa labas ng mga folder na pinahintulutan mo, kaya protektado ang data ng iyong system.",
+  "faq_q3_title": "Ano ang pagkakaiba ng Free at Pro edition?",
+  "faq_q3_body": "Pinapayagan ka ng Free edition na i-scan ang iyong Home directory (~). Ang pag-upgrade sa Pro Subscription ay nagbibigay-daan sa pag-scan ng mga custom folder, external drive, at ng iyong buong hard drive.",
+  "faq_q4_title": "Nangongolekta ba ng personal na data ang SpectraSpace?",
+  "faq_q4_body": "Hindi. Mayroon kaming na-verify na zero-PII telemetry guarantee. Sinusubaybayan namin ang mga crash ng app nang hindi nagpapakilala, ngunit hindi kami kailanman kumukuha ng mga username, pangalan ng file, nilalaman ng file, o mga path."
 }

@@ -129,5 +129,16 @@
   "license_sec_3_body": "Ni chewch ddatgymhathu, gwrth-beiriannu, dadosod, ceisio deillio cod ffynhonnell, addasu, na chreu gweithiau deilliadol o'r feddalwedd.",
   "license_sec_4_title": "4. Perchnogaeth ac Eiddo Deallusol",
   "license_sec_4_body": "Mae'r holl hawliau eiddo deallusol, hawlfraint, a theitl yn y feddalwedd yn perthyn i'r datblygwr. Trwyddedir y feddalwedd, ni chaiff ei gwerthu.",
-  "license_seo_desc": "Darllenwch Gytundeb Trwydded Defnyddiwr Terfynol SpectraSpace (EULA). Adolygwch gwmpas y drwydded, cyfyngiadau, a pherchnogaeth eiddo deallusol."
+  "license_seo_desc": "Darllenwch Gytundeb Trwydded Defnyddiwr Terfynol SpectraSpace (EULA). Adolygwch gwmpas y drwydded, cyfyngiadau, a pherchnogaeth eiddo deallusol.",
+  "nav_faq": "Cwestiynau Cyffredin",
+  "faq_title": "Cwestiynau Cyffredin",
+  "faq_subtitle": "Oes gennych chi gwestiwn am SpectraSpace? Dewch o hyd i atebion yma.",
+  "faq_q1_title": "Beth yw SpectraSpace?",
+  "faq_q1_body": "Mae SpectraSpace yn offeryn delweddu gofod disg sydd wedi'i ddylunio ar gyfer macOS. Mae'n eich helpu i ddod o hyd i ffeiliau a ffolderi sy'n cymryd gormod o ofod a'u glanhau trwy eu mapio fel siartiau rhyngweithiol sydd wedi'u codio â lliwiau.",
+  "faq_q2_title": "A yw SpectraSpace yn ddiogel i'w ddefnyddio?",
+  "faq_q2_body": "Ydy. Mae SpectraSpace wedi'i ffinio (sandboxed), sy'n golygu ei fod yn rhedeg o fewn model diogelwch macOS. Ni all addasu na chael mynediad at ffeiliau y tu allan i'r ffolderi rydych chi'n eu hawdurdodi, gan ddiogelu data eich system.",
+  "faq_q3_title": "Beth yw'r gwahaniaeth rhwng y rhifynnau Free a Pro?",
+  "faq_q3_body": "Mae'r rhifyn Free yn gadael i chi sganio eich cyfeiriadur Home (~). Mae uwchraddio i'r Tanysgrifiad Pro yn datgloi sganio ffolderi personol, gyriannau allanol, a'ch disg galed gyfan.",
+  "faq_q4_title": "A yw SpectraSpace yn casglu data personol?",
+  "faq_q4_body": "Na. Mae gennym warant telemetri sero-PII wedi'i dilysu. Rydym yn monitro chwalfeydd ap yn ddienw, ond nid ydym byth yn casglu enwau defnyddwyr, enwau ffeiliau, cynnwys ffeiliau, na llwybrau."
 }

@@ -129,5 +129,16 @@
   "license_sec_3_body": "Te ei tohi tarkvara dekompileerila, uurida selle lähtekoodi (reverse engineer), demonteerida, püüda tuletada selle lähtekoodi, muuta ega luua sellest tuletatud teoseid.",
   "license_sec_4_title": "4. Omandiõigus ja intellektuaalomand",
   "license_sec_4_body": "Kõik tarkvara intellektuaalomandi õigused, autoriõigused ja omandiõigused kuuluvad arendajale. Tarkvara litsentsitakse, mitte ei müüda.",
-  "license_seo_desc": "Lugege SpectraSpace'i lõppkasutaja litsentsilepingut (EULA). Vaadake üle litsentsi ulatus, piirangud ja intellektuaalomandi kuuluvus."
+  "license_seo_desc": "Lugege SpectraSpace'i lõppkasutaja litsentsilepingut (EULA). Vaadake üle litsentsi ulatus, piirangud ja intellektuaalomandi kuuluvus.",
+  "nav_faq": "KKK",
+  "faq_title": "Korduma kippuvad küsimused",
+  "faq_subtitle": "Kas teil on SpectraSpace'i kohta küsimusi? Leiate vastused siit.",
+  "faq_q1_title": "Mis on SpectraSpace?",
+  "faq_q1_body": "SpectraSpace on macOS-i jaoks loodud kettaruumi visualiseerija. See aitab teil leida ja puhastada kettaruumi raiskavaid faile, kaardistades kaustad ja failid interaktiivsete, värvikoodidega diagrammidena.",
+  "faq_q2_title": "Kas SpectraSpace'i on turvaline kasutada?",
+  "faq_q2_body": "Jah. SpectraSpace töötab liivakastis (sandboxed), mis tähendab, et see toimib macOS-i turvamudeli raames. See ei saa muuta ega kasutada faile väljaspool kaustu, mille olete autoriseerinud, kaitstes nii teie süsteemiandmeid.",
+  "faq_q3_title": "Mis vahe on Free ja Pro versioonidel?",
+  "faq_q3_body": "Tasuta (Free) versioon võimaldab teil skannida oma kodukataloogi (~). Pro-tellimusele üleminek avab kohandatud kaustade, väliste draivide ja kogu kõvaketta skannimise.",
+  "faq_q4_title": "Kas SpectraSpace kogub isikuandmeid?",
+  "faq_q4_body": "Ei. Meil on kinnitatud null-PII (isikuandmete kogumise puudumise) telemeetria garantii. Jälgime rakenduse krahhe anonüümselt, kuid me ei salvesta kunagi kasutajanimesid, failinimesid, failide sisu ega teid."
 }

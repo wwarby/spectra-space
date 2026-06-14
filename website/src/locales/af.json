@@ -129,5 +129,16 @@
   "license_sec_3_body": "Jy mag nie the sagteware dekompileer, rugwaarts analiseer, demonteer, probeer om die bronkode daarvan te verkry, wysig of afgeleide werke daarvan skep nie.",
   "license_sec_4_title": "4. Eienaarskap en intellektuele eiendom",
   "license_sec_4_body": "Alle intellektuele eiendomsregte, kopiereg en eiendomsreg op die sagteware behoort aan die ontwikkelaar. Die sagteware word gelisensieer, nie verkoop nie.",
-  "license_seo_desc": "Lees die SpectraSpace Eindgebruiker-lisensie-ooreenkoms (EULA). Hersien lisensie-omvang, beperkings en eienaarskap van intellektuele eiendom."
+  "license_seo_desc": "Lees die SpectraSpace Eindgebruiker-lisensie-ooreenkoms (EULA). Hersien lisensie-omvang, beperkings en eienaarskap van intellektuele eiendom.",
+  "nav_faq": "Gereelde Vrae",
+  "faq_title": "Gereelde Vrae",
+  "faq_subtitle": "Het jy 'n vraag oor SpectraSpace? Vind antwoorde hier.",
+  "faq_q1_title": "Wat is SpectraSpace?",
+  "faq_q1_body": "SpectraSpace is 'n skyfspasie-visualiseerder wat vir macOS ontwerp is. Dit help jou om groot lêers en gidse te vind en op te ruim deur lêergidse en lêers as interaktiewe, kleurgekodeerde kaarte voor te stel.",
+  "faq_q2_title": "Is SpectraSpace veilig om te gebruik?",
+  "faq_q2_body": "Ja. SpectraSpace is gesandboks (sandboxed), wat beteken dit loop binne die macOS-sekuriteitsmodel. Dit kan nie lêers buite die gidse wat jy magtig wysig of verkry nie, en beskerm sodoende jou stelseldata.",
+  "faq_q3_title": "Wat is die verskil tussen die Free- en Pro-uitgawes?",
+  "faq_q3_body": "Die Free-uitgawe laat jou toe om jou Home-gids (~) te skandeer. Die opgradering na die Pro-intekening ontsluit die skandering van pasgemaakte gidse, eksterne drywe, en jou hele hardeskyf.",
+  "faq_q4_title": "Samel SpectraSpace persoonlike data in?",
+  "faq_q4_body": "Nee. Ons het 'n geverifieerde nul-PII-telemetriewaarborg. Ons monitor toepassingswaarskuwings en ineenstortings anoniem, maar ons neem nooit gebruikersname, lêername, lêerinhoud of paaie vas nie."
 }

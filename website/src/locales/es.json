@@ -129,5 +129,16 @@
   "license_sec_3_body": "No podrá descompilar, realizar ingeniería inversa, desensamblar, intentar derivar el código fuente, modificar o crear obras derivadas del software.",
   "license_sec_4_title": "4. Propiedad y propiedad intelectual",
   "license_sec_4_body": "Todos los derechos de propiedad intelectual, derechos de autor y títulos del software pertenecen al desarrollador. El software se licencia, no se vende.",
-  "license_seo_desc": "Lea el Acuerdo de licencia de usuario final (EULA) de SpectraSpace. Revise el alcance de la licencia, las restricciones y la propiedad intelectual."
+  "license_seo_desc": "Lea el Acuerdo de licencia de usuario final (EULA) de SpectraSpace. Revise el alcance de la licencia, las restricciones y la propiedad intelectual.",
+  "nav_faq": "Preguntas frecuentes",
+  "faq_title": "Preguntas frecuentes",
+  "faq_subtitle": "¿Tiene alguma pregunta sobre SpectraSpace? Encuentre las respuestas aquí.",
+  "faq_q1_title": "¿Qué es SpectraSpace?",
+  "faq_q1_body": "SpectraSpace es un visualizador de espacio en disco diseñado para macOS. Le ayuda a encontrar y liberar espacio ocupado al mapear carpetas y archivos en gráficos interactivos codificados por colores.",
+  "faq_q2_title": "¿Es seguro usar SpectraSpace?",
+  "faq_q2_body": "Sí. SpectraSpace está en un entorno seguro (sandboxed), lo que significa que se ejecuta dentro del modelo de seguridad de macOS. No puede modificar ni acceder a archivos fuera de las carpetas que usted autorice, protegiendo así los datos de su sistema.",
+  "faq_q3_title": "¿Cuál es la diferencia entre las ediciones Free y Pro?",
+  "faq_q3_body": "La edición Free le permite escanear su directorio de inicio (~). La actualización a la suscripción Pro desbloquea el escaneo de carpetas personalizadas, unidades externas y todo su disco duro.",
+  "faq_q4_title": "¿Recopila SpectraSpace datos personales?",
+  "faq_q4_body": "No. Contamos con una garantía verificada de telemetría con cero información de identificación personal (PII). Monitoreamos los fallos de la aplicación de forma anónima, pero nunca capturamos nombres de usuario, nombres de archivos, contenidos de archivos ni rutas."
 }

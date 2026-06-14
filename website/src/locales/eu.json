@@ -129,5 +129,16 @@
   "license_sec_3_body": "Ezin duzu softwarea deskonpilatu, alderantzizko ingeniaritza egin, desmuntatu, bere iturburu-kodea lortzen saiatu, aldatu edo horren lan eratorriak sortu.",
   "license_sec_4_title": "4. Jabetza eta jabetza intelektuala",
   "license_sec_4_body": "Softwarearen jabetza intelektualeko eskubide guztiak, egile-eskubideak eta tituluak garatzailearenak dira. Softwarea lizentziatu egiten da, ez saldu.",
-  "license_seo_desc": "Irakurri SpectraSpace-ren Azken Erabiltzailearentzako Lizentzia Kontratua (EULA). Berrikusi lizentziaren esparrua, mugak eta jabetza intelektuala."
+  "license_seo_desc": "Irakurri SpectraSpace-ren Azken Erabiltzailearentzako Lizentzia Kontratua (EULA). Berrikusi lizentziaren esparrua, mugak eta jabetza intelektuala.",
+  "nav_faq": "Ohiko galderak",
+  "faq_title": "Ohiko galderak",
+  "faq_subtitle": "SpectraSpace-ri buruzko galderarik baduzu? Aurkitu erantzunak hemen.",
+  "faq_q1_title": "Zer da SpectraSpace?",
+  "faq_q1_body": "SpectraSpace macOS-erako diseinatutako disko-espazioaren bistaratzaile bat da. Leku asko hartzen duten fitxategi eta karpetak aurkitzen eta garbitzen laguntzen dizu, karpetak eta fitxategiak kolorez kodetutako grafiko interaktibo gisa mapatuz.",
+  "faq_q2_title": "Segurua al da SpectraSpace erabiltzea?",
+  "faq_q2_body": "Bai. SpectraSpace sandbox moduan dago isolatuta (sandboxed), hau da, macOSen segurtasun-ereduaren barruan exekutatzen da. Ezin ditu baimendutako karpetetatik kanpo dauden fitxategiak aldatu edo atzitu, zure sistemako datuak babestuz.",
+  "faq_q3_title": "Zer desberdintasun dago Free eta Pro bertsioen artean?",
+  "faq_q3_body": "Free bertsioak zure Home direktorioa (~) eskaneatzeko aukera ematen dizu. Pro harpidetzara (Subscription) berritzean, karpeta pertsonalizatuak, kanpoko unitateak eta zure disko gogor osoa eskaneatzeko aukera desblokeatzen da.",
+  "faq_q4_title": "SpectraSpacek datu pertsonalik biltzen al du?",
+  "faq_q4_body": "Ez. PIIrik (identifikazio pertsonalerako informaziorik) gabeko telemetria-berme egiaztatua dugu. Aplikazioaren akatsak modu anonimoan kontrolatzen ditugu, baina ez ditugu inoiz erabiltzaile-izenak, fitxategi-izenak, fitxategien edukiak edo helbideak biltzen."
 }

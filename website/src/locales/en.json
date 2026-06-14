@@ -129,5 +129,16 @@
   "table_feat_protection": "System Deletion Protection",
   "table_feat_bulk": "Bulk Move to Trash",
   "table_feat_quicklook": "QuickLook Integration",
-  "table_feat_i18n": "Fully localized in 60 languages"
+  "table_feat_i18n": "Fully localized in 60 languages",
+  "nav_faq": "FAQ",
+  "faq_title": "Frequently Asked Questions",
+  "faq_subtitle": "Have a question about SpectraSpace? Find answers here.",
+  "faq_q1_title": "What is SpectraSpace?",
+  "faq_q1_body": "SpectraSpace is a disk space visualizer designed for macOS. It helps you find and clean up space hogs by mapping folders and files as interactive, color-coded charts.",
+  "faq_q2_title": "Is SpectraSpace safe to use?",
+  "faq_q2_body": "Yes. SpectraSpace is sandboxed, meaning it runs within the macOS security model. It cannot modify or access files outside the folders you authorize, protecting your system data.",
+  "faq_q3_title": "What is the difference between the Free and Pro editions?",
+  "faq_q3_body": "The Free edition lets you scan your Home directory (~). Upgrading to the Pro Subscription unlocks scanning of custom folders, external drives, and your entire hard drive.",
+  "faq_q4_title": "Does SpectraSpace collect personal data?",
+  "faq_q4_body": "No. We have a verified zero-PII telemetry guarantee. We monitor app crashes anonymously, but we never capture usernames, file names, file contents, or paths."
 }

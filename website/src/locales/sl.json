@@ -129,5 +129,16 @@
   "license_sec_3_body": "Programske opreme ne smete dekompilirati, izvajati obratnega inženiringa, razstavljati, poskušati pridobiti njene izvorne kode, je spreminjati ali ustvarjati izpeljanih del iz nje.",
   "license_sec_4_title": "4. Lastništvo in intelektualna lastnina",
   "license_sec_4_body": "Vse pravice intelektualne lastnine, avtorske pravice in lastninska pravica na programski opremi pripadajo razvijalcu. Programska oprema je licencirana in ni prodana.",
-  "license_seo_desc": "Preberite pogodbo o licenčni pogodb za končnega uporabnika (EULA) za SpectraSpace. Preglejte obseg licence, omejitve in lastništvo intelektualne lastnine."
+  "license_seo_desc": "Preberite pogodbo o licenčni pogodb za končnega uporabnika (EULA) za SpectraSpace. Preglejte obseg licence, omejitve in lastništvo intelektualne lastnine.",
+  "nav_faq": "FAQ",
+  "faq_title": "Pogosta vprašanja",
+  "faq_subtitle": "Imate vprašanje o SpectraSpace? Poiščite odgovore tukaj.",
+  "faq_q1_title": "Kaj je SpectraSpace?",
+  "faq_q1_body": "SpectraSpace je vizualizator prostora na disku, zasnovan za macOS. Pomaga vam najti in počistiti datoteke, ki zasedajo preveč prostora, tako da mape in datoteke prikaže kot interaktivne, barvno kodirane grafikone.",
+  "faq_q2_title": "Ali je SpectraSpace varen za uporabo?",
+  "faq_q2_body": "Da. SpectraSpace deluje v peskovniku (sandboxed), kar pomeni, da deluje znotraj varnostnega modela macOS. Ne more spreminjati ali dostopati do datotek zunaj map, ki jih odobrite, s čimer varuje vaše sistemske podatke.",
+  "faq_q3_title": "Kakšna je razlika med brezplačno (Free) in Pro različico?",
+  "faq_q3_body": "Brezplačna različica vam omogoča skeniranje vašega domačega (Home) imenika (~). Nadgradnja na naročnino Pro omogoča skeniranje poljubnih map, zunanjih pogonov in celotnega trdega diska.",
+  "faq_q4_title": "Ali SpectraSpace zbira osebne podatke?",
+  "faq_q4_body": "Ne. Imamo overjeno jamstvo za telemetrijo brez zbiranja osebnih podatkov (zero-PII). Anonimno spremljamo sesutja aplikacije, vendar nikoli ne zajemamo uporabniških imen, imen datotek, vsebine datotek ali poti."
 }

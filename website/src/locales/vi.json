@@ -129,5 +129,16 @@
   "license_sec_3_body": "Bạn không được biên dịch ngược, dịch ngược mã nguồn (reverse engineer), tháo rời, cố gắng tìm mã nguồn của, sửa đổi hoặc tạo ra các tác phẩm phái sinh từ phần mềm.",
   "license_sec_4_title": "4. Quyền sở hữu & Sở hữu Trí tuệ",
   "license_sec_4_body": "Mọi quyền sở hữu trí tuệ, bản quyền và quyền sở hữu đối với phần mềm đều thuộc về nhà phát triển. Phần mềm này được cấp phép, không phải được bán.",
-  "license_seo_desc": "Đọc Thỏa thuận Giấy phép Người dùng Cuối (EULA) của SpectraSpace. Xem lại phạm vi giấy phép, các hạn chế và quyền sở hữu trí tuệ."
+  "license_seo_desc": "Đọc Thỏa thuận Giấy phép Người dùng Cuối (EULA) của SpectraSpace. Xem lại phạm vi giấy phép, các hạn chế và quyền sở hữu trí tuệ.",
+  "nav_faq": "FAQ",
+  "faq_title": "Câu hỏi thường gặp",
+  "faq_subtitle": "Bạn có câu hỏi về SpectraSpace? Tìm câu trả lời tại đây.",
+  "faq_q1_title": "SpectraSpace là gì?",
+  "faq_q1_body": "SpectraSpace là trình trực quan hóa dung lượng đĩa được thiết kế cho macOS. Ứng dụng giúp bạn tìm và dọn dẹp các tệp chiếm nhiều dung lượng bằng cách hiển thị các thư mục và tệp dưới dạng biểu đồ tương tác được mã hóa bằng màu sắc.",
+  "faq_q2_title": "SpectraSpace có an toàn khi sử dụng không?",
+  "faq_q2_body": "Có. SpectraSpace được đặt trong hộp cát (sandboxed), nghĩa là ứng dụng chạy trong mô hình bảo mật của macOS. Ứng dụng không thể sửa đổi hoặc truy cập các tệp bên ngoài các thư mục mà bạn cấp quyền, giúp bảo vệ dữ liệu hệ thống của bạn.",
+  "faq_q3_title": "Sự khác biệt giữa phiên bản Free và Pro là gì?",
+  "faq_q3_body": "Phiên bản Free cho phép bạn quét thư mục Cá nhân (Home directory ~). Việc nâng cấp lên Gói đăng ký Pro sẽ mở khóa tính năng quét các thư mục tùy chỉnh, ổ đĩa ngoài và toàn bộ ổ cứng của bạn.",
+  "faq_q4_title": "SpectraSpace có thu thập dữ liệu cá nhân không?",
+  "faq_q4_body": "Không. Chúng tôi đảm bảo truyền số liệu từ xa không chứa thông tin định danh cá nhân (zero-PII telemetry) đã được xác minh. Chúng tôi theo dõi các sự cố ứng dụng một cách ẩn danh nhưng không bao giờ ghi lại tên người dùng, tên tệp, nội dung tệp hoặc đường dẫn."
 }

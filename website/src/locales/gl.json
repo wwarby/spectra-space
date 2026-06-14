@@ -129,5 +129,16 @@
   "license_sec_3_body": "Non está permitido descompilar, aplicar enxeñaría inversa, desmontar, tentar obter o código fonte, modificar ou crear obras derivadas do software.",
   "license_sec_4_title": "4. Propiedade e propiedade intelectual",
   "license_sec_4_body": "Todos os dereitos de propiedade intelectual, dereitos de autor e titularidade do software pertencen ao desenvolvedor. O software concédese baixo licenza, non se vende.",
-  "license_seo_desc": "Lea o Contrato de licenza de usuario final (EULA) de SpectraSpace. Revise o ámbito da licenza, as restricións e a propiedade intelectual."
+  "license_seo_desc": "Lea o Contrato de licenza de usuario final (EULA) de SpectraSpace. Revise o ámbito da licenza, as restricións e a propiedade intelectual.",
+  "nav_faq": "Preguntas frecuentes",
+  "faq_title": "Preguntas frecuentes",
+  "faq_subtitle": "Tes algunha dúbida sobre SpectraSpace? Atopa as respostas aquí.",
+  "faq_q1_title": "Que é SpectraSpace?",
+  "faq_q1_body": "SpectraSpace é un visualizador de espazo en disco deseñado para macOS. Axúdache a atopar e liberar espazo ocupado por ficheiros pesados mapeando cartafoles e ficheiros como gráficos interactivos codificados por cores.",
+  "faq_q2_title": "É seguro usar SpectraSpace?",
+  "faq_q2_body": "Si. SpectraSpace está illado en contorna segura (sandboxed), o que significa que se executa dentro do modelo de seguridade de macOS. Non pode modificar nin acceder a ficheiros fóra dos cartafoles que autorices, protexendo os datos do teu sistema.",
+  "faq_q3_title": "Cal é a diferenza entre as edicións Free e Pro?",
+  "faq_q3_body": "A edición Free permíteche analizar o teu directorio Home (~). Actualizar á subscrición Pro (Pro Subscription) desbloquea a análise de cartafoles personalizados, unidades externas e todo o teu disco duro.",
+  "faq_q4_title": "Recolle SpectraSpace datos persoais?",
+  "faq_q4_body": "Non. Temos unha garantía verificada de telemetría con cero datos de identificación persoal (zero-PII). Monitorizamos os erros da aplicação de xeito anónimo, pero nunca recompilamos nomes de usuario, nomes de ficheiros, contidos de ficheiros nin rutas."
 }

@@ -129,5 +129,16 @@
   "license_sec_3_body": "Tilos a szoftver forráskódjának visszafejtése, visszafordítása, szétszerelése, a forráskód kinyerésére irányuló kísérlet, módosítása vagy abból származékos művek létrehozása.",
   "license_sec_4_title": "4. Tulajdonjog és szellemi tulajdon",
   "license_sec_4_body": "A szoftverrel kapcsolatos minden szellemi tulajdonjog, szerzői jog és tulajdonjog a fejlesztőt illeti meg. A szoftver licencbe adott, nem értékesített.",
-  "license_seo_desc": "Olvassa el a SpectraSpace végfelhasználói licencszerződését (EULA). Tekintse át a licenc terjedelmét, a korlátozásokat és a szellemi tulajdonjogot."
+  "license_seo_desc": "Olvassa el a SpectraSpace végfelhasználói licencszerződését (EULA). Tekintse át a licenc terjedelmét, a korlátozásokat és a szellemi tulajdonjogot.",
+  "nav_faq": "GYIK",
+  "faq_title": "Gyakran Ismételt Kérdések",
+  "faq_subtitle": "Kérdése van a SpectraSpace-szel kapcsolatban? Itt megtalálja a válaszokat.",
+  "faq_q1_title": "Mi az a SpectraSpace?",
+  "faq_q1_body": "A SpectraSpace egy macOS-re tervezett lemezterület-vizualizáló. Segít megtalálni és eltávolítani a helypazarló fájlokat a mappák és fájlok interaktív, színkódolt diagramokként történő ábrázolásval.",
+  "faq_q2_title": "Biztonságos a SpectraSpace használata?",
+  "faq_q2_body": "Igen. A SpectraSpace homokozóban (sandboxed) fut, ami azt jelenti, hogy a macOS biztonsági modelljén belül működik. Nem módosíthatja és nem érheti el a fájlokat az Ön által engedélyezett mappákon kívül, így védve a rendszeradatokat.",
+  "faq_q3_title": "Mi a különbség az ingyenes (Free) és a Pro verzió között?",
+  "faq_q3_body": "Az ingyenes verzió lehetővé teszi a Saját mappa (Home könyvtár, ~) szkennelését. A Pro előfizetésre való frissítés feloldja az egyéni mappák, külső meghajtók és a teljes merevlemez szkennelését.",
+  "faq_q4_title": "Gyűjt a SpectraSpace személyes adatokat?",
+  "faq_q4_body": "Nem. Garantáljuk az igazoltan nulla PII (személyesen azonosítható információ) telemetriát. Az alkalmazás-összeomlásokat névtelenül figyeljük, de soha nem rögzítünk felhasználóneveket, fájlneveket, fájltartalmakat vagy útvonalakat."
 }

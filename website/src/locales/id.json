@@ -129,5 +129,16 @@
   "license_sec_3_body": "Anda tidak boleh mendekompilasi, merekayasa balik, membongkar, mencoba memperoleh kode sumber, memodifikasi, atau membuat karya turunan dari perangkat lunak ini.",
   "license_sec_4_title": "4. Kepemilikan & Kekayaan Intelektual",
   "license_sec_4_body": "Semua hak kekayaan intelektual, hak cipta, and kepemilikan dalam perangkat lunak ini adalah milik pengembang. Perangkat lunak ini dilisensikan, bukan dijual.",
-  "license_seo_desc": "Baca Perjanjian Lisensi Pengguna Akhir (EULA) SpectraSpace. Tinjau ruang lingkup lisensi, batasan, dan kepemilikan kekayaan intelektual."
+  "license_seo_desc": "Baca Perjanjian Lisensi Pengguna Akhir (EULA) SpectraSpace. Tinjau ruang lingkup lisensi, batasan, dan kepemilikan kekayaan intelektual.",
+  "nav_faq": "FAQ",
+  "faq_title": "Pertanyaan Umum",
+  "faq_subtitle": "Punya pertanyaan tentang SpectraSpace? Temukan jawabannya di sini.",
+  "faq_q1_title": "Apa itu SpectraSpace?",
+  "faq_q1_body": "SpectraSpace adalah visualisator ruang penyimpanan disk yang dirancang untuk macOS. Aplikasi ini membantu Anda menemukan dan membersihkan file yang menghabiskan ruang penyimpanan dengan memetakan folder dan file menjadi bagan interaktif berkode warna.",
+  "faq_q2_title": "Apakah SpectraSpace aman digunakan?",
+  "faq_q2_body": "Ya. SpectraSpace berada dalam sandbox (sandboxed), yang berarti berjalan dalam model keamanan macOS. Aplikasi ini tidak dapat memodifikasi atau mengakses file di luar folder yang Anda izinkan, sehingga melindungi data sistem Anda.",
+  "faq_q3_title": "Apa perbedaan antara edisi Free dan Pro?",
+  "faq_q3_body": "Edisi Free memungkinkan Anda memindai direktori Home (~). Peningkatan ke Langganan Pro membuka kemampuan pemindaian folder khusus, drive eksternal, dan seluruh hard drive Anda.",
+  "faq_q4_title": "Apakah SpectraSpace mengumpulkan data pribadi?",
+  "faq_q4_body": "Tidak. Kami memiliki jaminan telemetri nol-PII (Informasi Identifikasi Pribadi) yang terverifikasi. Kami memantau crash aplikasi secara anonim, tetapi kami tidak pernah merekam nama pengguna, nama file, konten file, atau jalur file."
 }

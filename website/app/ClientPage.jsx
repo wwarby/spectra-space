@@ -67,8 +67,141 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
     return lang === 'en' ? (path || '/') : `/${lang}${path}`;
   };
 
+  // Generate page-specific JSON-LD schema dynamically
+  const langPrefix = lang === 'en' ? '' : `/${lang}`;
+  const pageUrl = `https://spectraspace.app${langPrefix}${tab === 'home' ? '' : `/${tab}`}`;
+  
+  let pageName = 'SpectraSpace';
+  let pageDescKey = 'hero_subtitle';
+  if (tab === 'get-started') {
+    pageName = t('nav_get_started') || 'Get Started';
+    pageDescKey = 'get_started_seo_desc';
+  } else if (tab === 'support') {
+    pageName = t('nav_support') || 'Support';
+    pageDescKey = 'support_seo_desc';
+  } else if (tab === 'privacy') {
+    pageName = t('nav_privacy') || 'Privacy Policy';
+    pageDescKey = 'privacy_seo_desc';
+  } else if (tab === 'terms') {
+    pageName = t('nav_terms') || 'Terms of Use';
+    pageDescKey = 'terms_seo_desc';
+  } else if (tab === 'license') {
+    pageName = t('nav_license') || 'License Agreement';
+    pageDescKey = 'license_seo_desc';
+  } else if (tab === 'faq') {
+    pageName = t('nav_faq') || 'FAQ';
+    pageDescKey = 'faq_subtitle';
+  }
+
+  let pageDescription = dict?.[pageDescKey] || '';
+  if (pageDescription.length < 110 && dict?.hero_subtitle) {
+    pageDescription = `${pageDescription} ${dict.hero_subtitle}`.trim();
+  }
+  if (pageDescription.length > 160) {
+    pageDescription = pageDescription.substring(0, 157) + '...';
+  }
+
+  const breadcrumbItems = [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": t('nav_home') || "Home",
+      "item": `https://spectraspace.app${langPrefix}/`
+    }
+  ];
+
+  if (tab !== 'home') {
+    breadcrumbItems.push({
+      "@type": "ListItem",
+      "position": 2,
+      "name": pageName,
+      "item": pageUrl
+    });
+  }
+
+  const pageGraph = [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      "url": pageUrl,
+      "name": tab === 'home' ? `SpectraSpace | ${t('hero_title')?.split('.')[0]}` : `${pageName} | SpectraSpace`,
+      "description": pageDescription,
+      "inLanguage": lang,
+      "isPartOf": {
+        "@id": "https://spectraspace.app/#website"
+      },
+      "about": {
+        "@id": "https://spectraspace.app/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      "itemListElement": breadcrumbItems
+    }
+  ];
+
+  if (tab === 'faq') {
+    pageGraph.push({
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faqpage`,
+      "url": pageUrl,
+      "name": t('faq_title') || "Frequently Asked Questions",
+      "description": t('faq_subtitle') || "Have a question about SpectraSpace? Find answers here.",
+      "isPartOf": {
+        "@id": "https://spectraspace.app/#website"
+      },
+      "inLanguage": lang,
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": t('faq_q1_title'),
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": t('faq_q1_body')
+          }
+        },
+        {
+          "@type": "Question",
+          "name": t('faq_q2_title'),
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": t('faq_q2_body')
+          }
+        },
+        {
+          "@type": "Question",
+          "name": t('faq_q3_title'),
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": t('faq_q3_body')
+          }
+        },
+        {
+          "@type": "Question",
+          "name": t('faq_q4_title'),
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": t('faq_q4_body')
+          }
+        }
+      ]
+    });
+  }
+
+  const pageSchemaJson = {
+    "@context": "https://schema.org",
+    "@graph": pageGraph
+  };
+
   return (
     <div className="app-container">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(pageSchemaJson)
+        }}
+      />
       <div className="glow glow-1"></div>
       <div className="glow glow-2"></div>
       <div className="glow glow-3"></div>
@@ -86,8 +219,8 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
           <nav className="desktop-nav">
             <Link href={getLocalizedLink('home')} className={`nav-link ${tab === 'home' ? 'active' : ''}`}>{t('nav_home')}</Link>
             <Link href={getLocalizedLink('get-started')} className={`nav-link ${tab === 'get-started' ? 'active' : ''}`}>{t('nav_get_started')}</Link>
+            <Link href={getLocalizedLink('faq')} className={`nav-link ${tab === 'faq' ? 'active' : ''}`}>{t('nav_faq')}</Link>
             <Link href={getLocalizedLink('support')} className={`nav-link ${tab === 'support' ? 'active' : ''}`}>{t('nav_support')}</Link>
-            <Link href={getLocalizedLink('privacy')} className={`nav-link ${tab === 'privacy' ? 'active' : ''}`}>{t('nav_privacy')}</Link>
           </nav>
 
           <div className="header-actions">
@@ -112,8 +245,8 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
           <div className="mobile-nav-drawer">
             <Link href={getLocalizedLink('home')} className={`mobile-nav-link ${tab === 'home' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_home')}</Link>
             <Link href={getLocalizedLink('get-started')} className={`mobile-nav-link ${tab === 'get-started' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_get_started')}</Link>
+            <Link href={getLocalizedLink('faq')} className={`mobile-nav-link ${tab === 'faq' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_faq')}</Link>
             <Link href={getLocalizedLink('support')} className={`mobile-nav-link ${tab === 'support' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_support')}</Link>
-            <Link href={getLocalizedLink('privacy')} className={`mobile-nav-link ${tab === 'privacy' ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>{t('nav_privacy')}</Link>
           </div>
         )}
       </header>
@@ -508,6 +641,29 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
             </div>
           </section>
         )}
+
+        {tab === 'faq' && (
+          <section className="legal-section">
+            <div className="legal-header">
+              <FileText className="legal-icon icon-blue" size={48} />
+              <h1>{t('faq_title')}</h1>
+              <span className="last-updated">{t('faq_subtitle')}</span>
+            </div>
+            <div className="legal-body glass-panel">
+              <h3>{t('faq_q1_title')}</h3>
+              <p>{t('faq_q1_body')}</p>
+
+              <h3>{t('faq_q2_title')}</h3>
+              <p>{t('faq_q2_body')}</p>
+
+              <h3>{t('faq_q3_title')}</h3>
+              <p>{t('faq_q3_body')}</p>
+
+              <h3>{t('faq_q4_title')}</h3>
+              <p>{t('faq_q4_body')}</p>
+            </div>
+          </section>
+        )}
       </main>
 
       <footer className="site-footer">
@@ -517,6 +673,7 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
             <Link href={getLocalizedLink('privacy')}>{t('nav_privacy')}</Link>
             <Link href={getLocalizedLink('terms')}>{t('nav_terms')}</Link>
             <Link href={getLocalizedLink('license')}>{t('nav_license')}</Link>
+            <Link href={getLocalizedLink('faq')}>{t('nav_faq')}</Link>
             <Link href={getLocalizedLink('support')}>{t('nav_support')}</Link>
           </div>
         </div>

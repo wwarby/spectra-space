@@ -129,5 +129,16 @@
   "license_sec_3_body": "Ní fhéadfaidh tú an bogearra a dhíthiomsú, a aisiompú, a dhí-chóimeáil, iarracht a dhéanamh cód foinseach an bhogearra a dhíorthú, a mhodhnú, nó oibreacha díorthacha a chruthú as.",
   "license_sec_4_title": "4. Úinéireacht & Maoine Intleachtúla",
   "license_sec_4_body": "Is leis an bhforbróir gach ceart maoine intleachtúla, cóipcheart, agus teideal sa bhogearra. Tá an bogearra ceadúnaithe, níl sé díolta.",
-  "license_seo_desc": "Léigh Comhaontú Ceadúnais Úsáideora Deiridh SpectraSpace (EULA). Athbhreithnigh scóip an cheadúnais, srianta, agus úinéireacht maoine intleachtúla."
+  "license_seo_desc": "Léigh Comhaontú Ceadúnais Úsáideora Deiridh SpectraSpace (EULA). Athbhreithnigh scóip an cheadúnais, srianta, agus úinéireacht maoine intleachtúla.",
+  "nav_faq": "CCanna",
+  "faq_title": "Ceisteanna Coitianta",
+  "faq_subtitle": "An bhfuil ceist agat faoi SpectraSpace? Faigh freagraí anseo.",
+  "faq_q1_title": "Cad is SpectraSpace ann?",
+  "faq_q1_body": "Is uirlis léirshamhlaithe spáis díosca é SpectraSpace atá deartha do macOS. Cabhraíonn sé leat comhaid mhóra a aimsiú agus a ghlanadh trí fhillteáin agus comhaid a mhapáil mar chairteacha idirghníomhacha daite.",
+  "faq_q2_title": "An bhfuil SpectraSpace sábháilte le húsáid?",
+  "faq_q2_body": "Tá. Tá SpectraSpace i mbosca gainimh (sandboxed), rud a chiallaíonn go ritheann sé laistigh de mhúnla slándála macOS. Ní féidir leis comhaid a mhodhnú ná rochtain a fháil orthu lasmuigh de na fillteáin a údaraíonn tú, rud a chosnaíonn do chuid sonraí córais.",
+  "faq_q3_title": "Cad é an difríocht idir na heagráin Free agus Pro?",
+  "faq_q3_body": "Ligeann an t-eagrán Free duit do chomhadlann Baile (Home) (~) a scanadh. Scaoileann uasghrádú go dtí an Síntiús Pro scanadh fillteán saincheaptha, thiomántáin sheachtracha, agus do dhiosca crua ar fad.",
+  "faq_q4_title": "An mbailíonn SpectraSpace sonraí pearsanta?",
+  "faq_q4_body": "Níl. Tá ráthaíocht teileiméadrachta nialas-PII (gan faisnéis in-aithnithe phearsanta) fíoraithe againn. Déanaimid monatóireacht gan ainm ar theipeanna den aip, ach ní bhailímid riamh ainmneacha úsáideora, ainmneacha comhad, ábhar comhad, ná conairí."
 }

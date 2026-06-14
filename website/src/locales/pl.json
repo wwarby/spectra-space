@@ -129,5 +129,16 @@
   "license_sec_3_body": "Użytkownikowi nie wolno dekompilować, odtwarzać kodu źródłowego, dezasemblować, próbować uzyskać kodu źródłowego, modyfikować ani tworzyć dzieł zależnych na podstawie tego oprogramowania.",
   "license_sec_4_title": "4. Własność i własność intelektualna",
   "license_sec_4_body": "Wszelkie prawa własności intelektualnej, prawa autorskie oraz tytuł prawny do oprogramowania należą do programisty. Oprogramowanie jest licencjonowane, a nie sprzedawane.",
-  "license_seo_desc": "Przeczytaj Umowę licencyjną użytkownika końcowego (EULA) programu SpectraSpace. Zapoznaj się z zakresem licencji, ograniczeniami i własnością intelektualną."
+  "license_seo_desc": "Przeczytaj Umowę licencyjną użytkownika końcowego (EULA) programu SpectraSpace. Zapoznaj się z zakresem licencji, ograniczeniami i własnością intelektualną.",
+  "nav_faq": "FAQ",
+  "faq_title": "Najczęściej zadawane pytania",
+  "faq_subtitle": "Masz pytanie dotyczące SpectraSpace? Znajdź odpowiedzi tutaj.",
+  "faq_q1_title": "Co to jest SpectraSpace?",
+  "faq_q1_body": "SpectraSpace to wizualizator przestrzeni dyskowej zaprojektowany dla systemu macOS. Pomaga znaleźć i uporządkować pliki zajmujące najwięcej miejsca, mapując foldery i pliki w postaci interaktywnych, kodowanych kolorami wykresów.",
+  "faq_q2_title": "Czy SpectraSpace jest bezpieczny w użyciu?",
+  "faq_q2_body": "Tak. SpectraSpace działa w piaskownicy (sandboxed), co oznacza, że działa w ramach modelu bezpieczeństwa systemu macOS. Nie może modyfikować ani uzyskiwać dostępu do plików poza autoryzowanymi przez Ciebie folderami, co chroni dane systemowe.",
+  "faq_q3_title": "Jaka jest różnica między wersją Free a Pro?",
+  "faq_q3_body": "Wersja Free umożliwia skanowanie katalogu domowego (~). Uaktualnienie do subskrypcji Pro odblokowuje skanowanie niestandardowych folderów, dysków zewnętrznych i całego dysku twardego.",
+  "faq_q4_title": "Czy SpectraSpace zbiera dane osobowe?",
+  "faq_q4_body": "Nie. Gwarantujemy zweryfikowaną telemetrię o zerowej ilości danych osobowych (PII). Monitorujemy awarie aplikacji anonimowo, ale nigdy nie rejestrujemy nazw użytkowników, nazw plików, zawartości plików ani ścieżek."
 }

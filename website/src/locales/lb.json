@@ -129,5 +129,16 @@
   "license_sec_3_body": "Dir däerft d'Software net dekompiléieren, reverse-engineer-en, disassembléieren, versichen de Quellcode ze deduzéieren, änneren oder ofgeleet Wierker vun der Software erstellen.",
   "license_sec_4_title": "4. Eegentum & geischtegt Eegentum",
   "license_sec_4_body": "All intellektuell Eegentumsrechter, Copyright an Titel an der Software gehéieren dem Entwéckler. D'Software gëtt lizenséiert, net verkaaft.",
-  "license_seo_desc": "Liest de SpectraSpace Endbenotzer-Lizenzvertrag (EULA). Iwwerpréift de Lizenzëmfang, Aschränkungen an d'Eegentum vum geischtegen Eegentum."
+  "license_seo_desc": "Liest de SpectraSpace Endbenotzer-Lizenzvertrag (EULA). Iwwerpréift de Lizenzëmfang, Aschränkungen an d'Eegentum vum geischtegen Eegentum.",
+  "nav_faq": "FAQ",
+  "faq_title": "Heefeg gestallt Froen",
+  "faq_subtitle": "Hutt Dir eng Fro iwwer SpectraSpace? Fannt hei Äntwerten.",
+  "faq_q1_title": "Wat ass SpectraSpace?",
+  "faq_q1_body": "SpectraSpace ass e Programm fir d'Visualiséierung vum Diskplaz, dee fir macOS entwéckelt gouf. En hëlleft Iech, grouss Fichieren ze fannen an opzerumen, andeem en Ordneren a Fichieren als interaktiv, faarweg codéiert Diagrammer duerstellt.",
+  "faq_q2_title": "Ass SpectraSpace sécher ze benotzen?",
+  "faq_q2_body": "Jo. SpectraSpace ass sandboxed, wat bedeit datt en am Sécherheetsmodell vu macOS leeft. En ka keng Fichieren ausserhalb vun den Ordneren, déi Dir autoriséiert hutt, änneren oder drop zougräifen, wat Är Systemdaten schützt.",
+  "faq_q3_title": "Wat ass den Ënnerscheed tëscht der Free- an der Pro-Editioun?",
+  "faq_q3_body": "Mat der Free-Editioun kënnt Dir Ären Home-Verzeechnes (~) scannen. D'Upgrade op de Pro-Abonnement erméiglecht d'Scannen vu personaliséierten Ordneren, externe Festplacken an Ärer ganzer Festplack.",
+  "faq_q4_title": "Sammelt SpectraSpace perséinlech Daten?",
+  "faq_q4_body": "Nee. Mir hunn eng verifizéiert Null-PII-Telemetriegarantie. Mir iwwerwaachen App-Crashs anonym, awer mir erfaassen ni Benotzernimm, Dateinimm, Dateiinhalt oder Ordnerpfad."
 }

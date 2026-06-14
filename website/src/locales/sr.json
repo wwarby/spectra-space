@@ -129,5 +129,16 @@
   "license_sec_3_body": "Ne smete dekompilirati, vršiti reverse engineering (povratni inženjering), rastavljati, pokušavati da izdvojite izvorni kod, menjati ili praviti izvedena dela od ovog softvera.",
   "license_sec_4_title": "4. Vlasništvo i intelektualna svojina",
   "license_sec_4_body": "Sva prava intelektualne svojine, autorska prava i vlasništvo nad softverom pripadaju programeru. Softver se licencira, a ne prodaje.",
-  "license_seo_desc": "Pročitajte Ugovor o licenci sa krajnjim korisnikom (EULA) za SpectraSpace. Pregledajte obim licence, ograničenja i vlasništvo nad intelektualnom svojinom."
+  "license_seo_desc": "Pročitajte Ugovor o licenci sa krajnjim korisnikom (EULA) za SpectraSpace. Pregledajte obim licence, ograničenja i vlasništvo nad intelektualnom svojinom.",
+  "nav_faq": "FAQ",
+  "faq_title": "Često postavljana pitanja",
+  "faq_subtitle": "Imate li pitanje o SpectraSpace-u? Pronađite odgovore ovde.",
+  "faq_q1_title": "Šta je SpectraSpace?",
+  "faq_q1_body": "SpectraSpace je vizuelizator diskovnog prostora dizajniran za macOS. Pomaže vam da pronađete i očistite datoteke koje zauzimaju previše prostora prikazivanjem mapa i datoteka u vidu interaktivnih grafikona označenih bojama.",
+  "faq_q2_title": "Da li je SpectraSpace bezbedan za upotrebu?",
+  "faq_q2_body": "Da. SpectraSpace radi u sandboxu (sandboxed), što znači da se izvršava unutar sigurnosnog modela macOS-a. Ne može da menja niti pristupa datotekama izvan fascikli koje odobrite, čime štiti vaše sistemske podatke.",
+  "faq_q3_title": "Koja je razlika između Free i Pro izdanja?",
+  "faq_q3_body": "Besplatno (Free) izdanje vam omogućava da skenirate svoj početni (Home) direktorijum (~). Nadogradnja na Pro pretplatu otključava skeniranje prilagođenih fascikli, spoljnih diskova i celog čvrstog diska.",
+  "faq_q4_title": "Da li SpectraSpace prikuplja lične podatke?",
+  "faq_q4_body": "Ne. Imamo proverenu garanciju telemetrije bez prikupljanja ličnih podataka (zero-PII). Anonimno pratimo rušenja aplikacije, ali nikada ne beležimo korisnička imena, nazive datoteka, sadržaj datoteka niti putanje."
 }

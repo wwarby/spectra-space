@@ -110,20 +110,6 @@ export default async function LocaleLayout({ children, params }) {
         ]
       },
       {
-        "@type": "WebPage",
-        "@id": `https://spectraspace.app/${lang}#webpage`,
-        "url": `https://spectraspace.app/${lang}`,
-        "name": `SpectraSpace | ${dict.hero_title.split('.')[0]}`,
-        "description": description,
-        "inLanguage": lang,
-        "isPartOf": {
-          "@id": "https://spectraspace.app/#website"
-        },
-        "about": {
-          "@id": "https://spectraspace.app/#software"
-        }
-      },
-      {
         "@type": "SoftwareApplication",
         "@id": "https://spectraspace.app/#software",
         "name": "SpectraSpace",

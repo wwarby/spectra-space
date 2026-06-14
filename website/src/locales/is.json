@@ -129,5 +129,16 @@
   "license_sec_3_body": "Þér er óheimilt að afþýða, bakgreina, taka í sundur, reyna að finna upprunakóða hugbúnaðarins, breyta honum eða búa til afleidd verk úr honum.",
   "license_sec_4_title": "4. Eignarhald og hugverk",
   "license_sec_4_body": "Allur hugverkaréttur, höfundarréttur og eignarréttur á hugbúnaðinum tilheyrir þróunaraðilanum. Hugbúnaðurinn er seldur með leyfi, ekki eignarrétti.",
-  "license_seo_desc": "Lestu leyfissamning SpectraSpace fyrir lokanotendur (EULA). Skoðaðu gildissvið leyfisins, takmarkanir og eignarhald á hugverkum."
+  "license_seo_desc": "Lestu leyfissamning SpectraSpace fyrir lokanotendur (EULA). Skoðaðu gildissvið leyfisins, takmarkanir og eignarhald á hugverkum.",
+  "nav_faq": "Algengar spurningar",
+  "faq_title": "Algengar spurningar",
+  "faq_subtitle": "Ertu með spurningu um SpectraSpace? Finndu svörin hér.",
+  "faq_q1_title": "Hvað er SpectraSpace?",
+  "faq_q1_body": "SpectraSpace is myndræn framsetning á diskaplássi hönnuð fyrir macOS. Hún hjálpar þér að finna og hreinsa skrár sem taka mikið pláss með því að sýna möppur og skrár sem gagnvirk, litakóðuð línurit.",
+  "faq_q2_title": "Er SpectraSpace öruggt í notkun?",
+  "faq_q2_body": "Já. SpectraSpace keyrir í sandkassa (sandboxed), sem þýðir að hún starfar innan öryggislíkans macOS. Hún getur ekki breytt eða fengið aðgang að skrám utan þeirra mappa sem þú heimilar, sem verndar kerfisgögnin þín.",
+  "faq_q3_title": "Hver er munurinn á Free og Pro útgáfunum?",
+  "faq_q3_body": "Free útgáfan gerir þér kleift að skanna heimamöppuna þína (~). Uppfærsla í Pro áskrift opnar á skönnun á sérsniðnum möppum, ytri drifum og öllum harða disknum þínum.",
+  "faq_q4_title": "Safnar SpectraSpace persónuupplýsingum?",
+  "faq_q4_body": "Nei. Við erum með staðfesta ábyrgð á fjarmælingum án persónugreinanlegra upplýsinga (zero-PII). Við fylgjumst með hruni forritsins á nafnlausan hátt, en viđ skráum aldrei notendanöfn, skráarnöfn, innihald skráa eða slóðir."
 }

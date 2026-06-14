@@ -129,5 +129,16 @@
   "license_sec_3_body": "M'għandekx tiddekompila, tagħmel reverse engineering, tiddiżassembla, tipprova tikseb il-kodiċi sors, timmodifika, jew toħloq xogħlijiet derivati tas-softwer.",
   "license_sec_4_title": "4. Sjieda u Proprjetà Intellettwali",
   "license_sec_4_body": "Id-drittijiet kollha tal-proprjetà intellettwali, il-jeddijiet tal-awtur u t-titolu tas-softwer jappartjenu lill-iżviluppatur. Is-softwer huwa liċenzjat, mhux mibjugħ.",
-  "license_seo_desc": "Aqra l-Ftehim ta' Liċenzja tal-Utent Aħħari (EULA) ta' SpectraSpace. Irrevedi l-ambitu tal-liċenzja, ir-restrizzjonijiet, u s-sjieda tal-proprjetà intellettwali."
+  "license_seo_desc": "Aqra l-Ftehim ta' Liċenzja tal-Utent Aħħari (EULA) ta' SpectraSpace. Irrevedi l-ambitu tal-liċenzja, ir-restrizzjonijiet, u s-sjieda tal-proprjetà intellettwali.",
+  "nav_faq": "FAQ",
+  "faq_title": "Mistoqsijiet Frekwenti",
+  "faq_subtitle": "Għandek mistoqsija dwar SpectraSpace? Sib it-tweġibiet hawn.",
+  "faq_q1_title": "X'inhu SpectraSpace?",
+  "faq_q1_body": "SpectraSpace huwa viżwalizzatur tal-ispazju tad-diska ddisinjat għal macOS. Jgħinek issib u tnaddaf fajls li jieħdu ħafna spazju billi jimmappa fowlders u fajls bħala mapep interattivi kkodifikati bil-kulur.",
+  "faq_q2_title": "SpectraSpace huwa sigur biex jintuża?",
+  "faq_q2_body": "Iva. SpectraSpace huwa sandboxed, li jfisser li jaħdem fi ħdan il-mudell tas-sigurtà tal-macOS. Ma jistax jimmodifika u lanqas jaċċessa fajls barra l-fowlders li tawtorizza, u b'hekk jipproteġi d-dejta tas-sistema tiegħek.",
+  "faq_q3_title": "X'inhi d-differenza bejn l-edizzjonijiet Free u Pro?",
+  "faq_q3_body": "L-edizzjoni Free tippermettilek tiskennja d-direttorju Home tiegħek (~). L-aġġornament għall-Abbonament Pro (Pro Subscription) jiftaħ l-iskannjar ta' fowlders personalizzati, drives esterni, u l-hard drive kollu tiegħek.",
+  "faq_q4_title": "SpectraSpace jiġbor dejta personali?",
+  "faq_q4_body": "Le. Għandna garanzija verifikata ta' telemetrija zero-PII. Aħna nissorveljaw il-ħabtiet tal-app b'mod anonimu, u qatt ma naqbdu usernames, ismijiet ta' fajls, kontenut ta' fajls, jew mogħdijiet (paths)."
 }

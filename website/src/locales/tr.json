@@ -129,5 +129,16 @@
   "license_sec_3_body": "Yazılımı kaynak koda dönüştüremez (decompile), tersine mühendislik yapamaz (reverse engineer), parçalarına ayıramaz, kaynak kodunu türetmeye çalışamaz, değiştiremez veya yazılımdan türetilmiş çalışmalar oluşturamazsınız.",
   "license_sec_4_title": "4. Mülkiyet ve Fikri Mülkiyet",
   "license_sec_4_body": "Yazılımdaki tüm fikri mülkiyet hakları, telif hakları ve mülkiyet geliştiriciye aittir. Yazılım lisanslanır, satılmaz.",
-  "license_seo_desc": "SpectraSpace Son Kullanıcı Lisans Sözleşmesini (EULA) okuyun. Lisans kapsamını, kısıtlamalarını og fikri mülkiyet sahipliğini inceleyin."
+  "license_seo_desc": "SpectraSpace Son Kullanıcı Lisans Sözleşmesini (EULA) okuyun. Lisans kapsamını, kısıtlamalarını og fikri mülkiyet sahipliğini inceleyin.",
+  "nav_faq": "SSS",
+  "faq_title": "Sıkça Sorulan Sorular",
+  "faq_subtitle": "SpectraSpace hakkında bir sorunuz mu var? Cevapları burada bulabilirsiniz.",
+  "faq_q1_title": "SpectraSpace nedir?",
+  "faq_q1_body": "SpectraSpace, macOS için tasarlanmış bir disk alanı görselleştiricisidir. Klasörleri ve dosyaları etkileşimli, renk kodlu grafikler olarak eşleyerek çok yer kaplayan ögeleri bulmanıza ve temizlemenize yardımcı olur.",
+  "faq_q2_title": "SpectraSpace'i kullanmak güvenli midir?",
+  "faq_q2_body": "Evet. SpectraSpace korumalı alandadır (sandboxed), yani macOS güvenlik model içinde çalışır. Yetki verdiğiniz klasörlerin dışındaki dosyaları değiştiremez veya bunlara erişemez, böylece sistem verilerinizi korur.",
+  "faq_q3_title": "Free ve Pro sürümleri arasındaki fark nedir?",
+  "faq_q3_body": "Free sürümü, Ana dizininizi (~) taramanıza olanak tanır. Pro Aboneliğe yükseltmek; özel klasörlerin, harici sürücülerin ve tüm sabit diskinizin taranmasını etkinleştirir.",
+  "faq_q4_title": "SpectraSpace kişisel veri topluyor mu?",
+  "faq_q4_body": "Hayır. Doğrulanmış sıfır-PII (Kişisel Tanımlanabilir Bilgi) telemetri garantimiz vardır. Uygulama çökmelerini anonim olarak izleriz ancak kullanıcı adlarını, dosya adlarını, dosya içeriklerini veya yollarını asla kaydetmeyiz."
 }

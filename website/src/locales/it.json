@@ -129,5 +129,16 @@
   "license_sec_3_body": "Non è consentito decompilare, decodificare, disassemblare, tentare di derivare il codice sorgente, modificare o creare opere derivate del software.",
   "license_sec_4_title": "4. Proprietà e proprietà intellettuale",
   "license_sec_4_body": "Tutti i diritti di proprietà intellettuale, copyright e titolo del software appartengono allo sviluppatore. Il software è concesso in licenza, non venduto.",
-  "license_seo_desc": "Leggi il Contratto di licenza con l'utente finale (EULA) di SpectraSpace. Consulta l'ambito della licenza, le restrizioni e la proprietà intellettuale."
+  "license_seo_desc": "Leggi il Contratto di licenza con l'utente finale (EULA) di SpectraSpace. Consulta l'ambito della licenza, le restrizioni e la proprietà intellettuale.",
+  "nav_faq": "FAQ",
+  "faq_title": "Domande frequenti",
+  "faq_subtitle": "Hai domande su SpectraSpace? Trova le risposte qui.",
+  "faq_q1_title": "Cos'è SpectraSpace?",
+  "faq_q1_body": "SpectraSpace è un visualizzatore di spazio su disco progettato per macOS. Ti aiuta a trovare e ripulire gli elementi che occupano spazio mappando cartelle e file come grafici interattivi codificati a colori.",
+  "faq_q2_title": "SpectraSpace è sicuro da usare?",
+  "faq_q2_body": "Sì. SpectraSpace è inserito in una sandbox (sandboxed), il che significa che viene eseguito all'interno del modello di sicurezza di macOS. Non può modificare o accedere ai file al di fuori delle cartelle da te autorizzate, proteggendo così i dati di sistema.",
+  "faq_q3_title": "Qual è la differenza tra le edizioni Free e Pro?",
+  "faq_q3_body": "L'edizione Free ti consente di scansionare la tua directory Inizio (~). L'aggiornamento all'abbonamento Pro sblocca la scansione di cartelle personalizzate, unità esterne e dell'intero disco rigido.",
+  "faq_q4_title": "SpectraSpace raccoglie dati personali?",
+  "faq_q4_body": "No. Garantiamo una telemetria verificata a zero dati personali (PII). Monitoriamo i crash dell'app in modo anonimo, ma non acquisiamo mai nomi utente, nomi di file, contenuti di file o percorsi."
 }

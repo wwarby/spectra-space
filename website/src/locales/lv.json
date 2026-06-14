@@ -129,5 +129,16 @@
   "license_sec_3_body": "Jūs nedrīkstat dekompilēt, veikt reversās inženierijas procesus, izjaukt, mēģināt iegūt programmatūras pirmkodu, modificēt vai veidot no tās atvasinātus darbus.",
   "license_sec_4_title": "4. Īpašumtiesības un intelektuālais īpašums",
   "license_sec_4_body": "Visas intelektuālā īpašuma tiesības, autortiesības un tiesības uz programmatūru pieder izstrādātājam. Programmatūra tiek licencēta, nevis pārdota.",
-  "license_seo_desc": "Lasiet SpectraSpace galalietotāja licences līgumu (EULA). Pārskatiet licences darbības jomu, ierobežojumus un intelektuālā īpašuma tiesības."
+  "license_seo_desc": "Lasiet SpectraSpace galalietotāja licences līgumu (EULA). Pārskatiet licences darbības jomu, ierobežojumus un intelektuālā īpašuma tiesības.",
+  "nav_faq": "BUJ",
+  "faq_title": "Biežāk uzdotie jautājumi",
+  "faq_subtitle": "Vai jums ir jautājums par SpectraSpace? Atrodiet atbildes šeit.",
+  "faq_q1_title": "Kas ir SpectraSpace?",
+  "faq_q1_body": "SpectraSpace ir diska vietas vizualizācijas rīks, kas izstrādāts macOS. Tas palīdz atrast un iztīrīt liekos failus, kartējot mapes un failus kā interaktīvas, krāsainas diagrammas.",
+  "faq_q2_title": "Vai SpectraSpace ir droši lietot?",
+  "faq_q2_body": "Jā. SpectraSpace darbojas smilškastes režīmā (sandboxed), kas nozīmē, ka tas darbojas macOS drošības modeļa ietvaros. Tas nevar modificēt vai piekļūt failiem ārpus jūsu autorizētajām mapēm, aizsargājot jūsu sistēmas datus.",
+  "faq_q3_title": "Kāda ir atšķirība starp bezmaksas (Free) un Pro versiju?",
+  "faq_q3_body": "Bezmaksas versija ļauj skenēt jūsu mājas (Home) direktoriju (~). Jaunināšana uz Pro abonementu atbloķē pielāgotu mapju, ārējo disku un visa cietā diska skenēšanu.",
+  "faq_q4_title": "Vai SpectraSpace vāc personas datus?",
+  "faq_q4_body": "Nē. Mums ir verificēta nulle-PII (personas identificējošas informācijas) telemetrijas garantija. Mēs anonīmi uzraugām lietotnes avārijas, bet nekad neiegūstam lietotājvārdus, failu nosaukumus, failu saturu vai ceļus."
 }

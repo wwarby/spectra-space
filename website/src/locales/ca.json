@@ -129,5 +129,16 @@
   "license_sec_3_body": "No podeu descompilar, fer enginyeria inversa, desmuntar, intentar obtenir el codi font, modificar o crear obres derivades del programari.",
   "license_sec_4_title": "4. Propietat i propietat intel·lectual",
   "license_sec_4_body": "Tots els drets de propietat intel·lectual, drets d'autor i títols del programari pertanyen al desenvolupador. El programari es llicencia, no es ven.",
-  "license_seo_desc": "Llegiu l'Acord de llicència per a l'usuari final (EULA) de SpectraSpace. Reviseu l'àmbit de la llicència, les restriccions i la propietat intel·lectual."
+  "license_seo_desc": "Llegiu l'Acord de llicència per a l'usuari final (EULA) de SpectraSpace. Reviseu l'àmbit de la llicència, les restriccions i la propietat intel·lectual.",
+  "nav_faq": "Preguntes freqüents",
+  "faq_title": "Preguntes freqüents",
+  "faq_subtitle": "Tens algun dubte sobre SpectraSpace? Troba les respostes aquí.",
+  "faq_q1_title": "Què és SpectraSpace?",
+  "faq_q1_body": "SpectraSpace és un visualitzador d'espai de disc dissenyat per a macOS. T'ajuda a trobar i netejar els fitxers que ocupen massa espai mitjançant mapes de carpetes i fitxers com a gràfics interactius i codificats per colors.",
+  "faq_q2_title": "És segur utilitzar SpectraSpace?",
+  "faq_q2_body": "Sí. SpectraSpace s'executa en un entorn segur (sandboxed), el que significa que funciona dins del model de seguretat de macOS. No pot modificar ni accedir a fitxers fora de les carpetes que autoritzis, protegint les dades del teu sistema.",
+  "faq_q3_title": "Quina diferència hi ha entre les edicions Free i Pro?",
+  "faq_q3_body": "L'edició Free et permet escanejar el teu directori d'inici (Home) (~). L'actualització a la subscripció Pro desbloqueja l'escaneig de carpetes personalitzades, unitats externes i tot el disc dur.",
+  "faq_q4_title": "Recull dades personals SpectraSpace?",
+  "faq_q4_body": "No. Tenim una garantia verificada de telemetria amb zero dades d'identificació personal (zero-PII). Supervisem els errors de l'aplicació de manera anònima, peró mai registrem noms d'usuari, noms de fitxers, continguts de fitxers ni rutes."
 }

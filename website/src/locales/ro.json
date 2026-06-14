@@ -129,5 +129,16 @@
   "license_sec_3_body": "Nu aveți dreptul să decompilați, să reconstituiți codul sursă (reverse engineer), să dezasamblați, să încercați să obțineți codul sursă, să modificați sau să creați opere derivate din acest software.",
   "license_sec_4_title": "4. Dreptul de proprietate și proprietatea intelectuală",
   "license_sec_4_body": "Toate drepturile de proprietate intelectuală, drepturile de autor și titlurile asupra software-ului aparțin dezvoltatorului. Software-ul este licențiat, nu vândut.",
-  "license_seo_desc": "Citiți Acordul de licență pentru utilizatorul final (EULA) SpectraSpace. Consultați domeniul de aplicare al licenței, restricțiile și proprietatea intelectuală."
+  "license_seo_desc": "Citiți Acordul de licență pentru utilizatorul final (EULA) SpectraSpace. Consultați domeniul de aplicare al licenței, restricțiile și proprietatea intelectuală.",
+  "nav_faq": "FAQ",
+  "faq_title": "Întrebări frecvente",
+  "faq_subtitle": "Aveți o întrebare despre SpectraSpace? Găsiți răspunsurile aici.",
+  "faq_q1_title": "Ce este SpectraSpace?",
+  "faq_q1_body": "SpectraSpace este un vizualizator de spațiu pe disc conceput pentru macOS. Vă ajută să găsiți și să curățați fișierele care ocupă mult spațiu prin maparea dosarelor și fișierelor ca diagrame interactive, codificate prin culori.",
+  "faq_q2_title": "Este sigur de utilizat SpectraSpace?",
+  "faq_q2_body": "Da. SpectraSpace rulează într-un sandbox, ceea ce înseamnă că funcționează în cadrul modelului de securitate macOS. Nu poate modifica sau accesa fișiere din afara dosarelor pe care le autorizați, protejând datele sistemului dumneavoastră.",
+  "faq_q3_title": "Care este diferența dintre edițiile Free și Pro?",
+  "faq_q3_body": "Ediția Free vă permite să scanați directorul Acasă (Home) (~). Trecerea la Abonamentul Pro deblochează scanarea dosarelor personalizate, a unităților externe și a întregului hard disk.",
+  "faq_q4_title": "Colectează SpectraSpace date personale?",
+  "faq_q4_body": "Nu. Avem o garanție verificată de telemetrie fără date cu caracter personal (zero-PII). Monitorizăm erorile aplicației în mod anonim, dar nu înregistrăm niciodată nume de utilizatori, nume de fișiere, conținutul fișierelor sau căi."
 }

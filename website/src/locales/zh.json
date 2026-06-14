@@ -129,5 +129,16 @@
   "license_sec_3_body": "您不得对本软件进行反编译、反向工程、反汇编、企图获取其源代码、修改或创建其衍生作品。",
   "license_sec_4_title": "4. 所有权与知识产权",
   "license_sec_4_body": "本软件的所有知识产权、著作权和所有权均归开发者所有。本软件仅授予使用许可，而非出售。",
-  "license_seo_desc": "阅读 SpectraSpace 终用户许可协议 (EULA)。了解许可范围、限制以及知识产权所有权。"
+  "license_seo_desc": "阅读 SpectraSpace 终用户许可协议 (EULA)。了解许可范围、限制以及知识产权所有权。",
+  "nav_faq": "常见问题",
+  "faq_title": "常见问题解答",
+  "faq_subtitle": "对 SpectraSpace 有疑问？在这里寻找答案。",
+  "faq_q1_title": "什么是 SpectraSpace？",
+  "faq_q1_body": "SpectraSpace 是一款专为 macOS 设计的磁盘空间可视化工具。它通过将文件夹和文件映射为互动的彩色图表，帮助您查找并清理占用大量空间的文件。",
+  "faq_q2_title": "SpectraSpace 安全吗？",
+  "faq_q2_body": "是的。SpectraSpace 已启用沙盒保护（sandboxed），这意味着它在 macOS 的安全模型内运行。它无法修改或访问您授权文件夹之外的文件，从而保护您的系统数据。",
+  "faq_q3_title": "免费版和 Pro 版有什么区别？",
+  "faq_q3_body": "免费版允许您扫描个人文件夹（~）。升级到 Pro 订阅后，即可解锁对自定义文件夹、外部驱动器以及整个硬盘的扫描功能。",
+  "faq_q4_title": "SpectraSpace 会收集个人数据吗？",
+  "faq_q4_body": "不会。我们拥有经核实的零个人身份信息（PII）遥测保证。我们仅匿名监测应用程序崩溃，绝不会捕获用户名、文件名、文件内容或路径。"
 }

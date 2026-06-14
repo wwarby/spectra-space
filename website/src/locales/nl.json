@@ -129,5 +129,16 @@
   "license_sec_3_body": "Het is niet toegestaan de software te decompileren, te reverse-engineeren, te demonteren, te proberen de broncode te achterhalen, te wijzigen of er afgeleide werken van te maken.",
   "license_sec_4_title": "4. Eigendom & intellectueel eigendom",
   "license_sec_4_body": "Alle intellectuele eigendomsrechten, auteursrechten en eigendomstitels van de software behoren toe aan de ontwikkelaar. De software wordt in licentie gegeven, niet verkocht.",
-  "license_seo_desc": "Lees de SpectraSpace Licentieovereenkomst voor Eindgebruikers (EULA). Bekijk de licentieomvang, beperkingen en intellectueel eigendomsrecht."
+  "license_seo_desc": "Lees de SpectraSpace Licentieovereenkomst voor Eindgebruikers (EULA). Bekijk de licentieomvang, beperkingen en intellectueel eigendomsrecht.",
+  "nav_faq": "Veelgestelde vragen",
+  "faq_title": "Veelgestelde vragen",
+  "faq_subtitle": "Heeft u een vraag over SpectraSpace? Vind hier de antwoorden.",
+  "faq_q1_title": "Wat is SpectraSpace?",
+  "faq_q1_body": "SpectraSpace is een visualisatieprogramma voor schijfruimte ontworpen voor macOS. Het helpt u grote bestanden die veel ruimte innemen op te sporen en op te ruimen door mappen en bestanden weer te geven als interactieve, kleurgecodeerde grafieken.",
+  "faq_q2_title": "Is SpectraSpace veilig om te gebruiken?",
+  "faq_q2_body": "Ja. SpectraSpace is gesandboxt (sandboxed), wat betekent dat het binnen het beveiligingsmodel van macOS draait. Het kan geen bestanden wijzigen of openen buiten de mappen die u autoriseert, waardoor uw systeemgegevens beschermd blijven.",
+  "faq_q3_title": "Wat is het verschil tussen de Free- en de Pro-editie?",
+  "faq_q3_body": "Met de Free-editie kunt u uw thuismap (~) scannen. Door te upgraden naar het Pro-abonnement wordt het scannen van aangepaste mappen, externe schijven en uw hele harde schijf ontgrendeld.",
+  "faq_q4_title": "Verzamelt SpectraSpace persoonlijke gegevens?",
+  "faq_q4_body": "Nee. We hebben een geverifieerde garantie van nul-PII-telemetrie. We monitoren app-crashes anoniem, maar we leggen nooit gebruikersnamen, bestandsnamen, bestandsinhoud of paden vast."
 }

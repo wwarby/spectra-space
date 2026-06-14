@@ -129,5 +129,16 @@
   "license_sec_3_body": "Ne smijete dekompilirati, rekonstruirati, rastavljati, pokušavati dobiti izvorni kod, modificirati ili stvarati izvedena djela ovog softvera.",
   "license_sec_4_title": "4. Vlasništvo i intelektualno vlasništvo",
   "license_sec_4_body": "Sva prava intelektualnog vlasništva, autorska prava i vlasništvo nad softverom pripadaju razvojnom programeru. Softver se licencira, a ne prodaje.",
-  "license_seo_desc": "Pročitajte SpectraSpace Ugovor o licenci za krajnjeg korisnika (EULA). Pregledajte opseg licence, ograničenja i vlasništvo nad intelektualnim vlasništvom."
+  "license_seo_desc": "Pročitajte SpectraSpace Ugovor o licenci za krajnjeg korisnika (EULA). Pregledajte opseg licence, ograničenja i vlasništvo nad intelektualnim vlasništvom.",
+  "nav_faq": "ČPP",
+  "faq_title": "Često postavljana pitanja",
+  "faq_subtitle": "Imate li pitanje o SpectraSpaceu? Ovdje pronađite odgovore.",
+  "faq_q1_title": "Što je SpectraSpace?",
+  "faq_q1_body": "SpectraSpace je vizualizator diskovnog prostora dizajniran za macOS. Pomaže vam pronaći i očistiti datoteke koje zauzimaju previše prostora prikazujući mape i datoteke kao interaktivne grafikone označene bojama.",
+  "faq_q2_title": "Je li SpectraSpace siguran za upotrebu?",
+  "faq_q2_body": "Da. SpectraSpace radi u sandboxu, što znači da se izvodi unutar sigurnosnog modela macOS-a. Ne može mijenjati niti pristupati datotekama izvan mapa koje odobrite, čime štiti vaše sistemske podatke.",
+  "faq_q3_title": "Koja je razlika između Free i Pro izdanja?",
+  "faq_q3_body": "Besplatno izdanje omogućuje vam skeniranje vašeg početnog (Home) direktorija (~). Nadogradnja na pretplatu Pro otključava skeniranje prilagođenih mapa, vanjskih diskova i cijelog tvrdog diska.",
+  "faq_q4_title": "Prikuplja li SpectraSpace osobne podatke?",
+  "faq_q4_body": "Ne. Imamo provjereno jamstvo telemetrije bez prikupljanja osobnih podataka (zero-PII). Anonimno pratimo rušenja aplikacije, ali nikada ne bilježimo korisnička imena, nazive datoteka, sadržaj datoteka ili putanje."
 }

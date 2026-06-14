@@ -129,5 +129,16 @@
   "license_sec_3_body": "Es ist Ihnen nicht gestattet, die Software zu dekompilieren, zurückzuentwickeln (Reverse Engineering), zu disassemblieren, zu versuchen, den Quellcode der Software abzuleiten, sie zu ändern oder abgeleitete Werke davon zu erstellen.",
   "license_sec_4_title": "4. Eigentum & geistiges Eigentum",
   "license_sec_4_body": "Alle geistigen Eigentumsrechte, Urheberrechte und Titel an der Software verbleiben beim Entwickler. Die Software wird lizenziert, nicht verkauft.",
-  "license_seo_desc": "Lesen Sie die SpectraSpace-Endbenutzer-Lizenzvereinbarung (EULA). Überprüfen Sie Lizenzumfang, Einschränkungen und Eigentumsrechte an geistigem Eigentum."
+  "license_seo_desc": "Lesen Sie die SpectraSpace-Endbenutzer-Lizenzvereinbarung (EULA). Überprüfen Sie Lizenzumfang, Einschränkungen und Eigentumsrechte an geistigem Eigentum.",
+  "nav_faq": "FAQ",
+  "faq_title": "Häufig gestellte Fragen",
+  "faq_subtitle": "Haben Sie eine Frage zu SpectraSpace? Hier finden Sie Antworten.",
+  "faq_q1_title": "Was ist SpectraSpace?",
+  "faq_q1_body": "SpectraSpace ist ein für macOS entwickelter Speicherplatz-Visualisierer. Er hilft Ihnen, Speicherfresser zu finden und zu bereinigen, indem er Ordner und Dateien als interaktive, farbcodierte Diagramme darstellt.",
+  "faq_q2_title": "Ist die Nutzung von SpectraSpace sicher?",
+  "faq_q2_body": "Ja. SpectraSpace läuft in einer Sandbox (sandboxed), das heißt innerhalb des Sicherheitsmodells von macOS. Es kann keine Dateien außerhalb der von Ihnen freigegebenen Ordner ändern oder darauf zugreifen, wodurch Ihre Systemdaten geschützt bleiben.",
+  "faq_q3_title": "Was ist der Unterschied zwischen der Free- und der Pro-Version?",
+  "faq_q3_body": "Mit der Free-Version können Sie Ihren Benutzerordner (~) scannen. Ein Upgrade auf das Pro-Abonnement schaltet das Scannen von benutzerdefinierten Ordnern, externen Laufwerken und Ihrer gesamten Festplatte frei.",
+  "faq_q4_title": "Erfasst SpectraSpace personenbezogene Daten?",
+  "faq_q4_body": "Nein. Wir garantieren eine verifizierte Erfassung von null personenbezogenen Daten (PII-freie Telemetrie). Wir überwachen App-Abstürze anonym, erfassen jedoch niemals Benutzernamen, Dateinamen, Dateiinhalte oder Pfade."
 }

@@ -129,5 +129,16 @@
   "license_sec_3_body": "Nesmúte dekompilovať, spätne analyzovať, rozoberať, pokúšať sa získať zdrojový kód, upravovať ani vytvárať odvodené diela zo softvéru.",
   "license_sec_4_title": "4. Vlastníctvo a duševné vlastníctvo",
   "license_sec_4_body": "Všetky práva duševného vlastníctva, autorské práva a vlastnícke práva k softvéru patria vývojárovi. Softvér sa licencuje, nepredáva sa.",
-  "license_seo_desc": "Prečítajte si Licenčnú zmluvu s koncovým používateľom (EULA) pre SpectraSpace. Skontrolujte rozsah licencie, obmedzenia a vlastníctvo duševného vlastníctva."
+  "license_seo_desc": "Prečítajte si Licenčnú zmluvu s koncovým používateľom (EULA) pre SpectraSpace. Skontrolujte rozsah licencie, obmedzenia a vlastníctvo duševného vlastníctva.",
+  "nav_faq": "FAQ",
+  "faq_title": "Často kladené otázky",
+  "faq_subtitle": "Máte otázku o SpectraSpace? Odpovede nájdete tu.",
+  "faq_q1_title": "Čo je to SpectraSpace?",
+  "faq_q1_body": "SpectraSpace je vizualizátor diskového priestoru navrhnutý pre macOS. Pomáha vám nájsť a vyčistiť súbory zaberajúce veľa miesta tak, že mapuje priečinky a súbory ako interaktívne, farebne rozlíšené grafy.",
+  "faq_q2_title": "Je SpectraSpace bezpečný na používanie?",
+  "faq_q2_body": "Áno. SpectraSpace beží v sandboxe, čo znamená, že funguje v rámci bezpečnostného modelu macOS. Nemôže upravovať súbory ani k nim pristupovať mimo priečinkov, ktoré povolíte, čím chráni vaše systémové dáta.",
+  "faq_q3_title": "Aký je rozdiel medzi bezplatnou verziou (Free) a verziou Pro?",
+  "faq_q3_body": "Bezplatná verzia vám umožňuje skenovať váš domovský adresár (Home) (~). Prechod na predplatné Pro odomkne skenovanie vlastných priečinkov, externých diskov a celého pevného disku.",
+  "faq_q4_title": "Zbiera SpectraSpace osobné údaje?",
+  "faq_q4_body": "Nie. Máme overenú záruku telemetrie bez zhromažďovania osobných údajov (zero-PII). Anonymne monitorujeme pády aplikacije, ale nikdy nezaznamenávame používateľské mená, názvy súborov, obsah súborov ani cesty."
 }
