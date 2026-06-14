@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { 
   HardDrive, 
@@ -410,7 +411,7 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
         {tab === 'get-started' && (
           <section className="legal-section">
             <div className="legal-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-              <img 
+              <Image 
                 src="/logo_square_240.webp" 
                 alt="SpectraSpace Logo" 
                 width={120} 
@@ -440,12 +441,12 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
               {/* Step 2: Scan Home Directory */}
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
-                  <img 
+                  <Image 
                     src="/gs_feature_03.webp" 
                     alt="SpectraSpace Home Directory Scan View" 
                     width={856}
                     height={902}
-                    fetchPriority="high"
+                    priority
                   />
                 </div>
 
@@ -473,12 +474,11 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
                 </div>
 
                 <div className="gs-screenshot-frame">
-                  <img 
+                  <Image 
                     src="/gs_feature_01.webp" 
                     alt="SpectraSpace Storage Breakdown View" 
                     width={856}
                     height={902}
-                    loading="lazy"
                   />
                 </div>
               </div>
@@ -486,12 +486,11 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
               {/* Step 4: Choose Folders / Pro Features */}
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
-                  <img 
+                  <Image 
                     src="/gs_feature_02.webp" 
                     alt="SpectraSpace Welcome Scan Mode Selection" 
                     width={856}
                     height={902}
-                    loading="lazy"
                   />
                 </div>
 
