@@ -1,0 +1,26 @@
+"use client";
+
+import Link from 'next/link';
+import styles from './Footer.module.css';
+
+export default function Footer({ lang, t }) {
+  const getLocalizedLink = (targetTab) => {
+    let path = targetTab === 'home' ? '' : `/${targetTab}`;
+    return lang === 'en' ? (path || '/') : `/${lang}${path}`;
+  };
+
+  return (
+    <footer className={styles['site-footer']}>
+      <div className={styles['footer-container']}>
+        <span>{t('footer_text')}</span>
+        <div className={styles['footer-links']}>
+          <Link href={getLocalizedLink('privacy')}>{t('nav_privacy')}</Link>
+          <Link href={getLocalizedLink('terms')}>{t('nav_terms')}</Link>
+          <Link href={getLocalizedLink('license')}>{t('nav_license')}</Link>
+          <Link href={getLocalizedLink('faq')}>{t('nav_faq')}</Link>
+          <Link href={getLocalizedLink('support')}>{t('nav_support')}</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
