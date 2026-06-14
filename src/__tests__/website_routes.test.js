@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { makeGenerateMetadata, getPageProps, getSchemaGraph } from "../../website/app/route-helpers";
 import { getSeoDescription, getBaseMetadata } from "../../website/app/seo-helper";
 import { translations } from "../../website/src/i18n";
+import rootPkg from "../../package.json";
 
 describe("Website SEO and Route Helpers", () => {
   describe("getSeoDescription", () => {
@@ -104,7 +105,7 @@ describe("Website SEO and Route Helpers", () => {
       
       expect(website.name).toBe("SpectraSpace");
       expect(organization.contactPoint.email).toBe("support@spectraspace.app");
-      expect(software.softwareVersion).toBe("0.1.7");
+      expect(software.softwareVersion).toBe(rootPkg.version);
       expect(software.offers.offers.length).toBe(2);
     });
 

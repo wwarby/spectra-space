@@ -343,6 +343,8 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<Option<FileNo
 
     let top_level_total = top_level_paths.len();
 
+    let _ = app_handle.emit("scan-started", ());
+
     // Mark the root folder itself as visited to avoid loops
     if let Ok(root_meta) = fs::symlink_metadata(&root_path) {
         let dev = root_meta.dev();
@@ -800,7 +802,7 @@ pub fn run() {
         Some(sentry::init((
             dsn,
             sentry::ClientOptions {
-                release: Some("spectra-space@0.1.7".into()),
+                release: Some(concat!("spectra-space@", env!("CARGO_PKG_VERSION")).into()),
                 environment: Some(env.into()),
                 ..Default::default()
             }

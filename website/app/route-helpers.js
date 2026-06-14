@@ -1,6 +1,7 @@
 import { translations } from '../src/i18n';
 import { getSeoDescription, getBaseMetadata } from './seo-helper';
 import { locales } from './locales';
+import rootPkg from '../../package.json';
 
 export { locales };
 
@@ -141,7 +142,7 @@ export function getSchemaGraph({ lang, dict }) {
         "operatingSystem": "macOS 12.0 or later",
         "applicationCategory": "UtilitiesApplication",
         "downloadUrl": "https://apps.apple.com/app/id6779937344",
-        "softwareVersion": "0.1.7",
+        "softwareVersion": rootPkg.version,
         "description": description,
         "inLanguage": allLanguages,
         "applicationSuite": "SpectraSpace",

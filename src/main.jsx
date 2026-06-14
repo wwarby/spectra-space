@@ -7,11 +7,12 @@ import "./index.css";
 const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN;
 if (SENTRY_DSN) {
   const isDev = import.meta.env.DEV;
+  const appVersion = import.meta.env.VITE_APP_VERSION || "0.0.0";
   if (isDev) {
     Sentry.init({
       dsn: SENTRY_DSN,
       environment: "development",
-      release: `spectra-space@0.1.7`, // Hardcoded app version matching tauri.conf.json
+      release: `spectra-space@${appVersion}`, // Dynamic app version matching package.json
     });
   } else {
     // Under production builds (App Store or TestFlight), retrieve actual environment from Rust
@@ -20,14 +21,14 @@ if (SENTRY_DSN) {
         Sentry.init({
           dsn: SENTRY_DSN,
           environment: env,
-          release: `spectra-space@0.1.7`,
+          release: `spectra-space@${appVersion}`,
         });
       }).catch((err) => {
         console.error("Failed to retrieve Sentry environment:", err);
         Sentry.init({
           dsn: SENTRY_DSN,
           environment: "production",
-          release: `spectra-space@0.1.7`,
+          release: `spectra-space@${appVersion}`,
         });
       });
     }).catch((err) => {
@@ -35,7 +36,7 @@ if (SENTRY_DSN) {
       Sentry.init({
         dsn: SENTRY_DSN,
         environment: "production",
-        release: `spectra-space@0.1.7`,
+        release: `spectra-space@${appVersion}`,
       });
     });
   }

@@ -33,7 +33,7 @@ export default function Footer({ scanState, diskStats }) {
         </span>
       </div>
       <div className={styles.version}>
-        SpectraSpace v0.1.7
+        SpectraSpace v{import.meta.env.VITE_APP_VERSION || "0.0.0"}
       </div>
     </footer>
   );
