@@ -183,8 +183,8 @@ export default async function LocaleLayout({ children, params }) {
   return (
     <html lang={lang} className={`${plusJakartaSans.className} ${plusJakartaSans.variable}`}>
       <head>
-        <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
-        <link rel="apple-touch-icon" href="/icon-192.png?v=2" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/icon-192.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
