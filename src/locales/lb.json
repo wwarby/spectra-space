@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit-Restauratioun feelgeschloen: {error}",
   "err_no_purchases": "Keng fréier Pro-Käif fir dësen Apple-Account fonnt.",
   "err_purchase_cancelled": "Kaf feelgeschloen oder ofgebrach.",
-  "copy_full_path": "Komplett de Wee kopéieren"
+  "copy_full_path": "Komplett de Wee kopéieren",
+  "created": "Erstellt",
+  "modified": "Geännert"
 }

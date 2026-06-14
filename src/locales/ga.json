@@ -74,5 +74,7 @@
   "err_restore_failed": "Theip ar athchóiriú StoreKit: {error}",
   "err_no_purchases": "Ní bhfuarthas aon cheannachán Pro roimhe seo don chuntas Apple seo.",
   "err_purchase_cancelled": "Theip ar an gceannachán nó cuireadh ar ceal é.",
-  "copy_full_path": "Cóipeáil Conair Iomlán"
+  "copy_full_path": "Cóipeáil Conair Iomlán",
+  "created": "Cruthaithe",
+  "modified": "Athraithe"
 }

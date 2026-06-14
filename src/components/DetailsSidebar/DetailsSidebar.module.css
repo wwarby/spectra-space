@@ -137,3 +137,28 @@
   line-height: 1.45;
   color: var(--text-secondary);
 }
+
+.itemDetailDates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 6px;
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+
+.itemDetailDateRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dateLabel {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.dateVal {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}

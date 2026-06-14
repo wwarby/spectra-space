@@ -74,5 +74,7 @@
   "err_restore_failed": "Bigo ang pagpapanumbalik sa StoreKit: {error}",
   "err_no_purchases": "Walang nakitang nakaraang mga Pro purchase para sa Apple Account na ito.",
   "err_purchase_cancelled": "Bigo ang pagbili o kanselado.",
-  "copy_full_path": "Kopyahin ang Buong Path"
+  "copy_full_path": "Kopyahin ang Buong Path",
+  "created": "Nilikha",
+  "modified": "Binago"
 }

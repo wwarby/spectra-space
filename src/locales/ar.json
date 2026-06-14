@@ -74,5 +74,7 @@
   "err_restore_failed": "فشلت عملية استعادة المشتريات عبر StoreKit: {error}",
   "err_no_purchases": "لم يتم العثور على مشتريات Pro سابقة لحساب Apple هذا.",
   "err_purchase_cancelled": "فشلت عملية الشراء أو تم إلغاؤها.",
-  "copy_full_path": "نسخ المسار الكامل"
+  "copy_full_path": "نسخ المسار الكامل",
+  "created": "تم الإنشاء",
+  "modified": "تم التعديل"
 }

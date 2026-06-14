@@ -74,5 +74,7 @@
   "err_restore_failed": "Обновувањето преку StoreKit не успеа: {error}",
   "err_no_purchases": "Не се пронајдени претходни Pro купувања за оваа Apple сметка.",
   "err_purchase_cancelled": "Купувањето не успеа или беше откажано.",
-  "copy_full_path": "Kопирај ја целата патека"
+  "copy_full_path": "Kопирај ја целата патека",
+  "created": "Креирано",
+  "modified": "Изменето"
 }

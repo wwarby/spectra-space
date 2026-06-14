@@ -74,5 +74,7 @@
   "err_restore_failed": "Restabilirea StoreKit a eșuat: {error}",
   "err_no_purchases": "Nu s-au găsit achiziții anterioare Pro pentru acest cont Apple.",
   "err_purchase_cancelled": "Achiziția a eșuat sau a fost anulată.",
-  "copy_full_path": "Copiază calea completă"
+  "copy_full_path": "Copiază calea completă",
+  "created": "Creat",
+  "modified": "Modificat"
 }

@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit restore failed: {error}",
   "err_no_purchases": "No previous Pro purchases found for this Apple Account.",
   "err_purchase_cancelled": "Purchase failed or was cancelled.",
-  "copy_full_path": "Copy Full Path"
+  "copy_full_path": "Copy Full Path",
+  "created": "Created",
+  "modified": "Modified"
 }

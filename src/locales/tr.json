@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit geri yükleme başarısız oldu: {error}",
   "err_no_purchases": "Bu Apple Hesabı için önceden yapılmış Pro satın alımı bulunamadı.",
   "err_purchase_cancelled": "Satın alma başarısız oldu veya iptal edildi.",
-  "copy_full_path": "Tam Yolu Kopyala"
+  "copy_full_path": "Tam Yolu Kopyala",
+  "created": "Oluşturulma",
+  "modified": "Değiştirilme"
 }

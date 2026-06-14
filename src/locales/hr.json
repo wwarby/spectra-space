@@ -74,5 +74,7 @@
   "err_restore_failed": "Obnova putem StoreKita nije uspjela: {error}",
   "err_no_purchases": "Nisu pronađene prethodne kupnje Pro verzije za ovaj Apple račun.",
   "err_purchase_cancelled": "Kupnja nije uspjela ili je otkazana.",
-  "copy_full_path": "Kopiraj punu putanju"
+  "copy_full_path": "Kopiraj punu putanju",
+  "created": "Stvoreno",
+  "modified": "Izmijenjeno"
 }

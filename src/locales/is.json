@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit endurheimt mistókst: {error}",
   "err_no_purchases": "Engin fyrri Pro kaup fundust fyrir þennan Apple reikning.",
   "err_purchase_cancelled": "Kaup mistókust eða hætt var við þau.",
-  "copy_full_path": "Afrita fulla slóð"
+  "copy_full_path": "Afrita fulla slóð",
+  "created": "Búið til",
+  "modified": "Breytt"
 }

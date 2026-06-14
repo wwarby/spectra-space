@@ -74,5 +74,7 @@
   "err_restore_failed": "Urejeshaji wa StoreKit umeshindwa: {error}",
   "err_no_purchases": "Hakuna ununuzi wa awali wa Pro uliopatikana kwa Akaunti hii ya Apple.",
   "err_purchase_cancelled": "Ununuzi umeshindwa au ulighansishwa.",
-  "copy_full_path": "Nakili Njia Kamili"
+  "copy_full_path": "Nakili Njia Kamili",
+  "created": "Imeundwa",
+  "modified": "Imebadilishwa"
 }

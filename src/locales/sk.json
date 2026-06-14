@@ -74,5 +74,7 @@
   "err_restore_failed": "Obnovenie cez StoreKit zlyhalo: {error}",
   "err_no_purchases": "Pre tento účet Apple sa nenašli žiadne predchádzajúce nákupy verzie Pro.",
   "err_purchase_cancelled": "Nákup zlyhal alebo bol zrušený.",
-  "copy_full_path": "Kopírovať celú cestu"
+  "copy_full_path": "Kopírovať celú cestu",
+  "created": "Vytvorené",
+  "modified": "Upravené"
 }

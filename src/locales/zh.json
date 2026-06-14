@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit 恢复失败: {error}",
   "err_no_purchases": "在此 Apple 账户中未找到以前的 Pro 购买记录。",
   "err_purchase_cancelled": "购买失败或已被取消。",
-  "copy_full_path": "复制完整路径"
+  "copy_full_path": "复制完整路径",
+  "created": "创建时间",
+  "modified": "修改时间"
 }

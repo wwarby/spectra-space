@@ -74,5 +74,7 @@
   "err_restore_failed": "Rikthimi me StoreKit dështoi: {error}",
   "err_no_purchases": "Nuk u gjet asnjë blerje e mëparshme Pro për këtë llogari Apple.",
   "err_purchase_cancelled": "Blerja dështoi ose u anulua.",
-  "copy_full_path": "Kopjo shtegun e plotë"
+  "copy_full_path": "Kopjo shtegun e plotë",
+  "created": "Krijuar",
+  "modified": "Modifikuar"
 }

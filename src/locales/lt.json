@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit atkūrimas nepavyko: {error}",
   "err_no_purchases": "Šiai Apple paskyrai nerasta ankstesnių Pro pirkimų.",
   "err_purchase_cancelled": "Pirkimas nepavyko arba buvo atšauktas.",
-  "copy_full_path": "Kopijuoti pilną kelią"
+  "copy_full_path": "Kopijuoti pilną kelią",
+  "created": "Sukurta",
+  "modified": "Pakeista"
 }

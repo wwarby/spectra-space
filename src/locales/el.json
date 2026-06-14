@@ -74,5 +74,7 @@
   "err_restore_failed": "Αποτυχία επαναφοράς StoreKit: {error}",
   "err_no_purchases": "Δεν βρέθηκαν προηγούμενες αγορές Pro για αυτόν τον λογαριασμό Apple.",
   "err_purchase_cancelled": "Η αγορά απέτυχε ή ακυρώθηκε.",
-  "copy_full_path": "Αντιγραφή πλήρους διαδρομής"
+  "copy_full_path": "Αντιγραφή πλήρους διαδρομής",
+  "created": "Δημιουργήθηκε",
+  "modified": "Τροποποιήθηκε"
 }

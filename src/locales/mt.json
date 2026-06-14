@@ -74,5 +74,7 @@
   "err_restore_failed": "Ir-restawr permezz ta' StoreKit falla: {error}",
   "err_no_purchases": "Ma nstab l-ebda xiri Pro preċedenti għal dan il-kont tal-Apple.",
   "err_purchase_cancelled": "Ix-xiri falla jew ġie kkanċellat.",
-  "copy_full_path": "Ikkopja l-Passaġġ Sħiħ"
+  "copy_full_path": "Ikkopja l-Passaġġ Sħiħ",
+  "created": "Maħluq",
+  "modified": "Modifikat"
 }

@@ -74,5 +74,7 @@
   "err_restore_failed": "Възстановяването през StoreKit е неуспешно: {error}",
   "err_no_purchases": "Не са намерени предишни Pro покупки за този Apple акаунт.",
   "err_purchase_cancelled": "Покупката е неуспешна или е анулирана.",
-  "copy_full_path": "Копиране на пълния път"
+  "copy_full_path": "Копиране на пълния път",
+  "created": "Създаден",
+  "modified": "Променен"
 }

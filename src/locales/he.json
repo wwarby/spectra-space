@@ -74,5 +74,7 @@
   "err_restore_failed": "השחזור באמצעות StoreKit נכשל: {error}",
   "err_no_purchases": "לא נמצאו רכישות Pro קודמות עבור חשבון Apple זה.",
   "err_purchase_cancelled": "הרכישה נכשלה או בוטלה.",
-  "copy_full_path": "העתק נתיב מלא"
+  "copy_full_path": "העתק נתיב מלא",
+  "created": "נוצר",
+  "modified": "שונה"
 }
