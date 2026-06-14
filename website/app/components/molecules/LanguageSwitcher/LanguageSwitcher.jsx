@@ -27,19 +27,27 @@ const locales = [
 ];
 
 export default function LanguageSwitcher({ lang, onChange }) {
+  const handle = {
+    change(e) {
+      onChange(e.target.value);
+    }
+  };
+
+  const optionElements = locales.map((l) => (
+    <option key={l} value={l}>
+      {languageNames[l] || l.toUpperCase()}
+    </option>
+  ));
+
   return (
     <div className={styles['lang-switcher']}>
       <Languages size={16} />
       <select 
         value={lang} 
-        onChange={(e) => onChange(e.target.value)}
+        onChange={handle.change}
         aria-label="Select Language"
       >
-        {locales.map((l) => (
-          <option key={l} value={l}>
-            {languageNames[l] || l.toUpperCase()}
-          </option>
-        ))}
+        {optionElements}
       </select>
     </div>
   );

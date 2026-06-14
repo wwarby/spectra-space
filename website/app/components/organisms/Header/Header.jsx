@@ -17,6 +17,51 @@ export default function Header({ lang, tab, t }) {
     return lang === 'en' ? (path || '/') : `/${lang}${path}`;
   };
 
+  const handle = {
+    toggleMobileMenu() {
+      setIsMobileMenuOpen(prev => !prev);
+    },
+    mobileMenuClose() {
+      setIsMobileMenuOpen(false);
+    },
+    languageChange(newLang) {
+      let subpath = '';
+      if (tab !== 'home') {
+        subpath = `/${tab}`;
+      }
+      const newUrl = newLang === 'en' ? (subpath || '/') : `/${newLang}${subpath}`;
+      router.push(newUrl);
+    }
+  };
+
+  const navItems = [
+    { id: 'home', label: t('nav_home') },
+    { id: 'get-started', label: t('nav_get_started') },
+    { id: 'faq', label: t('nav_faq') },
+    { id: 'support', label: t('nav_support') }
+  ];
+
+  const desktopNavElements = navItems.map((item) => (
+    <Link 
+      key={item.id}
+      href={getLocalizedLink(item.id)} 
+      className={`${styles['nav-link']} ${tab === item.id ? styles.active : ''}`}
+    >
+      {item.label}
+    </Link>
+  ));
+
+  const mobileNavElements = navItems.map((item) => (
+    <Link 
+      key={item.id}
+      href={getLocalizedLink(item.id)} 
+      className={`${styles['mobile-nav-link']} ${tab === item.id ? styles.active : ''}`}
+      onClick={handle.mobileMenuClose}
+    >
+      {item.label}
+    </Link>
+  ));
+
   return (
     <header className={styles['site-header']}>
       <div className={styles['nav-container']}>
@@ -26,45 +71,15 @@ export default function Header({ lang, tab, t }) {
         </Link>
 
         <nav className={styles['desktop-nav']}>
-          <Link 
-            href={getLocalizedLink('home')} 
-            className={`${styles['nav-link']} ${tab === 'home' ? styles.active : ''}`}
-          >
-            {t('nav_home')}
-          </Link>
-          <Link 
-            href={getLocalizedLink('get-started')} 
-            className={`${styles['nav-link']} ${tab === 'get-started' ? styles.active : ''}`}
-          >
-            {t('nav_get_started')}
-          </Link>
-          <Link 
-            href={getLocalizedLink('faq')} 
-            className={`${styles['nav-link']} ${tab === 'faq' ? styles.active : ''}`}
-          >
-            {t('nav_faq')}
-          </Link>
-          <Link 
-            href={getLocalizedLink('support')} 
-            className={`${styles['nav-link']} ${tab === 'support' ? styles.active : ''}`}
-          >
-            {t('nav_support')}
-          </Link>
+          {desktopNavElements}
         </nav>
 
         <div className={styles['header-actions']}>
-          <LanguageSwitcher lang={lang} onChange={(newLang) => {
-            let subpath = '';
-            if (tab !== 'home') {
-              subpath = `/${tab}`;
-            }
-            const newUrl = newLang === 'en' ? (subpath || '/') : `/${newLang}${subpath}`;
-            router.push(newUrl);
-          }} />
+          <LanguageSwitcher lang={lang} onChange={handle.languageChange} />
 
           <button 
             className={styles['mobile-menu-toggle']} 
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            onClick={handle.toggleMobileMenu}
             aria-label="Toggle Menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -74,34 +89,7 @@ export default function Header({ lang, tab, t }) {
 
       {isMobileMenuOpen && (
         <div className={styles['mobile-nav-drawer']}>
-          <Link 
-            href={getLocalizedLink('home')} 
-            className={`${styles['mobile-nav-link']} ${tab === 'home' ? styles.active : ''}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            {t('nav_home')}
-          </Link>
-          <Link 
-            href={getLocalizedLink('get-started')} 
-            className={`${styles['mobile-nav-link']} ${tab === 'get-started' ? styles.active : ''}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            {t('nav_get_started')}
-          </Link>
-          <Link 
-            href={getLocalizedLink('faq')} 
-            className={`${styles['mobile-nav-link']} ${tab === 'faq' ? styles.active : ''}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            {t('nav_faq')}
-          </Link>
-          <Link 
-            href={getLocalizedLink('support')} 
-            className={`${styles['mobile-nav-link']} ${tab === 'support' ? styles.active : ''}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            {t('nav_support')}
-          </Link>
+          {mobileNavElements}
         </div>
       )}
     </header>

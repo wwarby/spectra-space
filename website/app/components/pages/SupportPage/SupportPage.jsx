@@ -16,30 +16,6 @@ export default function SupportPage({ t }) {
   const [isDragging, setIsDragging] = useState(false);
   const [telemetry, setTelemetry] = useState(null);
 
-  const handleDragOver = (e) => {
-    e.preventDefault();
-    setIsDragging(true);
-  };
-
-  const handleDragLeave = (e) => {
-    e.preventDefault();
-    setIsDragging(false);
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    setIsDragging(false);
-    if (e.dataTransfer.files) {
-      handleFiles(e.dataTransfer.files);
-    }
-  };
-
-  const handleFileChange = (e) => {
-    if (e.target.files) {
-      handleFiles(e.target.files);
-    }
-  };
-
   const handleFiles = (files) => {
     const allowedTypes = ['image/', 'video/', 'text/', 'application/json'];
     Array.from(files).forEach(file => {
@@ -64,48 +40,104 @@ export default function SupportPage({ t }) {
     });
   };
 
-  const removeAttachment = (index) => {
-    setAttachments(prev => prev.filter((_, i) => i !== index));
-  };
+  const handle = {
+    dragOver(e) {
+      e.preventDefault();
+      setIsDragging(true);
+    },
+    dragLeave(e) {
+      e.preventDefault();
+      setIsDragging(false);
+    },
+    drop(e) {
+      e.preventDefault();
+      setIsDragging(false);
+      if (e.dataTransfer.files) {
+        handleFiles(e.dataTransfer.files);
+      }
+    },
+    fileChange(e) {
+      if (e.target.files) {
+        handleFiles(e.target.files);
+      }
+    },
+    removeAttachment(index) {
+      setAttachments(prev => prev.filter((_, i) => i !== index));
+    },
+    async submit(e) {
+      e.preventDefault();
+      setFormStatus('loading');
 
-  const handleFormSubmit = async (e) => {
-    e.preventDefault();
-    setFormStatus('loading');
+      try {
+        const response = await fetch('/api/submit-issue', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: formName,
+            email: formEmail,
+            subject: formSubject,
+            message: formMessage,
+            telemetry,
+            attachments
+          })
+        });
 
-    try {
-      const response = await fetch('/api/submit-issue', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          name: formName,
-          email: formEmail,
-          subject: formSubject,
-          message: formMessage,
-          telemetry,
-          attachments
-        })
-      });
+        const data = await response.json();
 
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setFormStatus('success');
-        setCreatedIssue(data);
-        setFormName('');
-        setFormEmail('');
-        setFormSubject('');
-        setFormMessage('');
-        setAttachments([]);
-      } else {
+        if (response.ok && data.success) {
+          setFormStatus('success');
+          setCreatedIssue(data);
+          setFormName('');
+          setFormEmail('');
+          setFormSubject('');
+          setFormMessage('');
+          setAttachments([]);
+        } else {
+          setFormStatus('error');
+        }
+      } catch (err) {
+        console.error(err);
         setFormStatus('error');
       }
-    } catch (err) {
-      console.error(err);
-      setFormStatus('error');
+    },
+    resetStatus() {
+      setFormStatus('idle');
+    },
+    nameChange(e) {
+      setFormName(e.target.value);
+    },
+    emailChange(e) {
+      setFormEmail(e.target.value);
+    },
+    subjectChange(e) {
+      setFormSubject(e.target.value);
+    },
+    messageChange(e) {
+      setFormMessage(e.target.value);
+    },
+    triggerFileInput() {
+      const fileInput = document.getElementById('file-input');
+      if (fileInput) {
+        fileInput.click();
+      }
     }
   };
+
+  const attachmentElements = attachments.map((att, idx) => (
+    <div key={idx} className={styles['attachment-item']}>
+      <span className={styles['attachment-name']}>{att.name}</span>
+      <button 
+        type="button" 
+        className={styles['remove-att-btn']} 
+        onClick={() => handle.removeAttachment(idx)}
+        aria-label="Remove attachment"
+      >
+        <X size={14} />
+      </button>
+    </div>
+  ));
 
   return (
     <section className={styles['support-section']}>
@@ -122,22 +154,21 @@ export default function SupportPage({ t }) {
               <h2>{t('form_success_title')}</h2>
               <p>{t('form_success')}</p>
               <button 
-                className="btn btn-secondary btn-sm" 
-                onClick={() => setFormStatus('idle')} 
-                style={{ marginTop: '10px' }}
+                className="btn btn-secondary btn-sm success-reset-btn" 
+                onClick={handle.resetStatus}
               >
                 {t('form_success_btn')}
               </button>
             </div>
           ) : (
-            <form onSubmit={handleFormSubmit} className={styles['support-form']}>
+            <form onSubmit={handle.submit} className={styles['support-form']}>
               <div className={styles['form-group']}>
                 <label htmlFor="name">{t('form_name')}</label>
                 <input 
                   type="text" 
                   id="name" 
                   value={formName} 
-                  onChange={(e) => setFormName(e.target.value)} 
+                  onChange={handle.nameChange} 
                   placeholder={t('placeholder_name')}
                 />
               </div>
@@ -148,7 +179,7 @@ export default function SupportPage({ t }) {
                   id="email" 
                   required 
                   value={formEmail} 
-                  onChange={(e) => setFormEmail(e.target.value)} 
+                  onChange={handle.emailChange} 
                   placeholder={t('placeholder_email')}
                 />
               </div>
@@ -159,7 +190,7 @@ export default function SupportPage({ t }) {
                   id="subject" 
                   required 
                   value={formSubject} 
-                  onChange={(e) => setFormSubject(e.target.value)} 
+                  onChange={handle.subjectChange} 
                   placeholder={t('placeholder_subject')}
                 />
               </div>
@@ -170,7 +201,7 @@ export default function SupportPage({ t }) {
                   required 
                   rows={6}
                   value={formMessage} 
-                  onChange={(e) => setFormMessage(e.target.value)} 
+                  onChange={handle.messageChange} 
                   placeholder={t('placeholder_message')}
                 />
               </div>
@@ -179,10 +210,10 @@ export default function SupportPage({ t }) {
                 <label>{t('form_attachments')}</label>
                 <div 
                   className={`${styles['drag-drop-zone']} ${isDragging ? styles.dragging : ''}`}
-                  onDragOver={handleDragOver}
-                  onDragLeave={handleDragLeave}
-                  onDrop={handleDrop}
-                  onClick={() => document.getElementById('file-input').click()}
+                  onDragOver={handle.dragOver}
+                  onDragLeave={handle.dragLeave}
+                  onDrop={handle.drop}
+                  onClick={handle.triggerFileInput}
                 >
                   <FolderOpen size={24} />
                   <span>{t('drag_drop_text')}</span>
@@ -192,25 +223,13 @@ export default function SupportPage({ t }) {
                     multiple 
                     accept="image/*,video/*,text/*,.log,.json" 
                     style={{ display: 'none' }} 
-                    onChange={handleFileChange}
+                    onChange={handle.fileChange}
                   />
                 </div>
                 
                 {attachments.length > 0 && (
                   <div className={styles['attachments-list']}>
-                    {attachments.map((att, idx) => (
-                      <div key={idx} className={styles['attachment-item']}>
-                        <span className={styles['attachment-name']}>{att.name}</span>
-                        <button 
-                          type="button" 
-                          className={styles['remove-att-btn']} 
-                          onClick={() => removeAttachment(idx)}
-                          aria-label="Remove attachment"
-                        >
-                          <X size={14} />
-                        </button>
-                      </div>
-                    ))}
+                    {attachmentElements}
                   </div>
                 )}
               </div>
@@ -224,8 +243,7 @@ export default function SupportPage({ t }) {
 
               <button 
                 type="submit" 
-                className="btn btn-primary" 
-                style={{ width: '100%' }}
+                className="btn btn-primary submit-btn" 
                 disabled={formStatus === 'loading'}
               >
                 <Send size={16} />

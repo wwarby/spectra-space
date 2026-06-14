@@ -281,3 +281,11 @@
   justify-content: center;
   margin-top: 3rem;
 }
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+}

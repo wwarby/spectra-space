@@ -60,21 +60,21 @@ export default function HomePage({ lang, t }) {
                 <div className={styles['bar-row']}>
                   <span className={styles['bar-label']}>{t('dash_media')}</span>
                   <div className={styles['bar-container']}>
-                    <div className={`${styles['bar-fill']} ${styles['fill-media']}`} style={{ width: '68%' }}></div>
+                    <div className={`${styles['bar-fill']} ${styles['fill-media']}`}></div>
                   </div>
                   <span className={styles['bar-val']}>115.6 GB</span>
                 </div>
                 <div className={styles['bar-row']}>
                   <span className={styles['bar-label']}>{t('dash_archives')}</span>
                   <div className={styles['bar-container']}>
-                    <div className={`${styles['bar-fill']} ${styles['fill-archives']}`} style={{ width: '45%' }}></div>
+                    <div className={`${styles['bar-fill']} ${styles['fill-archives']}`}></div>
                   </div>
                   <span className={styles['bar-val']}>76.2 GB</span>
                 </div>
                 <div className={styles['bar-row']}>
                   <span className={styles['bar-label']}>{t('dash_code')}</span>
                   <div className={styles['bar-container']}>
-                    <div className={`${styles['bar-fill']} ${styles['fill-code']}`} style={{ width: '30%' }}></div>
+                    <div className={`${styles['bar-fill']} ${styles['fill-code']}`}></div>
                   </div>
                   <span className={styles['bar-val']}>51.2 GB</span>
                 </div>

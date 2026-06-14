@@ -160,9 +160,9 @@
   border-radius: 99px;
 }
 
-.fill-media { background: var(--purple); }
-.fill-archives { background: var(--blue); }
-.fill-code { background: var(--green); }
+.fill-media { background: var(--purple); width: 68%; }
+.fill-archives { background: var(--blue); width: 45%; }
+.fill-code { background: var(--green); width: 30%; }
 
 .bar-val {
   width: 60px;

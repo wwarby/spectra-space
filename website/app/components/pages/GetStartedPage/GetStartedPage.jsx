@@ -6,6 +6,30 @@ import Badge from '../../atoms/Badge/Badge';
 import styles from './GetStartedPage.module.css';
 
 export default function GetStartedPage({ t }) {
+  const tableRows = [
+    { name: t('table_feat_visual'), free: '✔', pro: '✔', isProOnly: false },
+    { name: t('table_feat_sandbox'), free: '✔', pro: '✔', isProOnly: false },
+    { name: t('table_feat_bulk'), free: '✔', pro: '✔', isProOnly: false },
+    { name: t('table_feat_protection'), free: '✔', pro: '✔', isProOnly: false },
+    { name: t('table_feat_quicklook'), free: '✔', pro: '✔', isProOnly: false },
+    { name: t('table_feat_i18n'), free: '✔', pro: '✔', isProOnly: false },
+    { name: t('table_feat_specific'), free: '—', pro: '✔', isProOnly: true },
+    { name: t('table_feat_whole'), free: '—', pro: '✔', isProOnly: true },
+    { name: t('table_feat_support'), free: '—', pro: '✔', isProOnly: true }
+  ];
+
+  const tableRowElements = tableRows.map((row, index) => {
+    const freeClass = row.free === '✔' ? styles['icon-green'] : styles['text-muted'];
+    const proClass = row.pro === '✔' ? styles['icon-green'] : styles['text-muted'];
+    return (
+      <tr key={index} className={styles['table-row']}>
+        <td>{row.name}</td>
+        <td className={`${styles['text-center']} ${freeClass}`}>{row.free}</td>
+        <td className={`${styles['text-center']} ${proClass}`}>{row.pro}</td>
+      </tr>
+    );
+  });
+
   return (
     <section className={styles['legal-section']}>
       <div className={styles['legal-header']}>
@@ -25,8 +49,7 @@ export default function GetStartedPage({ t }) {
             href="https://apps.apple.com/app/id6779937344" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="btn btn-primary btn-lg"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 2rem', fontSize: '1rem' }}
+            className={`btn btn-primary btn-lg ${styles['action-btn']}`}
           >
             <HardDrive size={20} />
             {t('btn_download')}
@@ -127,59 +150,15 @@ export default function GetStartedPage({ t }) {
         <div className={styles['table-wrapper']}>
           <table className={styles['comparison-table']}>
             <thead>
-              <tr>
+              <tr className={styles['table-header-row']}>
                 <th>{t('table_header_feature')}</th>
                 <th className={styles['text-center']}>{t('table_header_free')}</th>
                 <th className={styles['text-center']}>{t('table_header_pro')}</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>{t('table_feat_visual')}</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-              </tr>
-              <tr>
-                <td>{t('table_feat_sandbox')}</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-              </tr>
-              <tr>
-                <td>{t('table_feat_bulk')}</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-              </tr>
-              <tr>
-                <td>{t('table_feat_protection')}</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-              </tr>
-              <tr>
-                <td>{t('table_feat_quicklook')}</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-              </tr>
-              <tr>
-                <td>{t('table_feat_i18n')}</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-              </tr>
-              <tr>
-                <td>{t('table_feat_specific')}</td>
-                <td className={`${styles['text-center']} ${styles['text-muted']}`}>—</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-              </tr>
-              <tr>
-                <td>{t('table_feat_whole')}</td>
-                <td className={`${styles['text-center']} ${styles['text-muted']}`}>—</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-              </tr>
-              <tr>
-                <td>{t('table_feat_support')}</td>
-                <td className={`${styles['text-center']} ${styles['text-muted']}`}>—</td>
-                <td className={`${styles['text-center']} ${styles['icon-green']}`}>✔</td>
-              </tr>
-              <tr>
+              {tableRowElements}
+              <tr className={styles['table-row-last']}>
                 <td>{t('table_feat_pricing')}</td>
                 <td className={styles['text-center']}>
                   <a 
@@ -211,8 +190,7 @@ export default function GetStartedPage({ t }) {
             href="https://apps.apple.com/app/id6779937344" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="btn btn-primary btn-lg"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 2rem', fontSize: '1rem' }}
+            className={`btn btn-primary btn-lg ${styles['action-btn']}`}
           >
             <HardDrive size={20} />
             {t('btn_get_app_store')}
