@@ -1,6 +1,14 @@
 import { translations } from '../../src/i18n';
 import '../../src/App.css';
 import { getSeoDescription, getBaseMetadata } from '../seo-helper';
+import { Plus_Jakarta_Sans } from 'next/font/google';
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+  display: 'swap',
+});
 
 
 const locales = [
@@ -62,7 +70,7 @@ export default async function LocaleLayout({ children, params }) {
   const lang = resolvedParams.lang;
 
   return (
-    <html lang={lang}>
+    <html lang={lang} className={plusJakartaSans.variable}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

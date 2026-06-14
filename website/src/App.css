@@ -1,5 +1,4 @@
 /* SpectraSpace Marketing Web Styling - Premium Dark Glassmorphic */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   --bg-dark: #07070c;
@@ -15,7 +14,6 @@
   --blue-glow: rgba(56, 189, 248, 0.3);
   --green: #34d399;
   --red: #f87171;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

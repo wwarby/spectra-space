@@ -66,8 +66,8 @@ export function middleware(request) {
 
 export const config = {
   matcher: [
-    // Skip all internal paths (_next), public assets, favicon etc.
-    '/((?!api|_next/static|_next/image|favicon.svg|icons.svg|assets).*)',
+    // Skip all internal paths (_next), API routes, and static files in the root folder with extensions
+    '/((?!api|_next/static|_next/image|[^/]+\\.[^/]+$).*)',
   ],
 };
 
