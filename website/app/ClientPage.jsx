@@ -412,7 +412,7 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
           <section className="legal-section">
             <div className="legal-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
               <Image 
-                src="/logo_square_240.webp?v=3" 
+                src="/logo_square_240.webp" 
                 alt="SpectraSpace Logo" 
                 width={120} 
                 height={120} 
