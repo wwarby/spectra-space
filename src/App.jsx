@@ -964,6 +964,13 @@ function App() {
           invoke("quicklook_preview", { path: item.path }).catch(err => console.error(err));
         }
       }));
+      unlisteners.push(await listen("menu-copy-path", () => {
+        if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
+          const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
+          navigator.clipboard.writeText(item.path)
+            .catch(err => console.error("Failed to copy path to clipboard:", err));
+        }
+      }));
       unlisteners.push(await listen("menu-set-pro", (event) => {
         setIsPro(event.payload);
       }));

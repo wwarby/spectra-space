@@ -73,5 +73,6 @@
   "err_purchase_failed": "Theip ar cheannachán StoreKit: {error}",
   "err_restore_failed": "Theip ar athchóiriú StoreKit: {error}",
   "err_no_purchases": "Ní bhfuarthas aon cheannachán Pro roimhe seo don chuntas Apple seo.",
-  "err_purchase_cancelled": "Theip ar an gceannachán nó cuireadh ar ceal é."
+  "err_purchase_cancelled": "Theip ar an gceannachán nó cuireadh ar ceal é.",
+  "copy_full_path": "Cóipeáil Conair Iomlán"
 }

@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit ખરીદી નિષ્ફળ ગઈ: {error}",
   "err_restore_failed": "StoreKit પુનઃસ્થાપના નિષ્ફળ ગઈ: {error}",
   "err_no_purchases": "આ Apple એકાઉન્ટ માટે કોઈ અગાઉની પ્રો ખરીદી મળી નથી.",
-  "err_purchase_cancelled": "ખરીદી નિષ્ફળ ગઈ અથવા રદ કરવામાં આવી."
+  "err_purchase_cancelled": "ખરીદી નિષ્ફળ ગઈ અથવા રદ કરવામાં આવી.",
+  "copy_full_path": "આખો પાથ કોપી કરો"
 }

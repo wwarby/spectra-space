@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit pirkums neizdevās: {error}",
   "err_restore_failed": "StoreKit atjaunošana neizdevās: {error}",
   "err_no_purchases": "Šim Apple kontam netika atrasti iepriekšējie Pro pirkumi.",
-  "err_purchase_cancelled": "Pirkums neizdevās vai tika atcelts."
+  "err_purchase_cancelled": "Pirkums neizdevās vai tika atcelts.",
+  "copy_full_path": "Kopēt pilno ceļu"
 }

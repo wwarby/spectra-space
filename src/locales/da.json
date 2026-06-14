@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit-køb mislykkedes: {error}",
   "err_restore_failed": "StoreKit-gendannelse mislykkedes: {error}",
   "err_no_purchases": "Der blev ikke fundet nogen tidligere Pro-køb til denne Apple-konto.",
-  "err_purchase_cancelled": "Køb mislykkedes eller blev annulleret."
+  "err_purchase_cancelled": "Køb mislykkedes eller blev annulleret.",
+  "copy_full_path": "Kopier fuld sti"
 }

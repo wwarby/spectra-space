@@ -73,5 +73,6 @@
   "err_purchase_failed": "Zakup StoreKit nie powiódł się: {error}",
   "err_restore_failed": "Przywracanie StoreKit nie powiodło się: {error}",
   "err_no_purchases": "Nie znaleziono wcześniejszych zakupów Pro dla tego konta Apple.",
-  "err_purchase_cancelled": "Zakup nie powiódł się lub został anulowany."
+  "err_purchase_cancelled": "Zakup nie powiódł się lub został anulowany.",
+  "copy_full_path": "Kopiuj pełną ścieżkę"
 }

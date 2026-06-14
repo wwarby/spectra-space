@@ -73,5 +73,6 @@
   "err_purchase_failed": "Ошибка покупки StoreKit: {error}",
   "err_restore_failed": "Ошибка восстановления StoreKit: {error}",
   "err_no_purchases": "Предыдущие покупки Pro для этой учетной записи Apple не найдены.",
-  "err_purchase_cancelled": "Покупка не удалась или была отменена."
+  "err_purchase_cancelled": "Покупка не удалась или была отменена.",
+  "copy_full_path": "Копировать полный путь"
 }

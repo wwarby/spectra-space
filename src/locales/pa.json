@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit ਖਰੀਦ ਅਸਫਲ ਰਹੀ: {error}",
   "err_restore_failed": "StoreKit ਬਹਾਲੀ ਅਸਫล ਰਹੀ: {error}",
   "err_no_purchases": "ਇਸ Apple ਖਾਤੇ ਲਈ ਕੋਈ ਪਿਛਲੀ ਪ੍ਰੋ ਖਰੀਦ ਨਹੀਂ ਮਿਲੀ।",
-  "err_purchase_cancelled": "ਖਰੀਦ ਅਸਫਲ ਰਹੀ ਜਾਂ ਰੱਦ ਕਰ ਦਿੱਤੀ ਗਈ।"
+  "err_purchase_cancelled": "ਖਰੀਦ ਅਸਫਲ ਰਹੀ ਜਾਂ ਰੱਦ ਕਰ ਦਿੱਤੀ ਗਈ।",
+  "copy_full_path": "ਪੂਰਾ ਪਾਥ ਕਾਪੀ ਕਰੋ"
 }

@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit-aankoop het misluk: {error}",
   "err_restore_failed": "StoreKit-herstel het misluk: {error}",
   "err_no_purchases": "Geen vorige Pro-aankope gevind vir hierdie Apple-rekening nie.",
-  "err_purchase_cancelled": "Aankoop het misluk of is gekanselleer."
+  "err_purchase_cancelled": "Aankoop het misluk of is gekanselleer.",
+  "copy_full_path": "Kopieer volledige pad"
 }

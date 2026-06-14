@@ -73,5 +73,6 @@
   "err_purchase_failed": "Nakup prek StoreKit ni uspel: {error}",
   "err_restore_failed": "Obnovitev prek StoreKit ni uspela: {error}",
   "err_no_purchases": "Za ta Apple račun ni bilo mogoče najti predhodnih nakupov različice Pro.",
-  "err_purchase_cancelled": "Nakup ni uspel ali pa je bil preklican."
+  "err_purchase_cancelled": "Nakup ni uspel ali pa je bil preklican.",
+  "copy_full_path": "Kopiraj celotno pot"
 }

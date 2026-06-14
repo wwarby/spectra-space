@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit କ୍ରୟ ବିଫଳ ହେଲା: {error}",
   "err_restore_failed": "StoreKit ପୁନରୁଦ୍ଧାର ବିଫଳ ହେଲା: {error}",
   "err_no_purchases": "ଏହି ଆପଲ୍ ଆକାଉଣ୍ଟ୍ ପାଇଁ କୌଣସି ପୂର୍ବ ପ୍ରୋ କ୍ରୟ ମିଳିଲା ନାହିଁ ।",
-  "err_purchase_cancelled": "କ୍ରୟ ବିଫଳ ହେଲା କିମ୍ବା ବାତିଲ୍ ହେଲା ।"
+  "err_purchase_cancelled": "କ୍ରୟ ବିଫଳ ହେଲା କିମ୍ବା ବାତିଲ୍ ହେଲା ।",
+  "copy_full_path": "ସମ୍ପୂର୍ଣ୍ଣ ପଥ କପି କରନ୍ତୁ"
 }

@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit ক্রয় ব্যর্থ হয়েছে: {error}",
   "err_restore_failed": "StoreKit পুনরুদ্ধার ব্যর্থ হয়েছে: {error}",
   "err_no_purchases": "এই অ্যাপল অ্যাকাউন্টের জন্য কোনো পূর্ববর্তী প্রো ক্রয় পাওয়া যায়নি।",
-  "err_purchase_cancelled": "ক্রয় ব্যর্থ হয়েছে বা বাতিল করা হয়েছে।"
+  "err_purchase_cancelled": "ক্রয় ব্যর্থ হয়েছে বা বাতিল করা হয়েছে।",
+  "copy_full_path": "সম্পূর্ণ পাথ কপি করুন"
 }

@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit の購入に失敗しました: {error}",
   "err_restore_failed": "StoreKit の復元に失敗しました: {error}",
   "err_no_purchases": "この Apple アカウントに対応する過去の Pro 購入履歴が見つかりません。",
-  "err_purchase_cancelled": "購入が失敗したか、キャンセルされました。"
+  "err_purchase_cancelled": "購入が失敗したか、キャンセルされました。",
+  "copy_full_path": "フルパスをコピー"
 }

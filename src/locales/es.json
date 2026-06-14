@@ -73,5 +73,6 @@
   "err_purchase_failed": "Error de compra de StoreKit: {error}",
   "err_restore_failed": "Error de restauración de StoreKit: {error}",
   "err_no_purchases": "No se encontraron compras Pro anteriores para esta cuenta de Apple.",
-  "err_purchase_cancelled": "La compra falló o fue cancelada."
+  "err_purchase_cancelled": "La compra falló o fue cancelada.",
+  "copy_full_path": "Copiar ruta completa"
 }

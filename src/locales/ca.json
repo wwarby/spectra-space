@@ -73,5 +73,6 @@
   "err_purchase_failed": "Ha fallat la compra de StoreKit: {error}",
   "err_restore_failed": "Ha fallat la restauració de StoreKit: {error}",
   "err_no_purchases": "No s'han trobat compres Pro anteriors per a aquest compte d'Apple.",
-  "err_purchase_cancelled": "La compra ha fallat o s'ha cancel·lat."
+  "err_purchase_cancelled": "La compra ha fallat o s'ha cancel·lat.",
+  "copy_full_path": "Copiar camí complet"
 }

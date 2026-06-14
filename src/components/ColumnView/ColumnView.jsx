@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Folder, File, ChevronRight, FolderOpen, ExternalLink, Eye, Trash2 } from "lucide-react";
+import { Folder, File, ChevronRight, FolderOpen, ExternalLink, Eye, Trash2, Copy } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../../i18n";
 import { formatBytes } from "../../utils";
@@ -147,6 +147,15 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
       setContextMenu(null);
     },
 
+    executeCopyPath: () => {
+      if (!contextMenu) return;
+      navigator.clipboard.writeText(contextMenu.item.path)
+        .catch((err) => {
+          console.error("Failed to copy path to clipboard:", err);
+        });
+      setContextMenu(null);
+    },
+
     executeTrash: () => {
       if (!contextMenu) return;
       if (onTriggerTrash) {
@@ -262,6 +271,10 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
           <div className={styles.contextMenuItem} onClick={handle.executeQuickView}>
             <Eye size={14} className={styles.menuItemIcon} aria-hidden="true" />
             <span>{t("quick_view")}</span>
+          </div>
+          <div className={styles.contextMenuItem} onClick={handle.executeCopyPath}>
+            <Copy size={14} className={styles.menuItemIcon} aria-hidden="true" />
+            <span>{t("copy_full_path")}</span>
           </div>
           <div className={styles.contextMenuDivider} />
           <div className={`${styles.contextMenuItem} ${styles.deleteOption}`} onClick={handle.executeTrash}>

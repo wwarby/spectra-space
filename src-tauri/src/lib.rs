@@ -688,6 +688,7 @@ struct AppMenuState {
     open_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
     reveal_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
     quick_view_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
+    copy_path_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
 }
 
 #[tauri::command]
@@ -786,6 +787,14 @@ fn update_menu_state(app: AppHandle, has_selection: bool) {
         guard.clone()
     };
     if let Some(item) = quick_view_item {
+        let _ = item.set_enabled(has_selection);
+    }
+
+    let copy_path_item = {
+        let guard = state.copy_path_menu_item.lock().unwrap();
+        guard.clone()
+    };
+    if let Some(item) = copy_path_item {
         let _ = item.set_enabled(has_selection);
     }
 }
@@ -895,6 +904,7 @@ pub fn run() {
             open_menu_item: Mutex::new(None),
             reveal_menu_item: Mutex::new(None),
             quick_view_menu_item: Mutex::new(None),
+            copy_path_menu_item: Mutex::new(None),
         })
         .invoke_handler(tauri::generate_handler![
             select_directory,
@@ -939,6 +949,7 @@ pub fn run() {
             let open_menu_item = MenuItem::with_id(app, "open", "Open", false, Some("CmdOrCtrl+O"))?;
             let reveal_menu_item = MenuItem::with_id(app, "reveal", "Reveal in Finder", false, Some("CmdOrCtrl+R"))?;
             let quick_view_menu_item = MenuItem::with_id(app, "quick_view", "Quick View", false, None::<&str>)?;
+            let copy_path_menu_item = MenuItem::with_id(app, "copy_path", "Copy Full Path", false, Some("Option+CmdOrCtrl+C"))?;
 
             // File menu - scanning operations
             let scan_home_item = MenuItem::with_id(app, "scan_home", "Scan Home Directory", true, Some("CmdOrCtrl+H"))?;
@@ -973,6 +984,7 @@ pub fn run() {
                 *state.open_menu_item.lock().unwrap() = Some(open_menu_item.clone());
                 *state.reveal_menu_item.lock().unwrap() = Some(reveal_menu_item.clone());
                 *state.quick_view_menu_item.lock().unwrap() = Some(quick_view_menu_item.clone());
+                *state.copy_path_menu_item.lock().unwrap() = Some(copy_path_menu_item.clone());
             }
 
             let file_submenu = Submenu::with_items(
@@ -983,6 +995,7 @@ pub fn run() {
                     &open_menu_item,
                     &reveal_menu_item,
                     &quick_view_menu_item,
+                    &copy_path_menu_item,
                     &move_to_trash_item,
                     &PredefinedMenuItem::separator(app)?,
                     &scan_home_item,
@@ -1126,6 +1139,8 @@ pub fn run() {
                     let _ = app_handle.emit("menu-reveal", ());
                 } else if id == "quick_view" {
                     let _ = app_handle.emit("menu-quick-view", ());
+                } else if id == "copy_path" {
+                    let _ = app_handle.emit("menu-copy-path", ());
                 } else if id == "scan_home" {
                     let _ = app_handle.emit("menu-scan-home", ());
                 } else if id == "select_folder" {
