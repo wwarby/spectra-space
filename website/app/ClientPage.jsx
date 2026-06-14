@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { 
   HardDrive, 
@@ -250,7 +251,11 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
           <div className="header-actions">
             <div className="lang-switcher">
               <Languages size={16} />
-              <select value={lang} onChange={(e) => handleLanguageChange(e.target.value)}>
+              <select 
+                value={lang} 
+                onChange={(e) => handleLanguageChange(e.target.value)}
+                aria-label="Select Language"
+              >
                 {locales.map((l) => (
                   <option key={l} value={l}>
                     {languageNames[l] || l.toUpperCase()}
@@ -259,7 +264,11 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
               </select>
             </div>
 
-            <button className="mobile-menu-toggle" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+            <button 
+              className="mobile-menu-toggle" 
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle Menu"
+            >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
@@ -402,7 +411,7 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
         {tab === 'get-started' && (
           <section className="legal-section">
             <div className="legal-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-              <img 
+              <Image 
                 src="/logo_square_240.webp" 
                 alt="SpectraSpace Logo" 
                 width={120} 
@@ -432,12 +441,12 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
               {/* Step 2: Scan Home Directory */}
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
-                  <img 
+                  <Image 
                     src="/gs_feature_03.webp" 
                     alt="SpectraSpace Home Directory Scan View" 
                     width={856}
                     height={902}
-                    fetchPriority="high"
+                    priority
                   />
                 </div>
 
@@ -465,12 +474,11 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
                 </div>
 
                 <div className="gs-screenshot-frame">
-                  <img 
+                  <Image 
                     src="/gs_feature_01.webp" 
                     alt="SpectraSpace Storage Breakdown View" 
                     width={856}
                     height={902}
-                    loading="lazy"
                   />
                 </div>
               </div>
@@ -478,12 +486,11 @@ export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
               {/* Step 4: Choose Folders / Pro Features */}
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
-                  <img 
+                  <Image 
                     src="/gs_feature_02.webp" 
                     alt="SpectraSpace Welcome Scan Mode Selection" 
                     width={856}
                     height={902}
-                    loading="lazy"
                   />
                 </div>
 
@@ -934,7 +941,12 @@ function SupportForm({ t }) {
                     {attachments.map((att, idx) => (
                       <div key={idx} className="attachment-item">
                         <span className="attachment-name">{att.name}</span>
-                        <button type="button" className="remove-att-btn" onClick={() => removeAttachment(idx)}>
+                        <button 
+                          type="button" 
+                          className="remove-att-btn" 
+                          onClick={() => removeAttachment(idx)}
+                          aria-label="Remove attachment"
+                        >
                           <X size={14} />
                         </button>
                       </div>
