@@ -38,7 +38,9 @@ function getLocale(request) {
 
 export function middleware(request) {
   const { pathname, searchParams } = request.nextUrl;
-  const hasNoCache = searchParams.has('nocache');
+  const hasNoCacheParam = searchParams.has('nocache');
+  const hasNoCacheCookie = request.cookies.get('nocache')?.value === '1';
+  const hasNoCache = hasNoCacheParam || hasNoCacheCookie;
 
   let response;
 
@@ -70,7 +72,27 @@ export function middleware(request) {
     response = NextResponse.next();
   }
 
-  // If ?nocache is present, disable all levels of caching on the response
+  // Manage cookie propagation on HTML requests so that sub-resources automatically bypass cache
+  const acceptHeader = request.headers.get('accept') || '';
+  const isHtml = acceptHeader.includes('text/html');
+
+  if (isHtml) {
+    if (hasNoCacheParam) {
+      response.cookies.set('nocache', '1', {
+        path: '/',
+        sameSite: 'lax',
+        maxAge: 3600 // Cache-bypassing active for 1 hour of sub-resource loading
+      });
+    } else if (hasNoCacheCookie) {
+      // Clear cookie on standard navigation
+      response.cookies.set('nocache', '', {
+        path: '/',
+        maxAge: 0
+      });
+    }
+  }
+
+  // If ?nocache is present or nocache cookie is active, disable all levels of caching on the response
   if (hasNoCache) {
     response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
     response.headers.set('CDN-Cache-Control', 'no-store');

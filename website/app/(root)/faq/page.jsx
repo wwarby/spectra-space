@@ -1,40 +1,19 @@
-import ClientPage from '../../ClientPage';
-import { translations } from '../../../src/i18n';
-import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
+import FAQPage from '../../components/pages/FAQPage/FAQPage';
+import PageLayout from '../../components/organisms/PageLayout/PageLayout';
+import { makeGenerateMetadata, getPageProps } from '../../route-helpers';
 
-export async function generateMetadata() {
-  const dict = translations.en;
-  const canonicalUrl = 'https://spectraspace.app/faq';
-  const title = `${dict.faq_title} | SpectraSpace`;
-  const description = getSeoDescription(
-    dict,
-    'faq_subtitle'
-  );
-  
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'en': 'https://spectraspace.app/faq',
-        'x-default': 'https://spectraspace.app/faq',
-        ...Object.keys(translations).reduce((acc, loc) => {
-          if (loc !== 'en') acc[loc] = `https://spectraspace.app/${loc}/faq`;
-          return acc;
-        }, {})
-      }
-    },
-    ...getBaseMetadata({
-      title,
-      description,
-      url: canonicalUrl,
-      locale: 'en',
-      dict
-    })
-  };
-}
+export const generateMetadata = makeGenerateMetadata({
+  path: 'faq',
+  titleKey: 'faq_title',
+  descKey: 'faq_subtitle',
+  fallbackTitle: 'FAQ'
+});
 
 export default function FAQ() {
-  return <ClientPage lang="en" tab="faq" dict={translations.en} />;
+  const { lang, dict } = getPageProps();
+  return (
+    <PageLayout lang={lang} dict={dict}>
+      <FAQPage dict={dict} />
+    </PageLayout>
+  );
 }

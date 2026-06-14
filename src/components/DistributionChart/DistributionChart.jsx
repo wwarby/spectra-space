@@ -1,5 +1,6 @@
 import React from "react";
-import { t } from "../i18n";
+import { t } from "../../i18n";
+import styles from "./DistributionChart.module.css";
 
 // Helper to format bytes
 function formatBytes(bytes) {
@@ -58,35 +59,36 @@ export default function DistributionChart({ selectedItems }) {
     .sort((a, b) => b.bytes - a.bytes);
 
   return (
-    <div className="chart-container">
-      <div className="chart-title">{t("storage_breakdown")}</div>
+    <div className={styles.chartContainer}>
+      <div className={styles.chartTitle}>{t("storage_breakdown")}</div>
       
       {totalBytes > 0 ? (
         <>
-          <div className="stacked-bar">
+          <div className={styles.stackedBar} role="img" aria-label={t("storage_breakdown")}>
             {segments.map(seg => (
               <div
                 key={seg.type}
-                className="bar-segment"
+                className={styles.barSegment}
                 style={{
                   width: `${seg.percent}%`,
                   backgroundColor: seg.color
                 }}
                 title={`${t(seg.type.toLowerCase())}: ${formatBytes(seg.bytes)} (${seg.percent.toFixed(1)}%)`}
+                aria-hidden="true"
               />
             ))}
           </div>
           
-          <div className="chart-legend">
+          <div className={styles.chartLegend}>
             {segments.map(seg => (
-              <div key={seg.type} className="legend-item">
-                <div className="legend-left">
-                  <span className="legend-dot" style={{ backgroundColor: seg.color }} />
-                  <span className="legend-name">{t(seg.type.toLowerCase())}</span>
+              <div key={seg.type} className={styles.legendItem}>
+                <div className={styles.legendLeft}>
+                  <span className={styles.legendDot} style={{ backgroundColor: seg.color }} />
+                  <span className={styles.legendName}>{t(seg.type.toLowerCase())}</span>
                 </div>
-                <div className="legend-right">
-                  <span className="legend-size">{formatBytes(seg.bytes)}</span>
-                  <span className="legend-percent">{seg.percent.toFixed(0)}%</span>
+                <div className={styles.legendRight}>
+                  <span className={styles.legendSize}>{formatBytes(seg.bytes)}</span>
+                  <span className={styles.legendPercent}>{seg.percent.toFixed(0)}%</span>
                 </div>
               </div>
             ))}

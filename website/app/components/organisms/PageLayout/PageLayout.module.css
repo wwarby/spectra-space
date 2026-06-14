@@ -1,0 +1,53 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 45vw;
+  height: 45vw;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+}
+
+.glow-1 {
+  top: -10vw;
+  right: -5vw;
+  background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+}
+
+.glow-2 {
+  bottom: 15vw;
+  left: -10vw;
+  background: radial-gradient(circle, var(--purple-glow) 0%, transparent 70%);
+}
+
+.glow-3 {
+  top: 35vw;
+  right: 25vw;
+  background: radial-gradient(circle, var(--blue-glow) 0%, transparent 70%);
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+@media (width <= 768px) {
+  .main-content {
+    padding: 2.5rem 1rem !important;
+  }
+}
+

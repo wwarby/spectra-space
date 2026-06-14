@@ -1,21 +1,14 @@
 import { translations } from '../src/i18n';
 
 export function getSeoDescription(dict, pageDescKey, fallbackText) {
-  let desc = (pageDescKey ? dict[pageDescKey] : null) || (pageDescKey ? translations.en[pageDescKey] : null) || fallbackText;
-  
-  if (desc && desc.length < 110 && dict.hero_subtitle) {
-    desc = `${desc} ${dict.hero_subtitle}`.trim();
-  }
-  
-  if (desc && desc.length > 160) {
-    desc = desc.substring(0, 157) + '...';
-  }
-  
-  return desc;
+  return (pageDescKey ? dict[pageDescKey] : null) || (pageDescKey ? translations.en[pageDescKey] : null) || fallbackText;
 }
 
 export function getBaseMetadata({ title, description, url, locale = 'en', dict }) {
   const resolvedDict = dict || translations[locale] || translations.en;
+  const allLocales = Object.keys(translations);
+  const localeAlternate = allLocales.filter((l) => l !== locale);
+
   return {
     openGraph: {
       title,
@@ -23,6 +16,7 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
       url,
       siteName: 'SpectraSpace',
       locale,
+      localeAlternate,
       type: 'website',
       images: [
         {
@@ -38,6 +32,17 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
       title,
       description,
       images: ['https://spectraspace.app/logo_square_240.webp'],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     }
   };
 }

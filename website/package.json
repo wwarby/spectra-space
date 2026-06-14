@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint:js": "eslint 'app/**/*.{js,jsx}' 'middleware.js'",
+    "lint:css": "stylelint 'app/**/*.css'",
+    "lint": "npm run lint:js && npm run lint:css"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -14,5 +17,12 @@
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.16.0",
+    "eslint-config-next": "^15.1.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "stylelint": "^16.11.0",
+    "stylelint-config-standard": "^36.0.0"
   }
 }

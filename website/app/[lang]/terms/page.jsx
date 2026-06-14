@@ -1,45 +1,20 @@
-import ClientPage from '../../ClientPage';
-import { translations } from '../../../src/i18n';
-import { getSeoDescription, getBaseMetadata } from '../../seo-helper';
+import TermsPage from '../../components/pages/TermsPage/TermsPage';
+import PageLayout from '../../components/organisms/PageLayout/PageLayout';
+import { makeGenerateMetadata, getPageProps } from '../../route-helpers';
 
-export async function generateMetadata({ params }) {
+export const generateMetadata = makeGenerateMetadata({
+  path: 'terms',
+  titleKey: 'terms_title',
+  descKey: 'terms_seo_desc',
+  fallbackTitle: 'Terms of Service'
+});
+
+export default async function TermsRoute({ params }) {
   const resolvedParams = await params;
-  const lang = resolvedParams.lang;
-  const dict = translations[lang] || translations.en;
-  const canonicalUrl = `https://spectraspace.app/${lang}/terms`;
-  const title = `${dict.terms_title} | SpectraSpace`;
-  const description = getSeoDescription(
-    dict,
-    'terms_seo_desc'
+  const { lang, dict } = getPageProps(resolvedParams);
+  return (
+    <PageLayout lang={lang} dict={dict}>
+      <TermsPage dict={dict} />
+    </PageLayout>
   );
-  
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'en': 'https://spectraspace.app/terms',
-        'x-default': 'https://spectraspace.app/terms',
-        ...Object.keys(translations).reduce((acc, loc) => {
-          if (loc !== 'en') acc[loc] = `https://spectraspace.app/${loc}/terms`;
-          return acc;
-        }, {})
-      }
-    },
-    ...getBaseMetadata({
-      title,
-      description,
-      url: canonicalUrl,
-      locale: lang,
-      dict
-    })
-  };
-}
-
-export default async function Terms({ params }) {
-  const resolvedParams = await params;
-  const lang = resolvedParams.lang;
-  const dict = { ...translations.en, ...(translations[lang] || {}) };
-  return <ClientPage lang={lang} tab="terms" dict={dict} />;
 }
