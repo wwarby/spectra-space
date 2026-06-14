@@ -344,6 +344,32 @@ fn scan_path<R: tauri::Runtime>(
     let mut sorted_children = children;
     sorted_children.sort_by(|a, b| b.size.cmp(&a.size));
 
+    let max_children = 500;
+    if sorted_children.len() > max_children {
+        let size_kept: u64 = sorted_children[..max_children].iter().map(|c| c.size).sum();
+        let remaining_size = size.saturating_sub(size_kept);
+        
+        sorted_children.truncate(max_children);
+        
+        if remaining_size > 0 {
+            let path_other = if path_str.ends_with('/') {
+                format!("{}[Other]", path_str)
+            } else {
+                format!("{}/[Other]", path_str)
+            };
+            sorted_children.push(FileNode {
+                name: "[Other]".to_string(),
+                path: path_other,
+                is_dir: false,
+                size: remaining_size,
+                children: Vec::new(),
+                file_type: "Other",
+                created: None,
+                modified: None,
+            });
+        }
+    }
+
     if depth == 1 {
         top_level_done.fetch_add(1, Ordering::Relaxed);
     }
@@ -497,6 +523,32 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<ScanResponse,
     }
 
     sorted_children.sort_by(|a, b| b.size.cmp(&a.size));
+
+    let max_children = 500;
+    if sorted_children.len() > max_children {
+        let size_kept: u64 = sorted_children[..max_children].iter().map(|c| c.size).sum();
+        let remaining_size = total_size.saturating_sub(size_kept);
+        
+        sorted_children.truncate(max_children);
+        
+        if remaining_size > 0 {
+            let path_other = if path.ends_with('/') {
+                format!("{}[Other]", path)
+            } else {
+                format!("{}/[Other]", path)
+            };
+            sorted_children.push(FileNode {
+                name: "[Other]".to_string(),
+                path: path_other,
+                is_dir: false,
+                size: remaining_size,
+                children: Vec::new(),
+                file_type: "Other",
+                created: None,
+                modified: None,
+            });
+        }
+    }
 
     let root_name = root_path.file_name()
         .map(|s| s.to_string_lossy().into_owned())

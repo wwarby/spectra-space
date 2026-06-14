@@ -99,6 +99,11 @@ describe("isBlockedPath", () => {
     expect(isBlockedPath("/users/wwarby/", homePath)).toBe(true);
   });
 
+  it("blocks virtual other/small files node", () => {
+    expect(isBlockedPath("/Users/wwarby/[Other]", homePath)).toBe(true);
+    expect(isBlockedPath("/users/wwarby/documents/[other]/", homePath)).toBe(true);
+  });
+
   it("allows safe paths", () => {
     expect(isBlockedPath("/System/Library/Fonts", homePath)).toBe(false);
     expect(isBlockedPath("/Users/wwarby/Documents", homePath)).toBe(false);
