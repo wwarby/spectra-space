@@ -26,9 +26,9 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
       type: 'website',
       images: [
         {
-          url: 'https://spectraspace.app/logo_square.jpg',
-          width: 512,
-          height: 512,
+          url: 'https://spectraspace.app/logo_square_240.webp',
+          width: 240,
+          height: 240,
           alt: resolvedDict.about_description || 'SpectraSpace Disk Space Visualizer',
         }
       ],
@@ -37,7 +37,7 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://spectraspace.app/logo_square.jpg'],
+      images: ['https://spectraspace.app/logo_square_240.webp'],
     }
   };
 }
