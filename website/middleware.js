@@ -37,37 +37,55 @@ function getLocale(request) {
 }
 
 export function middleware(request) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
+  const hasNoCache = searchParams.has('nocache');
+
+  let response;
 
   // 1. Redirect '/en' or '/en/xxx' to canonical root (no '/en') permanently for caching
   if (pathname === '/en') {
     request.nextUrl.pathname = '/';
-    return NextResponse.redirect(request.nextUrl, 308);
-  }
-  if (pathname.startsWith('/en/')) {
+    response = NextResponse.redirect(request.nextUrl, 308);
+  } else if (pathname.startsWith('/en/')) {
     request.nextUrl.pathname = pathname.substring(3);
-    return NextResponse.redirect(request.nextUrl, 308);
+    response = NextResponse.redirect(request.nextUrl, 308);
+  } else {
+    // 2. Check if pathname has a non-English locale prefix
+    const pathnameHasLocale = locales.some(
+      (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
+    );
+
+    if (!pathnameHasLocale) {
+      // 3. Negotiate root visits based on locale preference
+      const locale = getLocale(request);
+      if (locale !== 'en') {
+        request.nextUrl.pathname = `/${locale}${pathname}`;
+        response = NextResponse.redirect(request.nextUrl);
+      }
+    }
   }
 
-  // 2. Check if pathname has a non-English locale prefix
-  const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
-  );
-
-  if (pathnameHasLocale) return;
-
-  // 3. Negotiate root visits based on locale preference
-  const locale = getLocale(request);
-  if (locale !== 'en') {
-    request.nextUrl.pathname = `/${locale}${pathname}`;
-    return NextResponse.redirect(request.nextUrl);
+  // If no redirect response was created, continue with the request
+  if (!response) {
+    response = NextResponse.next();
   }
+
+  // If ?nocache is present, disable all levels of caching on the response
+  if (hasNoCache) {
+    response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
+    response.headers.set('CDN-Cache-Control', 'no-store');
+    response.headers.set('Vercel-CDN-Cache-Control', 'no-store');
+    response.headers.set('Pragma', 'no-cache');
+    response.headers.set('Expires', '0');
+  }
+
+  return response;
 }
 
 export const config = {
   matcher: [
-    // Skip all internal paths (_next), API routes, and static files in the root folder with extensions
-    '/((?!api|_next/static|_next/image|[^/]+\\.[^/]+$).*)',
+    // Skip heavy static chunk directories and API routes, but match all public pages and root static assets
+    '/((?!api|_next/static|_next/image).*)',
   ],
 };
 
