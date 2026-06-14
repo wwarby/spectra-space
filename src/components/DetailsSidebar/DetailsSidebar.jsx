@@ -5,6 +5,22 @@ import { formatBytes } from "../../utils";
 import DistributionChart from "../DistributionChart/DistributionChart";
 import styles from "./DetailsSidebar.module.css";
 
+const formatDate = (timestamp) => {
+  if (!timestamp) return null;
+  try {
+    return new Date(timestamp).toLocaleString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+  } catch (e) {
+    return null;
+  }
+};
+
 export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTrash }) {
   if (!checkedItems || checkedItems.length === 0) return null;
 
@@ -96,6 +112,22 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
               </div>
             </div>
           </div>
+          {(checkedItems[0].created || checkedItems[0].modified) && (
+            <div className={styles.itemDetailDates}>
+              {checkedItems[0].created && (
+                <div className={styles.itemDetailDateRow}>
+                  <span className={styles.dateLabel}>{t("created")}</span>
+                  <span className={styles.dateVal}>{formatDate(checkedItems[0].created)}</span>
+                </div>
+              )}
+              {checkedItems[0].modified && (
+                <div className={styles.itemDetailDateRow}>
+                  <span className={styles.dateLabel}>{t("modified")}</span>
+                  <span className={styles.dateVal}>{formatDate(checkedItems[0].modified)}</span>
+                </div>
+              )}
+            </div>
+          )}
           <div className={styles.itemDetailPath} title={checkedItems[0].path}>
             {checkedItems[0].path}
           </div>

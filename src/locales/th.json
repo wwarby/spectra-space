@@ -74,5 +74,7 @@
   "err_restore_failed": "การคืนค่า StoreKit ล้มเหลว: {error}",
   "err_no_purchases": "ไม่พบประวัติการซื้อ Pro สำหรับบัญชี Apple นี้",
   "err_purchase_cancelled": "การซื้อล้มเหลวหรือถูกยกเลิก",
-  "copy_full_path": "คัดลอกเส้นทางแบบเต็ม"
+  "copy_full_path": "คัดลอกเส้นทางแบบเต็ม",
+  "created": "สร้างแล้ว",
+  "modified": "แก้ไขเมื่อ"
 }

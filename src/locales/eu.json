@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit leheneratzeak huts egin du: {error}",
   "err_no_purchases": "Ez da aurreko Pro erosketarik aurkitu Apple kontu honetan.",
   "err_purchase_cancelled": "Erosketak huts egin du edo bertan behera utzi da.",
-  "copy_full_path": "Kopiatu bide osoa"
+  "copy_full_path": "Kopiatu bide osoa",
+  "created": "Sortua",
+  "modified": "Aldatua"
 }

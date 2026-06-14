@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit पुनर्स्थापन अपयशी ठरले: {error}",
   "err_no_purchases": "या Apple खात्यासाठी कोणतीही मागील प्रो खरेदी आढळली नाही.",
   "err_purchase_cancelled": "खरेदी अपयशी ठरली किंवा रद्द केली गेली.",
-  "copy_full_path": "पूर्ण पाथ कॉपी करा"
+  "copy_full_path": "पूर्ण पाथ कॉपी करा",
+  "created": "तयार केले",
+  "modified": "सुधारित"
 }

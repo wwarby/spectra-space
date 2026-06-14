@@ -50,6 +50,8 @@ struct FileNode {
     size: u64,
     children: Vec<FileNode>,
     file_type: &'static str,
+    created: Option<u64>,
+    modified: Option<u64>,
 }
 
 #[derive(Serialize)]
@@ -210,6 +212,14 @@ fn scan_path<R: tauri::Runtime>(
             }
         }
 
+        let created = metadata.created().ok()
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map(|d| d.as_millis() as u64);
+
+        let modified = metadata.modified().ok()
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map(|d| d.as_millis() as u64);
+
         return Some(FileNode {
             name,
             path: path_str,
@@ -217,6 +227,8 @@ fn scan_path<R: tauri::Runtime>(
             size,
             children: Vec::new(),
             file_type,
+            created,
+            modified,
         });
     }
 
@@ -238,6 +250,8 @@ fn scan_path<R: tauri::Runtime>(
                 size: 0,
                 children: Vec::new(),
                 file_type: "Folder",
+                created: None,
+                modified: None,
             });
         }
     }
@@ -256,6 +270,8 @@ fn scan_path<R: tauri::Runtime>(
                 size: 0,
                 children: Vec::new(),
                 file_type: "Folder",
+                created: None,
+                modified: None,
             });
         }
     }
@@ -271,6 +287,8 @@ fn scan_path<R: tauri::Runtime>(
                 size: 0,
                 children: Vec::new(),
                 file_type: "Folder",
+                created: None,
+                modified: None,
             });
         }
     };
@@ -330,6 +348,14 @@ fn scan_path<R: tauri::Runtime>(
         top_level_done.fetch_add(1, Ordering::Relaxed);
     }
 
+    let created = metadata.created().ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_millis() as u64);
+
+    let modified = metadata.modified().ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_millis() as u64);
+
     Some(FileNode {
         name,
         path: path_str,
@@ -337,6 +363,8 @@ fn scan_path<R: tauri::Runtime>(
         size,
         children: sorted_children,
         file_type: "Folder",
+        created,
+        modified,
     })
 }
 
@@ -460,6 +488,8 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<ScanResponse,
                     size: unscanned_bytes,
                     children: Vec::new(),
                     file_type: "System",
+                    created: None,
+                    modified: None,
                 });
                 total_size = used_bytes;
             }
@@ -484,6 +514,18 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<ScanResponse,
     let mut intervals = blocked_intervals.lock().unwrap();
     let blocked_time_ms = calculate_blocked_time(&mut intervals);
 
+    let (root_created, root_modified) = fs::metadata(&root_path).ok()
+        .map(|meta| {
+            let c = meta.created().ok()
+                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                .map(|d| d.as_millis() as u64);
+            let m = meta.modified().ok()
+                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                .map(|d| d.as_millis() as u64);
+            (c, m)
+        })
+        .unwrap_or((None, None));
+
     Ok(ScanResponse {
         tree: Some(FileNode {
             name: root_name,
@@ -492,6 +534,8 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<ScanResponse,
             size: total_size,
             children: sorted_children,
             file_type: "Folder",
+            created: root_created,
+            modified: root_modified,
         }),
         blocked_time_ms,
     })

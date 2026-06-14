@@ -74,5 +74,7 @@
   "err_restore_failed": "Échec de la restauration StoreKit : {error}",
   "err_no_purchases": "Aucun achat Pro précédent trouvé pour ce compte Apple.",
   "err_purchase_cancelled": "L'achat a échoué ou a été annulé.",
-  "copy_full_path": "Copier le chemin complet"
+  "copy_full_path": "Copier le chemin complet",
+  "created": "Créé",
+  "modified": "Modifié"
 }

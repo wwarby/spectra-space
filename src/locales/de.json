@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit-Wiederherstellung fehlgeschlagen: {error}",
   "err_no_purchases": "Keine vorherigen Pro-Käufe für diesen Apple-Account gefunden.",
   "err_purchase_cancelled": "Kauf fehlgeschlagen oder abgebrochen.",
-  "copy_full_path": "Vollständigen Pfad kopieren"
+  "copy_full_path": "Vollständigen Pfad kopieren",
+  "created": "Erstellt",
+  "modified": "Geändert"
 }

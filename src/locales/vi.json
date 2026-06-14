@@ -74,5 +74,7 @@
   "err_restore_failed": "Khôi phục StoreKit thất bại: {error}",
   "err_no_purchases": "Không tìm thấy giao dịch Pro nào trước đây cho tài khoản Apple này.",
   "err_purchase_cancelled": "Giao dịch thất bại hoặc đã bị hủy.",
-  "copy_full_path": "Sao chép đường dẫn đầy đủ"
+  "copy_full_path": "Sao chép đường dẫn đầy đủ",
+  "created": "Đã tạo",
+  "modified": "Đã sửa đổi"
 }

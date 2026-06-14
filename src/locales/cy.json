@@ -74,5 +74,7 @@
   "err_restore_failed": "Methodd adferiad StoreKit: {error}",
   "err_no_purchases": "Ni chafwyd hyd i unrhyw bryniannau Pro blaenorol ar gyfer y cyfrif Apple hwn.",
   "err_purchase_cancelled": "Methodd y pryniant neu fe'i canslowyd.",
-  "copy_full_path": "Copïo Llwybr Llawn"
+  "copy_full_path": "Copïo Llwybr Llawn",
+  "created": "Crëwyd",
+  "modified": "Addaswyd"
 }

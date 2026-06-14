@@ -74,5 +74,7 @@
   "err_restore_failed": "A StoreKit visszaállítás sikertelen: {error}",
   "err_no_purchases": "Nem található korábbi Pro vásárlás ehhez az Apple fiókhoz.",
   "err_purchase_cancelled": "A vásárlás sikertelen volt, vagy megszakadt.",
-  "copy_full_path": "Teljes útvonal másolása"
+  "copy_full_path": "Teljes útvonal másolása",
+  "created": "Létrehozva",
+  "modified": "Módosítva"
 }

@@ -74,5 +74,7 @@
   "err_restore_failed": "StoreKit 복원 실패: {error}",
   "err_no_purchases": "이 Apple 계정에서 구매한 Pro 내역을 찾을 수 없습니다.",
   "err_purchase_cancelled": "구매에 실패했거나 취소되었습니다.",
-  "copy_full_path": "전체 경로 복사"
+  "copy_full_path": "전체 경로 복사",
+  "created": "생성일",
+  "modified": "수정일"
 }

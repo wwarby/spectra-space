@@ -74,5 +74,7 @@
   "err_restore_failed": "Помилка відновлення StoreKit: {error}",
   "err_no_purchases": "Для цього облікового запису Apple не знайдено попередніх покупок Pro.",
   "err_purchase_cancelled": "Купівля не вдалася або була скасована.",
-  "copy_full_path": "Копіювати повний шлях"
+  "copy_full_path": "Копіювати повний шлях",
+  "created": "Створено",
+  "modified": "Змінено"
 }
