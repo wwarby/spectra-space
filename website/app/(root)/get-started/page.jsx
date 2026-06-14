@@ -36,5 +36,5 @@ export async function generateMetadata() {
 }
 
 export default function GetStarted() {
-  return <ClientPage lang="en" tab="get-started" />;
+  return <ClientPage lang="en" tab="get-started" dict={translations.en} />;
 }

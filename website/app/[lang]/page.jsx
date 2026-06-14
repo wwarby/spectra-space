@@ -1,4 +1,5 @@
 import ClientPage from '../ClientPage';
+import { translations } from '../../src/i18n';
 import { notFound } from 'next/navigation';
 
 const locales = [
@@ -17,5 +18,7 @@ export default async function Page({ params }) {
     notFound();
   }
   
-  return <ClientPage lang={lang} tab="home" />;
+  const dict = { ...translations.en, ...(translations[lang] || {}) };
+  
+  return <ClientPage lang={lang} tab="home" dict={dict} />;
 }

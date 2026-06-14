@@ -40,5 +40,6 @@ export async function generateMetadata({ params }) {
 export default async function Support({ params }) {
   const resolvedParams = await params;
   const lang = resolvedParams.lang;
-  return <ClientPage lang={lang} tab="support" />;
+  const dict = { ...translations.en, ...(translations[lang] || {}) };
+  return <ClientPage lang={lang} tab="support" dict={dict} />;
 }

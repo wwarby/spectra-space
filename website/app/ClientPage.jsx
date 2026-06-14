@@ -18,7 +18,6 @@ import {
   X,
   ShieldAlert
 } from 'lucide-react';
-import { translations } from '../src/i18n';
 import '../src/App.css';
 
 
@@ -37,7 +36,15 @@ const languageNames = {
   kn: "ಕನ್ನಡ", ml: "മലയാളം", mr: "மराठी", or: "ଓଡ଼ିଆ", pa: "ਪੰਜਾਬੀ", ur: "اردو"
 };
 
-export default function ClientPage({ lang = 'en', tab = 'home' }) {
+const locales = [
+  'en', 'zh', 'ja', 'de', 'fr', 'ko', 'es', 'it', 'pt', 'ru', 'nl', 'sv', 'ar', 
+  'da', 'fi', 'no', 'tr', 'pl', 'th', 'vi', 'id', 'ms', 'el', 'hu', 'cs', 'ro', 
+  'uk', 'hr', 'sk', 'ca', 'he', 'hi', 'bg', 'et', 'lv', 'lt', 'sl', 'sr', 'is', 
+  'ga', 'sq', 'mk', 'sw', 'cy', 'lb', 'af', 'tl', 'ta', 'te', 'eu', 'gl', 'mt', 
+  'bn', 'gu', 'kn', 'ml', 'mr', 'or', 'pa', 'ur'
+];
+
+export default function ClientPage({ lang = 'en', tab = 'home', dict }) {
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
@@ -81,7 +88,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
   }, []);
 
   const t = (key) => {
-    return translations[lang]?.[key] || translations.en[key] || key;
+    return dict?.[key] || key;
   };
 
   const handleLanguageChange = (newLang) => {
@@ -216,7 +223,7 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
             <div className="lang-switcher">
               <Languages size={16} />
               <select value={lang} onChange={(e) => handleLanguageChange(e.target.value)}>
-                {Object.keys(translations).map((l) => (
+                {locales.map((l) => (
                   <option key={l} value={l}>
                     {languageNames[l] || l.toUpperCase()}
                   </option>
@@ -516,7 +523,13 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
         {tab === 'get-started' && (
           <section className="legal-section">
             <div className="legal-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-              <img src="/logo_square.jpg" alt="SpectraSpace Logo" style={{ width: '120px', height: '120px', borderRadius: '24px', boxShadow: '0 8px 30px rgba(0,0,0,0.5)', border: '1px solid var(--border-light)' }} />
+              <img 
+                src="/logo_square_240.webp" 
+                alt="SpectraSpace Logo" 
+                width={120} 
+                height={120} 
+                style={{ width: '120px', height: '120px', borderRadius: '24px', boxShadow: '0 8px 30px rgba(0,0,0,0.5)', border: '1px solid var(--border-light)' }} 
+              />
               <h1>{t('get_started_title')}</h1>
               <span className="last-updated">{t('get_started_subtitle')}</span>
             </div>
@@ -541,8 +554,11 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
                   <img 
-                    src="/gs_feature_03.png" 
+                    src="/gs_feature_03.webp" 
                     alt="SpectraSpace Home Directory Scan View" 
+                    width={856}
+                    height={902}
+                    fetchPriority="high"
                   />
                 </div>
 
@@ -571,8 +587,11 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
 
                 <div className="gs-screenshot-frame">
                   <img 
-                    src="/gs_feature_01.png" 
+                    src="/gs_feature_01.webp" 
                     alt="SpectraSpace Storage Breakdown View" 
+                    width={856}
+                    height={902}
+                    loading="lazy"
                   />
                 </div>
               </div>
@@ -581,8 +600,11 @@ export default function ClientPage({ lang = 'en', tab = 'home' }) {
               <div className="gs-feature-row">
                 <div className="gs-screenshot-frame">
                   <img 
-                    src="/gs_feature_02.png" 
+                    src="/gs_feature_02.webp" 
                     alt="SpectraSpace Welcome Scan Mode Selection" 
+                    width={856}
+                    height={902}
+                    loading="lazy"
                   />
                 </div>
 
