@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit-osto epäonnistui: {error}",
   "err_restore_failed": "StoreKit-palautus epäonnistui: {error}",
   "err_no_purchases": "Tälle Apple-tilille ei löytynyt aikaisempia Pro-ostoja.",
-  "err_purchase_cancelled": "Osto epäonnistui tai peruutettiin."
+  "err_purchase_cancelled": "Osto epäonnistui tai peruutettiin.",
+  "copy_full_path": "Kopioi koko polku"
 }

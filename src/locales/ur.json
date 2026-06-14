@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit خریداری ناکام ہو گئی: {error}",
   "err_restore_failed": "StoreKit بحالی ناکام ہو گئی: {error}",
   "err_no_purchases": "اس ایپل اکاؤنٹ کے لیے کوئی سابقہ پرو خریداری نہیں ملی۔",
-  "err_purchase_cancelled": "خریداری ناکام ہو گئی یا منسوخ کر دی گئی۔"
+  "err_purchase_cancelled": "خریداری ناکام ہو گئی یا منسوخ کر دی گئی۔",
+  "copy_full_path": "مکمل راستہ کاپی کریں"
 }

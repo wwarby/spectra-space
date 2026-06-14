@@ -73,5 +73,6 @@
   "err_purchase_failed": "StoreKit-kjøp mislyktes: {error}",
   "err_restore_failed": "StoreKit-gjenoppretting mislyktes: {error}",
   "err_no_purchases": "Ingen tidligere Pro-kjøp ble funnet for denne Apple-kontoen.",
-  "err_purchase_cancelled": "Kjøp mislyktes eller ble avbrutt."
+  "err_purchase_cancelled": "Kjøp mislyktes eller ble avbrutt.",
+  "copy_full_path": "Kopier full bane"
 }

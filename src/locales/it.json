@@ -73,5 +73,6 @@
   "err_purchase_failed": "Acquisto StoreKit fallito: {error}",
   "err_restore_failed": "Ripristino StoreKit fallito: {error}",
   "err_no_purchases": "Nessun acquisto Pro precedente trovato per questo account Apple.",
-  "err_purchase_cancelled": "Acquisto fallito o annullato."
+  "err_purchase_cancelled": "Acquisto fallito o annullato.",
+  "copy_full_path": "Copia percorso completo"
 }

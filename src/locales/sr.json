@@ -73,5 +73,6 @@
   "err_purchase_failed": "Куповина путем StoreKit-а није успела: {error}",
   "err_restore_failed": "Обнављање путем StoreKit-а није успело: {error}",
   "err_no_purchases": "Нису пронађене претходне Pro куповине за овај Apple налог.",
-  "err_purchase_cancelled": "Куповина није успела или је отказана."
+  "err_purchase_cancelled": "Куповина није успела или је отказана.",
+  "copy_full_path": "Копирај пуну путању"
 }

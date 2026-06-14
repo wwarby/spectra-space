@@ -73,5 +73,6 @@
   "err_purchase_failed": "Pembelian StoreKit gagal: {error}",
   "err_restore_failed": "Pemulihan StoreKit gagal: {error}",
   "err_no_purchases": "Tidak ada pembelian Pro sebelumnya yang ditemukan untuk Akun Apple ini.",
-  "err_purchase_cancelled": "Pembelian gagal atau dibatalkan."
+  "err_purchase_cancelled": "Pembelian gagal atau dibatalkan.",
+  "copy_full_path": "Salin Jalur Lengkap"
 }
