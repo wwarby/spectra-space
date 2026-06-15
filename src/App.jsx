@@ -10,6 +10,7 @@ import Footer from "./components/Footer/Footer";
 import WelcomeScreen from "./components/screens/WelcomeScreen/WelcomeScreen";
 import ScanningScreen from "./components/screens/ScanningScreen/ScanningScreen";
 import ResultsScreen from "./components/screens/ResultsScreen/ResultsScreen";
+import DuplicateFinderScreen from "./components/screens/DuplicateFinderScreen/DuplicateFinderScreen";
 
 // Import modals
 import AboutModal from "./components/modals/AboutModal";
@@ -92,6 +93,7 @@ function App() {
   const scanResultRef = useRef(scanResult);
   const scanStateRef = useRef(scanState);
   const pendingLoadsRef = useRef(new Map()); // path -> Promise
+  const targetCleanupModeRef = useRef(null);
 
   const telemetryInfoRef = useRef({
     os_version: "macOS Unknown",
@@ -243,7 +245,8 @@ function App() {
     async function loadStats() {
       if (useDemoDataRef.current) return;
       try {
-        const stats = await invoke("get_disk_space", { path: "/" });
+        const homePath = await invoke("get_home_dir");
+        const stats = await invoke("get_disk_space", { path: homePath });
         if (useDemoDataRef.current) return;
         setDiskStats(stats);
       } catch (e) {
@@ -386,7 +389,12 @@ function App() {
           setScanResult(sortedTree);
           setNavigationPath([sortedTree]);
           setCheckedItems([sortedTree]);
-          setScanState("results");
+          if (targetCleanupModeRef.current) {
+            setScanState(targetCleanupModeRef.current);
+            targetCleanupModeRef.current = null;
+          } else {
+            setScanState("results");
+          }
           return;
         }
 
@@ -406,7 +414,12 @@ function App() {
             setScanResult(result.tree);
             setNavigationPath([result.tree]);
             setCheckedItems([result.tree]);
-            setScanState("results");
+            if (targetCleanupModeRef.current) {
+              setScanState(targetCleanupModeRef.current);
+              targetCleanupModeRef.current = null;
+            } else {
+              setScanState("results");
+            }
             eagerLoadChildrenOf(result.tree);
             
             try {
@@ -701,6 +714,56 @@ function App() {
         setErrorMsg(t("err_restore_failed", { error: err }));
         setIsRestoring(false);
       });
+    },
+
+    selectCleanup: (mode) => {
+      if (scanResultRef.current) {
+        setScanState(mode);
+      } else {
+        targetCleanupModeRef.current = mode;
+        handle.scanHome();
+      }
+    },
+
+    trashPaths: async (paths) => {
+      if (!paths || paths.length === 0) return;
+      try {
+        if (!useDemoDataRef.current) {
+          await invoke("trash_items", { paths });
+        }
+
+        let updatedTree = scanResultRef.current;
+        for (const p of paths) {
+          updatedTree = removePathAndRecalculate(updatedTree, p);
+        }
+        setScanResult(updatedTree);
+
+        if (updatedTree) {
+          const newNavPath = [...navigationPathRef.current];
+          const syncedNavPath = [];
+          let current = updatedTree;
+          syncedNavPath.push(current);
+          
+          for (let i = 1; i < newNavPath.length; i++) {
+            const nextTarget = newNavPath[i];
+            const found = current.children?.find(c => c.path === nextTarget.path);
+            if (found) {
+              syncedNavPath.push(found);
+              current = found;
+            } else {
+              break;
+            }
+          }
+          setNavigationPath(syncedNavPath);
+          setCheckedItems([syncedNavPath[syncedNavPath.length - 1]]);
+        } else {
+          setNavigationPath([]);
+          setCheckedItems([]);
+        }
+      } catch (err) {
+        console.error("Error trashing paths:", err);
+        throw err;
+      }
     }
   };
 
@@ -967,10 +1030,12 @@ function App() {
         <WelcomeScreen
           isPro={isPro}
           errorMsg={errorMsg}
+          diskStats={diskStats}
           onScanHome={handle.scanHome}
           onSelectFolder={handle.selectDirectory}
           onScanWholeDisk={handle.scanWholeDisk}
           onShowUpgradeModal={setShowUpgradeModal}
+          onSelectCleanup={handle.selectCleanup}
           scanTriggerSourceRef={scanTriggerSourceRef}
           nudgeTriggerSourceRef={nudgeTriggerSourceRef}
           onCancel={scanResult ? () => setScanState("results") : null}
@@ -1001,6 +1066,15 @@ function App() {
           }}
           onRescan={() => handle.startScanWithPath(scanPath)}
           onNewScan={() => setScanState("welcome")}
+          isPro={isPro}
+          onUpgrade={() => setShowUpgradeModal(true)}
+        />
+      )}
+
+      {scanState === "duplicate-finder" && (
+        <DuplicateFinderScreen
+          onBack={() => setScanState("welcome")}
+          onTrashPaths={handle.trashPaths}
         />
       )}
 

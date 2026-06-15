@@ -1,5 +1,6 @@
-import React from "react";
-import { Home, FolderOpen, HardDrive } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Home, FolderOpen, HardDrive, Trash2, Copy, RefreshCw } from "lucide-react";
+import { invoke } from "@tauri-apps/api/core";
 import { t } from "../../../i18n";
 import logoSquare from "../../../assets/logo_square.jpg";
 import styles from "./WelcomeScreen.module.css";
@@ -7,14 +8,88 @@ import styles from "./WelcomeScreen.module.css";
 export default function WelcomeScreen({
   isPro,
   errorMsg,
+  diskStats,
   onScanHome,
   onSelectFolder,
   onScanWholeDisk,
   onShowUpgradeModal,
+  onSelectCleanup,
   scanTriggerSourceRef,
   nudgeTriggerSourceRef,
   onCancel
 }) {
+  const [trashSize, setTrashSize] = useState(0);
+  const [emptyingTrash, setEmptyingTrash] = useState(false);
+  const [trashError, setTrashError] = useState(null);
+
+  const fetchTrashSize = async () => {
+    try {
+      const size = await invoke("get_trash_size");
+      setTrashSize(size || 0);
+      setTrashError(null);
+    } catch (err) {
+      console.error("Failed to get trash size:", err);
+      const errMsg = err.toString().toLowerCase();
+      if (errMsg.includes("permission") || errMsg.includes("denied")) {
+        setTrashError("permission");
+      } else {
+        setTrashError("error");
+      }
+    }
+  };
+
+  useEffect(() => {
+    // Only fetch and poll if the user has already granted permission.
+    // This prevents triggering the OS Files & Folders permission prompt on startup.
+    if (localStorage.getItem("spectra-space-trash-permission-granted") === "true") {
+      fetchTrashSize();
+      const interval = setInterval(fetchTrashSize, 5000);
+      return () => clearInterval(interval);
+    } else {
+      setTrashError("permission");
+    }
+  }, []);
+
+  const handleCleanupClick = async (type) => {
+    if (!isPro) {
+      handle.upgradeNudge();
+      return;
+    }
+
+    if (type === "junk-cleaner" && localStorage.getItem("spectra-space-trash-permission-granted") !== "true") {
+      try {
+        // Invoking get_trash_size will trigger the OS permission prompt if undetermined.
+        await invoke("get_trash_size");
+        localStorage.setItem("spectra-space-trash-permission-granted", "true");
+        setTrashError(null);
+        fetchTrashSize();
+      } catch (err) {
+        console.error("Permission denied or failed for trash:", err);
+      }
+    }
+
+    onSelectCleanup(type);
+  };
+
+  const handleEmptyTrash = async (e) => {
+    e.stopPropagation();
+    const confirmMsg = t("empty_trash_confirm");
+    const confirmEmpty = window.confirm(confirmMsg);
+    if (!confirmEmpty) return;
+
+    setEmptyingTrash(true);
+    try {
+      await invoke("empty_trash");
+      setTrashSize(0);
+      alert(t("trash_emptied_msg"));
+    } catch (err) {
+      console.error("Failed to empty trash:", err);
+      alert("Failed to empty trash: " + err.toString());
+    } finally {
+      setEmptyingTrash(false);
+    }
+  };
+
   const handle = {
     scanHome: () => {
       if (scanTriggerSourceRef) scanTriggerSourceRef.current = "button";
@@ -40,57 +115,159 @@ export default function WelcomeScreen({
     }
   };
 
+  const formatSize = (bytes) => {
+    if (!bytes) return "0 B";
+    const k = 1024;
+    const sizes = ["B", "KB", "MB", "GB", "TB"];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
+  };
+
+  // Disk space calculations
+  const totalDisk = diskStats ? diskStats.total : 0;
+  const freeDisk = diskStats ? diskStats.available : 0;
+  const usedDisk = totalDisk - freeDisk;
+  const percentFree = totalDisk ? Math.round((freeDisk / totalDisk) * 100) : 0;
+  const percentUsed = 100 - percentFree;
+
+  const handleBackdropClick = (e) => {
+    if (e.target === e.currentTarget && onCancel) {
+      onCancel();
+    }
+  };
+
   return (
-    <div className={styles.welcomeScreen}>
+    <div className={styles.welcomeScreen} onClick={handleBackdropClick}>
       <div className={styles.welcomeCard}>
-        <div className={styles.welcomeHeaderLogoRow}>
+        {/* Header section with Logo and Title */}
+        <div className={styles.welcomeHeaderRow}>
           <div className={styles.welcomeLogoBox}>
             <img src={logoSquare} className={styles.welcomeLogo} alt="SpectraSpace Logo" />
           </div>
-          <h1 className={styles.welcomeTitle}>SpectraSpace</h1>
-        </div>
-        <p className={styles.welcomeDesc}>
-          {t("welcome_tagline")}
-        </p>
-        
-        <div className={styles.selectBtnContainer}>
-          {/* Scan Home Directory (Free Option) */}
-          <button className={styles.selectBtn} onClick={handle.scanHome}>
-            <Home size={18} style={{ color: "var(--accent-cyan)" }} aria-hidden="true" />
-            <span>{t("scan_home")}</span>
-          </button>
- 
-          {/* Select Folder (Pro Option) */}
-          <button 
-            className={`${styles.selectBtn} ${styles.selectBtnMediumDark} ${!isPro ? styles.proLockedBtn : ""}`} 
-            onClick={handle.selectFolder}
-          >
-            <FolderOpen size={18} aria-hidden="true" />
-            <span>{t("select_folder")}</span>
-            {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
-          </button>
-          
-          {/* Scan Whole Disk (Pro Option) */}
-          <button 
-            className={`${styles.selectBtn} ${styles.selectBtnWholeDisk} ${!isPro ? styles.proLockedBtn : ""}`} 
-            onClick={handle.scanWholeDisk}
-          >
-            <HardDrive size={18} aria-hidden="true" />
-            <span>{t("scan_disk")}</span>
-            {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
-          </button>
+          <div className={styles.welcomeTitleBlock}>
+            <h1 className={styles.welcomeTitle}>SpectraSpace</h1>
+            <p className={styles.welcomeDesc}>{t("welcome_tagline")}</p>
+          </div>
         </div>
 
-        {onCancel && (
-          <button className={styles.cancelBtn} onClick={onCancel}>
-            {t("cancel")}
-          </button>
-        )}
+        {/* System Diagnostics Panel */}
+        <div className={styles.diagnosticsPanel}>
+          {/* Disk Space Progress Bar */}
+          <div className={styles.diagnosticWidget}>
+            <div className={styles.widgetHeader}>
+              <span className={styles.widgetTitle}>{t("disk_free")}</span>
+              <span className={styles.widgetVal}>
+                {diskStats
+                  ? `${percentFree}% ${t("free").toLowerCase()}`
+                  : t("loading")}
+              </span>
+            </div>
+            <div className={styles.diskBarTrack}>
+              <div
+                className={styles.diskBarFill}
+                style={{ width: diskStats ? `${percentUsed}%` : "0%" }}
+              />
+            </div>
+            <div className={styles.diskStatsRow}>
+              {diskStats ? (
+                <>
+                  <span>{formatSize(usedDisk)} {t("selected_items").toLowerCase().replace("selected items", "used")}</span>
+                  <span>{formatSize(totalDisk)} {t("total_size").toLowerCase().replace("total size", "total")}</span>
+                </>
+              ) : (
+                <span>{t("loading_storage_info")}</span>
+              )}
+            </div>
+          </div>
+
+          {/* Trash Manager Widget */}
+          {trashError !== "permission" && (
+            <div className={styles.diagnosticWidget}>
+              <div className={styles.widgetHeader}>
+                <span className={styles.widgetTitle}>{t("trash")}</span>
+                <span className={`${styles.widgetVal} ${trashError === "permission" ? styles.errorText : ""}`}>
+                  {trashError === "permission"
+                    ? t("trash_permission_required")
+                    : trashSize > 0
+                    ? formatSize(trashSize)
+                    : t("trash_empty")}
+                </span>
+              </div>
+              <button
+                className={styles.emptyTrashBtn}
+                onClick={handleEmptyTrash}
+                disabled={trashSize === 0 || emptyingTrash || trashError === "permission"}
+                title={t("empty_trash")}
+              >
+                {emptyingTrash ? (
+                  <RefreshCw size={14} className={styles.spinner} />
+                ) : (
+                  <Trash2 size={14} />
+                )}
+                <span>{t("empty_trash")}</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Dashboard Grid Options */}
+        <div className={styles.dashboardGrid}>
+          {/* Panel 1: Scan Locations */}
+          <div className={styles.gridColumn}>
+            <h2 className={styles.gridSectionTitle}>{t("scan_locations")}</h2>
+            <div className={styles.btnList}>
+              {/* Scan Home Directory (Free Option) */}
+              <button className={styles.selectBtn} onClick={handle.scanHome}>
+                <Home size={16} style={{ color: "var(--accent-cyan)" }} aria-hidden="true" />
+                <span>{t("scan_home")}</span>
+              </button>
+
+              {/* Select Folder (Pro Option) */}
+              <button
+                className={`${styles.selectBtn} ${styles.selectBtnMediumDark} ${!isPro ? styles.proLockedBtn : ""}`}
+                onClick={handle.selectFolder}
+              >
+                <FolderOpen size={16} aria-hidden="true" />
+                <span>{t("select_folder")}</span>
+                {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
+              </button>
+
+              {/* Scan Whole Disk (Pro Option) */}
+              <button
+                className={`${styles.selectBtn} ${styles.selectBtnWholeDisk} ${!isPro ? styles.proLockedBtn : ""}`}
+                onClick={handle.scanWholeDisk}
+              >
+                <HardDrive size={16} aria-hidden="true" />
+                <span>{t("scan_disk")}</span>
+                {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
+              </button>
+            </div>
+          </div>
+
+          {/* Panel 2: Quick Cleanups */}
+          <div className={styles.gridColumn}>
+            <h2 className={styles.gridSectionTitle}>{t("cleanup_tools")}</h2>
+            <div className={styles.btnList}>
+              {/* Duplicate Finder */}
+              <button
+                className={`${styles.selectBtn} ${styles.cleanupBtn} ${!isPro ? styles.proLockedBtn : ""}`}
+                onClick={() => handleCleanupClick("duplicate-finder")}
+                title={t("duplicate_finder_desc")}
+              >
+                <Copy size={16} style={{ color: isPro ? "var(--accent-cyan)" : "inherit" }} aria-hidden="true" />
+                <span>{t("duplicate_finder")}</span>
+                {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
+              </button>
+            </div>
+          </div>
+        </div>
+
+
 
         {/* Freemium Upgrade Nudge Banner */}
         {!isPro && (
-          <div 
-            className={styles.proUpgradeNudgeBanner} 
+          <div
+            className={styles.proUpgradeNudgeBanner}
             onClick={handle.upgradeNudge}
             role="button"
             tabIndex={0}
