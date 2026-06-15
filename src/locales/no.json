@@ -80,5 +80,8 @@
   "folder_count": "1 mappe",
   "folders_count": "{count} mapper",
   "file_count_single": "1 fil",
-  "files_count": "{count} filer"
+  "files_count": "{count} filer",
+  "view_columns": "Kolonner",
+  "view_treemap": "Trekart",
+  "treemap_breadcrumb": "Trækort brødsmule"
 }

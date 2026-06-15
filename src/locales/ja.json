@@ -80,5 +80,8 @@
   "folder_count": "1 個のフォルダー",
   "folders_count": "{count} 個 of フォルダー",
   "file_count_single": "1 個のファイル",
-  "files_count": "{count} 個のファイル"
+  "files_count": "{count} 個のファイル",
+  "view_columns": "カラム",
+  "view_treemap": "ツリーマップ",
+  "treemap_breadcrumb": "ツリーマップブレッドクラム"
 }

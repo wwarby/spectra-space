@@ -80,5 +80,8 @@
   "folder_count": "1 ഫോൾഡർ",
   "folders_count": "{count} ഫോൾഡറുകൾ",
   "file_count_single": "1 ഫയൽ",
-  "files_count": "{count} ഫയലുകൾ"
+  "files_count": "{count} ഫയലുകൾ",
+  "view_columns": "കോളങ്ങൾ",
+  "view_treemap": "ട്രീമാപ്പ്",
+  "treemap_breadcrumb": "ട്രീമാപ്പ് ബ്രെഡ്ക്രംബ്"
 }

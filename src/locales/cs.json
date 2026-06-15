@@ -80,5 +80,8 @@
   "folder_count": "1 složka",
   "folders_count": "{count} složek",
   "file_count_single": "1 soubor",
-  "files_count": "{count} souborů"
+  "files_count": "{count} souborů",
+  "view_columns": "Sloupce",
+  "view_treemap": "Stromová mapa",
+  "treemap_breadcrumb": "Drobečková navigace stromové mapy"
 }

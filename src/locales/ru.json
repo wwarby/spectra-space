@@ -80,5 +80,8 @@
   "folder_count": "1 папка",
   "folders_count": "{count} папок",
   "file_count_single": "1 файл",
-  "files_count": "{count} файлов"
+  "files_count": "{count} файлов",
+  "view_columns": "Столбцы",
+  "view_treemap": "Древовидная карта",
+  "treemap_breadcrumb": "Навигационная цепочка древовидной карты"
 }

@@ -80,5 +80,8 @@
   "folder_count": "1 folder",
   "folders_count": "{count} folder",
   "file_count_single": "1 file",
-  "files_count": "{count} file"
+  "files_count": "{count} file",
+  "view_columns": "Kolom",
+  "view_treemap": "Peta Pohon",
+  "treemap_breadcrumb": "Jejak navigasi peta pohon"
 }

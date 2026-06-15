@@ -80,5 +80,8 @@
   "folder_count": "1 mapa",
   "folders_count": "{count} map",
   "file_count_single": "1 datoteka",
-  "files_count": "{count} datotek"
+  "files_count": "{count} datotek",
+  "view_columns": "Stolpci",
+  "view_treemap": "Drevesna karta",
+  "treemap_breadcrumb": "Drobtinasta navigacija drevesnega zemljevida"
 }

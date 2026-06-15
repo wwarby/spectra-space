@@ -80,5 +80,8 @@
   "folder_count": "1 ffolder",
   "folders_count": "{count} ffolder",
   "file_count_single": "1 ffeil",
-  "files_count": "{count} ffeil"
+  "files_count": "{count} ffeil",
+  "view_columns": "Colofnau",
+  "view_treemap": "Map Coeden",
+  "treemap_breadcrumb": "Briwsion bara map coeden"
 }

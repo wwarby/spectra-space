@@ -80,5 +80,8 @@
   "folder_count": "1 mappa",
   "folders_count": "{count} mappa",
   "file_count_single": "1 fájl",
-  "files_count": "{count} fájl"
+  "files_count": "{count} fájl",
+  "view_columns": "Oszlopok",
+  "view_treemap": "Fatérkép",
+  "treemap_breadcrumb": "Fatérkép kenyérmorzsa"
 }

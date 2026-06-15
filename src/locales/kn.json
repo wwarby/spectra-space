@@ -80,5 +80,8 @@
   "folder_count": "1 ಫೋಲ್ಡರ್",
   "folders_count": "{count} ಫೋಲ್ಡರ್‌ಗಳು",
   "file_count_single": "1 ಫೈಲ್",
-  "files_count": "{count} ಫೈಲ್‌ಗಳು"
+  "files_count": "{count} ಫೈಲ್‌ಗಳು",
+  "view_columns": "ಕಾಲಮ್ಗಳು",
+  "view_treemap": "ಟ್ರೀಮ್ಯಾಪ್",
+  "treemap_breadcrumb": "ಟ್ರೀಮ್ಯಾಪ್ ಬ್ರೆಡ್ಕ್ರಂಬ್"
 }

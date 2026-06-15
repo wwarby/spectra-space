@@ -50,12 +50,23 @@ pub async fn get_directory_children(
 }
 
 #[tauri::command]
-pub async fn select_directory() -> Option<String> {
-    let folder = rfd::FileDialog::new()
-        .set_title("Select Folder to Scan")
-        .pick_folder();
+pub async fn select_directory(default_path: Option<String>) -> Option<String> {
+    let mut dialog = rfd::FileDialog::new()
+        .set_title("Select Folder to Scan");
+        
+    if let Some(ref path_str) = default_path {
+        if !path_str.is_empty() {
+            dialog = dialog.set_directory(PathBuf::from(path_str));
+        }
+    }
     
+    let folder = dialog.pick_folder();
     folder.map(|p| p.to_string_lossy().into_owned())
+}
+
+#[tauri::command]
+pub fn check_directory_read_permission(path: String) -> bool {
+    std::fs::read_dir(path).is_ok()
 }
 
 #[tauri::command]
@@ -492,8 +503,29 @@ pub fn quicklook_preview(path: String) -> Result<(), String> {
     Ok(())
 }
 
+#[cfg(target_os = "macos")]
+fn get_real_home_dir() -> Option<String> {
+    use libc::{getpwuid, getuid};
+    use std::ffi::CStr;
+    unsafe {
+        let uid = getuid();
+        let passwd = getpwuid(uid);
+        if passwd.is_null() {
+            return None;
+        }
+        let home_dir_cstr = CStr::from_ptr((*passwd).pw_dir);
+        home_dir_cstr.to_str().ok().map(|s| s.to_string())
+    }
+}
+
 #[tauri::command]
 pub fn get_home_dir() -> Result<String, String> {
+    #[cfg(target_os = "macos")]
+    {
+        if let Some(real_home) = get_real_home_dir() {
+            return Ok(real_home);
+        }
+    }
     dirs::home_dir()
         .map(|p| p.to_string_lossy().into_owned())
         .ok_or_else(|| "Failed to resolve home directory".to_string())

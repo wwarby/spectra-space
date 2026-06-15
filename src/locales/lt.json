@@ -80,5 +80,8 @@
   "folder_count": "1 aplankas",
   "folders_count": "{count} aplankai",
   "file_count_single": "1 failas",
-  "files_count": "{count} failai"
+  "files_count": "{count} failai",
+  "view_columns": "Stulpeliai",
+  "view_treemap": "Medžio žemėlapis",
+  "treemap_breadcrumb": "Stromavietės kelias"
 }

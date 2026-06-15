@@ -80,5 +80,8 @@
   "folder_count": "1 dosar",
   "folders_count": "{count} dosare",
   "file_count_single": "1 fișier",
-  "files_count": "{count} fișiere"
+  "files_count": "{count} fișiere",
+  "view_columns": "Coloane",
+  "view_treemap": "Hartă arbore",
+  "treemap_breadcrumb": "Calea de navigare a hărții arborescente"
 }

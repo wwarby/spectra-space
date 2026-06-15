@@ -80,5 +80,8 @@
   "folder_count": "1 mappa",
   "folders_count": "{count} möppur",
   "file_count_single": "1 skrá",
-  "files_count": "{count} skrár"
+  "files_count": "{count} skrár",
+  "view_columns": "Dálkar",
+  "view_treemap": "Trjákort",
+  "treemap_breadcrumb": "Brauðmolar stromvakorts"
 }

@@ -80,5 +80,8 @@
   "folder_count": "1 folder",
   "folders_count": "{count} foldera",
   "file_count_single": "1 skedar",
-  "files_count": "{count} skedarë"
+  "files_count": "{count} skedarë",
+  "view_columns": "Kolonat",
+  "view_treemap": "Hartë peme",
+  "treemap_breadcrumb": "Rruga e lundrimit të hartës së pemës"
 }

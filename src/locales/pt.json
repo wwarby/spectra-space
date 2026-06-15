@@ -80,5 +80,8 @@
   "folder_count": "1 pasta",
   "folders_count": "{count} pastas",
   "file_count_single": "1 arquivo",
-  "files_count": "{count} arquivos"
+  "files_count": "{count} arquivos",
+  "view_columns": "Colunas",
+  "view_treemap": "Mapa em árvore",
+  "treemap_breadcrumb": "Caminho de navegação do mapa de árvore"
 }

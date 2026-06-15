@@ -80,5 +80,8 @@
   "folder_count": "1 thư mục",
   "folders_count": "{count} thư mục",
   "file_count_single": "1 tệp",
-  "files_count": "{count} tệp"
+  "files_count": "{count} tệp",
+  "view_columns": "Cột",
+  "view_treemap": "Bản đồ cây",
+  "treemap_breadcrumb": "Đường dẫn định vị sơ đồ cây"
 }

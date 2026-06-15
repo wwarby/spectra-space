@@ -80,5 +80,8 @@
   "folder_count": "karpeta 1",
   "folders_count": "{count} karpeta",
   "file_count_single": "fitxategi 1",
-  "files_count": "{count} fitxategi"
+  "files_count": "{count} fitxategi",
+  "view_columns": "Zutabeak",
+  "view_treemap": "Zuhaitz-mapa",
+  "treemap_breadcrumb": "Zuhaitz-maparen nabigazioa"
 }

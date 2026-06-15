@@ -80,5 +80,8 @@
   "folder_count": "1 โฟลเดอร์",
   "folders_count": "{count} โฟลเดอร์",
   "file_count_single": "1 ไฟล์",
-  "files_count": "{count} ไฟล์"
+  "files_count": "{count} ไฟล์",
+  "view_columns": "คอลัมน์",
+  "view_treemap": "ทรีแมป",
+  "treemap_breadcrumb": "เส้นทางนำทางแผนผังต้นไม้"
 }

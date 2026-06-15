@@ -80,5 +80,8 @@
   "folder_count": "1 фасцикла",
   "folders_count": "{count} фасцикли",
   "file_count_single": "1 датотека",
-  "files_count": "{count} датотека"
+  "files_count": "{count} датотека",
+  "view_columns": "Колоне",
+  "view_treemap": "Мапа стабла",
+  "treemap_breadcrumb": "Путања навигације стабла"
 }

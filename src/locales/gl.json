@@ -80,5 +80,8 @@
   "folder_count": "1 cartafol",
   "folders_count": "{count} cartafoles",
   "file_count_single": "1 ficheiro",
-  "files_count": "{count} ficheiros"
+  "files_count": "{count} ficheiros",
+  "view_columns": "Columnas",
+  "view_treemap": "Mapa de árbore",
+  "treemap_breadcrumb": "Ruta de navegación do mapa de árbore"
 }

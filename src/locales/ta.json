@@ -80,5 +80,8 @@
   "folder_count": "1 கோப்புறை",
   "folders_count": "{count} கோப்புறைகள்",
   "file_count_single": "1 கோப்பு",
-  "files_count": "{count} கோப்புகள்"
+  "files_count": "{count} கோப்புகள்",
+  "view_columns": "நெடுவரிசைகள்",
+  "view_treemap": "ட்ரீமேப்",
+  "treemap_breadcrumb": "டிரீமேப் பிரட்க்ரம்ப்"
 }

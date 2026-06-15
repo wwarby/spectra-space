@@ -80,5 +80,8 @@
   "folder_count": "1 carpeta",
   "folders_count": "{count} carpetes",
   "file_count_single": "1 fitxer",
-  "files_count": "{count} fitxers"
+  "files_count": "{count} fitxers",
+  "view_columns": "Columnes",
+  "view_treemap": "Mapa d'arbre",
+  "treemap_breadcrumb": "Ruta de navegació del mapa d'arbre"
 }

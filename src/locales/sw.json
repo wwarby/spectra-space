@@ -80,5 +80,8 @@
   "folder_count": "folda 1",
   "folders_count": "folda {count}",
   "file_count_single": "faili 1",
-  "files_count": "faili {count}"
+  "files_count": "faili {count}",
+  "view_columns": "Safu",
+  "view_treemap": "Ramani ya Mti",
+  "treemap_breadcrumb": "Njia ya urambazaji ya ramani ya mti"
 }

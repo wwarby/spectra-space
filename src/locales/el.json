@@ -80,5 +80,8 @@
   "folder_count": "1 φάκελος",
   "folders_count": "{count} φάκελοι",
   "file_count_single": "1 αρχείο",
-  "files_count": "{count} αρχεία"
+  "files_count": "{count} αρχεία",
+  "view_columns": "Στήλες",
+  "view_treemap": "Δενδροχάρτης",
+  "treemap_breadcrumb": "Πλοήγηση δενδροχάρτη"
 }

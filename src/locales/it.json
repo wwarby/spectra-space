@@ -80,5 +80,8 @@
   "folder_count": "1 cartella",
   "folders_count": "{count} cartelle",
   "file_count_single": "1 file",
-  "files_count": "{count} file"
+  "files_count": "{count} file",
+  "view_columns": "Colonne",
+  "view_treemap": "Mappa ad albero",
+  "treemap_breadcrumb": "Percorso di navigazione della mappa ad albero"
 }

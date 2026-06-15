@@ -80,5 +80,8 @@
   "folder_count": "1 फ़ोल्डर",
   "folders_count": "{count} फ़ोल्डर",
   "file_count_single": "1 फ़ाइल",
-  "files_count": "{count} फ़ाइलें"
+  "files_count": "{count} फ़ाइलें",
+  "view_columns": "कॉलम",
+  "view_treemap": "ट्रीमैप",
+  "treemap_breadcrumb": "ट्रीमैप ब्रेडक्रम्ब"
 }

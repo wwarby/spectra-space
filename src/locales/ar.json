@@ -80,5 +80,8 @@
   "folder_count": "مجلد واحد",
   "folders_count": "{count} مجلدات",
   "file_count_single": "ملف واحد",
-  "files_count": "{count} ملفات"
+  "files_count": "{count} ملفات",
+  "view_columns": "أعمدة",
+  "view_treemap": "خريطة شجرية",
+  "treemap_breadcrumb": "مسار التنقل للخريطة الشجرية"
 }

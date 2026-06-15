@@ -80,5 +80,8 @@
   "folder_count": "1 folder",
   "folders_count": "{count} folder",
   "file_count_single": "1 fail",
-  "files_count": "{count} fail"
+  "files_count": "{count} fail",
+  "view_columns": "Lajur",
+  "view_treemap": "Peta Pokok",
+  "treemap_breadcrumb": "Jejak pelayaran peta pokok"
 }

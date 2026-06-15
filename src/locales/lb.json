@@ -80,5 +80,8 @@
   "folder_count": "1 Ordner",
   "folders_count": "{count} Ordner",
   "file_count_single": "1 Datei",
-  "files_count": "{count} Dateien"
+  "files_count": "{count} Dateien",
+  "view_columns": "Spalten",
+  "view_treemap": "Baamkaart",
+  "treemap_breadcrumb": "Broutgrimmelen vum Baumdiagramm"
 }

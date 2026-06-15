@@ -80,5 +80,8 @@
   "folder_count": "1 fhillteán",
   "folders_count": "{count} fillteán",
   "file_count_single": "1 chomhad",
-  "files_count": "{count} comhad"
+  "files_count": "{count} comhad",
+  "view_columns": "Colúin",
+  "view_treemap": "Léarscáil Crainn",
+  "treemap_breadcrumb": "Léarscáil crainn breadcrumb"
 }

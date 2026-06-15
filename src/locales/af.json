@@ -80,5 +80,8 @@
   "folder_count": "1 gids",
   "folders_count": "{count} gidse",
   "file_count_single": "1 lêer",
-  "files_count": "{count} lêers"
+  "files_count": "{count} lêers",
+  "view_columns": "Kolomme",
+  "view_treemap": "Boomkaart",
+  "treemap_breadcrumb": "Boomkaart-broodkrummel"
 }

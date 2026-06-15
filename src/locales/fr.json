@@ -80,5 +80,8 @@
   "folder_count": "1 dossier",
   "folders_count": "{count} dossiers",
   "file_count_single": "1 fichier",
-  "files_count": "{count} fichiers"
+  "files_count": "{count} fichiers",
+  "view_columns": "Colonnes",
+  "view_treemap": "Arborescence",
+  "treemap_breadcrumb": "Fil d'Ariane de l'arborescence"
 }

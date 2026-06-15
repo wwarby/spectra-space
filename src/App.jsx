@@ -24,279 +24,318 @@ import UpgradeSuccessModal from "./components/modals/UpgradeSuccessModal";
 import { t, setLanguage, getActiveLanguage } from "./i18n";
 import { removePathAndRecalculate, prepareTree, isBlockedPath, shouldShowSternWarning } from "./utils";
 
-const FAKE_DEMO_TREE = {
-  name: "User Home Directory",
-  path: "/Users/demo-user",
-  is_dir: true,
-  size: 154823901452, // 154.82 GB
-  file_type: "Other",
-  children: [
-    {
-      name: "Pictures",
-      path: "/Users/demo-user/Pictures",
+function generateLargeDemoTree() {
+  const root = {
+    name: "User Home Directory",
+    path: "/Users/demo-user",
+    is_dir: true,
+    file_type: "Other",
+    children: []
+  };
+
+  // 1. Pictures folder
+  const pictures = {
+    name: "Pictures",
+    path: "/Users/demo-user/Pictures",
+    is_dir: true,
+    file_type: "Media",
+    children: []
+  };
+  root.children.push(pictures);
+
+  // Photos Library
+  pictures.children.push({
+    name: "Photos Library.photoslibrary",
+    path: "/Users/demo-user/Pictures/Photos Library.photoslibrary",
+    is_dir: false,
+    size: 45291834921,
+    file_type: "Media"
+  });
+
+  // Screenshots - 350 files
+  const screenshots = {
+    name: "Screenshots",
+    path: "/Users/demo-user/Pictures/Screenshots",
+    is_dir: true,
+    file_type: "Media",
+    children: []
+  };
+  pictures.children.push(screenshots);
+  for (let i = 1; i <= 350; i++) {
+    const size = Math.floor(Math.random() * 8000000) + 1200000; // 1.2MB - 9.2MB
+    screenshots.children.push({
+      name: `Screenshot 2026-05-${String(Math.floor(i / 12) + 1).padStart(2, "0")}_${String(Math.floor(Math.random() * 24)).padStart(2, "0")}${String(Math.floor(Math.random() * 60)).padStart(2, "0")}00.png`,
+      path: `/Users/demo-user/Pictures/Screenshots/Screenshot_${i}.png`,
+      is_dir: false,
+      size,
+      file_type: "Media"
+    });
+  }
+
+  // Wallpapers
+  const wallpapers = {
+    name: "Wallpapers",
+    path: "/Users/demo-user/Pictures/Wallpapers",
+    is_dir: true,
+    file_type: "Media",
+    children: []
+  };
+  pictures.children.push(wallpapers);
+  wallpapers.children.push(
+    { name: "Cosmic Nebula 8K.jpg", path: "/Users/demo-user/Pictures/Wallpapers/Cosmic Nebula 8K.jpg", is_dir: false, size: 24918203, file_type: "Media" },
+    { name: "Ocean Sunset 4K.webp", path: "/Users/demo-user/Pictures/Wallpapers/Ocean Sunset 4K.webp", is_dir: false, size: 8291042, file_type: "Media" },
+    { name: "UltraRaw Drone Shot.tiff", path: "/Users/demo-user/Pictures/Wallpapers/UltraRaw Drone Shot.tiff", is_dir: false, size: 3194956253, file_type: "Media" }
+  );
+
+  // 2. Developer folder - 48,000 files in node_modules packages
+  const developer = {
+    name: "Developer",
+    path: "/Users/demo-user/Developer",
+    is_dir: true,
+    file_type: "Code",
+    children: []
+  };
+  root.children.push(developer);
+
+  const reactProject = {
+    name: "react-native-project",
+    path: "/Users/demo-user/Developer/react-native-project",
+    is_dir: true,
+    file_type: "Code",
+    children: []
+  };
+  developer.children.push(reactProject);
+
+  const nodeModules = {
+    name: "node_modules",
+    path: "/Users/demo-user/Developer/react-native-project/node_modules",
+    is_dir: true,
+    file_type: "Code",
+    children: []
+  };
+  reactProject.children.push(nodeModules);
+
+  const packageNames = [
+    "react", "react-native", "typescript", "rxjs", "lodash", "chalk", "express", "jest", 
+    "eslint", "prettier", "webpack", "babel-core", "rollup", "postcss", "vite", "lucide-react",
+    "uuid", "axios", "glob", "semver", "minimist", "rimraf", "mkdirp", "fs-extra", "debug", 
+    "inquirer", "commander", "ajv", "bluebird", "dotenv", "mime", "ws", "yaml", "yargs"
+  ];
+
+  const numPackages = 120;
+  const filesPerPackage = 390; // ~46,800 files total
+
+  for (let p = 0; p < numPackages; p++) {
+    const pkgName = packageNames[p % packageNames.length] + (p >= packageNames.length ? `-${Math.floor(p / packageNames.length)}` : "");
+    const pkgDir = {
+      name: pkgName,
+      path: `${nodeModules.path}/${pkgName}`,
       is_dir: true,
-      size: 53245912803,
-      file_type: "Media",
-      children: [
-        { name: "Photos Library.photoslibrary", path: "/Users/demo-user/Pictures/Photos Library.photoslibrary", is_dir: false, size: 45291834921, file_type: "Media" },
-        {
-          name: "Screenshots",
-          path: "/Users/demo-user/Pictures/Screenshots",
-          is_dir: true,
-          size: 4725912384,
-          file_type: "Media",
-          children: [
-            { name: "Screenshot 2026-06-01_120155.png", path: "/Users/demo-user/Pictures/Screenshots/Screenshot 2026-06-01_120155.png", is_dir: false, size: 8492031, file_type: "Media" },
-            { name: "Screenshot 2026-06-02_094401.png", path: "/Users/demo-user/Pictures/Screenshots/Screenshot 2026-06-02_094401.png", is_dir: false, size: 12948203, file_type: "Media" },
-            { name: "App Store Mockup Main.psd", path: "/Users/demo-user/Pictures/Screenshots/App Store Mockup Main.psd", is_dir: false, size: 284918239, file_type: "Media" },
-            { name: "Screencast Demo HD.mov", path: "/Users/demo-user/Pictures/Screenshots/Screencast Demo HD.mov", is_dir: false, size: 4419553911, file_type: "Media" }
-          ]
-        },
-        {
-          name: "Wallpapers",
-          path: "/Users/demo-user/Pictures/Wallpapers",
-          is_dir: true,
-          size: 3228165498,
-          file_type: "Media",
-          children: [
-            { name: "Cosmic Nebula 8K.jpg", path: "/Users/demo-user/Pictures/Wallpapers/Cosmic Nebula 8K.jpg", is_dir: false, size: 24918203, file_type: "Media" },
-            { name: "Ocean Sunset 4K.webp", path: "/Users/demo-user/Pictures/Wallpapers/Ocean Sunset 4K.webp", is_dir: false, size: 8291042, file_type: "Media" },
-            { name: "UltraRaw Drone Shot.tiff", path: "/Users/demo-user/Pictures/Wallpapers/UltraRaw Drone Shot.tiff", is_dir: false, size: 3194956253, file_type: "Media" }
-          ]
-        }
-      ]
-    },
-    {
-      name: "Developer",
-      path: "/Users/demo-user/Developer",
-      is_dir: true,
-      size: 42819034928,
       file_type: "Code",
-      children: [
-        {
-          name: "react-native-project",
-          path: "/Users/demo-user/Developer/react-native-project",
-          is_dir: true,
-          size: 21948201552,
-          file_type: "Code",
-          children: [
-            {
-              name: "node_modules",
-              path: "/Users/demo-user/Developer/react-native-project/node_modules",
-              is_dir: true,
-              size: 18291048203,
-              file_type: "Code",
-              children: [
-                { name: "typescript", path: "/Users/demo-user/Developer/react-native-project/node_modules/typescript", is_dir: true, size: 94820199, file_type: "Code" },
-                { name: "react-native", path: "/Users/demo-user/Developer/react-native-project/node_modules/react-native", is_dir: true, size: 284918203, file_type: "Code" },
-                { name: "rxjs", path: "/Users/demo-user/Developer/react-native-project/node_modules/rxjs", is_dir: true, size: 12948203, file_type: "Code" }
-              ]
-            },
-            {
-              name: "ios",
-              path: "/Users/demo-user/Developer/react-native-project/ios",
-              is_dir: true,
-              size: 2491048239,
-              file_type: "Code",
-              children: [
-                { name: "Pods", path: "/Users/demo-user/Developer/react-native-project/ios/Pods", is_dir: true, size: 2194820300, file_type: "Code" },
-                { name: "build", path: "/Users/demo-user/Developer/react-native-project/ios/build", is_dir: true, size: 296227939, file_type: "Code" }
-              ]
-            },
-            { name: "android", path: "/Users/demo-user/Developer/react-native-project/android", is_dir: true, size: 1166105110, file_type: "Code" }
-          ]
-        },
-        {
-          name: "spectra-space",
-          path: "/Users/demo-user/Developer/spectra-space",
-          is_dir: true,
-          size: 17942813982,
-          file_type: "Code",
-          children: [
-            {
-              name: "target",
-              path: "/Users/demo-user/Developer/spectra-space/target",
-              is_dir: true,
-              size: 15928104823,
-              file_type: "Code",
-              children: [
-                {
-                  name: "debug",
-                  path: "/Users/demo-user/Developer/spectra-space/target/debug",
-                  is_dir: true,
-                  size: 11928104823,
-                  file_type: "Code",
-                  children: [
-                    { name: "libspectra_space.dylib", path: "/Users/demo-user/Developer/spectra-space/target/debug/libspectra_space.dylib", is_dir: false, size: 849201948, file_type: "System" },
-                    { name: "incremental", path: "/Users/demo-user/Developer/spectra-space/target/debug/incremental", is_dir: true, size: 11078902875, file_type: "Code" }
-                  ]
-                },
-                { name: "release", path: "/Users/demo-user/Developer/spectra-space/target/release", is_dir: true, size: 4000000000, file_type: "Code" }
-              ]
-            },
-            { name: "node_modules", path: "/Users/demo-user/Developer/spectra-space/node_modules", is_dir: true, size: 2014709159, file_type: "Code" }
-          ]
-        },
-        {
-          name: "python-ml-model",
-          path: "/Users/demo-user/Developer/python-ml-model",
-          is_dir: true,
-          size: 2928019394,
-          file_type: "Code",
-          children: [
-            { name: "venv", path: "/Users/demo-user/Developer/python-ml-model/venv", is_dir: true, size: 1829104823, file_type: "Code" },
-            { name: "weights.bin", path: "/Users/demo-user/Developer/python-ml-model/weights.bin", is_dir: false, size: 1098914571, file_type: "System" }
-          ]
-        }
-      ]
-    },
-    {
-      name: "Downloads",
-      path: "/Users/demo-user/Downloads",
-      is_dir: true,
-      size: 34918235082,
-      file_type: "Archive",
-      children: [
-        { name: "Xcode_15.3_Beta_2.dmg", path: "/Users/demo-user/Downloads/Xcode_15.3_Beta_2.dmg", is_dir: false, size: 13948201948, file_type: "Archive" },
-        { name: "macOS_Sonoma_14.4_Installer.iso", path: "/Users/demo-user/Downloads/macOS_Sonoma_14.4_Installer.iso", is_dir: false, size: 11849203841, file_type: "Archive" },
-        { name: "Archived_Logs_2025Q4.tar.gz", path: "/Users/demo-user/Downloads/Archived_Logs_2025Q4.tar.gz", is_dir: false, size: 6291048203, file_type: "Archive" },
-        { name: "Demo Video Screencast.mp4", path: "/Users/demo-user/Downloads/Demo Video Screencast.mp4", is_dir: false, size: 2037960699, file_type: "Media" },
-        { name: "scratch_script.py", path: "/Users/demo-user/Downloads/scratch_script.py", is_dir: false, size: 791820391, file_type: "Code" }
-      ]
-    },
-    {
-      name: "Documents",
-      path: "/Users/demo-user/Documents",
-      is_dir: true,
-      size: 19328104823,
-      file_type: "Document",
-      children: [
-        {
-          name: "Presentations",
-          path: "/Users/demo-user/Documents/Presentations",
-          is_dir: true,
-          size: 9482019482,
-          file_type: "Document",
-          children: [
-            { name: "Keynote_Final_Pitch_Deck.key", path: "/Users/demo-user/Documents/Presentations/Keynote_Final_Pitch_Deck.key", is_dir: false, size: 4829104820, file_type: "Document" },
-            { name: "Annual_Review_2026.pptx", path: "/Users/demo-user/Documents/Presentations/Annual_Review_2026.pptx", is_dir: false, size: 2849104820, file_type: "Document" },
-            { name: "Assets_Showcase_HQ.pdf", path: "/Users/demo-user/Documents/Presentations/Assets_Showcase_HQ.pdf", is_dir: false, size: 1803809842, file_type: "Document" }
-          ]
-        },
-        { name: "Financials_2026_Audit.xlsx", path: "/Users/demo-user/Documents/Financials_2026_Audit.xlsx", is_dir: false, size: 3491820391, file_type: "Document" },
-        { name: "Machine_Learning_Notes.pdf", path: "/Users/demo-user/Documents/Machine_Learning_Notes.pdf", is_dir: false, size: 1948203859, file_type: "Document" },
-        {
-          name: "Invoices",
-          path: "/Users/demo-user/Documents/Invoices",
-          is_dir: true,
-          size: 4406061091,
-          file_type: "Document",
-          children: [
-            { name: "Q1_Contractors_All.zip", path: "/Users/demo-user/Documents/Invoices/Q1_Contractors_All.zip", is_dir: false, size: 3948203920, file_type: "Archive" },
-            { name: "AWS_Billing_Detailed_June.csv", path: "/Users/demo-user/Documents/Invoices/AWS_Billing_Detailed_June.csv", is_dir: false, size: 457857171, file_type: "Document" }
-          ]
-        }
-      ]
-    },
-    {
-      name: "Library",
-      path: "/Users/demo-user/Library",
-      is_dir: true,
-      size: 4582613916,
-      file_type: "System",
-      children: [
-        {
-          name: "Caches",
-          path: "/Users/demo-user/Library/Caches",
-          is_dir: true,
-          size: 2849182039,
-          file_type: "System",
-          children: [
-            { name: "com.apple.Safari", path: "/Users/demo-user/Library/Caches/com.apple.Safari", is_dir: true, size: 1948203948, file_type: "System" },
-            { name: "com.google.Chrome", path: "/Users/demo-user/Library/Caches/com.google.Chrome", is_dir: true, size: 900978091, file_type: "System" }
-          ]
-        },
-        {
-          name: "Application Support",
-          path: "/Users/demo-user/Library/Application Support",
-          is_dir: true,
-          size: 1733431877,
-          file_type: "System",
-          children: [
-            { name: "Slack", path: "/Users/demo-user/Library/Application Support/Slack", is_dir: true, size: 1294820391, file_type: "System" },
-            { name: "VSCode", path: "/Users/demo-user/Library/Application Support/VSCode", is_dir: true, size: 438611486, file_type: "System" }
-          ]
-        }
-      ]
-    },
-    {
-      name: "Desktop",
-      path: "/Users/demo-user/Desktop",
-      is_dir: true,
-      size: 35467000000,
-      file_type: "Other",
-      children: [
-        {
-          name: "Japan_2025",
-          path: "/Users/demo-user/Desktop/Japan_2025",
-          is_dir: true,
-          size: 12554700000,
-          file_type: "Media",
-          children: [
-            { name: "Tokyo_Shibuya_Nightwalk_4K.mov", path: "/Users/demo-user/Desktop/Japan_2025/Tokyo_Shibuya_Nightwalk_4K.mov", is_dir: false, size: 4800000000, file_type: "Media" },
-            { name: "Mt_Fuji_Sunrise_Gimbal.mp4", path: "/Users/demo-user/Desktop/Japan_2025/Mt_Fuji_Sunrise_Gimbal.mp4", is_dir: false, size: 3200000000, file_type: "Media" },
-            { name: "Raw_Photos_Backup.zip", path: "/Users/demo-user/Desktop/Japan_2025/Raw_Photos_Backup.zip", is_dir: false, size: 2400000000, file_type: "Archive" },
-            { name: "Gopro_Footage_Unsorted.tar.gz", path: "/Users/demo-user/Desktop/Japan_2025/Gopro_Footage_Unsorted.tar.gz", is_dir: false, size: 1900000000, file_type: "Archive" },
-            { name: "Offline_Maps_Kanto.rar", path: "/Users/demo-user/Desktop/Japan_2025/Offline_Maps_Kanto.rar", is_dir: false, size: 110000000, file_type: "Archive" },
-            { name: "Shinkansen_Ambience_Binaural.mp3", path: "/Users/demo-user/Desktop/Japan_2025/Shinkansen_Ambience_Binaural.mp3", is_dir: false, size: 75000000, file_type: "Media" },
-            { name: "Japan_Detailed_Itinerary.pdf", path: "/Users/demo-user/Desktop/Japan_2025/Japan_Detailed_Itinerary.pdf", is_dir: false, size: 45000000, file_type: "Document" },
-            { name: "Cherry_Blossoms_Kyoto.jpg", path: "/Users/demo-user/Desktop/Japan_2025/Cherry_Blossoms_Kyoto.jpg", is_dir: false, size: 12000000, file_type: "Media" },
-            { name: "Tokyo_Hotel_Vouchers.pdf", path: "/Users/demo-user/Desktop/Japan_2025/Tokyo_Hotel_Vouchers.pdf", is_dir: false, size: 8500000, file_type: "Document" },
-            { name: "Budget_And_Expenses.xlsx", path: "/Users/demo-user/Desktop/Japan_2025/Budget_And_Expenses.xlsx", is_dir: false, size: 4200000, file_type: "Document" }
-          ]
-        },
-        {
-          name: "Swiss_Alps_2026",
-          path: "/Users/demo-user/Desktop/Swiss_Alps_2026",
-          is_dir: true,
-          size: 11596200000,
-          file_type: "Media",
-          children: [
-            { name: "Zermatt_Skiing_GoPro.mov", path: "/Users/demo-user/Desktop/Swiss_Alps_2026/Zermatt_Skiing_GoPro.mov", is_dir: false, size: 4200000000, file_type: "Media" },
-            { name: "Matterhorn_TimeLapse_8K.mp4", path: "/Users/demo-user/Desktop/Swiss_Alps_2026/Matterhorn_TimeLapse_8K.mp4", is_dir: false, size: 2900000000, file_type: "Media" },
-            { name: "GoPro_Max_Raw.zip", path: "/Users/demo-user/Desktop/Swiss_Alps_2026/GoPro_Max_Raw.zip", is_dir: false, size: 2800000000, file_type: "Archive" },
-            { name: "Drone_4K_Clips_Alpine.tar.gz", path: "/Users/demo-user/Desktop/Swiss_Alps_2026/Drone_4K_Clips_Alpine.tar.gz", is_dir: false, size: 1500000000, file_type: "Archive" },
-            { name: "SwissPass_Offline_Docs.zip", path: "/Users/demo-user/Desktop/ Swiss_Alps_2026/SwissPass_Offline_Docs.zip", is_dir: false, size: 65000000, file_type: "Archive" },
-            { name: "Ski_Resort_Guide_Valais.pdf", path: "/Users/demo-user/Desktop/Swiss_Alps_2026/Ski_Resort_Guide_Valais.pdf", is_dir: false, size: 52000000, file_type: "Document" },
-            { name: "Cowbells_Soundscape.mp3", path: "/Users/demo-user/Desktop/Swiss_Alps_2026/Cowbells_Soundscape.mp3", is_dir: false, size: 35000000, file_type: "Media" },
-            { name: "Swiss_Rail_Pass_Tickets.pdf", path: "/Users/demo-user/Desktop/Swiss_Alps_2026/Swiss_Rail_Pass_Tickets.pdf", is_dir: false, size: 18000000, file_type: "Document" },
-            { name: "Alpine_Panorama_View.jpg", path: "/Users/demo-user/Desktop/Swiss_Alps_2026/Alpine_Panorama_View.jpg", is_dir: false, size: 15000000, file_type: "Media" },
-            { name: "Chalet_Booking_Confirmation.pdf", path: "/Users/demo-user/Desktop/Swiss_Alps_2026/Chalet_Booking_Confirmation.pdf", is_dir: false, size: 6200000, file_type: "Document" }
-          ]
-        },
-        {
-          name: "Iceland_Roadtrip",
-          path: "/Users/demo-user/Desktop/Iceland_Roadtrip",
-          is_dir: true,
-          size: 11316100000,
-          file_type: "Media",
-          children: [
-            { name: "Northern_Lights_TimeLapse.mov", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Northern_Lights_TimeLapse.mov", is_dir: false, size: 3500000000, file_type: "Media" },
-            { name: "Iceland_Drone_4K.zip", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Iceland_Drone_4K.zip", is_dir: false, size: 3100000000, file_type: "Archive" },
-            { name: "Ring_Road_Dashcam_HD.mp4", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Ring_Road_Dashcam_HD.mp4", is_dir: false, size: 2100000000, file_type: "Media" },
-            { name: "Backup_SDCard_1.tar.gz", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Backup_SDCard_1.tar.gz", is_dir: false, size: 1700000000, file_type: "Archive" },
-            { name: "Geysir_Eruption_SlowMo.mp4", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Geysir_Eruption_SlowMo.mp4", is_dir: false, size: 800000000, file_type: "Media" },
-            { name: "Offline_Wiki_Travel.zip", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Offline_Wiki_Travel.zip", is_dir: false, size: 85000000, file_type: "Archive" },
-            { name: "Campervan_Rental_Agreement.pdf", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Campervan_Rental_Agreement.pdf", is_dir: false, size: 24000000, file_type: "Document" },
-            { name: "Waterfalls_Gopro_Raw.jpg", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Waterfalls_Gopro_Raw.jpg", is_dir: false, size: 22000000, file_type: "Media" },
-            { name: "Roadtrip_Route_Guide.pdf", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Roadtrip_Route_Guide.pdf", is_dir: false, size: 14000000, file_type: "Document" },
-            { name: "Supermarket_Receipts.pdf", path: "/Users/demo-user/Desktop/Iceland_Roadtrip/Supermarket_Receipts.pdf", is_dir: false, size: 1100000, file_type: "Document" }
-          ]
-        }
-      ]
+      children: []
+    };
+    nodeModules.children.push(pkgDir);
+
+    const subdirs = ["lib", "src", "dist", "node_modules"];
+    const subdirObjects = subdirs.map(name => {
+      const s = {
+        name,
+        path: `${pkgDir.path}/${name}`,
+        is_dir: true,
+        file_type: "Code",
+        children: []
+      };
+      pkgDir.children.push(s);
+      return s;
+    });
+
+    for (let f = 0; f < filesPerPackage; f++) {
+      const isSub = Math.random() > 0.2;
+      const targetDir = isSub ? subdirObjects[Math.floor(Math.random() * subdirObjects.length)] : pkgDir;
+      const size = Math.floor(Math.random() * 18000) + 180; // 180B to 18KB
+      
+      let fileExt = "js";
+      let fType = "Code";
+      const roll = Math.random();
+      if (roll < 0.6) {
+        fileExt = "js";
+      } else if (roll < 0.85) {
+        fileExt = "json";
+        fType = "Document";
+      } else {
+        fileExt = "md";
+        fType = "Document";
+      }
+
+      targetDir.children.push({
+        name: `index_${f}.${fileExt}`,
+        path: `${targetDir.path}/index_${f}.${fileExt}`,
+        is_dir: false,
+        size,
+        file_type: fType
+      });
     }
-  ]
-};
+  }
+
+  // iOS Pods - 2.19 GB pod dependencies
+  const iosDir = {
+    name: "ios",
+    path: `${reactProject.path}/ios`,
+    is_dir: true,
+    file_type: "Code",
+    children: [
+      {
+        name: "Pods",
+        path: `${reactProject.path}/ios/Pods`,
+        is_dir: true,
+        file_type: "Code",
+        children: [
+          { name: "Podfile.lock", path: `${reactProject.path}/ios/Pods/Podfile.lock`, is_dir: false, size: 84920, file_type: "Code" },
+          { name: "FBSDKCoreKit.framework", path: `${reactProject.path}/ios/Pods/FBSDKCoreKit.framework`, is_dir: false, size: 450000000, file_type: "Code" },
+          { name: "FirebaseCore.framework", path: `${reactProject.path}/ios/Pods/FirebaseCore.framework`, is_dir: false, size: 650000000, file_type: "Code" },
+          { name: "GoogleAppMeasurement.framework", path: `${reactProject.path}/ios/Pods/GoogleAppMeasurement.framework`, is_dir: false, size: 1094735380, file_type: "Code" }
+        ]
+      },
+      { name: "build", path: `${reactProject.path}/ios/build`, is_dir: true, size: 296227939, file_type: "Code" }
+    ]
+  };
+  reactProject.children.push(iosDir);
+
+  // 3. Downloads folder - archives and installers
+  const downloads = {
+    name: "Downloads",
+    path: "/Users/demo-user/Downloads",
+    is_dir: true,
+    file_type: "Archive",
+    children: []
+  };
+  root.children.push(downloads);
+
+  downloads.children.push(
+    { name: "Xcode_15.3_Beta_2.dmg", path: "/Users/demo-user/Downloads/Xcode_15.3_Beta_2.dmg", is_dir: false, size: 13948201948, file_type: "Archive" },
+    { name: "macOS_Sonoma_14.4_Installer.iso", path: "/Users/demo-user/Downloads/macOS_Sonoma_14.4_Installer.iso", is_dir: false, size: 11849203841, file_type: "Archive" },
+    { name: "Archived_Logs_2025Q4.tar.gz", path: "/Users/demo-user/Downloads/Archived_Logs_2025Q4.tar.gz", is_dir: false, size: 6291048203, file_type: "Archive" },
+    { name: "Demo Video Screencast.mp4", path: "/Users/demo-user/Downloads/Demo Video Screencast.mp4", is_dir: false, size: 2037960699, file_type: "Media" }
+  );
+
+  // 350 files in Downloads
+  for (let i = 1; i <= 350; i++) {
+    const size = Math.floor(Math.random() * 92000000) + 1200000; // 1.2MB - 93.2MB
+    const roll = Math.random();
+    let name = `Dataset_Part_${i}.zip`;
+    let type = "Archive";
+    if (roll < 0.4) {
+      name = `Document_${i}.pdf`;
+      type = "Document";
+    } else if (roll < 0.8) {
+      name = `Archive_Backup_${i}.zip`;
+      type = "Archive";
+    } else {
+      name = `Vocal_Recording_${i}.wav`;
+      type = "Media";
+    }
+    downloads.children.push({
+      name,
+      path: `/Users/demo-user/Downloads/${name}`,
+      is_dir: false,
+      size,
+      file_type: type
+    });
+  }
+
+  // 4. Documents folder
+  const documents = {
+    name: "Documents",
+    path: "/Users/demo-user/Documents",
+    is_dir: true,
+    file_type: "Document",
+    children: []
+  };
+  root.children.push(documents);
+
+  const presentations = {
+    name: "Presentations",
+    path: "/Users/demo-user/Documents/Presentations",
+    is_dir: true,
+    file_type: "Document",
+    children: [
+      { name: "Keynote_Final_Pitch_Deck.key", path: "/Users/demo-user/Documents/Presentations/Keynote_Final_Pitch_Deck.key", is_dir: false, size: 4829104820, file_type: "Document" },
+      { name: "Annual_Review_2026.pptx", path: "/Users/demo-user/Documents/Presentations/Annual_Review_2026.pptx", is_dir: false, size: 2849104820, file_type: "Document" },
+      { name: "Assets_Showcase_HQ.pdf", path: "/Users/demo-user/Documents/Presentations/Assets_Showcase_HQ.pdf", is_dir: false, size: 1803809842, file_type: "Document" }
+    ]
+  };
+  documents.children.push(presentations);
+  documents.children.push(
+    { name: "Financials_2026_Audit.xlsx", path: "/Users/demo-user/Documents/Financials_2026_Audit.xlsx", is_dir: false, size: 3491820391, file_type: "Document" },
+    { name: "Machine_Learning_Notes.pdf", path: "/Users/demo-user/Documents/Machine_Learning_Notes.pdf", is_dir: false, size: 1948203859, file_type: "Document" }
+  );
+
+  // Invoices - 450 documents
+  const invoices = {
+    name: "Invoices",
+    path: "/Users/demo-user/Documents/Invoices",
+    is_dir: true,
+    file_type: "Document",
+    children: []
+  };
+  documents.children.push(invoices);
+  for (let i = 1; i <= 450; i++) {
+    invoices.children.push({
+      name: `Invoice_2026_Q${Math.floor(Math.random() * 4) + 1}_${String(i).padStart(3, "0")}.pdf`,
+      path: `/Users/demo-user/Documents/Invoices/Invoice_${i}.pdf`,
+      is_dir: false,
+      size: Math.floor(Math.random() * 480000) + 48000, // 48KB to 528KB
+      file_type: "Document"
+    });
+  }
+
+  // 5. Library / Caches - cache databases (1,200 files)
+  const library = {
+    name: "Library",
+    path: "/Users/demo-user/Library",
+    is_dir: true,
+    file_type: "System",
+    children: []
+  };
+  root.children.push(library);
+
+  const caches = {
+    name: "Caches",
+    path: "/Users/demo-user/Library/Caches",
+    is_dir: true,
+    file_type: "System",
+    children: []
+  };
+  library.children.push(caches);
+
+  for (let i = 1; i <= 1200; i++) {
+    caches.children.push({
+      name: `cache_db_${i}.db`,
+      path: `/Users/demo-user/Library/Caches/cache_db_${i}.db`,
+      is_dir: false,
+      size: Math.floor(Math.random() * 950000) + 2000, // 2KB to 952KB
+      file_type: "System"
+    });
+  }
+
+  // Assign random created/modified times recursively to all generated nodes
+  const now = Date.now();
+  const oneMonthMs = 30 * 24 * 60 * 60 * 1000;
+
+  function assignDates(node) {
+    node.created = now - Math.floor(Math.random() * 8 * oneMonthMs);
+    node.modified = node.created + Math.floor(Math.random() * (now - node.created));
+
+    if (node.is_dir && node.children) {
+      node.children.forEach(assignDates);
+    }
+  }
+  assignDates(root);
+
+  return root;
+}
+
+const FAKE_DEMO_TREE = generateLargeDemoTree();
 
 function App() {
   const [scanState, setScanState] = useState("welcome"); // welcome | scanning | results
@@ -442,6 +481,25 @@ function App() {
     invoke("update_demo_data_status", { isDemo: useDemoData }).catch(err => {
       console.error("Failed to update Demo Data status in Tauri menu:", err);
     });
+
+    if (useDemoData) {
+      const sortedTree = prepareTree(JSON.parse(JSON.stringify(FAKE_DEMO_TREE)));
+      setDiskStats({
+        available: 512000000000 - sortedTree.size,
+        total: 512000000000
+      });
+      setScanResult(sortedTree);
+      setNavigationPath([sortedTree]);
+      setCheckedItems([sortedTree]);
+      setScanState("results");
+    } else {
+      if (scanResultRef.current && scanResultRef.current.path === "/Users/demo-user") {
+        setScanResult(null);
+        setNavigationPath([]);
+        setCheckedItems([]);
+        setScanState("welcome");
+      }
+    }
   }, [useDemoData]);
 
   useEffect(() => {
@@ -658,9 +716,31 @@ function App() {
         }
         const homePath = await invoke("get_home_dir");
         if (homePath) {
-          handle.startScanWithPath(homePath);
+          const hasPermission = await invoke("check_directory_read_permission", { path: homePath });
+          if (hasPermission) {
+            handle.startScanWithPath(homePath);
+          } else {
+            // We do not have permission (sandboxed). Prompt the user by opening the picker directly, 
+            // pre-set to the home directory so they can authorize it.
+            const path = await invoke("select_directory", { defaultPath: homePath });
+            if (path) {
+              const cleanPath = path.replace(/\/$/, "").toLowerCase();
+              const cleanHome = homePath.replace(/\/$/, "").toLowerCase();
+              if (cleanPath === cleanHome || cleanPath.startsWith(cleanHome + "/")) {
+                handle.startScanWithPath(path);
+              } else {
+                if (!isProRef.current) {
+                  nudgeTriggerSourceRef.current = "free_sandbox_home_bypass";
+                  setShowUpgradeModal(true);
+                } else {
+                  handle.startScanWithPath(path);
+                }
+              }
+            }
+          }
         }
-      } catch {
+      } catch (err) {
+        console.error("Error in scanHome:", err);
         setErrorMsg(t("err_resolve_home"));
       }
     },
@@ -677,7 +757,7 @@ function App() {
           handle.startScanWithPath("/Users/demo-user/Developer");
           return;
         }
-        const path = await invoke("select_directory");
+        const path = await invoke("select_directory", { defaultPath: null });
         if (path) {
           handle.startScanWithPath(path);
         }
@@ -1187,7 +1267,13 @@ function App() {
           onColumnSelect={handle.columnSelect}
           onCheckedChange={setCheckedItems}
           onTriggerTrash={handle.triggerTrash}
+          onNavigateToDepth={(depth) => {
+            const newPath = navigationPath.slice(0, depth + 1);
+            setNavigationPath(newPath);
+            setCheckedItems([newPath[newPath.length - 1]]);
+          }}
         />
+
       )}
 
       <Footer 

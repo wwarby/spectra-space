@@ -80,5 +80,8 @@
   "folder_count": "폴더 1개",
   "folders_count": "폴더 {count}개",
   "file_count_single": "파일 1개",
-  "files_count": "파일 {count}개"
+  "files_count": "파일 {count}개",
+  "view_columns": "열 보기",
+  "view_treemap": "트리맵",
+  "treemap_breadcrumb": "트리맵 이동 경로"
 }

@@ -80,5 +80,8 @@
   "folder_count": "1 个文件夹",
   "folders_count": "{count} 个文件夹",
   "file_count_single": "1 个文件",
-  "files_count": "{count} 个文件"
+  "files_count": "{count} 个文件",
+  "view_columns": "列视图",
+  "view_treemap": "树状图",
+  "treemap_breadcrumb": "树状图面包屑"
 }

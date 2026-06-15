@@ -80,5 +80,8 @@
   "folder_count": "fowlder wieħed",
   "folders_count": "{count} fowlders",
   "file_count_single": "fajl wieħed",
-  "files_count": "{count} fajls"
+  "files_count": "{count} fajls",
+  "view_columns": "Kolonni",
+  "view_treemap": "Mappa tas-Siġra",
+  "treemap_breadcrumb": "Ruta ta' navigazzjoni tal-mappa tas-siġra"
 }

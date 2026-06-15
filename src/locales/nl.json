@@ -80,5 +80,8 @@
   "folder_count": "1 map",
   "folders_count": "{count} mappen",
   "file_count_single": "1 bestand",
-  "files_count": "{count} bestanden"
+  "files_count": "{count} bestanden",
+  "view_columns": "Kolommen",
+  "view_treemap": "Boomstructuur",
+  "treemap_breadcrumb": "Baumdiagramm kruimelpad"
 }

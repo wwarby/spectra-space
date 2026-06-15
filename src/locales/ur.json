@@ -80,5 +80,8 @@
   "folder_count": "1 فولڈر",
   "folders_count": "{count} فولڈرز",
   "file_count_single": "1 فائل",
-  "files_count": "{count} فائلیں"
+  "files_count": "{count} فائلیں",
+  "view_columns": "کالم",
+  "view_treemap": "ٹری میپ",
+  "treemap_breadcrumb": "شجرہ نقشہ کا راستہ"
 }
