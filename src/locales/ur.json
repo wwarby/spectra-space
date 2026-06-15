@@ -87,7 +87,7 @@
   "column_kind": "قسم",
   "rescan": "دوبارہ اسکین کریں",
   "new_scan": "نیا اسکین",
-  "delete_selected": "منتخب شدہ کو حذف کریں",
+  "move_selected_to_trash": "منتخب شدہ کو کوڑے دان میں منتقل کریں",
   "duplicate_finder": "ڈپلیکیٹ فائنڈر",
   "duplicate_finder_desc": "ڈپلیکیٹ فائلوں کو تلاش کریں اور حذف کریں۔",
   "no_duplicates_found": "کوئی ڈپلیکیٹ فائلیں نہیں ملیں۔",

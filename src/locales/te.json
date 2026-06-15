@@ -87,7 +87,7 @@
   "column_kind": "రకం",
   "rescan": "మళ్లీ స్కాన్ చేయి",
   "new_scan": "కొత్త స్కాన్",
-  "delete_selected": "ఎంచుకున్న వాటిని తొลగించు",
+  "move_selected_to_trash": "ఎంచుకున్న వాటిని చెత్తబుట్టలోకి తరలించండి",
   "duplicate_finder": "డూప్లికేట్ ఫైండర్",
   "duplicate_finder_desc": "నకిలీ ఫైల్‌లను కనుగొని తొలగించండి.",
   "no_duplicates_found": "ఎలాంటి డూప్లికేట్ ఫైళ్లు కనుగొనబడలేదు.",

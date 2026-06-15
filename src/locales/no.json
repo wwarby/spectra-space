@@ -87,7 +87,7 @@
   "column_kind": "Type",
   "rescan": "Skann på nytt",
   "new_scan": "Ny skanning",
-  "delete_selected": "Slett valgte",
+  "move_selected_to_trash": "Flytt valgte til papirkurven",
   "duplicate_finder": "Duplikatsøker",
   "duplicate_finder_desc": "Finn og slett byte-for-byte dupliserte filer.",
   "no_duplicates_found": "Ingen dupliserte filer funnet.",

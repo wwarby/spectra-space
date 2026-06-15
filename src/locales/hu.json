@@ -87,7 +87,7 @@
   "column_kind": "Típus",
   "rescan": "Újraszkennelés",
   "new_scan": "Új szkennelés",
-  "delete_selected": "Kijelöltek törlése",
+  "move_selected_to_trash": "Kijelöltek áthelyezése a Lomtárba",
   "duplicate_finder": "Duplikátumkereső",
   "duplicate_finder_desc": "Keresse meg és törölje a bájt-bájt megegyező duplikált fájlokat.",
   "no_duplicates_found": "Nem találhatók duplikált fájlok.",

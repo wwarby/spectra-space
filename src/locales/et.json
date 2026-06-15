@@ -87,7 +87,7 @@
   "column_kind": "Tüüp",
   "rescan": "Skanni uuesti",
   "new_scan": "Uus skannimine",
-  "delete_selected": "Kustuta valitud",
+  "move_selected_to_trash": "Teisalda valitud prügikasti",
   "duplicate_finder": "Duplikaatide otsija",
   "duplicate_finder_desc": "Otsige ja kustutage bait-baidi haaval duplikaatfaile.",
   "no_duplicates_found": "Duplikaatfaile ei leitud.",

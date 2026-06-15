@@ -87,7 +87,7 @@
   "column_kind": "પ્રકાર",
   "rescan": "ફરીથી સ્કેน કરો",
   "new_scan": "નવું સ્કેન",
-  "delete_selected": "પસંદ કરેલ કાઢી નાખો",
+  "move_selected_to_trash": "પસંદ કરેલને ટ્રેશમાં ખસેડો",
   "duplicate_finder": "ડુપ્લિકેટ શોધક",
   "duplicate_finder_desc": "નકલી ફાઇલો શોધો અને કાઢી નાખો.",
   "no_duplicates_found": "કોઈ ડુપ્લિકેટ ફાઇલો મળી નથી.",

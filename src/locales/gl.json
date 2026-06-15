@@ -87,7 +87,7 @@
   "column_kind": "Clase",
   "rescan": "Reanalizar",
   "new_scan": "Novo escaneo",
-  "delete_selected": "Eliminar seleccionados",
+  "move_selected_to_trash": "Mover os seleccionados ao lixo",
   "duplicate_finder": "Buscador de duplicados",
   "duplicate_finder_desc": "Busca e elimina ficheiros duplicados byte a byte.",
   "no_duplicates_found": "Non se atoparon ficheiros duplicados.",

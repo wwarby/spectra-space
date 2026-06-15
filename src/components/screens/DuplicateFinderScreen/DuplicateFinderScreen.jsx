@@ -641,7 +641,7 @@ export default function DuplicateFinderScreen({
               disabled={selectedPaths.size === 0}
             >
               <Trash2 size={16} />
-              <span>{t("delete_selected")}</span>
+              <span>{t("move_selected_to_trash")}</span>
             </button>
           </div>
 

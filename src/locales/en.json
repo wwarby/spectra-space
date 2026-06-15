@@ -87,7 +87,7 @@
   "column_kind": "Kind",
   "rescan": "Rescan",
   "new_scan": "New Scan",
-  "delete_selected": "Delete Selected",
+  "move_selected_to_trash": "Move Selected to Trash",
   "duplicate_finder": "Duplicate Finder",
   "duplicate_finder_desc": "Find and delete duplicate files.",
   "no_duplicates_found": "No duplicate files found.",

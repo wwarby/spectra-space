@@ -87,7 +87,7 @@
   "column_kind": "ชนิด",
   "rescan": "สแกนอีกครั้ง",
   "new_scan": "สแกนใหม่",
-  "delete_selected": "ลบรายการที่เลือก",
+  "move_selected_to_trash": "ย้ายรายการที่เลือกไปที่ถังขยะ",
   "duplicate_finder": "เครื่องมือค้นหาไฟล์ซ้ำ",
   "duplicate_finder_desc": "ค้นหาและลบไฟล์ที่ซ้ำกัน",
   "no_duplicates_found": "ไม่พบไฟล์ซ้ำ",

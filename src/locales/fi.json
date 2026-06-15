@@ -87,7 +87,7 @@
   "column_kind": "Laji",
   "rescan": "Skannaa uudelleen",
   "new_scan": "Uusi skannaus",
-  "delete_selected": "Poista valitut",
+  "move_selected_to_trash": "Siirrä valitut roskakoriin",
   "duplicate_finder": "Kaksoiskappaleiden etsintä",
   "duplicate_finder_desc": "Etsi ja poista tavuttain identtiset kaksoiskappaleet.",
   "no_duplicates_found": "Kaksoiskappaleita ei löytynyt.",

@@ -87,7 +87,7 @@
   "column_kind": "Vrsta",
   "rescan": "Ponovno optično branje",
   "new_scan": "Novo optično branje",
-  "delete_selected": "Izbriši izbrano",
+  "move_selected_to_trash": "Premakni izbrano v smetnjak",
   "duplicate_finder": "Iskalnik dvojnikov",
   "duplicate_finder_desc": "Poiščite in izbrišite podvojene datoteke bajt za bajtom.",
   "no_duplicates_found": "Najdenih ni nobenih podvojenih datotek.",

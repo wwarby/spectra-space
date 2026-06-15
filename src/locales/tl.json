@@ -87,7 +87,7 @@
   "column_kind": "Uri",
   "rescan": "I-rescan",
   "new_scan": "Bagong Skan",
-  "delete_selected": "I-delete ang napili",
+  "move_selected_to_trash": "Ilipat ang Napili sa Trash",
   "duplicate_finder": "Tagahanap ng Duplicate",
   "duplicate_finder_desc": "Maghanap at mag-delete ng mga duplicate na file byte-for-byte.",
   "no_duplicates_found": "Walang nahanap na mga duplicate na file.",

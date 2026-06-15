@@ -87,7 +87,7 @@
   "column_kind": "النوع",
   "rescan": "إعادة الفحص",
   "new_scan": "فحص جديد",
-  "delete_selected": "حذف المحدد",
+  "move_selected_to_trash": "نقل المحدد إلى السلة",
   "duplicate_finder": "الباحث عن الملفات المكررة",
   "duplicate_finder_desc": "البحث عن الملفات المكررة وحذفها.",
   "no_duplicates_found": "لم يتم العثور على ملفات مكررة.",

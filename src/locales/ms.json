@@ -87,7 +87,7 @@
   "column_kind": "Jenis",
   "rescan": "Imbas Semula",
   "new_scan": "Imbasan Baru",
-  "delete_selected": "Padam yang Pipilih",
+  "move_selected_to_trash": "Alihkan yang Dipilih ke Tong Sampah",
   "duplicate_finder": "Pencari Pendua",
   "duplicate_finder_desc": "Cari dan padam fail pendua bait-demi-bait.",
   "no_duplicates_found": "Tiada fail pendua ditemui.",

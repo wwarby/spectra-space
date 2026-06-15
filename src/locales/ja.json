@@ -87,7 +87,7 @@
   "column_kind": "種類",
   "rescan": "再スキャン",
   "new_scan": "新規スキャン",
-  "delete_selected": "選択項目を削除",
+  "move_selected_to_trash": "選択項目をゴミ箱に移動",
   "duplicate_finder": "重複ファイル検索",
   "duplicate_finder_desc": "内容が完全に同一である重複ファイルを検索して削除します。",
   "no_duplicates_found": "重複ファイルは見つかりませんでした。",

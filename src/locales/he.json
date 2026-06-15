@@ -87,7 +87,7 @@
   "column_kind": "סוג",
   "rescan": "סרוק שוב",
   "new_scan": "סריקה חדשה",
-  "delete_selected": "מחק את שנבחרו",
+  "move_selected_to_trash": "העבר את שנבחרו לאשפה",
   "duplicate_finder": "איתור כפילויות",
   "duplicate_finder_desc": "מצא ומחק קבצים כפולים.",
   "no_duplicates_found": "לא נמצאו קבצים כפולים.",

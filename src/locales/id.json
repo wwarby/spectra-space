@@ -87,7 +87,7 @@
   "column_kind": "Jenis",
   "rescan": "Pindai Ulang",
   "new_scan": "Pindaian Baru",
-  "delete_selected": "Hapus yang Dipilih",
+  "move_selected_to_trash": "Pindahkan yang Dipilih ke Tempat Sampah",
   "duplicate_finder": "Pencari Duplikat",
   "duplicate_finder_desc": "Temukan dan hapus file duplikat byte-demi-byte.",
   "no_duplicates_found": "Tidak ada file duplikat yang ditemukan.",

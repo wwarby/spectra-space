@@ -87,7 +87,7 @@
   "column_kind": "종류",
   "rescan": "재스캔",
   "new_scan": "새 스캔",
-  "delete_selected": "선택 항목 삭제",
+  "move_selected_to_trash": "선택 항목을 휴지통으로 이동",
   "duplicate_finder": "중복 파일 클리너",
   "duplicate_finder_desc": "내용이 완벽하게 동일한 중복 파일을 검색하여 삭제합니다.",
   "no_duplicates_found": "중복 파일이 없습니다.",

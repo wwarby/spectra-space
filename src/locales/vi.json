@@ -87,7 +87,7 @@
   "column_kind": "Loại",
   "rescan": "Quét lại",
   "new_scan": "Quét mới",
-  "delete_selected": "Xóa các mục đã chọn",
+  "move_selected_to_trash": "Di chuyển mục đã chọn vào Thùng rác",
   "duplicate_finder": "Tìm tệp trùng lặp",
   "duplicate_finder_desc": "Tìm và xóa các tệp trùng lặp chính xác từng byte.",
   "no_duplicates_found": "Không tìm thấy tệp trùng lặp nào.",

@@ -87,7 +87,7 @@
   "column_kind": "Lloji",
   "rescan": "Rifillo skanimin",
   "new_scan": "Skanim i ri",
-  "delete_selected": "Fshi të zgjedhurat",
+  "move_selected_to_trash": "Lëviz të zgjedhurat në kosh",
   "duplicate_finder": "Gjetësi i duplikateve",
   "duplicate_finder_desc": "Gjeni dhe fshini skedarët e kopjuar bajt për bajt.",
   "no_duplicates_found": "Nuk u gjet asnjë skedar duplikat.",

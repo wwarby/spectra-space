@@ -87,7 +87,7 @@
   "column_kind": "Typ",
   "rescan": "Scann weiderhuelen",
   "new_scan": "Neie Scann",
-  "delete_selected": "Auswiel läschen",
+  "move_selected_to_trash": "Auswiel an den Dreckskëscht réckelen",
   "duplicate_finder": "Duplikatefinder",
   "duplicate_finder_desc": "Fannt a läscht Byte-fir-Byte duplizéiert Dateie.",
   "no_duplicates_found": "Keng duplizéiert Dateie fonnt.",

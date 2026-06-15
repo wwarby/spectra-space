@@ -87,7 +87,7 @@
   "column_kind": "Tipe",
   "rescan": "Herskandeer",
   "new_scan": "Nuwe Skandering",
-  "delete_selected": "Skrap Geselekteerde",
+  "move_selected_to_trash": "Skuif geselekteerde na asblik",
   "duplicate_finder": "Duplikaatsoeker",
   "duplicate_finder_desc": "Vind en skrap duplikaatlêers byte-vir-byte.",
   "no_duplicates_found": "Geen duplikaatlêers gevind nie.",
