@@ -32,9 +32,8 @@
   "items_count": "{count} elementów",
   "item_count": "1 element",
   "total_size": "Całkowity rozmiar",
-  "media": "Multimedia",
-  "document": "Dokument",
-  "archive": "Archiwum",
+  "document": "Dokumenty",
+  "archive": "Archiwa",
   "code": "Kod",
   "system": "System",
   "other": "Inne",
@@ -83,5 +82,8 @@
   "files_count": "{count} plików",
   "view_columns": "Kolumny",
   "view_treemap": "Mapa drzewa",
-  "treemap_breadcrumb": "Ścieżka nawigacji mapy drzewa"
+  "treemap_breadcrumb": "Ścieżka nawigacji mapy drzewa",
+  "audio": "Audio",
+  "video": "Wideo",
+  "image": "Obrazy"
 }

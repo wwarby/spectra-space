@@ -32,9 +32,8 @@
   "items_count": "{count} üksust",
   "item_count": "1 üksus",
   "total_size": "Kogusuurus",
-  "media": "Meedia",
-  "document": "Dokument",
-  "archive": "Arhiiv",
+  "document": "Dokumendid",
+  "archive": "Arhiivid",
   "code": "Kood",
   "system": "Süsteem",
   "other": "Muu",
@@ -83,5 +82,8 @@
   "files_count": "{count} faili",
   "view_columns": "Veerud",
   "view_treemap": "Puukaart",
-  "treemap_breadcrumb": "Puukaardi navigatsioon"
+  "treemap_breadcrumb": "Puukaardi navigatsioon",
+  "audio": "Helifailid",
+  "video": "Videod",
+  "image": "Pildid"
 }

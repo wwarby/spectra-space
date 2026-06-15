@@ -32,9 +32,8 @@
   "items_count": "{count} ഇനങ്ങൾ",
   "item_count": "1 ഇനം",
   "total_size": "മൊത്തം വലിപ്പം",
-  "media": "മീഡിയ",
-  "document": "പ്രമാണം",
-  "archive": "ആർക്കൈവ്",
+  "document": "രേഖകൾ",
+  "archive": "ശേഖരങ്ങൾ",
   "code": "കോഡ്",
   "system": "സിസ്റ്റം",
   "other": "മറ്റുള്ളവ",
@@ -83,5 +82,8 @@
   "files_count": "{count} ഫയലുകൾ",
   "view_columns": "കോളങ്ങൾ",
   "view_treemap": "ട്രീമാപ്പ്",
-  "treemap_breadcrumb": "ട്രീമാപ്പ് ബ്രെഡ്ക്രംബ്"
+  "treemap_breadcrumb": "ട്രീമാപ്പ് ബ്രെഡ്ക്രംബ്",
+  "audio": "ഓഡിയോ",
+  "video": "വീഡിയോ",
+  "image": "ചിത്രങ്ങൾ"
 }

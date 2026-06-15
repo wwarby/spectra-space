@@ -32,9 +32,8 @@
   "items_count": "{count} stavki",
   "item_count": "1 stavka",
   "total_size": "Ukupna veličina",
-  "media": "Mediji",
-  "document": "Dokument",
-  "archive": "Arhiva",
+  "document": "Dokumenti",
+  "archive": "Arhive",
   "code": "Kod",
   "system": "Sustav",
   "other": "Ostalo",
@@ -83,5 +82,8 @@
   "files_count": "{count} datoteka",
   "view_columns": "Stupci",
   "view_treemap": "Mapa stabla",
-  "treemap_breadcrumb": "Navigacijski put mape stabla"
+  "treemap_breadcrumb": "Navigacijski put mape stabla",
+  "audio": "Audio",
+  "video": "Videozapisi",
+  "image": "Slike"
 }

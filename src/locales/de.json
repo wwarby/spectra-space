@@ -32,9 +32,8 @@
   "items_count": "{count} Elemente",
   "item_count": "1 Element",
   "total_size": "Gesamtgröße",
-  "media": "Medien",
-  "document": "Dokument",
-  "archive": "Archiv",
+  "document": "Dokumente",
+  "archive": "Archive",
   "code": "Code",
   "system": "System",
   "other": "Sonstige",
@@ -83,5 +82,8 @@
   "files_count": "{count} Dateien",
   "view_columns": "Spalten",
   "view_treemap": "Baumdiagramm",
-  "treemap_breadcrumb": "Baumdiagramm-Brotkrumen"
+  "treemap_breadcrumb": "Baumdiagramm-Brotkrumen",
+  "audio": "Audios",
+  "video": "Videos",
+  "image": "Bilder"
 }

@@ -38,7 +38,7 @@ function generateLargeDemoTree() {
     name: "Pictures",
     path: "/Users/demo-user/Pictures",
     is_dir: true,
-    file_type: "Media",
+    file_type: "Image",
     children: []
   };
   root.children.push(pictures);
@@ -49,7 +49,7 @@ function generateLargeDemoTree() {
     path: "/Users/demo-user/Pictures/Photos Library.photoslibrary",
     is_dir: false,
     size: 45291834921,
-    file_type: "Media"
+    file_type: "Image"
   });
 
   // Screenshots - 350 files
@@ -57,7 +57,7 @@ function generateLargeDemoTree() {
     name: "Screenshots",
     path: "/Users/demo-user/Pictures/Screenshots",
     is_dir: true,
-    file_type: "Media",
+    file_type: "Image",
     children: []
   };
   pictures.children.push(screenshots);
@@ -68,7 +68,7 @@ function generateLargeDemoTree() {
       path: `/Users/demo-user/Pictures/Screenshots/Screenshot_${i}.png`,
       is_dir: false,
       size,
-      file_type: "Media"
+      file_type: "Image"
     });
   }
 
@@ -77,14 +77,14 @@ function generateLargeDemoTree() {
     name: "Wallpapers",
     path: "/Users/demo-user/Pictures/Wallpapers",
     is_dir: true,
-    file_type: "Media",
+    file_type: "Image",
     children: []
   };
   pictures.children.push(wallpapers);
   wallpapers.children.push(
-    { name: "Cosmic Nebula 8K.jpg", path: "/Users/demo-user/Pictures/Wallpapers/Cosmic Nebula 8K.jpg", is_dir: false, size: 24918203, file_type: "Media" },
-    { name: "Ocean Sunset 4K.webp", path: "/Users/demo-user/Pictures/Wallpapers/Ocean Sunset 4K.webp", is_dir: false, size: 8291042, file_type: "Media" },
-    { name: "UltraRaw Drone Shot.tiff", path: "/Users/demo-user/Pictures/Wallpapers/UltraRaw Drone Shot.tiff", is_dir: false, size: 3194956253, file_type: "Media" }
+    { name: "Cosmic Nebula 8K.jpg", path: "/Users/demo-user/Pictures/Wallpapers/Cosmic Nebula 8K.jpg", is_dir: false, size: 24918203, file_type: "Image" },
+    { name: "Ocean Sunset 4K.webp", path: "/Users/demo-user/Pictures/Wallpapers/Ocean Sunset 4K.webp", is_dir: false, size: 8291042, file_type: "Image" },
+    { name: "UltraRaw Drone Shot.tiff", path: "/Users/demo-user/Pictures/Wallpapers/UltraRaw Drone Shot.tiff", is_dir: false, size: 3194956253, file_type: "Image" }
   );
 
   // 2. Developer folder - 48,000 files in node_modules packages
@@ -215,7 +215,7 @@ function generateLargeDemoTree() {
     { name: "Xcode_15.3_Beta_2.dmg", path: "/Users/demo-user/Downloads/Xcode_15.3_Beta_2.dmg", is_dir: false, size: 13948201948, file_type: "Archive" },
     { name: "macOS_Sonoma_14.4_Installer.iso", path: "/Users/demo-user/Downloads/macOS_Sonoma_14.4_Installer.iso", is_dir: false, size: 11849203841, file_type: "Archive" },
     { name: "Archived_Logs_2025Q4.tar.gz", path: "/Users/demo-user/Downloads/Archived_Logs_2025Q4.tar.gz", is_dir: false, size: 6291048203, file_type: "Archive" },
-    { name: "Demo Video Screencast.mp4", path: "/Users/demo-user/Downloads/Demo Video Screencast.mp4", is_dir: false, size: 2037960699, file_type: "Media" }
+    { name: "Demo Video Screencast.mp4", path: "/Users/demo-user/Downloads/Demo Video Screencast.mp4", is_dir: false, size: 2037960699, file_type: "Video" }
   );
 
   // 350 files in Downloads
@@ -232,7 +232,7 @@ function generateLargeDemoTree() {
       type = "Archive";
     } else {
       name = `Vocal_Recording_${i}.wav`;
-      type = "Media";
+      type = "Audio";
     }
     downloads.children.push({
       name,

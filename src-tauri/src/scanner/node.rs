@@ -43,19 +43,23 @@ use compact_str::CompactString;
 #[repr(u8)]
 pub enum FileType {
     Folder = 0,
-    Media = 1,
-    Document = 2,
-    Archive = 3,
-    Code = 4,
-    System = 5,
-    Other = 6,
+    Audio = 1,
+    Video = 2,
+    Image = 3,
+    Document = 4,
+    Archive = 5,
+    Code = 6,
+    System = 7,
+    Other = 8,
 }
 
 impl FileType {
     pub fn from_str(s: &str) -> Self {
         match s {
             "Folder" => FileType::Folder,
-            "Media" => FileType::Media,
+            "Audio" => FileType::Audio,
+            "Video" => FileType::Video,
+            "Image" => FileType::Image,
             "Document" => FileType::Document,
             "Archive" => FileType::Archive,
             "Code" => FileType::Code,
@@ -67,7 +71,9 @@ impl FileType {
     pub fn as_str(&self) -> &'static str {
         match self {
             FileType::Folder => "Folder",
-            FileType::Media => "Media",
+            FileType::Audio => "Audio",
+            FileType::Video => "Video",
+            FileType::Image => "Image",
             FileType::Document => "Document",
             FileType::Archive => "Archive",
             FileType::Code => "Code",
@@ -80,7 +86,9 @@ impl FileType {
 // Memory-optimized internal representation of category sizes
 #[derive(Clone, Default)]
 pub struct FileTypeSizes {
-    pub media: u64,
+    pub audio: u64,
+    pub video: u64,
+    pub image: u64,
     pub document: u64,
     pub archive: u64,
     pub code: u64,

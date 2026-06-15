@@ -32,7 +32,6 @@
   "items_count": "{count} item",
   "item_count": "1 item",
   "total_size": "Jumlah saiz",
-  "media": "Media",
   "document": "Dokumen",
   "archive": "Arkib",
   "code": "Kod",
@@ -83,5 +82,8 @@
   "files_count": "{count} fail",
   "view_columns": "Lajur",
   "view_treemap": "Peta Pokok",
-  "treemap_breadcrumb": "Jejak pelayaran peta pokok"
+  "treemap_breadcrumb": "Jejak pelayaran peta pokok",
+  "audio": "Audio",
+  "video": "Video",
+  "image": "Imej"
 }

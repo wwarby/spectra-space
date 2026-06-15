@@ -32,9 +32,8 @@
   "items_count": "{count} item",
   "item_count": "1 item",
   "total_size": "Kabuuang sukat",
-  "media": "Media",
-  "document": "Dokumento",
-  "archive": "Archive",
+  "document": "Mga Dokumento",
+  "archive": "Mga Archive",
   "code": "Code",
   "system": "System",
   "other": "Iba pa",
@@ -83,5 +82,8 @@
   "files_count": "{count} file",
   "view_columns": "Mga Kolum",
   "view_treemap": "Treemap",
-  "treemap_breadcrumb": "Bakás ng pag-navigate sa mapa ng puno"
+  "treemap_breadcrumb": "Bakás ng pag-navigate sa mapa ng puno",
+  "audio": "Audio",
+  "video": "Mga Video",
+  "image": "Mga Larawan"
 }

@@ -32,9 +32,8 @@
   "items_count": "{count} आयटम",
   "item_count": "१ आयटम",
   "total_size": "एकूण आकार",
-  "media": "मीडिया",
   "document": "दस्तऐवज",
-  "archive": "आर्काइव्ह",
+  "archive": "अभिलेखागार",
   "code": "कोड",
   "system": "सिस्टम",
   "other": "इतर",
@@ -83,5 +82,8 @@
   "files_count": "{count} फाईल्स",
   "view_columns": "स्तंभ",
   "view_treemap": "ट्रीमॅप",
-  "treemap_breadcrumb": "ट्रीमैप ब्रेडक्रंब"
+  "treemap_breadcrumb": "ट्रीमैप ब्रेडक्रंब",
+  "audio": "ऑडिओ",
+  "video": "व्हिडिओ",
+  "image": "प्रतिमा"
 }

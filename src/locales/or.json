@@ -32,9 +32,8 @@
   "items_count": "{count} ଆଇଟମ୍",
   "item_count": "୧ ଆଇଟମ୍",
   "total_size": "ମୋଟ ସାଇଜ୍",
-  "media": "ମିଡିଆ",
   "document": "ଦଲିଲ",
-  "archive": "ଆର୍କାଇଭ୍",
+  "archive": "ଅଭିଲେଖାଗାର",
   "code": "କୋଡ୍",
   "system": "ସିଷ୍ଟମ୍",
   "other": "ଅନ୍ୟାନ୍ય",
@@ -83,5 +82,8 @@
   "files_count": "{count} ଫାଇଲ୍",
   "view_columns": "ସ୍ତମ୍ଭ",
   "view_treemap": "ଟ୍ରିମ୍ୟାପ୍",
-  "treemap_breadcrumb": "ଟ୍ରିମ୍ୟାପ୍ ବ୍ରେଡକ୍ରମ୍ବ୍"
+  "treemap_breadcrumb": "ଟ୍ରିମ୍ୟାପ୍ ବ୍ରେଡକ୍ରମ୍ବ୍",
+  "audio": "ଅଡିઓ",
+  "video": "ଭିଡିଓ",
+  "image": "ଛବି"
 }

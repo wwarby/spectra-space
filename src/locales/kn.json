@@ -32,9 +32,8 @@
   "items_count": "{count} ಐಟಂಗಳು",
   "item_count": "೧ ಐಟಂ",
   "total_size": "ಒಟ್ಟು ಗಾತ್ರ",
-  "media": "ಮಾಧ್ಯಮ",
-  "document": "ದಸ್ತಾವೇಜು",
-  "archive": "ಆರ್ಕೈವ್",
+  "document": "ದಾಖಲೆಗಳು",
+  "archive": "ಆರ್ಕೈವ್ಸ್",
   "code": "ಕೋಡ್",
   "system": "ವ್ಯವಸ್ಥೆ",
   "other": "ಇತರ",
@@ -83,5 +82,8 @@
   "files_count": "{count} ಫೈಲ್‌ಗಳು",
   "view_columns": "ಕಾಲಮ್ಗಳು",
   "view_treemap": "ಟ್ರೀಮ್ಯಾಪ್",
-  "treemap_breadcrumb": "ಟ್ರೀಮ್ಯಾಪ್ ಬ್ರೆಡ್ಕ್ರಂಬ್"
+  "treemap_breadcrumb": "ಟ್ರೀಮ್ಯಾಪ್ ಬ್ರೆಡ್ಕ್ರಂಬ್",
+  "audio": "ಆಡಿಯೋ",
+  "video": "ವಿಡಿಯೋ",
+  "image": "ಚಿತ್ರಗಳು"
 }

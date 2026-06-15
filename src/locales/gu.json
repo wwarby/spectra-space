@@ -32,9 +32,8 @@
   "items_count": "{count} આઇટમ્સ",
   "item_count": "૧ આઇટમ",
   "total_size": "કુલ કદ",
-  "media": "મીડિયા",
-  "document": "દસ્તાવેજ",
-  "archive": "આર્કાઇવ",
+  "document": "દસ્તાવેજો",
+  "archive": "આર્કાઇવ્સ",
   "code": "કોડ",
   "system": "સિસ્ટમ",
   "other": "અન્ય",
@@ -83,5 +82,8 @@
   "files_count": "{count} ફાઇલો",
   "view_columns": "કૉલમ",
   "view_treemap": "ટ્રીમેપ",
-  "treemap_breadcrumb": "ટ્રીમેપ બ્રેડક્રમ્બ"
+  "treemap_breadcrumb": "ટ્રીમેપ બ્રેડક્રમ્બ",
+  "audio": "ઑડિઓ",
+  "video": "વિડિઓ",
+  "image": "છબીઓ"
 }

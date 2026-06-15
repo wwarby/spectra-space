@@ -32,9 +32,8 @@
   "items_count": "{count} éléments",
   "item_count": "1 élément",
   "total_size": "Taille totale",
-  "media": "Médias",
-  "document": "Document",
-  "archive": "Archive",
+  "document": "Documents",
+  "archive": "Archives",
   "code": "Code",
   "system": "Système",
   "other": "Autre",
@@ -83,5 +82,8 @@
   "files_count": "{count} fichiers",
   "view_columns": "Colonnes",
   "view_treemap": "Arborescence",
-  "treemap_breadcrumb": "Fil d'Ariane de l'arborescence"
+  "treemap_breadcrumb": "Fil d'Ariane de l'arborescence",
+  "audio": "Audios",
+  "video": "Vidéos",
+  "image": "Images"
 }

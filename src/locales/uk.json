@@ -32,9 +32,8 @@
   "items_count": "Елементів: {count}",
   "item_count": "1 елемент",
   "total_size": "Загальний розмір",
-  "media": "Медіа",
-  "document": "Документ",
-  "archive": "Архів",
+  "document": "Документи",
+  "archive": "Архіви",
   "code": "Код",
   "system": "Система",
   "other": "Інше",
@@ -83,5 +82,8 @@
   "files_count": "{count} файлів",
   "view_columns": "Стовпці",
   "view_treemap": "Деревоподібна карта",
-  "treemap_breadcrumb": "Навігаційна цепочка древовидної карти"
+  "treemap_breadcrumb": "Навігаційна цепочка древовидної карти",
+  "audio": "Аудіо",
+  "video": "Відео",
+  "image": "Зображення"
 }

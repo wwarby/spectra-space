@@ -32,9 +32,8 @@
   "items_count": "{count} elemente",
   "item_count": "1 element",
   "total_size": "Dimensiune totală",
-  "media": "Media",
-  "document": "Document",
-  "archive": "Arhivă",
+  "document": "Documente",
+  "archive": "Arhive",
   "code": "Cod",
   "system": "Sistem",
   "other": "Altele",
@@ -83,5 +82,8 @@
   "files_count": "{count} fișiere",
   "view_columns": "Coloane",
   "view_treemap": "Hartă arbore",
-  "treemap_breadcrumb": "Calea de navigare a hărții arborescente"
+  "treemap_breadcrumb": "Calea de navigare a hărții arborescente",
+  "audio": "Audio",
+  "video": "Videoclipuri",
+  "image": "Imagini"
 }

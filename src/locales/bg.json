@@ -32,9 +32,8 @@
   "items_count": "{count} елемента",
   "item_count": "1 елемент",
   "total_size": "Общ размер",
-  "media": "Медия",
-  "document": "Документ",
-  "archive": "Архив",
+  "document": "Документи",
+  "archive": "Архиви",
   "code": "Код",
   "system": "Система",
   "other": "Други",
@@ -83,5 +82,8 @@
   "files_count": "{count} файла",
   "view_columns": "Колони",
   "view_treemap": "Дървовидна карта",
-  "treemap_breadcrumb": "Навигация на дървовидната карта"
+  "treemap_breadcrumb": "Навигация на дървовидната карта",
+  "audio": "Аудио",
+  "video": "Видео",
+  "image": "Изображения"
 }

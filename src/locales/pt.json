@@ -32,9 +32,8 @@
   "items_count": "{count} itens",
   "item_count": "1 item",
   "total_size": "Tamanho total",
-  "media": "Mídia",
-  "document": "Documento",
-  "archive": "Arquivo",
+  "document": "Documentos",
+  "archive": "Arquivos",
   "code": "Código",
   "system": "Sistema",
   "other": "Outro",
@@ -83,5 +82,8 @@
   "files_count": "{count} arquivos",
   "view_columns": "Colunas",
   "view_treemap": "Mapa em árvore",
-  "treemap_breadcrumb": "Caminho de navegação do mapa de árvore"
+  "treemap_breadcrumb": "Caminho de navegação do mapa de árvore",
+  "audio": "Áudios",
+  "video": "Vídeos",
+  "image": "Imagens"
 }

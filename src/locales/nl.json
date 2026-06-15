@@ -32,9 +32,8 @@
   "items_count": "{count} items",
   "item_count": "1 item",
   "total_size": "Totale grootte",
-  "media": "Media",
-  "document": "Document",
-  "archive": "Archief",
+  "document": "Documenten",
+  "archive": "Archieven",
   "code": "Code",
   "system": "Systeem",
   "other": "Overig",
@@ -83,5 +82,8 @@
   "files_count": "{count} bestanden",
   "view_columns": "Kolommen",
   "view_treemap": "Boomstructuur",
-  "treemap_breadcrumb": "Baumdiagramm kruimelpad"
+  "treemap_breadcrumb": "Baumdiagramm kruimelpad",
+  "audio": "Audio",
+  "video": "Video's",
+  "image": "Afbeeldingen"
 }

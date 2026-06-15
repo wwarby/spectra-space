@@ -4,10 +4,12 @@ import { formatBytes } from "../../utils";
 import styles from "./DistributionChart.module.css";
 
 const TYPE_COLORS = {
-  Media: "var(--accent-cyan)",
+  Audio: "var(--accent-indigo)",
+  Video: "var(--accent-cyan)",
+  Image: "var(--accent-pink)",
   Document: "var(--accent-purple)",
-  Archive: "var(--accent-pink)",
-  Code: "#f59e0b",
+  Archive: "#f97316", // Orange
+  Code: "#10b981", // Green
   System: "var(--text-muted)",
   Other: "#6b7280"
 };
@@ -16,7 +18,7 @@ export default function DistributionChart({ selectedItems }) {
   if (!selectedItems || selectedItems.length === 0) return null;
 
   // Aggregate sizes by file type
-  const typeSizes = { Media: 0, Document: 0, Archive: 0, Code: 0, System: 0, Other: 0 };
+  const typeSizes = { Audio: 0, Video: 0, Image: 0, Document: 0, Archive: 0, Code: 0, System: 0, Other: 0 };
   
   function scan(node) {
     if (!node) return;

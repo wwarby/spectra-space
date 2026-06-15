@@ -21,10 +21,12 @@ const formatDate = (timestamp) => {
 };
 
 const TYPE_COLORS = {
-  Media: { bg: "rgb(6 182 212 / 35%)", border: "rgb(6 182 212 / 55%)", label: "#06b6d4" },
+  Audio: { bg: "rgb(99 102 241 / 35%)", border: "rgb(99 102 241 / 55%)", label: "#6366f1" },
+  Video: { bg: "rgb(6 182 212 / 35%)", border: "rgb(6 182 212 / 55%)", label: "#06b6d4" },
+  Image: { bg: "rgb(236 72 153 / 30%)", border: "rgb(236 72 153 / 50%)", label: "#ec4899" },
   Document: { bg: "rgb(139 92 246 / 30%)", border: "rgb(139 92 246 / 50%)", label: "#8b5cf6" },
-  Archive: { bg: "rgb(236 72 153 / 30%)", border: "rgb(236 72 153 / 50%)", label: "#ec4899" },
-  Code: { bg: "rgb(245 158 11 / 28%)", border: "rgb(245 158 11 / 48%)", label: "#f59e0b" },
+  Archive: { bg: "rgb(249 115 22 / 28%)", border: "rgb(249 115 22 / 48%)", label: "#f97316" },
+  Code: { bg: "rgb(16 185 129 / 28%)", border: "rgb(16 185 129 / 48%)", label: "#10b981" },
   System: { bg: "rgb(100 116 139 / 25%)", border: "rgb(100 116 139 / 45%)", label: "#64748b" },
   Other: { bg: "rgb(107 114 128 / 22%)", border: "rgb(107 114 128 / 42%)", label: "#6b7280" }
 };
@@ -166,6 +168,7 @@ export default function TreemapView({
   const [contextMenu, setContextMenu] = useState(null); // { x, y, item }
   const previousCheckedItemsRef = useRef(null);
   const tooltipTimeoutRef = useRef(null);
+  const mouseCoordsRef = useRef({ x: 0, y: 0 });
 
   // Observe container size
   useEffect(() => {
@@ -324,8 +327,7 @@ export default function TreemapView({
       
       if (tooltipTimeoutRef.current) clearTimeout(tooltipTimeoutRef.current);
       
-      const clientX = e.clientX;
-      const clientY = e.clientY;
+      mouseCoordsRef.current = { x: e.clientX, y: e.clientY };
 
       tooltipTimeoutRef.current = setTimeout(() => {
         const rect = containerRef.current.getBoundingClientRect();
@@ -340,10 +342,23 @@ export default function TreemapView({
           fileCount: item.file_count,
           created: item.created,
           modified: item.modified,
-          x: clientX - rect.left,
-          y: clientY - rect.top
+          x: mouseCoordsRef.current.x - rect.left,
+          y: mouseCoordsRef.current.y - rect.top
         });
       }, 250); // 250ms short delay
+    },
+
+    rectMouseMove: (e) => {
+      mouseCoordsRef.current = { x: e.clientX, y: e.clientY };
+      if (contextMenu) return;
+      if (tooltip) {
+        const rect = containerRef.current.getBoundingClientRect();
+        setTooltip(prev => prev ? {
+          ...prev,
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        } : null);
+      }
     },
 
     rectMouseLeave: () => {
@@ -407,6 +422,7 @@ export default function TreemapView({
         onClick={() => handle.rectClick(item)}
         onContextMenu={(e) => handle.itemContextMenu(item, e)}
         onMouseEnter={(e) => handle.rectMouseEnter(item, layout, e)}
+        onMouseMove={handle.rectMouseMove}
         onMouseLeave={handle.rectMouseLeave}
       >
         {showIcon && (

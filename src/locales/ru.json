@@ -32,9 +32,8 @@
   "items_count": "Элементов: {count}",
   "item_count": "1 элемент",
   "total_size": "Общий размер",
-  "media": "Медиа",
-  "document": "Документ",
-  "archive": "Архив",
+  "document": "Документы",
+  "archive": "Архивы",
   "code": "Код",
   "system": "Система",
   "other": "Другое",
@@ -83,5 +82,8 @@
   "files_count": "{count} файлов",
   "view_columns": "Столбцы",
   "view_treemap": "Древовидная карта",
-  "treemap_breadcrumb": "Навигационная цепочка древовидной карты"
+  "treemap_breadcrumb": "Навигационная цепочка древовидной карты",
+  "audio": "Аудио",
+  "video": "Видео",
+  "image": "Изображения"
 }

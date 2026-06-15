@@ -32,9 +32,8 @@
   "items_count": "{count} ставки",
   "item_count": "1 ставка",
   "total_size": "Укупна величина",
-  "media": "Медији",
-  "document": "Документ",
-  "archive": "Архива",
+  "document": "Документи",
+  "archive": "Архиве",
   "code": "Код",
   "system": "Систем",
   "other": "Остало",
@@ -83,5 +82,8 @@
   "files_count": "{count} датотека",
   "view_columns": "Колоне",
   "view_treemap": "Мапа стабла",
-  "treemap_breadcrumb": "Путања навигације стабла"
+  "treemap_breadcrumb": "Путања навигације стабла",
+  "audio": "Аудио",
+  "video": "Видео",
+  "image": "Слике"
 }

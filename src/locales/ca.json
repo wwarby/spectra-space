@@ -32,9 +32,8 @@
   "items_count": "{count} elements",
   "item_count": "1 element",
   "total_size": "Mida total",
-  "media": "Mitjans",
-  "document": "Document",
-  "archive": "Arxiu",
+  "document": "Documents",
+  "archive": "Arxius",
   "code": "Codi",
   "system": "Sistema",
   "other": "Altres",
@@ -83,5 +82,8 @@
   "files_count": "{count} fitxers",
   "view_columns": "Columnes",
   "view_treemap": "Mapa d'arbre",
-  "treemap_breadcrumb": "Ruta de navegació del mapa d'arbre"
+  "treemap_breadcrumb": "Ruta de navegació del mapa d'arbre",
+  "audio": "Àudios",
+  "video": "Vídeos",
+  "image": "Imatges"
 }

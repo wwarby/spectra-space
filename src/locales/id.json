@@ -32,7 +32,6 @@
   "items_count": "{count} item",
   "item_count": "1 item",
   "total_size": "Ukuran total",
-  "media": "Media",
   "document": "Dokumen",
   "archive": "Arsip",
   "code": "Kode",
@@ -83,5 +82,8 @@
   "files_count": "{count} file",
   "view_columns": "Kolom",
   "view_treemap": "Peta Pohon",
-  "treemap_breadcrumb": "Jejak navigasi peta pohon"
+  "treemap_breadcrumb": "Jejak navigasi peta pohon",
+  "audio": "Audio",
+  "video": "Video",
+  "image": "Gambar"
 }

@@ -291,7 +291,9 @@ pub async fn start_scan(
             if let Some(ref d) = child.dir_data {
                 dir_count += d.dir_count + 1;
                 file_count += d.file_count;
-                type_sizes.media += d.type_sizes.media;
+                type_sizes.audio += d.type_sizes.audio;
+                type_sizes.video += d.type_sizes.video;
+                type_sizes.image += d.type_sizes.image;
                 type_sizes.document += d.type_sizes.document;
                 type_sizes.archive += d.type_sizes.archive;
                 type_sizes.code += d.type_sizes.code;
@@ -301,7 +303,9 @@ pub async fn start_scan(
         } else {
             file_count += 1;
             match child.file_type {
-                FileType::Media => type_sizes.media += child.size,
+                FileType::Audio => type_sizes.audio += child.size,
+                FileType::Video => type_sizes.video += child.size,
+                FileType::Image => type_sizes.image += child.size,
                 FileType::Document => type_sizes.document += child.size,
                 FileType::Archive => type_sizes.archive += child.size,
                 FileType::Code => type_sizes.code += child.size,

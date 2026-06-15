@@ -32,7 +32,6 @@
   "items_count": "{count} รายการ",
   "item_count": "1 รายการ",
   "total_size": "ขนาดทั้งหมด",
-  "media": "สื่อ",
   "document": "เอกสาร",
   "archive": "ไฟล์เก็บถาวร",
   "code": "โค้ด",
@@ -83,5 +82,8 @@
   "files_count": "{count} ไฟล์",
   "view_columns": "คอลัมน์",
   "view_treemap": "ทรีแมป",
-  "treemap_breadcrumb": "เส้นทางนำทางแผนผังต้นไม้"
+  "treemap_breadcrumb": "เส้นทางนำทางแผนผังต้นไม้",
+  "audio": "เสียง",
+  "video": "วิดีโอ",
+  "image": "รูปภาพ"
 }

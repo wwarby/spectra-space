@@ -32,9 +32,8 @@
   "items_count": "{count} عناصر",
   "item_count": "عنصر واحد",
   "total_size": "الحجم الإجمالي",
-  "media": "وسائط",
-  "document": "مستند",
-  "archive": "أرشيف",
+  "document": "المستندات",
+  "archive": "الأرشيفات",
   "code": "كود",
   "system": "النظام",
   "other": "غير ذلك",
@@ -83,5 +82,8 @@
   "files_count": "{count} ملفات",
   "view_columns": "أعمدة",
   "view_treemap": "خريطة شجرية",
-  "treemap_breadcrumb": "مسار التنقل للخريطة الشجرية"
+  "treemap_breadcrumb": "مسار التنقل للخريطة الشجرية",
+  "audio": "الصوتيات",
+  "video": "الفيديوهات",
+  "image": "الصور"
 }

@@ -32,9 +32,8 @@
   "items_count": "{count} ਚੀਜ਼ਾਂ",
   "item_count": "੧ ਚੀਜ਼",
   "total_size": "ਕੁੱਲ ਸਾਈਜ਼",
-  "media": "ਮੀਡੀਆ",
   "document": "ਦਸਤਾਵੇਜ਼",
-  "archive": "ਆਰਕਾਈਵ",
+  "archive": "ਪੁਰਾਲੇਖ",
   "code": "ਕੋਡ",
   "system": "ਸਿਸਟਮ",
   "other": "ਹੋਰ",
@@ -83,5 +82,8 @@
   "files_count": "{count} ਫਾਈਲਾਂ",
   "view_columns": "ਕਾਲਮ",
   "view_treemap": "ਟ੍ਰੀਮੈਪ",
-  "treemap_breadcrumb": "ਟ੍ਰੀਮੈਪ ਬ੍ਰੈੱਡਕਰੰਬ"
+  "treemap_breadcrumb": "ਟ੍ਰੀਮੈਪ ਬ੍ਰੈੱਡਕਰੰਬ",
+  "audio": "ਆਡੀਓ",
+  "video": "ਵੀਡੀਓ",
+  "image": "ਚਿੱਤਰ"
 }

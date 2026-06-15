@@ -32,9 +32,8 @@
   "items_count": "{count} objekti",
   "item_count": "1 objekts",
   "total_size": "Kopējais izmērs",
-  "media": "Mediji",
-  "document": "Dokuments",
-  "archive": "Arhīvs",
+  "document": "Dokumenti",
+  "archive": "Arhīvi",
   "code": "Kods",
   "system": "Sistēma",
   "other": "Cits",
@@ -83,5 +82,8 @@
   "files_count": "{count} faili",
   "view_columns": "Kolonnas",
   "view_treemap": "Koka karte",
-  "treemap_breadcrumb": "Koka kartes navigācijas ceļš"
+  "treemap_breadcrumb": "Koka kartes navigācijas ceļš",
+  "audio": "Audio",
+  "video": "Video",
+  "image": "Attēli"
 }

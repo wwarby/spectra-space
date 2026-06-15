@@ -32,9 +32,8 @@
   "items_count": "{count} eitem",
   "item_count": "1 eitem",
   "total_size": "Cyfanswm maint",
-  "media": "Cyfryngau",
-  "document": "Dogfen",
-  "archive": "Archif",
+  "document": "Dogfennau",
+  "archive": "Archifau",
   "code": "Cod",
   "system": "System",
   "other": "Arall",
@@ -83,5 +82,8 @@
   "files_count": "{count} ffeil",
   "view_columns": "Colofnau",
   "view_treemap": "Map Coeden",
-  "treemap_breadcrumb": "Briwsion bara map coeden"
+  "treemap_breadcrumb": "Briwsion bara map coeden",
+  "audio": "Sain",
+  "video": "Fideos",
+  "image": "Delweddau"
 }
