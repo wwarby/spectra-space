@@ -343,6 +343,7 @@ export default function TreemapView({
 
     rectMouseEnter: (item, layout, e) => {
       if (contextMenu) return; // Don't show tooltip if context menu is showing
+      if (item._isAggregate || item.path?.endsWith("/[Other]") || item.name === t("other")) return;
       
       if (tooltipTimeoutRef.current) clearTimeout(tooltipTimeoutRef.current);
       

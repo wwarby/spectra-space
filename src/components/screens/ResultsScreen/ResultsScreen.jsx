@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Columns, List, LayoutGrid, PieChart, RefreshCw, Plus } from "lucide-react";
 import { t } from "../../../i18n";
 import ColumnView from "../../ColumnView/ColumnView";
@@ -20,21 +20,10 @@ export default function ResultsScreen({
   onRescan,
   onNewScan,
   isPro,
-  onUpgrade
+  onUpgrade,
+  viewMode,
+  onViewModeChange
 }) {
-  const [viewMode, setViewMode] = useState(() => {
-    const saved = localStorage.getItem("spectra-space-view-mode") || "column";
-    if (!isPro && (saved === "treemap" || saved === "sunburst")) {
-      return "column";
-    }
-    return saved;
-  });
-
-  const handleSetViewMode = (mode) => {
-    setViewMode(mode);
-    localStorage.setItem("spectra-space-view-mode", mode);
-  };
-
   // For treemap, we need the deepest directory in the path
   // If the last item is a file, go one level up to its parent directory
   let currentNode = scanResult;
@@ -57,7 +46,7 @@ export default function ResultsScreen({
           <div className={styles.viewToggle}>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "column" ? styles.viewToggleActive : ""}`}
-              onClick={() => handleSetViewMode("column")}
+              onClick={() => onViewModeChange("column")}
               title={t("view_columns")}
               aria-pressed={viewMode === "column"}
             >
@@ -66,7 +55,7 @@ export default function ResultsScreen({
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "list" ? styles.viewToggleActive : ""}`}
-              onClick={() => handleSetViewMode("list")}
+              onClick={() => onViewModeChange("list")}
               title={t("view_list")}
               aria-pressed={viewMode === "list"}
             >
@@ -75,7 +64,7 @@ export default function ResultsScreen({
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "treemap" ? styles.viewToggleActive : ""} ${!isPro ? styles.proLockedBtn : ""}`}
-              onClick={() => isPro ? handleSetViewMode("treemap") : onUpgrade()}
+              onClick={() => isPro ? onViewModeChange("treemap") : onUpgrade()}
               title={t("view_treemap")}
               aria-pressed={viewMode === "treemap"}
             >
@@ -85,7 +74,7 @@ export default function ResultsScreen({
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "sunburst" ? styles.viewToggleActive : ""} ${!isPro ? styles.proLockedBtn : ""}`}
-              onClick={() => isPro ? handleSetViewMode("sunburst") : onUpgrade()}
+              onClick={() => isPro ? onViewModeChange("sunburst") : onUpgrade()}
               title={t("view_sunburst")}
               aria-pressed={viewMode === "sunburst"}
             >

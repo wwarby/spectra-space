@@ -122,6 +122,45 @@ function App() {
   });
 
   const [isPro, setIsPro] = useState(() => localStorage.getItem("spectra-space-pro") === "true");
+  const [viewMode, setViewModeState] = useState(() => {
+    const saved = localStorage.getItem("spectra-space-view-mode") || "column";
+    const pro = localStorage.getItem("spectra-space-pro") === "true";
+    if (!pro && (saved === "treemap" || saved === "sunburst")) {
+      return "column";
+    }
+    return saved;
+  });
+  const setViewMode = (mode) => {
+    setViewModeState(mode);
+    localStorage.setItem("spectra-space-view-mode", mode);
+  };
+  const viewPathsRef = useRef({
+    column: [],
+    list: [],
+    treemap: [],
+    sunburst: []
+  });
+
+  const handleViewModeChange = (newMode) => {
+    if (newMode === viewMode) return;
+    
+    // Save current path to old viewMode
+    viewPathsRef.current[viewMode] = navigationPath;
+    
+    // Get saved path for new viewMode
+    const savedPath = viewPathsRef.current[newMode] && viewPathsRef.current[newMode].length > 0
+      ? viewPathsRef.current[newMode]
+      : (scanResult ? [scanResult] : []);
+      
+    setNavigationPath(savedPath);
+    if (savedPath.length > 0) {
+      setCheckedItems([savedPath[savedPath.length - 1]]);
+    } else {
+      setCheckedItems([]);
+    }
+    
+    setViewMode(newMode);
+  };
   const [useDemoData, setUseDemoData] = useState(() => localStorage.getItem("spectra-space-demo-data") === "true");
 
   // Refs for tracking navigation state in callbacks
@@ -244,6 +283,12 @@ function App() {
       setScanResult(sortedTree);
       setNavigationPath([sortedTree]);
       setCheckedItems([sortedTree]);
+      viewPathsRef.current = {
+        column: [sortedTree],
+        list: [sortedTree],
+        treemap: [sortedTree],
+        sunburst: [sortedTree]
+      };
       if (scanStateRef.current !== "welcome") {
         setScanState("results");
       }
@@ -252,6 +297,7 @@ function App() {
         setScanResult(null);
         setNavigationPath([]);
         setCheckedItems([]);
+        viewPathsRef.current = { column: [], list: [], treemap: [], sunburst: [] };
         setScanState("welcome");
       }
     }
@@ -429,6 +475,12 @@ function App() {
           setScanResult(sortedTree);
           setNavigationPath([sortedTree]);
           setCheckedItems([sortedTree]);
+          viewPathsRef.current = {
+            column: [sortedTree],
+            list: [sortedTree],
+            treemap: [sortedTree],
+            sunburst: [sortedTree]
+          };
           if (targetCleanupModeRef.current) {
             setScanState(targetCleanupModeRef.current);
             targetCleanupModeRef.current = null;
@@ -454,6 +506,12 @@ function App() {
             setScanResult(result.tree);
             setNavigationPath([result.tree]);
             setCheckedItems([result.tree]);
+            viewPathsRef.current = {
+              column: [result.tree],
+              list: [result.tree],
+              treemap: [result.tree],
+              sunburst: [result.tree]
+            };
             if (targetCleanupModeRef.current) {
               setScanState(targetCleanupModeRef.current);
               targetCleanupModeRef.current = null;
@@ -558,6 +616,7 @@ function App() {
       setScanResult(null);
       setNavigationPath([]);
       setCheckedItems([]);
+      viewPathsRef.current = { column: [], list: [], treemap: [], sunburst: [] };
       setScanPath("");
       setScanState("welcome");
       try {
@@ -573,6 +632,7 @@ function App() {
       setScanResult(null);
       setNavigationPath([]);
       setCheckedItems([]);
+      viewPathsRef.current = { column: [], list: [], treemap: [], sunburst: [] };
       setScanPath("");
       setScanState("welcome");
       try {
@@ -594,6 +654,7 @@ function App() {
       newPath.push(item);
       setNavigationPath(newPath);
       setCheckedItems([item]);
+      viewPathsRef.current[viewMode] = newPath;
 
       // Eagerly load the next level of subfolders (grandchildren of this folder) in the background
       eagerLoadChildrenOf(item);
@@ -810,27 +871,38 @@ function App() {
           setScanResult(updatedTree);
         }
 
-        if (updatedTree) {
-          const newNavPath = [...navigationPathRef.current];
-          const syncedNavPath = [];
-          let current = updatedTree;
-          syncedNavPath.push(current);
-          
-          for (let i = 1; i < newNavPath.length; i++) {
-            const nextTarget = newNavPath[i];
+        const syncPathWithTree = (pathArr, newTree) => {
+          if (!newTree) return [];
+          const synced = [newTree];
+          let current = newTree;
+          for (let i = 1; i < pathArr.length; i++) {
+            const nextTarget = pathArr[i];
             const found = current.children?.find(c => c.path === nextTarget.path);
             if (found) {
-              syncedNavPath.push(found);
+              synced.push(found);
               current = found;
             } else {
               break;
             }
           }
+          return synced;
+        };
+
+        if (updatedTree) {
+          const syncedNavPath = syncPathWithTree(navigationPathRef.current, updatedTree);
           setNavigationPath(syncedNavPath);
-          setCheckedItems([syncedNavPath[syncedNavPath.length - 1]]);
+          setCheckedItems(syncedNavPath.length > 0 ? [syncedNavPath[syncedNavPath.length - 1]] : []);
+
+          viewPathsRef.current.column = syncPathWithTree(viewPathsRef.current.column, updatedTree);
+          viewPathsRef.current.list = syncPathWithTree(viewPathsRef.current.list, updatedTree);
+          viewPathsRef.current.treemap = syncPathWithTree(viewPathsRef.current.treemap, updatedTree);
+          viewPathsRef.current.sunburst = syncPathWithTree(viewPathsRef.current.sunburst, updatedTree);
+          
+          viewPathsRef.current[viewMode] = syncedNavPath;
         } else {
           setNavigationPath([]);
           setCheckedItems([]);
+          viewPathsRef.current = { column: [], list: [], treemap: [], sunburst: [] };
         }
       } catch (err) {
         console.error("Error trashing paths:", err);
@@ -1141,11 +1213,14 @@ function App() {
             const newPath = navigationPath.slice(0, depth + 1);
             setNavigationPath(newPath);
             setCheckedItems([newPath[newPath.length - 1]]);
+            viewPathsRef.current[viewMode] = newPath;
           }}
           onRescan={() => handle.startScanWithPath(scanPath)}
           onNewScan={() => setScanState("welcome")}
           isPro={isPro}
           onUpgrade={() => setShowUpgradeModal(true)}
+          viewMode={viewMode}
+          onViewModeChange={handleViewModeChange}
         />
       )}
 
