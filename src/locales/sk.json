@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Nákup zlyhal alebo bol zrušený.",
   "copy_full_path": "Kopírovať celú cestu",
   "created": "Vytvorené",
-  "modified": "Upravené"
+  "modified": "Upravené",
+  "folder_count": "1 priečinok",
+  "folders_count": "{count} priečinkov",
+  "file_count_single": "1 súbor",
+  "files_count": "{count} súborov"
 }

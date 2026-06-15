@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "வாங்குதல் தோல்வியடைந்தது அல்லது ரத்து செய்யப்பட்டது.",
   "copy_full_path": "முழு பாதையை நகலெடு",
   "created": "உруவாக்கப்பட்டது",
-  "modified": "மாற்றப்பட்டது"
+  "modified": "மாற்றப்பட்டது",
+  "folder_count": "1 கோப்புறை",
+  "folders_count": "{count} கோப்புறைகள்",
+  "file_count_single": "1 கோப்பு",
+  "files_count": "{count} கோப்புகள்"
 }

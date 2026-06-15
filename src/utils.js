@@ -30,10 +30,39 @@ export function removePathAndRecalculate(node, targetPath) {
     
     if (changed) {
       const newSize = newChildren.reduce((sum, c) => sum + c.size, 0);
+      const newTypeSizes = { Media: 0, Document: 0, Archive: 0, Code: 0, System: 0, Other: 0 };
+      let dirCount = 0;
+      let fileCount = 0;
+      for (const child of newChildren) {
+        if (child.is_dir) {
+          dirCount += (child.dir_count || 0) + 1;
+          fileCount += (child.file_count || 0);
+          if (child.type_sizes) {
+            for (const [type, size] of Object.entries(child.type_sizes)) {
+              if (newTypeSizes[type] !== undefined) {
+                newTypeSizes[type] += size;
+              } else {
+                newTypeSizes.Other += size;
+              }
+            }
+          }
+        } else {
+          fileCount += 1;
+          const type = child.file_type;
+          if (newTypeSizes[type] !== undefined) {
+            newTypeSizes[type] += child.size;
+          } else {
+            newTypeSizes.Other += child.size;
+          }
+        }
+      }
       return {
         ...node,
         size: newSize,
-        children: newChildren.sort((a, b) => b.size - a.size)
+        children: newChildren.sort((a, b) => b.size - a.size),
+        type_sizes: newTypeSizes,
+        dir_count: dirCount,
+        file_count: fileCount
       };
     }
   }
@@ -45,6 +74,36 @@ export function prepareTree(node) {
     node.children.forEach(prepareTree);
     node.children.sort((a, b) => b.size - a.size);
     node.size = node.children.reduce((sum, c) => sum + c.size, 0);
+
+    const typeSizes = { Media: 0, Document: 0, Archive: 0, Code: 0, System: 0, Other: 0 };
+    let dirCount = 0;
+    let fileCount = 0;
+    for (const child of node.children) {
+      if (child.is_dir) {
+        dirCount += (child.dir_count || 0) + 1;
+        fileCount += (child.file_count || 0);
+        if (child.type_sizes) {
+          for (const [type, size] of Object.entries(child.type_sizes)) {
+            if (typeSizes[type] !== undefined) {
+              typeSizes[type] += size;
+            } else {
+              typeSizes.Other += size;
+            }
+          }
+        }
+      } else {
+        fileCount += 1;
+        const type = child.file_type;
+        if (typeSizes[type] !== undefined) {
+          typeSizes[type] += child.size;
+        } else {
+          typeSizes.Other += child.size;
+        }
+      }
+    }
+    node.type_sizes = typeSizes;
+    node.dir_count = dirCount;
+    node.file_count = fileCount;
   }
   return node;
 }

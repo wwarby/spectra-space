@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Покупката е неуспешна или е анулирана.",
   "copy_full_path": "Копиране на пълния път",
   "created": "Създаден",
-  "modified": "Променен"
+  "modified": "Променен",
+  "folder_count": "1 папка",
+  "folders_count": "{count} папки",
+  "file_count_single": "1 файл",
+  "files_count": "{count} файла"
 }

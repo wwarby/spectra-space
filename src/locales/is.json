@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Kaup mistókust eða hætt var við þau.",
   "copy_full_path": "Afrita fulla slóð",
   "created": "Búið til",
-  "modified": "Breytt"
+  "modified": "Breytt",
+  "folder_count": "1 mappa",
+  "folders_count": "{count} möppur",
+  "file_count_single": "1 skrá",
+  "files_count": "{count} skrár"
 }

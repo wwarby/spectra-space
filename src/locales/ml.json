@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "വാങ്ങൽ പരാജയപ്പെടുകയോ റദ്ദാക്കുകയോ ചെയ്തു.",
   "copy_full_path": "മുഴുവൻ പാതയും പകർത്തുക",
   "created": "സൃഷ്ടിച്ചു",
-  "modified": "പരിഷ്ക്കരിച്ചു"
+  "modified": "പരിഷ്ക്കരിച്ചു",
+  "folder_count": "1 ഫോൾഡർ",
+  "folders_count": "{count} ഫോൾഡറുകൾ",
+  "file_count_single": "1 ഫയൽ",
+  "files_count": "{count} ഫയലുകൾ"
 }

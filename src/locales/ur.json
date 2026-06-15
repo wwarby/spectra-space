@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "خریداری ناکام ہو گئی یا منسوخ کر دی گئی۔",
   "copy_full_path": "مکمل راستہ کاپی کریں",
   "created": "تخلیق شدہ",
-  "modified": "ترمیم شدہ"
+  "modified": "ترمیم شدہ",
+  "folder_count": "1 فولڈر",
+  "folders_count": "{count} فولڈرز",
+  "file_count_single": "1 فائل",
+  "files_count": "{count} فائلیں"
 }

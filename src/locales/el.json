@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Η αγορά απέτυχε ή ακυρώθηκε.",
   "copy_full_path": "Αντιγραφή πλήρους διαδρομής",
   "created": "Δημιουργήθηκε",
-  "modified": "Τροποποιήθηκε"
+  "modified": "Τροποποιήθηκε",
+  "folder_count": "1 φάκελος",
+  "folders_count": "{count} φάκελοι",
+  "file_count_single": "1 αρχείο",
+  "files_count": "{count} αρχεία"
 }

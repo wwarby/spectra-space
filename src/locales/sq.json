@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Blerja dështoi ose u anulua.",
   "copy_full_path": "Kopjo shtegun e plotë",
   "created": "Krijuar",
-  "modified": "Modifikuar"
+  "modified": "Modifikuar",
+  "folder_count": "1 folder",
+  "folders_count": "{count} foldera",
+  "file_count_single": "1 skedar",
+  "files_count": "{count} skedarë"
 }

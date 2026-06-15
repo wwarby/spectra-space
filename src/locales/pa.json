@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "ਖਰੀਦ ਅਸਫਲ ਰਹੀ ਜਾਂ ਰੱਦ ਕਰ ਦਿੱਤੀ ਗਈ।",
   "copy_full_path": "ਪੂਰਾ ਪਾਥ ਕਾਪੀ ਕਰੋ",
   "created": "ਬਣਾਇਆ ਗਿਆ",
-  "modified": "ਸੋਧਿਆ ਗਿਆ"
+  "modified": "ਸੋਧਿਆ ਗਿਆ",
+  "folder_count": "1 ਫੋਲਡਰ",
+  "folders_count": "{count} ਫੋਲਡਰ",
+  "file_count_single": "1 ਫਾਈਲ",
+  "files_count": "{count} ਫਾਈਲਾਂ"
 }

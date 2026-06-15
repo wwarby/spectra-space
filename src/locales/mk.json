@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Купувањето не успеа или беше откажано.",
   "copy_full_path": "Kопирај ја целата патека",
   "created": "Креирано",
-  "modified": "Изменето"
+  "modified": "Изменето",
+  "folder_count": "1 папка",
+  "folders_count": "{count} папки",
+  "file_count_single": "1 датотека",
+  "files_count": "{count} датотеки"
 }

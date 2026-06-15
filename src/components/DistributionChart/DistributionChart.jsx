@@ -36,7 +36,27 @@ export default function DistributionChart({ selectedItems }) {
   
   // Aggregate across all selected items
   for (const item of selectedItems) {
-    scan(item);
+    if (item.is_dir) {
+      if (item.type_sizes) {
+        for (const [type, size] of Object.entries(item.type_sizes)) {
+          if (typeSizes[type] !== undefined) {
+            typeSizes[type] += size;
+          } else {
+            typeSizes.Other += size;
+          }
+        }
+      } else {
+        // Fallback for safety/mocks
+        scan(item);
+      }
+    } else {
+      const type = item.file_type;
+      if (typeSizes[type] !== undefined) {
+        typeSizes[type] += item.size;
+      } else {
+        typeSizes.Other += item.size;
+      }
+    }
   }
 
   const totalBytes = Object.values(typeSizes).reduce((a, b) => a + b, 0);

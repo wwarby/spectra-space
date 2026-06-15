@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Giao dịch thất bại hoặc đã bị hủy.",
   "copy_full_path": "Sao chép đường dẫn đầy đủ",
   "created": "Đã tạo",
-  "modified": "Đã sửa đổi"
+  "modified": "Đã sửa đổi",
+  "folder_count": "1 thư mục",
+  "folders_count": "{count} thư mục",
+  "file_count_single": "1 tệp",
+  "files_count": "{count} tệp"
 }

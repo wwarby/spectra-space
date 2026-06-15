@@ -16,7 +16,7 @@ const formatDate = (timestamp) => {
       minute: "2-digit",
       second: "2-digit"
     });
-  } catch (e) {
+  } catch {
     return null;
   }
 };
@@ -110,17 +110,38 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
                 <span className={styles.bullet}>•</span>
                 <span className={styles.itemDetailSizeVal}>{formatBytes(totalSize)}</span>
               </div>
+              {checkedItems[0].is_dir && (checkedItems[0].dir_count > 0 || checkedItems[0].file_count > 0) && (
+                <div className={styles.itemDetailCounts}>
+                  {checkedItems[0].dir_count > 0 && (
+                    <span>
+                      {checkedItems[0].dir_count === 1 
+                        ? t("folder_count") 
+                        : t("folders_count", { count: checkedItems[0].dir_count.toLocaleString() })}
+                    </span>
+                  )}
+                  {checkedItems[0].dir_count > 0 && checkedItems[0].file_count > 0 && (
+                    <span className={styles.bullet}>•</span>
+                  )}
+                  {checkedItems[0].file_count > 0 && (
+                    <span>
+                      {checkedItems[0].file_count === 1 
+                        ? t("file_count_single") 
+                        : t("files_count", { count: checkedItems[0].file_count.toLocaleString() })}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           </div>
-          {(checkedItems[0].created || checkedItems[0].modified) && (
+          {(!!checkedItems[0].created || !!checkedItems[0].modified) && (
             <div className={styles.itemDetailDates}>
-              {checkedItems[0].created && (
+              {!!checkedItems[0].created && (
                 <div className={styles.itemDetailDateRow}>
                   <span className={styles.dateLabel}>{t("created")}</span>
                   <span className={styles.dateVal}>{formatDate(checkedItems[0].created)}</span>
                 </div>
               )}
-              {checkedItems[0].modified && (
+              {!!checkedItems[0].modified && (
                 <div className={styles.itemDetailDateRow}>
                   <span className={styles.dateLabel}>{t("modified")}</span>
                   <span className={styles.dateVal}>{formatDate(checkedItems[0].modified)}</span>

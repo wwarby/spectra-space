@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Achiziția a eșuat sau a fost anulată.",
   "copy_full_path": "Copiază calea completă",
   "created": "Creat",
-  "modified": "Modificat"
+  "modified": "Modificat",
+  "folder_count": "1 dosar",
+  "folders_count": "{count} dosare",
+  "file_count_single": "1 fișier",
+  "files_count": "{count} fișiere"
 }

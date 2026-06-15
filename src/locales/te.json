@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "కొనుగోలు విఫలమైంది లేదా రద్దు చేయబడింది.",
   "copy_full_path": "పూర్తి మార్గాన్ని కాపీ చేయి",
   "created": "సృష్టించబడింది",
-  "modified": "సవరించబడింది"
+  "modified": "సవరించబడింది",
+  "folder_count": "1 ఫోల్డర్",
+  "folders_count": "{count} ఫోల్డర్లు",
+  "file_count_single": "1 ఫైల్",
+  "files_count": "{count} ఫైళ్లు"
 }

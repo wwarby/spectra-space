@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Køb mislykkedes eller blev annulleret.",
   "copy_full_path": "Kopier fuld sti",
   "created": "Oprettet",
-  "modified": "Modificeret"
+  "modified": "Modificeret",
+  "folder_count": "1 mappe",
+  "folders_count": "{count} mapper",
+  "file_count_single": "1 fil",
+  "files_count": "{count} filer"
 }

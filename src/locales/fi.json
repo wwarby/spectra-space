@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Osto epäonnistui tai peruutettiin.",
   "copy_full_path": "Kopioi koko polku",
   "created": "Luotu",
-  "modified": "Muokattu"
+  "modified": "Muokattu",
+  "folder_count": "1 kansio",
+  "folders_count": "{count} kansiota",
+  "file_count_single": "1 tiedosto",
+  "files_count": "{count} tiedostoa"
 }

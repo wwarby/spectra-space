@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "فشلت عملية الشراء أو تم إلغاؤها.",
   "copy_full_path": "نسخ المسار الكامل",
   "created": "تم الإنشاء",
-  "modified": "تم التعديل"
+  "modified": "تم التعديل",
+  "folder_count": "مجلد واحد",
+  "folders_count": "{count} مجلدات",
+  "file_count_single": "ملف واحد",
+  "files_count": "{count} ملفات"
 }

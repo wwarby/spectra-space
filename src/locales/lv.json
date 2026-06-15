@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Pirkums neizdevās vai tika atcelts.",
   "copy_full_path": "Kopēt pilno ceļu",
   "created": "Izveidots",
-  "modified": "Mainīts"
+  "modified": "Mainīts",
+  "folder_count": "1 mape",
+  "folders_count": "{count} mapes",
+  "file_count_single": "1 fails",
+  "files_count": "{count} faili"
 }

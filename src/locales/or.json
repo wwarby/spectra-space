@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "କ୍ରୟ ବିଫଳ ହେଲା କିମ୍ବା ବାତିଲ୍ ହେଲା ।",
   "copy_full_path": "ସମ୍ପୂର୍ଣ୍ଣ ପଥ କପି କରନ୍ତୁ",
   "created": "ସୃଷ୍ଟି ହୋଇଛି",
-  "modified": "ସଂଶୋଧିତ"
+  "modified": "ସଂଶୋଧିତ",
+  "folder_count": "1 ଫୋଲ୍ଡର",
+  "folders_count": "{count} ଫୋଲ୍ଡର",
+  "file_count_single": "1 ଫାଇଲ୍",
+  "files_count": "{count} ଫାଇଲ୍"
 }
