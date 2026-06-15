@@ -56,7 +56,7 @@ To install dependencies and run the desktop app in development mode (with develo
 npm install
 
 # Run the app locally
-SPECTRASPACE_DEV=1 PATH="/opt/homebrew/Cellar/rustup/1.29.0_2/bin:$PATH" npx tauri dev
+PATH="/opt/homebrew/Cellar/rustup/1.29.0_2/bin:$PATH" npx tauri dev
 ```
 
 ### 2. Marketing Website

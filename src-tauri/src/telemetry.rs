@@ -43,7 +43,7 @@ pub fn get_system_telemetry() -> SystemTelemetryInfo {
 
 #[tauri::command]
 pub fn get_sentry_environment() -> String {
-    let is_dev = cfg!(debug_assertions) || std::env::var("SPECTRASPACE_DEV").unwrap_or_default() == "1";
+    let is_dev = cfg!(debug_assertions);
     if is_dev {
         return "development".into();
     }
