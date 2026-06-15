@@ -210,20 +210,50 @@ export default function TreemapView({
   const children = currentNode.children || [];
   const totalSize = children.reduce((sum, c) => sum + c.size, 0);
 
-  // Aggregate very small items into "Other" bucket
-  const MIN_FRACTION = 0.015; // 1.5% sensible minimum size threshold
+  // Sort children by size descending
+  const sortedChildren = [...children].sort((a, b) => b.size - a.size);
+
   const significantItems = [];
   let otherSize = 0;
   let otherCount = 0;
-  for (const child of children) {
-    if (totalSize > 0 && child.size / totalSize < MIN_FRACTION) {
-      otherSize += child.size;
-      otherCount++;
+
+  // We want the "Other" group to take up at most 1.5% of total space
+  const MAX_OTHER_FRACTION = 0.015;
+  const maxOtherSize = totalSize * MAX_OTHER_FRACTION;
+
+  // Render cap to ensure we don't crash or freeze on directories with huge numbers of files
+  const MAX_RENDERED_ITEMS = 250;
+
+  // Identify where to split. We iterate from the smallest item up.
+  let accumOtherSize = 0;
+  let splitIndex = sortedChildren.length;
+
+  for (let i = sortedChildren.length - 1; i >= 0; i--) {
+    const itemSize = sortedChildren[i].size;
+    if (accumOtherSize + itemSize <= maxOtherSize) {
+      accumOtherSize += itemSize;
+      splitIndex = i;
     } else {
-      significantItems.push(child);
+      break;
     }
   }
-  if (otherSize > 0 && (otherSize / totalSize) >= MIN_FRACTION) {
+
+  // If the number of remaining significant items exceeds the cap, we must force-group more
+  if (splitIndex > MAX_RENDERED_ITEMS) {
+    splitIndex = MAX_RENDERED_ITEMS - 1;
+  }
+
+  // Push significant items
+  for (let i = 0; i < splitIndex; i++) {
+    significantItems.push(sortedChildren[i]);
+  }
+
+  // Group everything else into "Other"
+  const otherItems = sortedChildren.slice(splitIndex);
+  otherSize = otherItems.reduce((sum, c) => sum + c.size, 0);
+  otherCount = otherItems.length;
+
+  if (otherCount > 0) {
     significantItems.push({
       name: `${otherCount} ${t("other").toLowerCase()}`,
       path: currentNode.path + "/[treemap-other]",
