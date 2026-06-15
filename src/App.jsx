@@ -61,6 +61,7 @@ function App() {
   });
   
   const [scanResult, setScanResult] = useState(null);
+  const [scanPath, setScanPath] = useState("");
   const [navigationPath, setNavigationPath] = useState([]); // Array of nodes in current path
   const [loadTrigger, setLoadTrigger] = useState(0); // Trigger re-renders when lazy folder children are loaded in the background
   const [errorMsg, setErrorMsg] = useState("");
@@ -359,6 +360,7 @@ function App() {
       }
 
       pendingLoadsRef.current.clear();
+      setScanPath(path);
       setScanState("scanning");
       setErrorMsg("");
       setCheckedItems([]);
@@ -503,6 +505,7 @@ function App() {
       setScanResult(null);
       setNavigationPath([]);
       setCheckedItems([]);
+      setScanPath("");
       setScanState("welcome");
       try {
         await invoke("clear_scan_state");
@@ -517,6 +520,7 @@ function App() {
       setScanResult(null);
       setNavigationPath([]);
       setCheckedItems([]);
+      setScanPath("");
       setScanState("welcome");
       try {
         await invoke("clear_scan_state");
@@ -975,6 +979,7 @@ function App() {
       {scanState === "scanning" && (
         <ScanningScreen 
           progress={progress} 
+          scanPath={scanPath}
           onCancelScan={handle.cancelScan} 
         />
       )}

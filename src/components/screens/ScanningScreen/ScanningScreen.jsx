@@ -4,7 +4,7 @@ import { t } from "../../../i18n";
 import { formatBytes } from "../../../utils";
 import styles from "./ScanningScreen.module.css";
 
-export default function ScanningScreen({ progress, onCancelScan }) {
+export default function ScanningScreen({ progress, scanPath, onCancelScan }) {
   const handle = {
     cancelScan: () => {
       if (onCancelScan) onCancelScan();
@@ -22,6 +22,13 @@ export default function ScanningScreen({ progress, onCancelScan }) {
           <RefreshCw size={20} className={`${styles.scanningPulse} ${styles.spinningAnimation}`} aria-hidden="true" />
           {t("scanning_disk")}
         </div>
+        
+        {scanPath && (
+          <div className={styles.scanTarget}>
+            <span className={styles.scanTargetLabel}>{t("scanned_folder")}</span>
+            <span className={styles.scanTargetPath} title={scanPath}>{scanPath}</span>
+          </div>
+        )}
         
         {/* Progress bar */}
         <div>
