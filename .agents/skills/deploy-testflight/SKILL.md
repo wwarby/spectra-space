@@ -9,7 +9,7 @@ Execute the deployment script whenever a Pull Request (PR) that touches the app 
 
 ## Policy & Trigger Rules
 - **PR Stage**: ALWAYS ask the user if they want to deploy a new build to TestFlight at the same time as asking for permission/approval to create a Pull Request (PR) for any changes touching the app (not the marketing website).
-- **Version Bump**: If the user approves TestFlight deployment, ensure the version is bumped and matched in `src-tauri/tauri.conf.json` and `package.json` **before** raising the PR.
+- **Version Bump**: If the user approves TestFlight deployment, ensure the version is bumped and matched in `src-tauri/tauri.conf.json` and `package.json` **before** raising the PR. Run `npm install --package-lock-only` to sync `package-lock.json`, and ensure both lock and package files are staged and committed together.
 - **Deployment**: After the PR is merged, execute the deployment script immediately to release the new build.
 
 ## Prerequisites
