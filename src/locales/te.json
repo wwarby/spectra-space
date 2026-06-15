@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "సిస్టమ్ URL సృష్టి విఫలమైంది.",
   "err_nsstring_keys_failed": "సిస్టమ్ స్ట్రింగ్ కీలను కేటాయించడం విఫలమైంది.",
   "err_statvfs_query_failed": "డిస్క్ స్పేస్‌ను క్వెరీ చేయడం విఫలమైంది.",
-  "err_reveal_unsupported": "ఫైండర్‌లో చూపించడం (Reveal in Finder) కేవలం macOS లో మాత్రమే సపోర్ట్ చేయబడుతుంది."
+  "err_reveal_unsupported": "ఫైండర్‌లో చూపించడం (Reveal in Finder) కేవలం macOS లో మాత్రమే సపోర్ట్ చేయబడుతుంది.",
+  "tools": "సాధనాలు"
 }

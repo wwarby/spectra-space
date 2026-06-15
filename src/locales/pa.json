@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "ਸਿਸਟਮ URL ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ।",
   "err_nsstring_keys_failed": "ਸਿਸਟਮ ਸਟ੍ਰਿੰਗ ਕੁੰਜੀਆਂ ਨਿਰਧਾਰਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ।",
   "err_statvfs_query_failed": "ਡਿਸਕ ਸਪੇਸ ਦੀ ਪੁੱਛਗਿੱਛ ਕਰਨ ਵਿੱਚ ਅਸਫਲ।",
-  "err_reveal_unsupported": "ਫਾਈਂਡਰ ਵਿੱਚ ਦਿਖਾਉਣਾ ਕੇਵਲ macOS 'ਤੇ ਸਮਰਥਿਤ ਹੈ।"
+  "err_reveal_unsupported": "ਫਾਈਂਡਰ ਵਿੱਚ ਦਿਖਾਉਣਾ ਕੇਵਲ macOS 'ਤੇ ਸਮਰਥਿਤ ਹੈ।",
+  "tools": "ਟੂਲਜ਼"
 }

@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Sistem URL’si oluşturulamadı.",
   "err_nsstring_keys_failed": "Sistem dizesi anahtarları atanamadı.",
   "err_statvfs_query_failed": "Disk alanı sorgulanamadı.",
-  "err_reveal_unsupported": "Finder’da Göster özelliği yalnızca macOS’ta desteklenir."
+  "err_reveal_unsupported": "Finder’da Göster özelliği yalnızca macOS’ta desteklenir.",
+  "tools": "Araçlar"
 }

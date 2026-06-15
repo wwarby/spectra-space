@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Fehler beim Erstellen der System-URL.",
   "err_nsstring_keys_failed": "Fehler beim Zuweisen der Systemzeichenfolgenschlüssel.",
   "err_statvfs_query_failed": "Fehler beim Abfragen des Speicherplatzes.",
-  "err_reveal_unsupported": "\"Im Finder anzeigen\" wird nur unter macOS unterstützt."
+  "err_reveal_unsupported": "\"Im Finder anzeigen\" wird nur unter macOS unterstützt.",
+  "tools": "Bereinigungswerkzeuge"
 }

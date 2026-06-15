@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Ezin izan da sistemako URLa sortu.",
   "err_nsstring_keys_failed": "Ezin izan dira sistemako katearen gakoak esleitu.",
   "err_statvfs_query_failed": "Ezin izan da diskoko lekua kontsultatu.",
-  "err_reveal_unsupported": "Finder-en erakustea macOS-en bakarrik onartzen da."
+  "err_reveal_unsupported": "Finder-en erakustea macOS-en bakarrik onartzen da.",
+  "tools": "Tresnak"
 }

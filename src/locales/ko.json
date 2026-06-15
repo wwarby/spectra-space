@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "시스템 URL 생성에 실패했습니다.",
   "err_nsstring_keys_failed": "시스템 문자열 키 할당에 실패했습니다.",
   "err_statvfs_query_failed": "디스크 공간 쿼리에 실패했습니다.",
-  "err_reveal_unsupported": "Finder에서 보기는 macOS에서만 지원됩니다."
+  "err_reveal_unsupported": "Finder에서 보기는 macOS에서만 지원됩니다.",
+  "tools": "정리 도구"
 }

@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Nem sikerült létrehozni a rendszer URL-jét.",
   "err_nsstring_keys_failed": "Nem sikerült lefoglalni a rendszer karakterlánc kulcsait.",
   "err_statvfs_query_failed": "Nem sikerült lekérdezni a lemezterületet.",
-  "err_reveal_unsupported": "A megjelenítés a Finderben funkció csak macOS rendszeren támogatott."
+  "err_reveal_unsupported": "A megjelenítés a Finderben funkció csak macOS rendszeren támogatott.",
+  "tools": "Eszközök"
 }

@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Не удалось создать системный URL.",
   "err_nsstring_keys_failed": "Не удалось выделить системную строку ключей.",
   "err_statvfs_query_failed": "Не удалось запросить дисковое пространство.",
-  "err_reveal_unsupported": "Функция «Показать в Finder» поддерживается только на macOS."
+  "err_reveal_unsupported": "Функция «Показать в Finder» поддерживается только на macOS.",
+  "tools": "Инструменты очистки"
 }

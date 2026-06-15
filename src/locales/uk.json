@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Не вдалося створити системний URL.",
   "err_nsstring_keys_failed": "Не вдалося виділити пам’ять для системних ключів рядка.",
   "err_statvfs_query_failed": "Не вдалося отримати інформацію про дисковий простір.",
-  "err_reveal_unsupported": "Показ у Finder підтримується лише на macOS."
+  "err_reveal_unsupported": "Показ у Finder підтримується лише на macOS.",
+  "tools": "Інструменти"
 }

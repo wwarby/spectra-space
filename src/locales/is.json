@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Ekki tókst að búa til kerfis-URL.",
   "err_nsstring_keys_failed": "Ekki tókst að úthluta lyklum kerfisstrengs.",
   "err_statvfs_query_failed": "Ekki tókst að leita að diskplássi.",
-  "err_reveal_unsupported": "Sýna í Finder er eingöngu stutt á macOS."
+  "err_reveal_unsupported": "Sýna í Finder er eingöngu stutt á macOS.",
+  "tools": "Verkfæri"
 }

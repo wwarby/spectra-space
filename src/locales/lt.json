@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Nepavyko sukurti sistemos URL.",
   "err_nsstring_keys_failed": "Nepavyko priskirti sistemos eilutės raktų.",
   "err_statvfs_query_failed": "Nepavyko gauti informacijos apie disko vietą.",
-  "err_reveal_unsupported": "Funkcija „Parodyti ieškiklyje“ (Reveal in Finder) palaikoma tik „macOS“."
+  "err_reveal_unsupported": "Funkcija „Parodyti ieškiklyje“ (Reveal in Finder) palaikoma tik „macOS“.",
+  "tools": "Įrankiai"
 }

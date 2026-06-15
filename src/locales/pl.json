@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Nie udało się utworzyć systemowego adresu URL.",
   "err_nsstring_keys_failed": "Błąd alokacji systemowych kluczy tekstowych.",
   "err_statvfs_query_failed": "Nie udało się pobrać informacji o wolnej przestrzeni dyskowej.",
-  "err_reveal_unsupported": "Opcja „Pokaż w Finderze” jest obsługiwana tylko w systemie macOS."
+  "err_reveal_unsupported": "Opcja „Pokaż w Finderze” jest obsługiwana tylko w systemie macOS.",
+  "tools": "Narzędzia"
 }

@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Kon nie stelsel-URL skep nie.",
   "err_nsstring_keys_failed": "Kon nie stelselstringsleutels toewys nie.",
   "err_statvfs_query_failed": "Kon nie skyfspasie navra nie.",
-  "err_reveal_unsupported": "Wys in Finder word slegs op macOS ondersteun."
+  "err_reveal_unsupported": "Wys in Finder word slegs op macOS ondersteun.",
+  "tools": "Gereedskap"
 }

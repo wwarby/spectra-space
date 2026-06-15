@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Неуспешно създаване на системен URL адрес.",
   "err_nsstring_keys_failed": "Неуспешно заделяне на системни низови ключове.",
   "err_statvfs_query_failed": "Неуспешна заявка за дисково пространство.",
-  "err_reveal_unsupported": "Показването във Finder се поддържа само на macOS."
+  "err_reveal_unsupported": "Показването във Finder се поддържа само на macOS.",
+  "tools": "Инструменти"
 }

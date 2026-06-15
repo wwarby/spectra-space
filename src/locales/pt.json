@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Falha ao criar o URL do sistema.",
   "err_nsstring_keys_failed": "Falha ao alocar as chaves da string do sistema.",
   "err_statvfs_query_failed": "Falha ao consultar o espaço em disco.",
-  "err_reveal_unsupported": "Revelar no Finder só é suportado no macOS."
+  "err_reveal_unsupported": "Revelar no Finder só é suportado no macOS.",
+  "tools": "Ferramentas de Limpeza"
 }

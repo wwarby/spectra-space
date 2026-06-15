@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Methu creu URL system.",
   "err_nsstring_keys_failed": "Methu dyrannu allweddau llinyn system.",
   "err_statvfs_query_failed": "Methu ymholi gofod disg.",
-  "err_reveal_unsupported": "Dim ond ar macOS y cefnogir Dangos yn Finder."
+  "err_reveal_unsupported": "Dim ond ar macOS y cefnogir Dangos yn Finder.",
+  "tools": "Tools"
 }

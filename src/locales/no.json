@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Kunne ikke opprette system-URL.",
   "err_nsstring_keys_failed": "Kunne ikke tildele systemstrengnøkler.",
   "err_statvfs_query_failed": "Kunne ikke hente informasjon om diskplass.",
-  "err_reveal_unsupported": "Vis i Finder støttes kun på macOS."
+  "err_reveal_unsupported": "Vis i Finder støttes kun på macOS.",
+  "tools": "Verktøy"
 }

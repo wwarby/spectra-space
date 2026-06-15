@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Gagal membuat URL sistem.",
   "err_nsstring_keys_failed": "Gagal mengalokasikan kunci string sistem.",
   "err_statvfs_query_failed": "Gagal meminta ruang disk.",
-  "err_reveal_unsupported": "Tampilkan di Finder hanya didukung di macOS."
+  "err_reveal_unsupported": "Tampilkan di Finder hanya didukung di macOS.",
+  "tools": "Cleanup Tools"
 }

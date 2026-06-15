@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Không thể tạo URL hệ thống.",
   "err_nsstring_keys_failed": "Không thể cấp phát các khóa chuỗi hệ thống.",
   "err_statvfs_query_failed": "Không thể truy vấn dung lượng đĩa.",
-  "err_reveal_unsupported": "Hiển thị trong Finder chỉ được hỗ trợ trên macOS."
+  "err_reveal_unsupported": "Hiển thị trong Finder chỉ được hỗ trợ trên macOS.",
+  "tools": "Công cụ"
 }

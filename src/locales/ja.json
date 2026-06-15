@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "システムURLの作成に失敗しました。",
   "err_nsstring_keys_failed": "システム文字列キーの割り当てに失敗しました。",
   "err_statvfs_query_failed": "ディスク空き容量のクエリに失敗しました。",
-  "err_reveal_unsupported": "「Finderで表示」はmacOSでのみサポートされています。"
+  "err_reveal_unsupported": "「Finderで表示」はmacOSでのみサポートされています。",
+  "tools": "クリーンアップツール"
 }

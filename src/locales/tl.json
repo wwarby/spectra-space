@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Bigo sa paggawa ng system URL.",
   "err_nsstring_keys_failed": "Bigo sa pag-allocate ng system string keys.",
   "err_statvfs_query_failed": "Bigo sa pag-query ng disk space.",
-  "err_reveal_unsupported": "Ang Reveal sa Finder ay suportado lamang sa macOS."
+  "err_reveal_unsupported": "Ang Reveal sa Finder ay suportado lamang sa macOS.",
+  "tools": "Mga Tool"
 }

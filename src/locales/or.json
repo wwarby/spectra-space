@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "ସିଷ୍ଟମ୍ URL ସୃଷ୍ଟି କରିବାରେ ବିଫଳ।",
   "err_nsstring_keys_failed": "ସିଷ୍ଟମ୍ ଷ୍ଟ୍ରିଙ୍ଗ୍ କିଗୁଡ଼ିକ ଆଲୋକେଟ୍ କରିବାରେ ବିଫଳ।",
   "err_statvfs_query_failed": "ଡିସ୍କ ସ୍ପେସ୍ କ୍ୱେରୀ କରିବାରେ ବିଫଳ।",
-  "err_reveal_unsupported": "ଫାଇଣ୍ଡର୍ ରେ ଦେଖାଇବା କେବଳ macOS ରେ ସମର୍ଥିତ।"
+  "err_reveal_unsupported": "ଫାଇଣ୍ଡର୍ ରେ ଦେଖାଇବା କେବଳ macOS ରେ ସମର୍ଥିତ।",
+  "tools": "ଉପକରଣଗୁଡ଼ିକ"
 }

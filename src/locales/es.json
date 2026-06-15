@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Error al crear la URL del sistema.",
   "err_nsstring_keys_failed": "Error al asignar las claves de la cadena del sistema.",
   "err_statvfs_query_failed": "Error al consultar el espacio en disco.",
-  "err_reveal_unsupported": "Mostrar en el Finder solo es compatible con macOS."
+  "err_reveal_unsupported": "Mostrar en el Finder solo es compatible con macOS.",
+  "tools": "Herramientas de Limpieza"
 }

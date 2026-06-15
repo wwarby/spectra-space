@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Misslyckades med att skapa system-URL.",
   "err_nsstring_keys_failed": "Misslyckades med att allokera systemsökvägsnycklar.",
   "err_statvfs_query_failed": "Misslyckades med att hämta information om diskutrymme.",
-  "err_reveal_unsupported": "Visa i Finder stöds endast på macOS."
+  "err_reveal_unsupported": "Visa i Finder stöds endast på macOS.",
+  "tools": "Verktyg"
 }

@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "No s'ha pogut crear l'URL del sistema.",
   "err_nsstring_keys_failed": "No s'ha pogut assignar les claus de cadena del sistema.",
   "err_statvfs_query_failed": "Error en consultar l'espai de disc.",
-  "err_reveal_unsupported": "Revelar al Finder només és compatible amb macOS."
+  "err_reveal_unsupported": "Revelar al Finder només és compatible amb macOS.",
+  "tools": "Eines"
 }
