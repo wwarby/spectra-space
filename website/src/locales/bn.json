@@ -163,11 +163,18 @@
   "feat_sun_desc": "একটি বহুতল বিশিষ্ট চাকার মতো চার্ট হিসেবে ফোল্ডার অন্বেষণ করুন এবং সঠিক ধারণা পান।",
   "feat_custom_title": "কাস্টম পাথ স্ক্যান",
   "feat_custom_desc": "কাস্টম ফোল্ডার, এক্সটার্নাল ড্রাইভ এবং সম্পূর্ণ ডিস্ক স্ক্যান করার সুবিধা আনলক করুন।",
-  "feat_dev_title": "ডেভেলপার ক্লিনআপ",
-  "feat_dev_desc": "বিল্ড ডিরেক্টরি, স্থানীয় প্যাকেজ ক্যাশে এবং অপ্রয়োজনীয় ফাইল তাত্ক্ষণিকভাবে চিহ্নিত করে পরিষ্কার করুন।",
   "feat_dup_title": "ডুপ্লিকেট ফাইন্ডার",
   "feat_dup_desc": "ব্লক-বাই-ব্লক তুলনা করে হুবহু ডুপ্লিকেট ফাইলগুলি সনাক্ত করুন এবং স্টোরেজ পুনরুদ্ধার করুন।",
-  "feat_junk_title": "জাঙ্ক ও ক্যাশে ক্লিনার",
-  "feat_junk_desc": "অ্যাপ্লিকেশন লগ, ব্যবহারকারী ক্যাশে এবং ব্রাউজার ক্যাশে ফাইল নিরাপদে মুছে ফেলুন।",
-  "upgrade_desc": "কাস্টম ফোল্ডার/ড্রাইভ স্ক্যানিং এবং ক্লিনআপ টুলস আনলক করুন।"
+  "upgrade_desc": "Unlock custom folder/drive scanning, duplicate finder, and graphic visualizers.",
+  "philosophy_tag": "OUR PHILOSOPHY",
+  "philosophy_title": "A disk space analyzer, not a cleanup script.",
+  "philosophy_text": "Storage \"cleaner\" apps nudge you to blindly delete caches, logs, and temporary files. This is a gimmick, giving you a false impression of space savings. macOS apps actually needs those caches to run fast, so deleting them either degrades system performance or forces your system to recreate them, causing immediate slowdowns.\n\nSpectraSpace puts you in control. We map your storage visually, enabling you to pinpoint where your disk space is being consumed and not telling you what you _should_ remove.",
+  "table_feat_visualizers": "Treemap & Sunburst Visualizers",
+  "table_feat_duplicate": "Duplicate File Finder",
+  "faq_q8_title": "Why doesn't SpectraSpace have an automated \"cache cleaner\" tool?",
+  "faq_q8_body": "Unlike other utility apps, SpectraSpace does not offer automated, blind cleanup scripts. Automated cleaning of caches, logs, and temp files is a gimmick that often degrades your Mac's performance, as macOS needs these caches to run fast and will immediately attempt to recreate them. Instead, we put you in control by visualizing exactly where your storage is going and letting you make informed decisions about what to delete.",
+  "faq_q9_title": "How does the duplicate finder work?",
+  "faq_q9_body": "The Duplicate Finder is a Pro feature that scans your chosen directory block-by-block, comparing files byte-for-byte to identify identical copies. It lists duplicates grouped together, showing you how many copies exist, where they are located, and how much space can be reclaimed. You can then safely choose which duplicates to clean up, while the app ensures at least one original copy remains safe.",
+  "faq_q10_title": "What visualizations does SpectraSpace support?",
+  "faq_q10_body": "SpectraSpace supports four interactive storage visualization views to suit your preferences: Interactive Columns (Finder-like folder navigation), Quick List View (a flat list of files sorted by size to find space hogs instantly), Treemap Blocks (representing folder hierarchy as nested, color-coded rectangles), and Concentric Sunburst (a multi-level wheel chart showing nested folders). Treemap and Sunburst are Pro-only features."
 }

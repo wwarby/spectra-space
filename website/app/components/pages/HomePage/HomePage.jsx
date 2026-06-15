@@ -12,6 +12,24 @@ export default function HomePage({ lang, dict }) {
     return lang === 'en' ? (path || '/') : `/${lang}${path}`;
   };
 
+  const renderPhilosophyText = (text) => {
+    if (!text) return null;
+    return text.split('\n\n').map((para, pIdx) => {
+      const parts = para.split(/(_[^_]+_)/g);
+      const formatted = parts.map((part, index) => {
+        if (part.startsWith('_') && part.endsWith('_')) {
+          return <em key={index}>{part.slice(1, -1)}</em>;
+        }
+        return part;
+      });
+      return (
+        <p key={pIdx} className={styles['philosophy-text']} style={pIdx > 0 ? { marginTop: '1.25rem' } : undefined}>
+          {formatted}
+        </p>
+      );
+    });
+  };
+
   return (
     <>
       <section className={styles['hero-section']}>
@@ -87,50 +105,50 @@ export default function HomePage({ lang, dict }) {
         </div>
         <div className={styles['features-grid']}>
           <div className={styles['feature-card']}>
-            <div className={styles['badge-row']}>
+            <div className={styles['card-header-row']}>
+              <Columns className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
               <span className={styles['free-badge']}>{t('feat_free')}</span>
             </div>
-            <Columns className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
             <h3>{t('feat_col_title')}</h3>
             <p>{t('feat_col_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
-            <div className={styles['badge-row']}>
+            <div className={styles['card-header-row']}>
+              <List className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
               <span className={styles['free-badge']}>{t('feat_free')}</span>
             </div>
-            <List className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
             <h3>{t('feat_list_title')}</h3>
             <p>{t('feat_list_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
-            <div className={styles['badge-row']}>
+            <div className={styles['card-header-row']}>
+              <LayoutGrid className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
               <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <LayoutGrid className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
             <h3>{t('feat_tree_title')}</h3>
             <p>{t('feat_tree_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
-            <div className={styles['badge-row']}>
+            <div className={styles['card-header-row']}>
+              <PieChart className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
               <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <PieChart className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
             <h3>{t('feat_sun_title')}</h3>
             <p>{t('feat_sun_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
-            <div className={styles['badge-row']}>
+            <div className={styles['card-header-row']}>
+              <FolderOpen className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
               <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <FolderOpen className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
             <h3>{t('feat_custom_title')}</h3>
             <p>{t('feat_custom_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
-            <div className={styles['badge-row']}>
+            <div className={styles['card-header-row']}>
+              <Copy className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
               <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <Copy className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
             <h3>{t('feat_dup_title')}</h3>
             <p>{t('feat_dup_desc')}</p>
           </div>
@@ -139,9 +157,13 @@ export default function HomePage({ lang, dict }) {
 
       <section className={styles['philosophy-section']}>
         <div className={styles['philosophy-card']}>
-          <span className={styles['philosophy-tag']}>{t('philosophy_tag')}</span>
-          <h2>{t('philosophy_title')}</h2>
-          <p>{t('philosophy_text')}</p>
+          <div className={styles['philosophy-left']}>
+            <span className={styles['philosophy-tag']}>{t('philosophy_tag')}</span>
+            <h2 className={styles['philosophy-title']}>{t('philosophy_title')}</h2>
+          </div>
+          <div className={styles['philosophy-right']}>
+            {renderPhilosophyText(t('philosophy_text'))}
+          </div>
         </div>
       </section>
     </>

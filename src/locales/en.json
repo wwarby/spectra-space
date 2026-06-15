@@ -87,7 +87,7 @@
   "column_kind": "Kind",
   "rescan": "Rescan",
   "new_scan": "New Scan",
-  "clean_selected": "Clean Selected",
+  "delete_selected": "Delete Selected",
   "duplicate_finder": "Duplicate Finder",
   "duplicate_finder_desc": "Find and delete duplicate files.",
   "no_duplicates_found": "No duplicate files found.",
@@ -106,5 +106,17 @@
   "pro_features_list_title": "Included with SpectraSpace Pro:",
   "pro_feature_1": "Scan custom folders and drives",
   "pro_feature_2": "Find and eliminate duplicate files",
-  "pro_feature_3": "Unlock interactive Treemap and Sunburst visualizers"
+  "pro_feature_3": "Unlock interactive Treemap and Sunburst visualizers",
+  "warning_all_copies_selected": "Warning: You have selected ALL copies of a file in one or more groups. Please leave at least one copy unchecked so your files are not completely deleted.",
+  "in_folder": "In Folder",
+  "smart_select_duplicates": "Smart Select Duplicates",
+  "unselect_all": "Unselect All",
+  "reclaimable_space": "Reclaimable Space",
+  "potential_savings": "Potential Savings",
+  "keep_original": "Keep Original",
+  "copies": "copies",
+  "each": "each",
+  "wasted": "wasted",
+  "selected_to_remove": "Selected to remove",
+  "viewing_top_matches": "Viewing the top {limit} of {total} matches"
 }

@@ -4,6 +4,9 @@ import { invoke } from "@tauri-apps/api/core";
 import { t } from "../../../i18n";
 import logoSquare from "../../../assets/logo_square.jpg";
 import styles from "./WelcomeScreen.module.css";
+import Modal from "../../Modal/Modal";
+import modalStyles from "../../Modal/Modal.module.css";
+
 
 export default function WelcomeScreen({
   isPro,
@@ -21,6 +24,8 @@ export default function WelcomeScreen({
   const [trashSize, setTrashSize] = useState(0);
   const [emptyingTrash, setEmptyingTrash] = useState(false);
   const [trashError, setTrashError] = useState(null);
+  const [showConfirmEmptyModal, setShowConfirmEmptyModal] = useState(false);
+  const [localError, setLocalError] = useState("");
 
   const fetchTrashSize = async () => {
     try {
@@ -50,41 +55,26 @@ export default function WelcomeScreen({
     }
   }, []);
 
-  const handleCleanupClick = async (type) => {
-    if (!isPro) {
-      handle.upgradeNudge();
-      return;
-    }
-
-    if (type === "junk-cleaner" && localStorage.getItem("spectra-space-trash-permission-granted") !== "true") {
-      try {
-        // Invoking get_trash_size will trigger the OS permission prompt if undetermined.
-        await invoke("get_trash_size");
-        localStorage.setItem("spectra-space-trash-permission-granted", "true");
-        setTrashError(null);
-        fetchTrashSize();
-      } catch (err) {
-        console.error("Permission denied or failed for trash:", err);
-      }
-    }
-
+  const handleCleanupClick = (type) => {
     onSelectCleanup(type);
   };
 
-  const handleEmptyTrash = async (e) => {
+  const handleEmptyTrash = (e) => {
     e.stopPropagation();
-    const confirmMsg = t("empty_trash_confirm");
-    const confirmEmpty = window.confirm(confirmMsg);
-    if (!confirmEmpty) return;
+    setLocalError("");
+    setShowConfirmEmptyModal(true);
+  };
 
+  const executeEmptyTrash = async () => {
+    setShowConfirmEmptyModal(false);
     setEmptyingTrash(true);
+    setLocalError("");
     try {
       await invoke("empty_trash");
       setTrashSize(0);
-      alert(t("trash_emptied_msg"));
     } catch (err) {
       console.error("Failed to empty trash:", err);
-      alert("Failed to empty trash: " + err.toString());
+      setLocalError("Failed to empty trash: " + err.toString());
     } finally {
       setEmptyingTrash(false);
     }
@@ -278,11 +268,31 @@ export default function WelcomeScreen({
           </div>
         )}
 
-        {errorMsg && (
+        {(errorMsg || localError) && (
           <div className={styles.errorMessage}>
-            {errorMsg}
+            {localError || errorMsg}
           </div>
         )}
+
+        <Modal isOpen={showConfirmEmptyModal} onClose={() => setShowConfirmEmptyModal(false)}>
+          <div className={modalStyles.header}>
+            <div className={modalStyles.logoBox} style={{ background: "rgba(239, 68, 68, 0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Trash2 size={36} color="#ef4444" aria-hidden="true" />
+            </div>
+            <h2 className={modalStyles.title}>{t("empty_trash")}</h2>
+          </div>
+          <div className={modalStyles.body}>
+            <p>{t("empty_trash_confirm")}</p>
+          </div>
+          <div className={modalStyles.actionRow}>
+            <button className={modalStyles.cancelBtn} onClick={() => setShowConfirmEmptyModal(false)}>
+              {t("cancel")}
+            </button>
+            <button className={modalStyles.confirmBtn} onClick={executeEmptyTrash}>
+              {t("confirm")}
+            </button>
+          </div>
+        </Modal>
       </div>
     </div>
   );

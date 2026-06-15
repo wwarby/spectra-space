@@ -14,6 +14,10 @@
   --blue-glow: rgb(56 189 248 / 30%);
   --green: #34d399;
   --red: #f87171;
+  --accent-cyan: #06b6d4;
+  --accent-purple: #8b5cf6;
+  --accent-indigo: #6366f1;
+  --accent-pink: #ec4899;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

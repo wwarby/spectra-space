@@ -51,6 +51,14 @@ const FAKE_DEMO_TREE = loadDemoTree();
 
 function App() {
   const [scanState, setScanState] = useState("welcome"); // welcome | scanning | results
+  const [previousScanState, setPreviousScanState] = useState(null);
+  const [duplicateResults, setDuplicateResults] = useState(null);
+
+  useEffect(() => {
+    if (scanState === "results" || scanState === "duplicate-finder") {
+      setPreviousScanState(scanState);
+    }
+  }, [scanState]);
   const [diskStats, setDiskStats] = useState(null);
   const [checkedItems, setCheckedItems] = useState([]); // Array of checked node objects
   const [progress, setProgress] = useState({
@@ -365,6 +373,7 @@ function App() {
       pendingLoadsRef.current.clear();
       setScanPath(path);
       setScanState("scanning");
+      setDuplicateResults(null);
       setErrorMsg("");
       setCheckedItems([]);
       setProgress({
@@ -716,12 +725,42 @@ function App() {
       });
     },
 
-    selectCleanup: (mode) => {
-      if (scanResultRef.current) {
-        setScanState(mode);
+    selectCleanup: async (mode) => {
+      if (mode === "duplicate-finder") {
+        let isDev = false;
+        try {
+          isDev = !!(import.meta.env && import.meta.env.DEV);
+        } catch {
+          isDev = false;
+        }
+
+        if (!isProRef.current && !isDev) {
+          nudgeTriggerSourceRef.current = "button_duplicate_finder";
+          setShowUpgradeModal(true);
+          return;
+        }
+        if (useDemoDataRef.current) {
+          setScanPath("/Users/demo-user/Developer");
+          setScanState(mode);
+          return;
+        }
+        try {
+          const path = await invoke("select_directory", { defaultPath: null });
+          if (path) {
+            setScanPath(path);
+            setScanState(mode);
+          }
+        } catch (err) {
+          console.error("Failed to select folder for duplicate finder:", err);
+          setErrorMsg(t("err_open_picker"));
+        }
       } else {
-        targetCleanupModeRef.current = mode;
-        handle.scanHome();
+        if (scanResultRef.current) {
+          setScanState(mode);
+        } else {
+          targetCleanupModeRef.current = mode;
+          handle.scanHome();
+        }
       }
     },
 
@@ -733,10 +772,12 @@ function App() {
         }
 
         let updatedTree = scanResultRef.current;
-        for (const p of paths) {
-          updatedTree = removePathAndRecalculate(updatedTree, p);
+        if (updatedTree) {
+          for (const p of paths) {
+            updatedTree = removePathAndRecalculate(updatedTree, p);
+          }
+          setScanResult(updatedTree);
         }
-        setScanResult(updatedTree);
 
         if (updatedTree) {
           const newNavPath = [...navigationPathRef.current];
@@ -1038,7 +1079,13 @@ function App() {
           onSelectCleanup={handle.selectCleanup}
           scanTriggerSourceRef={scanTriggerSourceRef}
           nudgeTriggerSourceRef={nudgeTriggerSourceRef}
-          onCancel={scanResult ? () => setScanState("results") : null}
+          onCancel={
+            previousScanState
+              ? () => setScanState(previousScanState)
+              : scanResult
+              ? () => setScanState("results")
+              : null
+          }
         />
       )}
 
@@ -1073,8 +1120,12 @@ function App() {
 
       {scanState === "duplicate-finder" && (
         <DuplicateFinderScreen
+          defaultPath={scanPath}
           onBack={() => setScanState("welcome")}
           onTrashPaths={handle.trashPaths}
+          duplicateResults={duplicateResults}
+          onSaveDuplicateResults={setDuplicateResults}
+          useDemoData={useDemoData}
         />
       )}
 
