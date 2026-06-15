@@ -42,7 +42,7 @@ export default function HomePage({ lang, dict }) {
               <FolderOpen size={18} />
               {t('btn_download')}
             </Button>
-            <Button href={getLocalizedLink('get-started')} variant="secondary">
+            <Button href={getLocalizedLink('features')} variant="secondary">
               {t('btn_get_started')}
             </Button>
           </div>
