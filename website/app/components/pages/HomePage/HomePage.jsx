@@ -1,6 +1,6 @@
 "use client";
 
-import { HardDrive, FolderOpen, Trash2, ShieldCheck, Lock } from 'lucide-react';
+import { FolderOpen, Columns, List, LayoutGrid, PieChart, Copy } from 'lucide-react';
 import Badge from '../../atoms/Badge/Badge';
 import Button from '../../atoms/Button/Button';
 import styles from './HomePage.module.css';
@@ -21,7 +21,7 @@ export default function HomePage({ lang, dict }) {
           <p className={styles['hero-subtitle']}>{t('hero_subtitle')}</p>
           <div className={styles['hero-actions']}>
             <Button href="https://apps.apple.com/app/id6779937344" variant="primary">
-              <HardDrive size={18} />
+              <FolderOpen size={18} />
               {t('btn_download')}
             </Button>
             <Button href={getLocalizedLink('get-started')} variant="secondary">
@@ -87,25 +87,61 @@ export default function HomePage({ lang, dict }) {
         </div>
         <div className={styles['features-grid']}>
           <div className={styles['feature-card']}>
+            <div className={styles['badge-row']}>
+              <span className={styles['free-badge']}>{t('feat_free')}</span>
+            </div>
+            <Columns className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
+            <h3>{t('feat_col_title')}</h3>
+            <p>{t('feat_col_desc')}</p>
+          </div>
+          <div className={styles['feature-card']}>
+            <div className={styles['badge-row']}>
+              <span className={styles['free-badge']}>{t('feat_free')}</span>
+            </div>
+            <List className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
+            <h3>{t('feat_list_title')}</h3>
+            <p>{t('feat_list_desc')}</p>
+          </div>
+          <div className={styles['feature-card']}>
+            <div className={styles['badge-row']}>
+              <span className={styles['free-badge']}>{t('feat_free')}</span>
+            </div>
+            <LayoutGrid className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
+            <h3>{t('feat_tree_title')}</h3>
+            <p>{t('feat_tree_desc')}</p>
+          </div>
+          <div className={styles['feature-card']}>
+            <div className={styles['badge-row']}>
+              <span className={styles['free-badge']}>{t('feat_free')}</span>
+            </div>
+            <PieChart className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
+            <h3>{t('feat_sun_title')}</h3>
+            <p>{t('feat_sun_desc')}</p>
+          </div>
+          <div className={styles['feature-card']}>
+            <div className={styles['badge-row']}>
+              <span className={styles['pro-badge']}>{t('feat_pro')}</span>
+            </div>
             <FolderOpen className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
-            <h3>{t('feat_1_title')}</h3>
-            <p>{t('feat_1_desc')}</p>
+            <h3>{t('feat_custom_title')}</h3>
+            <p>{t('feat_custom_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
-            <Trash2 className={`${styles['feat-icon']} ${styles['icon-red']}`} size={32} />
-            <h3>{t('feat_2_title')}</h3>
-            <p>{t('feat_2_desc')}</p>
+            <div className={styles['badge-row']}>
+              <span className={styles['pro-badge']}>{t('feat_pro')}</span>
+            </div>
+            <Copy className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
+            <h3>{t('feat_dup_title')}</h3>
+            <p>{t('feat_dup_desc')}</p>
           </div>
-          <div className={styles['feature-card']}>
-            <ShieldCheck className={`${styles['feat-icon']} ${styles['icon-green']}`} size={32} />
-            <h3>{t('feat_3_title')}</h3>
-            <p>{t('feat_3_desc')}</p>
-          </div>
-          <div className={styles['feature-card']}>
-            <Lock className={`${styles['feat-icon']} ${styles['icon-blue']}`} size={32} />
-            <h3>{t('feat_4_title')}</h3>
-            <p>{t('feat_4_desc')}</p>
-          </div>
+        </div>
+      </section>
+
+      <section className={styles['philosophy-section']}>
+        <div className={styles['philosophy-card']}>
+          <span className={styles['philosophy-tag']}>{t('philosophy_tag')}</span>
+          <h2>{t('philosophy_title')}</h2>
+          <p>{t('philosophy_text')}</p>
         </div>
       </section>
     </>

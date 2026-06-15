@@ -16,7 +16,7 @@ use scanner::{
     ScanResultState, start_scan, cancel_scan, trash_items, get_disk_space,
     quicklook_item, quicklook_preview, get_home_dir, get_directory_children,
     select_directory, open_item, clear_scan_state, check_directory_read_permission,
-    get_extension_kind
+    get_extension_kind, get_duplicate_files, get_trash_size, empty_trash
 };
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -63,7 +63,10 @@ pub fn run() {
             get_directory_children,
             clear_scan_state,
             check_directory_read_permission,
-            get_extension_kind
+            get_extension_kind,
+            get_duplicate_files,
+            get_trash_size,
+            empty_trash
         ])
         .setup(|app| {
             unsafe {

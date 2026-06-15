@@ -18,10 +18,16 @@ export default function ResultsScreen({
   onTriggerTrash,
   onNavigateToDepth,
   onRescan,
-  onNewScan
+  onNewScan,
+  isPro,
+  onUpgrade
 }) {
   const [viewMode, setViewMode] = useState(() => {
-    return localStorage.getItem("spectra-space-view-mode") || "column";
+    const saved = localStorage.getItem("spectra-space-view-mode") || "column";
+    if (!isPro && (saved === "treemap" || saved === "sunburst")) {
+      return "column";
+    }
+    return saved;
   });
 
   const handleSetViewMode = (mode) => {
@@ -46,6 +52,8 @@ export default function ResultsScreen({
       <div className={styles.mainViewArea}>
         {/* View mode toggle */}
         <div className={styles.viewToggleBar}>
+
+
           <div className={styles.viewToggle}>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "column" ? styles.viewToggleActive : ""}`}
@@ -66,22 +74,24 @@ export default function ResultsScreen({
               <span className={styles.viewToggleLabel}>{t("view_list")}</span>
             </button>
             <button
-              className={`${styles.viewToggleBtn} ${viewMode === "treemap" ? styles.viewToggleActive : ""}`}
-              onClick={() => handleSetViewMode("treemap")}
+              className={`${styles.viewToggleBtn} ${viewMode === "treemap" ? styles.viewToggleActive : ""} ${!isPro ? styles.proLockedBtn : ""}`}
+              onClick={() => isPro ? handleSetViewMode("treemap") : onUpgrade()}
               title={t("view_treemap")}
               aria-pressed={viewMode === "treemap"}
             >
               <LayoutGrid size={14} aria-hidden="true" />
               <span className={styles.viewToggleLabel}>{t("view_treemap")}</span>
+              {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
             </button>
             <button
-              className={`${styles.viewToggleBtn} ${viewMode === "sunburst" ? styles.viewToggleActive : ""}`}
-              onClick={() => handleSetViewMode("sunburst")}
+              className={`${styles.viewToggleBtn} ${viewMode === "sunburst" ? styles.viewToggleActive : ""} ${!isPro ? styles.proLockedBtn : ""}`}
+              onClick={() => isPro ? handleSetViewMode("sunburst") : onUpgrade()}
               title={t("view_sunburst")}
               aria-pressed={viewMode === "sunburst"}
             >
               <PieChart size={14} aria-hidden="true" />
               <span className={styles.viewToggleLabel}>{t("view_sunburst")}</span>
+              {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
             </button>
           </div>
 

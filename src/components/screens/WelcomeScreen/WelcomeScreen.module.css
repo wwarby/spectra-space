@@ -6,13 +6,15 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 30px;
   text-align: center;
+  overflow-y: auto;
 }
 
 .welcomeCard {
-  max-width: 500px;
-  padding: 40px;
+  width: 100%;
+  max-width: 680px;
+  padding: 36px;
   background: var(--bg-card);
   border: 1px solid var(--border-glow);
   border-radius: 24px;
@@ -20,41 +22,36 @@
   box-shadow: var(--glass-shadow);
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 24px;
   transition: border-color 0.3s ease;
+  box-sizing: border-box;
 }
 
 .welcomeCard:hover {
   border-color: rgb(99 102 241 / 40%);
 }
 
-.welcomeHeaderLogoRow {
+.welcomeHeaderRow {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
+  gap: 20px;
+  text-align: left;
 }
 
 .welcomeLogoBox {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 84px;
-  height: 84px;
+  width: 72px;
+  height: 72px;
   background: linear-gradient(135deg, rgb(22 22 45 / 60%) 0%, rgb(13 13 27 / 80%) 100%);
   border: 1px solid rgb(255 255 255 / 8%);
-  border-radius: 20px;
+  border-radius: 18px;
   box-shadow: 0 8px 32px 0 rgb(0 0 0 / 40%), 
               0 0 20px rgb(99 102 241 / 15%);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   overflow: hidden;
-}
-
-.welcomeLogoBox:hover {
-  border-color: rgb(99 102 241 / 40%);
-  box-shadow: 0 8px 32px 0 rgb(0 0 0 / 50%), 
-              0 0 25px rgb(99 102 241 / 30%);
+  flex-shrink: 0;
 }
 
 .welcomeLogo {
@@ -74,10 +71,17 @@
   }
 }
 
+.welcomeTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .welcomeTitle {
   font-family: var(--font-mono);
-  font-size: 2.25rem;
+  font-size: 2rem;
   font-weight: 700;
+  margin: 0;
   background: linear-gradient(135deg, #fff 30%, var(--accent-cyan) 70%, var(--accent-purple));
   -webkit-background-clip: text;
   background-clip: text;
@@ -85,44 +89,175 @@
 }
 
 .welcomeDesc {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.4;
+  margin: 0;
 }
 
-.selectBtnContainer {
+/* Diagnostics Panel */
+.diagnosticsPanel {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.diagnosticWidget {
+  flex: 1;
+  background: rgb(255 255 255 / 2%);
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: 16px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
   gap: 12px;
+  text-align: left;
+}
+
+.widgetHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.widgetTitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.widgetVal {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.diskBarTrack {
+  height: 6px;
+  background: rgb(255 255 255 / 8%);
+  border-radius: 3px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.diskBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+  border-radius: 3px;
+}
+
+.diskStatsRow {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.emptyTrashBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgb(239 68 68 / 8%);
+  border: 1px solid rgb(239 68 68 / 20%);
+  border-radius: 8px;
+  color: #ef4444;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.emptyTrashBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: rgb(255 255 255 / 4%);
+  color: var(--text-secondary);
+  background: rgb(255 255 255 / 1%);
+}
+
+.emptyTrashBtn:hover:not(:disabled) {
+  background: rgb(239 68 68 / 16%);
+  border-color: rgb(239 68 68 / 40%);
+  transform: translateY(-1px);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dashboard Grid */
+.dashboardGrid {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.gridColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.gridSectionTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.errorText {
+  color: var(--accent-pink) !important;
+}
+
+.btnList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   width: 100%;
 }
 
 .selectBtn {
   width: 100%;
-  padding: 14px 28px;
+  padding: 14px 20px;
   background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
   border: none;
   border-radius: 12px;
   color: white;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 4px 20px rgb(99 102 241 / 30%);
+  justify-content: flex-start;
+  gap: 12px;
+  box-shadow: 0 4px 16px rgb(99 102 241 / 20%);
   transition: all 0.25s ease;
   position: relative;
+  box-sizing: border-box;
 }
 
 .selectBtn:hover {
-  transform: scale(1.02);
-  box-shadow: 0 4px 25px rgb(99 102 241 / 50%);
+  transform: scale(1.015);
+  box-shadow: 0 4px 22px rgb(99 102 241 / 40%);
 }
 
 .selectBtn:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
 .proLockedBtn {
@@ -142,18 +277,37 @@
 .selectBtnMediumDark {
   background: linear-gradient(135deg, #1b132c, #0d0714);
   border: 1px solid rgb(139 92 246 / 25%);
-  box-shadow: 0 4px 20px rgb(139 92 246 / 15%);
+  box-shadow: 0 4px 16px rgb(139 92 246 / 10%);
 }
 
 .selectBtnMediumDark:hover {
   background: linear-gradient(135deg, #281a42, #11091b);
   border-color: rgb(139 92 246 / 55%);
-  box-shadow: 0 4px 25px rgb(139 92 246 / 30%);
+  box-shadow: 0 4px 20px rgb(139 92 246 / 20%);
 }
 
 .selectBtnWholeDisk {
   background: rgb(255 255 255 / 3%);
   border: 1px solid rgb(255 255 255 / 8%);
+  box-shadow: none;
+}
+
+.selectBtnWholeDisk:hover {
+  background: rgb(255 255 255 / 6%);
+  border-color: rgb(255 255 255 / 15%);
+  box-shadow: none;
+}
+
+.cleanupBtn {
+  background: linear-gradient(135deg, #0f1c2b, #070e17);
+  border: 1px solid rgb(6 182 212 / 20%);
+  box-shadow: 0 4px 16px rgb(6 182 212 / 8%);
+}
+
+.cleanupBtn:hover {
+  background: linear-gradient(135deg, #162b42, #0b1725);
+  border-color: rgb(6 182 212 / 50%);
+  box-shadow: 0 4px 20px rgb(6 182 212 / 20%);
 }
 
 .proBadgeLabel {
@@ -172,8 +326,10 @@
   box-shadow: 0 2px 8px rgb(236 72 153 / 30%);
 }
 
+
+
 .proUpgradeNudgeBanner {
-  margin-top: 12px;
+  margin-top: 8px;
   width: 100%;
   padding: 16px 20px;
   background: rgb(139 92 246 / 8%);
@@ -182,6 +338,7 @@
   cursor: pointer;
   transition: all 0.25s ease;
   text-align: left;
+  box-sizing: border-box;
 }
 
 .proUpgradeNudgeBanner:hover {
@@ -196,9 +353,6 @@
   font-weight: 700;
   color: #fff;
   margin-bottom: 4px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .proUpgradeDesc {
@@ -208,37 +362,13 @@
 }
 
 .errorMessage {
+  background: rgb(239 68 68 / 10%);
+  border: 1px solid rgb(239 68 68 / 30%);
   color: #ef4444;
-  font-size: 0.85rem;
-  margin-top: 10px;
-}
-
-.cancelBtn {
-  width: 100%;
   padding: 12px;
-  background: transparent;
-  border: 1px solid var(--border-glow);
-  border-radius: 12px;
-  color: var(--text-muted);
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: all 0.2s ease;
-  margin-top: 12px;
-}
-
-.cancelBtn:hover {
-  color: var(--text-primary);
-  border-color: var(--accent-pink);
-  background: rgb(244 63 94 / 8%);
-  box-shadow: 0 0 12px rgb(244 63 94 / 12%);
-}
-
-.cancelBtn:active {
-  transform: translateY(1px);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
 }

@@ -1,7 +1,7 @@
 pub mod node;
 pub mod core;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::fs;
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
@@ -559,6 +559,220 @@ pub fn get_extension_kind(ext: String) -> String {
     "Document".to_string()
 }
 
+
+fn find_all_files(
+    node: &InMemoryNode,
+    current_path: &Path,
+    files: &mut Vec<(PathBuf, u64, u32)>,
+) {
+    let node_path = current_path.join(node.name.as_str());
+    if node.is_dir {
+        if let Some(ref dir_data) = node.dir_data {
+            for child in &dir_data.children {
+                find_all_files(child, &node_path, files);
+            }
+        }
+    } else {
+        files.push((node_path, node.size, node.modified));
+    }
+}
+
+fn files_are_identical(path1: &Path, path2: &Path) -> std::io::Result<bool> {
+    use std::fs::File;
+    use std::io::Read;
+
+    let mut f1 = File::open(path1)?;
+    let mut f2 = File::open(path2)?;
+
+    let mut buf1 = [0; 4096];
+    let mut buf2 = [0; 4096];
+
+    loop {
+        let n1 = f1.read(&mut buf1)?;
+        let n2 = f2.read(&mut buf2)?;
+
+        if n1 != n2 {
+            return Ok(false);
+        }
+        if n1 == 0 {
+            return Ok(true);
+        }
+        if buf1[..n1] != buf2[..n2] {
+            return Ok(false);
+        }
+    }
+}
+
+#[derive(serde::Serialize, Clone)]
+pub struct DuplicateFile {
+    pub path: String,
+    pub name: String,
+    pub size: u64,
+    pub modified: u64,
+}
+
+#[derive(serde::Serialize, Clone)]
+pub struct DuplicateGroup {
+    pub size: u64,
+    pub files: Vec<DuplicateFile>,
+}
+
+#[tauri::command]
+pub async fn get_duplicate_files(
+    scan_state: tauri::State<'_, ScanResultState>,
+) -> Result<Vec<DuplicateGroup>, String> {
+    let root_path_str = scan_state.root_path.lock().unwrap().clone();
+    
+    let mut all_files = Vec::new();
+    {
+        let guard = scan_state.tree.lock().unwrap();
+        if let Some(ref root) = *guard {
+            let root_path = PathBuf::from(&root_path_str);
+            let parent_path = root_path.parent().unwrap_or(&root_path);
+            find_all_files(root, parent_path, &mut all_files);
+        }
+    }
+
+    // Group files by size
+    let mut size_groups: HashMap<u64, Vec<(PathBuf, u32)>> = HashMap::new();
+    for (path, size, modified) in all_files {
+        // Only consider files larger than 10 KB
+        if size >= 10 * 1024 {
+            size_groups.entry(size).or_default().push((path, modified));
+        }
+    }
+
+    let mut duplicate_groups = Vec::new();
+
+    // For each size group with size >= 2, check for identical files
+    for (size, paths) in size_groups {
+        if paths.len() < 2 {
+            continue;
+        }
+
+        let mut subgroups: Vec<Vec<(PathBuf, u32)>> = Vec::new();
+        for (path, modified) in paths {
+            let mut matched = false;
+            for subgroup in &mut subgroups {
+                if let Some((ref representative, _)) = subgroup.first() {
+                    if let Ok(true) = files_are_identical(&path, representative) {
+                        subgroup.push((path.clone(), modified));
+                        matched = true;
+                        break;
+                    }
+                }
+            }
+            if !matched {
+                subgroups.push(vec![(path, modified)]);
+            }
+        }
+
+        for subgroup in subgroups {
+            if subgroup.len() >= 2 {
+                let files = subgroup.into_iter().map(|(path, modified)| {
+                    let name = path.file_name()
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default();
+                    DuplicateFile {
+                        path: path.to_string_lossy().into_owned(),
+                        name,
+                        size,
+                        modified: modified as u64,
+                    }
+                }).collect();
+
+                duplicate_groups.push(DuplicateGroup {
+                    size,
+                    files,
+                });
+            }
+        }
+    }
+
+    // Sort groups by wasted space (size * (num_files - 1)) descending
+    duplicate_groups.sort_by(|a, b| {
+        let wasted_a = a.size * (a.files.len() as u64 - 1);
+        let wasted_b = b.size * (b.files.len() as u64 - 1);
+        wasted_b.cmp(&wasted_a)
+    });
+
+    Ok(duplicate_groups)
+}
+
+
+#[tauri::command]
+pub fn get_trash_size() -> Result<u64, String> {
+    let home = get_real_home_dir()
+        .or_else(|| dirs::home_dir().map(|p| p.to_string_lossy().into_owned()));
+    if let Some(home_path) = home {
+        let trash_path = PathBuf::from(home_path).join(".Trash");
+        if trash_path.exists() {
+            let mut total_size = 0;
+            
+            // We want to return an error if we cannot read the Trash directory at all,
+            // so the OS prompts the user and we don't silently show "0 B".
+            let entries = std::fs::read_dir(&trash_path)
+                .map_err(|e| format!("Failed to read Trash directory: {}", e))?;
+
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if let Ok(metadata) = std::fs::symlink_metadata(&path) {
+                    if metadata.is_dir() {
+                        let mut sub_size = 0;
+                        fn dir_size(dir: &Path, total: &mut u64) {
+                            if let Ok(entries) = std::fs::read_dir(dir) {
+                                for entry in entries.flatten() {
+                                    let path = entry.path();
+                                    if let Ok(metadata) = std::fs::symlink_metadata(&path) {
+                                        if metadata.is_dir() {
+                                            dir_size(&path, total);
+                                        } else {
+                                            *total += metadata.len();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        dir_size(&path, &mut sub_size);
+                        total_size += sub_size;
+                    } else {
+                        total_size += metadata.len();
+                    }
+                }
+            }
+            Ok(total_size)
+        } else {
+            Ok(0)
+        }
+    } else {
+        Err("Could not resolve home directory".to_string())
+    }
+}
+
+#[tauri::command]
+pub fn empty_trash() -> Result<(), String> {
+    let home = get_real_home_dir()
+        .or_else(|| dirs::home_dir().map(|p| p.to_string_lossy().into_owned()));
+    if let Some(home_path) = home {
+        let trash_path = PathBuf::from(home_path).join(".Trash");
+        if trash_path.exists() {
+            if let Ok(entries) = std::fs::read_dir(&trash_path) {
+                for entry in entries.flatten() {
+                    let path = entry.path();
+                    if path.is_dir() {
+                        let _ = std::fs::remove_dir_all(&path);
+                    } else {
+                        let _ = std::fs::remove_file(&path);
+                    }
+                }
+            }
+        }
+        Ok(())
+    } else {
+        Err("Could not resolve home directory".to_string())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -571,5 +785,33 @@ mod tests {
         assert!(disk_space.total > 0);
         assert!(disk_space.available > 0);
         assert!(disk_space.total >= disk_space.available);
+    }
+
+    #[test]
+    fn test_get_trash_size() {
+        let home = get_real_home_dir()
+            .or_else(|| dirs::home_dir().map(|p| p.to_string_lossy().into_owned()));
+        println!("RESOLVED HOME DIR: {:?}", home);
+        if let Some(ref h) = home {
+            let trash_path = PathBuf::from(h).join(".Trash");
+            println!("TRASH PATH: {:?}", trash_path);
+            println!("TRASH PATH EXISTS: {:?}", trash_path.exists());
+            println!("TRASH PATH READ_DIR OK: {:?}", std::fs::read_dir(&trash_path).is_ok());
+            if let Ok(entries) = std::fs::read_dir(&trash_path) {
+                for entry in entries.flatten() {
+                    println!("TRASH ENTRY: {:?}", entry.path());
+                }
+            }
+        }
+        let res = get_trash_size();
+        println!("TRASH SIZE RESULT: {:?}", res);
+        if let Some(ref h) = home {
+            let trash_path = PathBuf::from(h).join(".Trash");
+            if std::fs::read_dir(&trash_path).is_err() {
+                assert!(res.is_err());
+                return;
+            }
+        }
+        assert!(res.is_ok());
     }
 }
