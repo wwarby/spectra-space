@@ -8,19 +8,25 @@ use std::sync::{Arc, Mutex};
 use std::sync::atomic::AtomicU64;
 use std::collections::{HashMap, HashSet};
 use tauri::{AppHandle, Emitter, Manager};
+use compact_str::CompactString;
 
-use self::node::{FileNode, ScanResponse, DiskSpace, ScanProgress};
+use self::node::{FileNode, ScanResponse, DiskSpace, FileTypeSizes, InMemoryNode, ScanProgress, DirectoryData};
 pub use self::core::CANCEL;
-use self::core::{scan_path, prune_tree_for_frontend, find_node_by_path, remove_path_and_recalculate, calculate_blocked_time};
+use self::core::{
+    scan_path, to_file_node, convert_children, get_relative_components,
+    find_node_by_components, remove_by_components, calculate_blocked_time
+};
 
 pub struct ScanResultState {
-    pub tree: Mutex<Option<FileNode>>,
+    pub tree: Mutex<Option<InMemoryNode>>,
+    pub root_path: Mutex<String>,
 }
 
 impl ScanResultState {
     pub fn new() -> Self {
         Self {
             tree: Mutex::new(None),
+            root_path: Mutex::new(String::new()),
         }
     }
 }
@@ -30,26 +36,13 @@ pub async fn get_directory_children(
     path: String,
     scan_state: tauri::State<'_, ScanResultState>,
 ) -> Result<Vec<FileNode>, String> {
+    let root_path = scan_state.root_path.lock().unwrap().clone();
     let guard = scan_state.tree.lock().unwrap();
     if let Some(ref root) = *guard {
-        if let Some(node) = find_node_by_path(root, &path) {
-            if let Some(ref children) = node.children {
-                let pruned: Vec<FileNode> = children.iter().map(|child| {
-                    FileNode {
-                        name: child.name.clone(),
-                        path: child.path.clone(),
-                        is_dir: child.is_dir,
-                        size: child.size,
-                        children: None,
-                        file_type: child.file_type,
-                        created: child.created,
-                        modified: child.modified,
-                        type_sizes: child.type_sizes.clone(),
-                        dir_count: child.dir_count,
-                        file_count: child.file_count,
-                    }
-                }).collect();
-                return Ok(pruned);
+        if let Some(components) = get_relative_components(&root_path, &path) {
+            if let Some(node) = find_node_by_components(root, &components) {
+                let children = convert_children(node, &path);
+                return Ok(children);
             }
         }
     }
@@ -89,10 +82,13 @@ pub async fn trash_items(
 
     // Update the stored Rust in-memory tree
     {
+        let root_path = scan_state.root_path.lock().unwrap().clone();
         let mut guard = scan_state.tree.lock().unwrap();
         if let Some(ref mut root) = *guard {
             for p in &paths {
-                remove_path_and_recalculate(root, p);
+                if let Some(components) = get_relative_components(&root_path, p) {
+                    remove_by_components(root, &components);
+                }
             }
         }
     }
@@ -153,7 +149,7 @@ pub async fn start_scan(
     use rayon::prelude::*;
 
     // Scan in parallel using Rayon
-    let children: Vec<FileNode> = top_level_paths.into_par_iter()
+    let children: Vec<InMemoryNode> = top_level_paths.into_par_iter()
         .filter_map(|(p, meta)| {
             scan_path(
                 &p,
@@ -190,18 +186,14 @@ pub async fn start_scan(
             let used_bytes = disk_space.total.saturating_sub(disk_space.available);
             if used_bytes > total_size {
                 let unscanned_bytes = used_bytes - total_size;
-                sorted_children.push(FileNode {
-                    name: "Unscanned Space & System Overhead".to_string(),
-                    path: "/[System Overhead]".to_string(),
+                sorted_children.push(InMemoryNode {
+                    name: CompactString::new("Unscanned Space & System Overhead"),
                     is_dir: false,
                     size: unscanned_bytes,
-                    children: None,
                     file_type: "System",
                     created: None,
                     modified: None,
-                    type_sizes: None,
-                    dir_count: None,
-                    file_count: None,
+                    dir_data: None,
                 });
                 total_size = used_bytes;
             }
@@ -218,30 +210,22 @@ pub async fn start_scan(
         sorted_children.truncate(max_children);
         
         if remaining_size > 0 {
-            let path_other = if path.ends_with('/') {
-                format!("{}[Other]", path)
-            } else {
-                format!("{}/[Other]", path)
-            };
-            sorted_children.push(FileNode {
-                name: "[Other]".to_string(),
-                path: path_other,
+            sorted_children.push(InMemoryNode {
+                name: CompactString::new("[Other]"),
                 is_dir: false,
                 size: remaining_size,
-                children: None,
                 file_type: "Other",
                 created: None,
                 modified: None,
-                type_sizes: None,
-                dir_count: None,
-                file_count: None,
+                dir_data: None,
             });
         }
     }
 
-    let root_name = root_path.file_name()
-        .map(|s| s.to_string_lossy().into_owned())
-        .unwrap_or_else(|| root_path.to_string_lossy().into_owned());
+    let root_name_str = root_path.file_name()
+        .map(|s| s.to_string_lossy())
+        .unwrap_or_else(|| root_path.to_string_lossy());
+    let root_name = CompactString::new(&root_name_str);
 
     // Final emit
     let _ = app_handle.emit("scan-progress", ScanProgress {
@@ -259,53 +243,66 @@ pub async fn start_scan(
         .map(|meta| {
             let c = meta.created().ok()
                 .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-                .map(|d| d.as_millis() as u64);
+                .map(|d| d.as_secs() as u32);
             let m = meta.modified().ok()
                 .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-                .map(|d| d.as_millis() as u64);
+                .map(|d| d.as_secs() as u32);
             (c, m)
         })
         .unwrap_or((None, None));
 
-    let mut type_sizes = HashMap::new();
+    let mut type_sizes = FileTypeSizes::default();
     let mut dir_count = 0;
     let mut file_count = 0;
     for child in &sorted_children {
         if child.is_dir {
-            dir_count += child.dir_count.unwrap_or(0) + 1;
-            file_count += child.file_count.unwrap_or(0);
-            if let Some(ref child_types) = child.type_sizes {
-                for (t, s) in child_types {
-                    *type_sizes.entry(t.clone()).or_insert(0) += s;
-                }
+            if let Some(ref d) = child.dir_data {
+                dir_count += d.dir_count + 1;
+                file_count += d.file_count;
+                type_sizes.media += d.type_sizes.media;
+                type_sizes.document += d.type_sizes.document;
+                type_sizes.archive += d.type_sizes.archive;
+                type_sizes.code += d.type_sizes.code;
+                type_sizes.system += d.type_sizes.system;
+                type_sizes.other += d.type_sizes.other;
             }
         } else {
             file_count += 1;
-            *type_sizes.entry(child.file_type.to_string()).or_insert(0) += child.size;
+            match child.file_type {
+                "Media" => type_sizes.media += child.size,
+                "Document" => type_sizes.document += child.size,
+                "Archive" => type_sizes.archive += child.size,
+                "Code" => type_sizes.code += child.size,
+                "System" => type_sizes.system += child.size,
+                _ => type_sizes.other += child.size,
+            }
         }
     }
 
-    let full_tree = FileNode {
+    let full_tree = InMemoryNode {
         name: root_name,
-        path: path.clone(),
         is_dir: true,
         size: total_size,
-        children: Some(sorted_children),
         file_type: "Folder",
         created: root_created,
         modified: root_modified,
-        type_sizes: Some(type_sizes),
-        dir_count: Some(dir_count),
-        file_count: Some(file_count),
+        dir_data: Some(Box::new(DirectoryData {
+            children: sorted_children,
+            type_sizes,
+            dir_count,
+            file_count,
+        })),
     };
 
     // Store in state
     {
         let mut guard = scan_state.tree.lock().unwrap();
         *guard = Some(full_tree.clone());
+        let mut rpath_guard = scan_state.root_path.lock().unwrap();
+        *rpath_guard = path.clone();
     }
 
-    let pruned_tree = prune_tree_for_frontend(&full_tree);
+    let pruned_tree = to_file_node(&full_tree, &path);
 
     Ok(ScanResponse {
         tree: Some(pruned_tree),
@@ -328,21 +325,18 @@ pub async fn get_disk_space(path: String) -> Result<DiskSpace, String> {
             let ns_string_class = objc::class!(NSString);
             let ns_array_class = objc::class!(NSArray);
 
-            // 1. Create NSString for the path
             let ns_path: *mut Object = msg_send![ns_string_class, alloc];
             let ns_path: *mut Object = msg_send![ns_path, initWithUTF8String: path_c.as_ptr()];
             if ns_path.is_null() {
                 return Err("Failed to allocate NSString path".to_string());
             }
 
-            // 2. Create NSURL using fileURLWithPath:
             let ns_url: *mut Object = msg_send![ns_url_class, fileURLWithPath: ns_path];
             if ns_url.is_null() {
                 let _: () = msg_send![ns_path, release];
                 return Err("Failed to create NSURL".to_string());
             }
 
-            // 3. Create NSString keys
             let key_total_c = CString::new("NSURLVolumeTotalCapacityKey").unwrap();
             let key_total: *mut Object = msg_send![ns_string_class, alloc];
             let key_total: *mut Object = msg_send![key_total, initWithUTF8String: key_total_c.as_ptr()];
@@ -358,11 +352,9 @@ pub async fn get_disk_space(path: String) -> Result<DiskSpace, String> {
                 return Err("Failed to allocate NSString keys".to_string());
             }
 
-            // 4. Create NSArray of keys
             let keys_arr: [*const Object; 2] = [key_total, key_avail];
             let ns_keys: *mut Object = msg_send![ns_array_class, arrayWithObjects:keys_arr.as_ptr() count:2];
 
-            // 5. Call resourceValuesForKeys:error: on the NSURL
             let error: *mut Object = std::ptr::null_mut();
             let values_dict: *mut Object = msg_send![ns_url, resourceValuesForKeys:ns_keys error:&error];
 
@@ -381,12 +373,10 @@ pub async fn get_disk_space(path: String) -> Result<DiskSpace, String> {
                 }
             }
 
-            // Release allocated NSStrings
             let _: () = msg_send![ns_path, release];
             let _: () = msg_send![key_total, release];
             let _: () = msg_send![key_avail, release];
 
-            // 6. Robust fallback to statvfs in case NSURL returns 0 or fails
             if total == 0 || available == 0 {
                 let mut stats: libc::statvfs = mem::zeroed();
                 if libc::statvfs(path_c.as_ptr(), &mut stats) == 0 {
