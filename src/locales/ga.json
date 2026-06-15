@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Theip ar URL an chórais a chruthú.",
   "err_nsstring_keys_failed": "Theip ar eochracha teaghrán an chórais a leithdháileadh.",
   "err_statvfs_query_failed": "Theip ar spás diosca a fhiosrú.",
-  "err_reveal_unsupported": "Ní thacaítear le Taispeáin i Finder ach ar macOS."
+  "err_reveal_unsupported": "Ní thacaítear le Taispeáin i Finder ach ar macOS.",
+  "tools": "Uirlisí"
 }

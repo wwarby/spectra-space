@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Dështoi krijimi i URL-së së sistemit.",
   "err_nsstring_keys_failed": "Dështoi alokimi i çelësave të vargut të sistemit.",
   "err_statvfs_query_failed": "Dështoi kërkimi për hapësirën e diskut.",
-  "err_reveal_unsupported": "Shfaqja në Finder mbështetet vetëm në macOS."
+  "err_reveal_unsupported": "Shfaqja në Finder mbështetet vetëm në macOS.",
+  "tools": "Mjetet"
 }

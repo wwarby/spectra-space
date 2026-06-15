@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Neizdevās izveidot sistēmas URL.",
   "err_nsstring_keys_failed": "Neizdevās piešķirt sistēmas virknes atslēgas.",
   "err_statvfs_query_failed": "Neizdevās pieprasīt diska vietu.",
-  "err_reveal_unsupported": "Funkcija „Parādīt meklētājā“ (Reveal in Finder) tiek atbalstīta tikai operētājsistēmā macOS."
+  "err_reveal_unsupported": "Funkcija „Parādīt meklētājā“ (Reveal in Finder) tiek atbalstīta tikai operētājsistēmā macOS.",
+  "tools": "Rīki"
 }

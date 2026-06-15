@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "ಸಿಸ್ಟಮ್ URL ರಚಿಸಲು ವಿಫಲವಾಗಿದೆ.",
   "err_nsstring_keys_failed": "ಸಿಸ್ಟಮ್ ಸ್ಟ್ರಿಂಗ್ ಕೀಗಳನ್ನು ನಿಯೋಜಿಸಲು ವಿಫಲವಾಗಿದೆ.",
   "err_statvfs_query_failed": "ಡಿಸ್ಕ್ ಸ್ಥಳವನ್ನು ಪ್ರಶ್ನಿಸಲು ವಿಫಲವಾಗಿದೆ.",
-  "err_reveal_unsupported": "ಫೈಂಡರ್‌ನಲ್ಲಿ ತೋರಿಸುವುದು ಕೇವಲ macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ."
+  "err_reveal_unsupported": "ಫೈಂಡರ್‌ನಲ್ಲಿ ತೋರಿಸುವುದು ಕೇವಲ macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.",
+  "tools": "ಪರಿಕರಗಳು"
 }

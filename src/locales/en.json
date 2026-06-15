@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Failed to create system URL.",
   "err_nsstring_keys_failed": "Failed to allocate system string keys.",
   "err_statvfs_query_failed": "Failed to query disk space.",
-  "err_reveal_unsupported": "Reveal in Finder is only supported on macOS."
+  "err_reveal_unsupported": "Reveal in Finder is only supported on macOS.",
+  "tools": "Tools"
 }

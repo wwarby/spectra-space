@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "सिस्टम URL तयार करण्यात अयशस्वी.",
   "err_nsstring_keys_failed": "सिस्टम स्ट्रिंग की वाटप करण्यात अयशस्वी.",
   "err_statvfs_query_failed": "डिस्क स्पेसची चौकशी करण्यात अयशस्वी.",
-  "err_reveal_unsupported": "फाइंडरमध्ये दाखवणे फक्त macOS वर समर्थित आहे."
+  "err_reveal_unsupported": "फाइंडरमध्ये दाखवणे फक्त macOS वर समर्थित आहे.",
+  "tools": "साधने"
 }

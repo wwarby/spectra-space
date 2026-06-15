@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Erro ao crear o URL do sistema.",
   "err_nsstring_keys_failed": "Erro ao asignar as claves de cadea do sistema.",
   "err_statvfs_query_failed": "Erro ao consultar o espazo en disco.",
-  "err_reveal_unsupported": "Mostrar no Finder só é compatible con macOS."
+  "err_reveal_unsupported": "Mostrar no Finder só é compatible con macOS.",
+  "tools": "Ferramentas"
 }

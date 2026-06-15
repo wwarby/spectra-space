@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "ไม่สามารถสร้าง URL ระบบได้",
   "err_nsstring_keys_failed": "ไม่สามารถจองหน่วยความจำสำหรับคีย์สตริงระบบได้",
   "err_statvfs_query_failed": "ไม่สามารถเรียกค้นข้อมูลพื้นที่ดิสก์ได้",
-  "err_reveal_unsupported": "การแสดงใน Finder รองรับเฉพาะบน macOS เท่านั้น"
+  "err_reveal_unsupported": "การแสดงใน Finder รองรับเฉพาะบน macOS เท่านั้น",
+  "tools": "เครื่องมือ"
 }

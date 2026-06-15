@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Αποτυχία δημιουργίας URL συστήματος.",
   "err_nsstring_keys_failed": "Αποτυχία δέσμευσης κλειδιών συστήματος.",
   "err_statvfs_query_failed": "Αποτυχία ερωτήματος χώρου δίσκου.",
-  "err_reveal_unsupported": "Η εμφάνιση στο Finder υποστηρίζεται μόνο σε macOS."
+  "err_reveal_unsupported": "Η εμφάνιση στο Finder υποστηρίζεται μόνο σε macOS.",
+  "tools": "Εργαλεία"
 }

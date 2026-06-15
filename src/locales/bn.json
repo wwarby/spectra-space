@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "সিস্টেম ইউআরএল তৈরি করতে ব্যর্থ হয়েছে।",
   "err_nsstring_keys_failed": "সিস্টেম স্ট্রিং কী বরাদ্দ করতে ব্যর্থ হয়েছে।",
   "err_statvfs_query_failed": "ডিস্ক স্পেস কোয়েরি করতে ব্যর্থ হয়েছে।",
-  "err_reveal_unsupported": "রিভিল ইন ফাইন্ডার শুধুমাত্র macOS-এ সমর্থিত।"
+  "err_reveal_unsupported": "রিভিল ইন ফাইন্ডার শুধুমাত্র macOS-এ সমর্থিত।",
+  "tools": "সরঞ্জাম"
 }

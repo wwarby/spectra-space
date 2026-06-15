@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Неуспело креирање системског URL-а.",
   "err_nsstring_keys_failed": "Неуспело додељивање системских кључева стринга.",
   "err_statvfs_query_failed": "Неуспео упит за дисковни простор.",
-  "err_reveal_unsupported": "Приказ у Finder-у је подржан само на macOS-у."
+  "err_reveal_unsupported": "Приказ у Finder-у је подржан само на macOS-у.",
+  "tools": "Алати"
 }

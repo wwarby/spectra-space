@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "כשל ביצירת URL של המערכת.",
   "err_nsstring_keys_failed": "כשל בהקצאת מפתחות מחרוזת המערכת.",
   "err_statvfs_query_failed": "כשל בשאילתת שטח הדיסק.",
-  "err_reveal_unsupported": "הצגה ב-Finder נתמכת רק ב-macOS."
+  "err_reveal_unsupported": "הצגה ב-Finder נתמכת רק ב-macOS.",
+  "tools": "כלים"
 }

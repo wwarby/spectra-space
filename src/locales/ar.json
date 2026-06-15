@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "فشل إنشاء عنوان URL للنظام.",
   "err_nsstring_keys_failed": "فشل تخصيص مفاتيح سلسلة النظام.",
   "err_statvfs_query_failed": "فشل الاستعلام عن مساحة القرص.",
-  "err_reveal_unsupported": "الإظهار في Finder مدعوم فقط على نظام التشغيل macOS."
+  "err_reveal_unsupported": "الإظهار في Finder مدعوم فقط على نظام التشغيل macOS.",
+  "tools": "أدوات"
 }

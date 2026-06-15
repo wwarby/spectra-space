@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Aanmaken van systeem-URL mislukt.",
   "err_nsstring_keys_failed": "Toewijzen van systeemtekenreekssleutels mislukt.",
   "err_statvfs_query_failed": "Opvragen van schijfruimte mislukt.",
-  "err_reveal_unsupported": "Toon in Finder wordt alleen ondersteund op macOS."
+  "err_reveal_unsupported": "Toon in Finder wordt alleen ondersteund op macOS.",
+  "tools": "Gereedschap"
 }

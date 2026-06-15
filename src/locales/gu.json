@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "સિસ્ટમ URL બનાવવામાં નિષ્ફળતા.",
   "err_nsstring_keys_failed": "સિસ્ટમ સ્ટ્રિંગ કીઝ ફાળવવામાં નિષ્ફળતા.",
   "err_statvfs_query_failed": "ડિસ્ક સ્પેસ ક્વેરી કરવામાં નિષ્ફળતા.",
-  "err_reveal_unsupported": "ફાઇન્ડરમાં બતાવો ફક્ત macOS પર સમર્થિત છે."
+  "err_reveal_unsupported": "ફાઇન્ડરમાં બતાવો ફક્ત macOS પર સમર્થિત છે.",
+  "tools": "સાધનો"
 }

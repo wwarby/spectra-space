@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Crearea URL-ului de sistem a eșuat.",
   "err_nsstring_keys_failed": "Alocarea cheilor șirului de sistem a eșuat.",
   "err_statvfs_query_failed": "Interogarea spațiului pe disc a eșuat.",
-  "err_reveal_unsupported": "Afișarea în Finder este acceptată numai pe macOS."
+  "err_reveal_unsupported": "Afișarea în Finder este acceptată numai pe macOS.",
+  "tools": "Instrumente"
 }

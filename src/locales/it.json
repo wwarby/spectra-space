@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Impossibile creare l'URL di sistema.",
   "err_nsstring_keys_failed": "Impossibile allocare le chiavi delle stringhe di sistema.",
   "err_statvfs_query_failed": "Impossibile eseguire la query sullo spazio su disco.",
-  "err_reveal_unsupported": "\"Mostra nel Finder\" è supportato solo su macOS."
+  "err_reveal_unsupported": "\"Mostra nel Finder\" è supportato solo su macOS.",
+  "tools": "Strumenti di Pulizia"
 }

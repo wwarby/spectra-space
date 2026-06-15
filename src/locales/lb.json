@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "System-URL konnt net erstallt ginn.",
   "err_nsstring_keys_failed": "Systemstring-Schlëssel konnte net allouéiert ginn.",
   "err_statvfs_query_failed": "Späicherplaz-Ufro ass feelgeschloen.",
-  "err_reveal_unsupported": "\"Am Finder weisen\" gëtt nëmmen op macOS ënnerstëtzt."
+  "err_reveal_unsupported": "\"Am Finder weisen\" gëtt nëmmen op macOS ënnerstëtzt.",
+  "tools": "Tools"
 }

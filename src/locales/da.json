@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Kunne ikke oprette system-URL.",
   "err_nsstring_keys_failed": "Kunne ikke allokere systemstrenge-nøgler.",
   "err_statvfs_query_failed": "Kunne ikke forespørge om diskplads.",
-  "err_reveal_unsupported": "Vis i Finder understøttes kun på macOS."
+  "err_reveal_unsupported": "Vis i Finder understøttes kun på macOS.",
+  "tools": "Værktøjer"
 }

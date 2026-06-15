@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Naqas milli jinħoloq l-URL tas-sistema.",
   "err_nsstring_keys_failed": "Naqas milli jiġu allokati l-keys tal-istring tas-sistema.",
   "err_statvfs_query_failed": "Naqas milli jinkiseb id-dettall tal-ispazju tad-disk.",
-  "err_reveal_unsupported": "Uri fil-Finder huwa appoġġjat biss fuq macOS."
+  "err_reveal_unsupported": "Uri fil-Finder huwa appoġġjat biss fuq macOS.",
+  "tools": "Għodod"
 }

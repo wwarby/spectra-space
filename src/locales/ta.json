@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "கணினி URL-ஐ உருவாக்க முடியவில்லை.",
   "err_nsstring_keys_failed": "கணினி சரம் விசைகளை ஒதுக்கீடு செய்ய முடியவில்லை.",
   "err_statvfs_query_failed": "வட்டு இடத்தைக் கண்டறிய முடியவில்லை.",
-  "err_reveal_unsupported": "ஃபைண்டரில் காட்டுவது (Reveal in Finder) macOS-இல் மட்டுமே ஆதரிக்கப்படுகிறது."
+  "err_reveal_unsupported": "ஃபைண்டரில் காட்டுவது (Reveal in Finder) macOS-இல் மட்டுமே ஆதரிக்கப்படுகிறது.",
+  "tools": "கருவிகள்"
 }

@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Gagal mencipta URL sistem.",
   "err_nsstring_keys_failed": "Gagal memperuntukkan kunci rentetan sistem.",
   "err_statvfs_query_failed": "Gagal menanyakan ruang cakera.",
-  "err_reveal_unsupported": "Tunjukkan dalam Finder hanya disokong pada macOS."
+  "err_reveal_unsupported": "Tunjukkan dalam Finder hanya disokong pada macOS.",
+  "tools": "Alatan"
 }

@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Échec de la création de l'URL système.",
   "err_nsstring_keys_failed": "Échec de l'allocation des clés de chaîne système.",
   "err_statvfs_query_failed": "Échec de la requête d'espace disque.",
-  "err_reveal_unsupported": "La fonction Afficher dans le Finder est uniquement prise en charge sur macOS."
+  "err_reveal_unsupported": "La fonction Afficher dans le Finder est uniquement prise en charge sur macOS.",
+  "tools": "Outils de nettoyage"
 }

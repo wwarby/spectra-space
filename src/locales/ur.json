@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "سسٹم URL بنانے میں ناکامی۔",
   "err_nsstring_keys_failed": "سسٹم اسٹرنگ کیز مختص کرنے میں ناکامی۔",
   "err_statvfs_query_failed": "ڈسک کی جگہ معلوم کرنے میں ناکامی۔",
-  "err_reveal_unsupported": "فائنڈر میں دکھانا صرف macOS پر دستیاب ہے۔"
+  "err_reveal_unsupported": "فائنڈر میں دکھانا صرف macOS پر دستیاب ہے۔",
+  "tools": "Cleanup Tools"
 }

@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Imeshindwa kuunda URL ya mfumo.",
   "err_nsstring_keys_failed": "Imeshindwa kutenga funguo za mfumo wa kamba.",
   "err_statvfs_query_failed": "Imeshindwa kuuliza nafasi ya diski.",
-  "err_reveal_unsupported": "Onyesha kwenye Finder inasaidiwa tu kwenye macOS."
+  "err_reveal_unsupported": "Onyesha kwenye Finder inasaidiwa tu kwenye macOS.",
+  "tools": "Zana"
 }

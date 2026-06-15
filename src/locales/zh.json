@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "无法创建系统 URL。",
   "err_nsstring_keys_failed": "无法分配系统字符串键。",
   "err_statvfs_query_failed": "无法查询磁盘空间。",
-  "err_reveal_unsupported": "“在 Finder 中显示”仅在 macOS 上受支持。"
+  "err_reveal_unsupported": "“在 Finder 中显示”仅在 macOS 上受支持。",
+  "tools": "清理工具"
 }

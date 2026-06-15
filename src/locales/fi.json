@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Järjestelmän URL-osoitteen luominen epäonnistui.",
   "err_nsstring_keys_failed": "Järjestelmän merkkijonoavainten varaaminen epäonnistui.",
   "err_statvfs_query_failed": "Levytilan tiedustelu epäonnistui.",
-  "err_reveal_unsupported": "Etsi Finderissa -toiminto on tuettu vain macOS-käyttöjärjestelmässä."
+  "err_reveal_unsupported": "Etsi Finderissa -toiminto on tuettu vain macOS-käyttöjärjestelmässä.",
+  "tools": "Työkalut"
 }

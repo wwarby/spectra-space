@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Nepodařilo se vytvořit systémovou URL adresu.",
   "err_nsstring_keys_failed": "Nepodařilo se přidělit klíče systémového řetězce.",
   "err_statvfs_query_failed": "Nepodařilo se zjistit informace o diskovém prostoru.",
-  "err_reveal_unsupported": "Zobrazení ve Finderu je podporováno pouze v systému macOS."
+  "err_reveal_unsupported": "Zobrazení ve Finderu je podporováno pouze v systému macOS.",
+  "tools": "Nástroje"
 }

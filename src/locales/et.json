@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Süsteemi URL-i loomine ebaõnnestus.",
   "err_nsstring_keys_failed": "Süsteemi stringivõtmete eraldamine ebaõnnestus.",
   "err_statvfs_query_failed": "Kettaruumi päring ebaõnnestus.",
-  "err_reveal_unsupported": "Valik \"Näita Finderis\" on toetatud ainult macOS-is."
+  "err_reveal_unsupported": "Valik \"Näita Finderis\" on toetatud ainult macOS-is.",
+  "tools": "Tööriistad"
 }

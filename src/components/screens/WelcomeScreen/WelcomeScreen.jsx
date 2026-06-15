@@ -236,6 +236,7 @@ export default function WelcomeScreen({
 
           {/* Panel 2: Quick Cleanups */}
           <div className={styles.gridColumn}>
+            <h2 className={styles.gridSectionTitle}>{t("tools")}</h2>
             <div className={styles.btnList}>
               {/* Duplicate Finder */}
               <button

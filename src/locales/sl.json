@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Ustvarjanje sistemskega URL-ja ni uspelo.",
   "err_nsstring_keys_failed": "Dodelitev sistemskih ključev niza ni uspela.",
   "err_statvfs_query_failed": "Poizvedba o prostoru na disku ni uspela.",
-  "err_reveal_unsupported": "Prikaz v Finderju je podprt samo v sistemu macOS."
+  "err_reveal_unsupported": "Prikaz v Finderju je podprt samo v sistemu macOS.",
+  "tools": "Orodja"
 }

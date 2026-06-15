@@ -137,5 +137,6 @@
   "err_nsurl_creation_failed": "Неуспешно креирање на системски URL.",
   "err_nsstring_keys_failed": "Неуспешно алоцирање на клуч за системската низа.",
   "err_statvfs_query_failed": "Неуспешно испитување на просторот на дискот.",
-  "err_reveal_unsupported": "Опцијата „Прикажи во Finder“ е поддржана само на macOS."
+  "err_reveal_unsupported": "Опцијата „Прикажи во Finder“ е поддржана само на macOS.",
+  "tools": "Алатки"
 }
