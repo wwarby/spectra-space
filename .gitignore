@@ -38,3 +38,6 @@ private_keys/
 # Local developer scratch directory
 scratch/
 
+# Lighthouse reports
+reports/
+
