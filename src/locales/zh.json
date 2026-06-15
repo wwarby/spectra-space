@@ -59,6 +59,8 @@
   "system_reserved_area": "系统保留区域",
   "system_overhead_desc1": "这代表 macOS 操作系统和共享同一容器的其他 APFS 卷所占用的存储空间。",
   "system_overhead_desc2": "它包括交换空间、引导前/恢复分区、本地快照以及受 macOS 系统完整性保护 (SIP) 或沙盒限制保护的文件。",
+  "sandbox_title": "macOS 沙盒",
+  "sandbox_desc": "App Store 沙盒限制了对根驱动器的直接访问。要扫描您的磁盘，请点击下方选择文件夹或驱动器。",
   "restoring": "正在恢复...",
   "restore_purchases": "恢复购买",
   "err_resolve_home": "无法解析用户主目录。",

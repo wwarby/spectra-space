@@ -59,6 +59,8 @@
   "system_reserved_area": "Zonë e Rezervuar e Sistemit",
   "system_overhead_desc1": "Kjo përfaqëson hapësirën e ruajtjes të përdorur nga sistemi operativ macOS dhe vëllime të tjera APFS që ndajnë të njëjtin kontejner.",
   "system_overhead_desc2": "Kjo përfshin hapësirën swap, ndarjet e para-nisjes/rikuperimit, snapshot-et lokale dhe skedarët e mbrojtur nga Mbrojtja e Integritetit të Sistemit (SIP) të macOS ose kufizimet e sandbox-it.",
+  "sandbox_title": "Sandbox i macOS",
+  "sandbox_desc": "Sandbox-i i App Store kufizon qasjen e drejtpërdrejtë në diskun kryesor. Për të skanuar diskun tuaj, ju lutemi klikoni më poshtë për të zgjedhur një dosje ose disk.",
   "restoring": "Duke u rikthyer...",
   "restore_purchases": "Rikthe blerjet",
   "err_resolve_home": "Dështoi përcaktimi i dosjes kryesore.",

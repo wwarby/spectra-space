@@ -59,6 +59,8 @@
   "system_reserved_area": "Area Cadangan Sistem",
   "system_overhead_desc1": "Ini mewakili ruang penyimpanan yang digunakan oleh sistem operasi macOS dan volume APFS lainnya yang berbagi wadah yang sama.",
   "system_overhead_desc2": "Ini mencakup ruang swap, partisi pra-boot/pemulihan, snapshot lokal, dan file yang dilindungi oleh Perlindungan Integritas Sistem (SIP) macOS atau pembatasan sandbox.",
+  "sandbox_title": "Sandbox macOS",
+  "sandbox_desc": "Sandbox App Store membatasi akses langsung ke drive root. Untuk memindai disk Anda, silakan klik di bawah untuk memilih folder atau drive.",
   "restoring": "Memulihkan...",
   "restore_purchases": "Pulihkan Pembelian",
   "err_resolve_home": "Gagal mendeteksi direktori asal.",

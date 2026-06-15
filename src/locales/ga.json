@@ -59,6 +59,8 @@
   "system_reserved_area": "Limistéar Coinnithe don Chóras",
   "system_overhead_desc1": "Léiríonn sé seo spás stórála a úsáideann an córas oibriúcháin macOS agus toirteanna APFS eile a roinneann an coimeádán céanna.",
   "system_overhead_desc2": "Áirítear leis spás babhtála (swap), críochdheighiltí réamh-tosaithe/aisghabhála, snapshots áitiúla, agus comhaid atá cosanta ag Cosaint Sláine Córais (SIP) macOS nó srianta sandbox.",
+  "sandbox_title": "Sandbox macOS",
+  "sandbox_desc": "Cuireann Sandbox an App Store srian le rochtain dhíreach ar an bpríomhdhiosca. Chun do dhiosca a scanadh, cliceáil thíos chun fillteán nó tiomántán a roghnú.",
   "restoring": "Ag athchóiriú...",
   "restore_purchases": "Athchóirigh Ceannacháin",
   "err_resolve_home": "Theip ar aimsiú an eolaire baile.",

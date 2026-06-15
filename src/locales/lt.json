@@ -59,6 +59,8 @@
   "system_reserved_area": "Sistemos rezervuota sritis",
   "system_overhead_desc1": "Tai rodo saugyklos vietą, kurią naudoja „macOS“ operacinė sistema ir kiti tame pačiame konteineryje esantys APFS tomai.",
   "system_overhead_desc2": "Tai apima sukeitimo sritį (swap), paleidimo/atstatymo skirsnius, vietines momentines kopijas ir failus, saugomus „macOS“ sistemos vientisumo apsaugos (SIP) arba smėlio dėžės ribojimų.",
+  "sandbox_title": "macOS smėlio dėžė",
+  "sandbox_desc": "App Store smėlio dėžė riboja tiesioginę prieigą prie šakninio disko. Norėdami nuskaityti diską, spustelėkite žemiau ir pasirinkite aplanką arba diską.",
   "restoring": "Atkuriama...",
   "restore_purchases": "Atkurti pirkinius",
   "err_resolve_home": "Nepavyko nustatyti namų aplanko.",
