@@ -611,14 +611,33 @@ function App() {
       }
     },
 
-    scanWholeDisk: () => {
+    scanWholeDisk: async () => {
       if (!isProRef.current) {
         nudgeTriggerSourceRef.current = scanTriggerSourceRef.current === "menu" ? "menu_scan_disk" : "button_scan_disk";
         setShowUpgradeModal(true);
         return;
       }
       scanTypeRef.current = "disk";
-      handle.startScanWithPath("/");
+      if (useDemoDataRef.current) {
+        handle.startScanWithPath("/");
+        return;
+      }
+      try {
+        const hasPermission = await invoke("check_directory_read_permission", { path: "/" });
+        if (hasPermission) {
+          handle.startScanWithPath("/");
+        } else {
+          // We do not have permission (sandboxed). Prompt the user by opening the picker directly,
+          // pre-set to "/" so they can authorize it.
+          const path = await invoke("select_directory", { defaultPath: "/" });
+          if (path) {
+            handle.startScanWithPath(path);
+          }
+        }
+      } catch (err) {
+        console.error("Error in scanWholeDisk:", err);
+        setErrorMsg(t("err_open_picker"));
+      }
     },
 
     cancelScan: async () => {
