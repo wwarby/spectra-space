@@ -356,6 +356,7 @@ export default function SunburstView({
 
     sectorMouseEnter: (item, e) => {
       if (contextMenu) return;
+      if (item._isAggregate || item.path?.endsWith("/[Other]") || item.name === t("other") || item.path?.includes("-other-")) return;
       setHoveredNode(item);
 
       if (tooltipTimeoutRef.current) clearTimeout(tooltipTimeoutRef.current);
@@ -458,6 +459,7 @@ export default function SunburstView({
       svgPaths.push(
         <path
           key={`l1-${l1.node.path}`}
+          data-path={l1.node.path}
           d={pathData}
           fill={color.bg}
           stroke={isSelected ? "var(--accent-indigo)" : color.border}
@@ -482,6 +484,7 @@ export default function SunburstView({
         svgPaths.push(
           <path
             key={`l2-${l2.node.path}`}
+            data-path={l2.node.path}
             d={l2PathData}
             fill={l2Color.bg}
             stroke={isL2Selected ? "var(--accent-indigo)" : l2Color.border}
