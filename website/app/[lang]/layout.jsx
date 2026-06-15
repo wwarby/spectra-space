@@ -35,8 +35,12 @@ export default async function LocaleLayout({ children, params }) {
       </head>
       <body>
         {children}
-        <SpeedInsights />
-        <Analytics />
+        {process.env.VERCEL === '1' && (
+          <>
+            <SpeedInsights />
+            <Analytics />
+          </>
+        )}
       </body>
     </html>
   );

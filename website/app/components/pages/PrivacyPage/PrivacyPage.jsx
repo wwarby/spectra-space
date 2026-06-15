@@ -12,10 +12,10 @@ export default function PrivacyPage({ dict }) {
       title={t('privacy_title')}
       subtitle={t('privacy_last_updated')}
     >
-      <h3>{t('privacy_sec_1_title')}</h3>
+      <h2>{t('privacy_sec_1_title')}</h2>
       <p>{t('privacy_sec_1_body')}</p>
 
-      <h3>{t('privacy_sec_2_title')}</h3>
+      <h2>{t('privacy_sec_2_title')}</h2>
       <p>{t('privacy_sec_2_body_1')}</p>
       <ul>
         <li>{t('privacy_sec_2_bullet_1')}</li>
@@ -24,10 +24,10 @@ export default function PrivacyPage({ dict }) {
       </ul>
       <p>{t('privacy_sec_2_body_2')}</p>
 
-      <h3>{t('privacy_sec_3_title')}</h3>
+      <h2>{t('privacy_sec_3_title')}</h2>
       <p>{t('privacy_sec_3_body')}</p>
 
-      <h3>{t('privacy_sec_4_title')}</h3>
+      <h2>{t('privacy_sec_4_title')}</h2>
       <p>{t('privacy_sec_4_body')}</p>
     </InfoPageLayout>
   );

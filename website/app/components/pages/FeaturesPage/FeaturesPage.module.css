@@ -124,7 +124,7 @@
   width: 100%;
   text-align: center;
   font-size: 0.8rem;
-  color: rgb(255 255 255 / 40%);
+  color: rgb(255 255 255 / 65%);
   font-family: var(--font-sans), sans-serif;
   user-select: none;
   font-weight: 500;
@@ -232,18 +232,29 @@
 
 .dot-indicator {
   position: relative;
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.dot-indicator::after {
+  content: "";
+  display: block;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: rgb(255 255 255 / 20%);
-  border: none;
-  cursor: pointer;
-  padding: 0;
   transition: all 0.3s ease;
-  overflow: hidden;
 }
 
-.dot-indicator.active {
+.dot-indicator.active::after {
   width: 24px;
   border-radius: 5px;
   background: #8b5cf6; /* Vibrant purple active dot */
@@ -252,9 +263,10 @@
 /* Autoplay Dot Progress Bar */
 .dot-progress-bar {
   position: absolute;
-  top: 0;
+  top: 7px; /* Centered vertically: (24px button height - 10px dot height) / 2 */
   left: 0;
-  height: 100%;
+  height: 10px;
+  border-radius: 5px;
   background: rgb(255 255 255 / 40%);
   width: 0%;
   animation: dot-progress 5s linear forwards;
@@ -314,7 +326,7 @@
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: rgb(255 255 255 / 40%);
+  color: rgb(255 255 255 / 65%);
   margin-top: 0;
   margin-bottom: 0.75rem;
 }

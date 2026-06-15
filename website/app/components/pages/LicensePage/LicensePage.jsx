@@ -12,16 +12,16 @@ export default function LicensePage({ dict }) {
       title={t('license_title')}
       subtitle={t('license_last_updated')}
     >
-      <h3>{t('license_sec_1_title')}</h3>
+      <h2>{t('license_sec_1_title')}</h2>
       <p>{t('license_sec_1_body')}</p>
 
-      <h3>{t('license_sec_2_title')}</h3>
+      <h2>{t('license_sec_2_title')}</h2>
       <p>{t('license_sec_2_body')}</p>
 
-      <h3>{t('license_sec_3_title')}</h3>
+      <h2>{t('license_sec_3_title')}</h2>
       <p>{t('license_sec_3_body')}</p>
 
-      <h3>{t('license_sec_4_title')}</h3>
+      <h2>{t('license_sec_4_title')}</h2>
       <p>{t('license_sec_4_body')}</p>
     </InfoPageLayout>
   );

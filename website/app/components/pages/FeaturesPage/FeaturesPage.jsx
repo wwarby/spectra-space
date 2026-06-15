@@ -285,7 +285,7 @@ export default function FeaturesPage({ dict }) {
               
               <hr className={styles['divider']} />
               
-              <h4 className={styles['features-heading']}>{t('features_key_highlights')}</h4>
+              <h3 className={styles['features-heading']}>{t('features_key_highlights')}</h3>
               <ul className={styles['highlights-list']}>
                 {slide.features.map((feat, index) => {
                   const hasPro = feat.includes('(Pro)');
