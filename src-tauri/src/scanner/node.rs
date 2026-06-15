@@ -36,3 +36,29 @@ pub struct DiskSpace {
     pub total: u64,
     pub available: u64,
 }
+
+// Memory-optimized internal representation of category sizes
+#[derive(Clone, Default)]
+pub struct FileTypeSizes {
+    pub media: u64,
+    pub document: u64,
+    pub archive: u64,
+    pub code: u64,
+    pub system: u64,
+    pub other: u64,
+}
+
+// Memory-optimized internal representation of the scanned file tree
+#[derive(Clone)]
+pub struct InMemoryNode {
+    pub name: String,
+    pub is_dir: bool,
+    pub size: u64,
+    pub children: Option<Vec<InMemoryNode>>,
+    pub file_type: &'static str,
+    pub created: Option<u32>,
+    pub modified: Option<u32>,
+    pub type_sizes: Option<Box<FileTypeSizes>>,
+    pub dir_count: Option<u32>,
+    pub file_count: Option<u32>,
+}
