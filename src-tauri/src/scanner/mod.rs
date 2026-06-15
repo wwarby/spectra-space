@@ -10,7 +10,7 @@ use std::collections::{HashMap, HashSet};
 use tauri::{AppHandle, Emitter, Manager};
 use compact_str::CompactString;
 
-use self::node::{FileNode, ScanResponse, DiskSpace, FileTypeSizes, InMemoryNode, ScanProgress, DirectoryData};
+use self::node::{FileNode, ScanResponse, DiskSpace, FileTypeSizes, InMemoryNode, ScanProgress, DirectoryData, FileType};
 pub use self::core::CANCEL;
 use self::core::{
     scan_path, to_file_node, convert_children, get_relative_components,
@@ -64,6 +64,17 @@ pub async fn cancel_scan() {
 }
 
 #[tauri::command]
+pub async fn clear_scan_state(
+    scan_state: tauri::State<'_, ScanResultState>,
+) -> Result<(), String> {
+    let mut guard = scan_state.tree.lock().unwrap();
+    *guard = None;
+    let mut rpath_guard = scan_state.root_path.lock().unwrap();
+    rpath_guard.clear();
+    Ok(())
+}
+
+#[tauri::command]
 pub async fn trash_items(
     paths: Vec<String>,
     scan_state: tauri::State<'_, ScanResultState>,
@@ -103,6 +114,13 @@ pub async fn start_scan(
     scan_state: tauri::State<'_, ScanResultState>,
 ) -> Result<ScanResponse, String> {
     CANCEL.store(false, Ordering::Relaxed);
+    // Explicitly drop any previously cached tree first to free up memory before the new scan starts
+    {
+        let mut guard = scan_state.tree.lock().unwrap();
+        *guard = None;
+        let mut rpath_guard = scan_state.root_path.lock().unwrap();
+        rpath_guard.clear();
+    }
     let root_path = PathBuf::from(&path);
     if !root_path.exists() {
         return Err("Path does not exist".to_string());
@@ -190,9 +208,9 @@ pub async fn start_scan(
                     name: CompactString::new("Unscanned Space & System Overhead"),
                     is_dir: false,
                     size: unscanned_bytes,
-                    file_type: "System",
-                    created: None,
-                    modified: None,
+                    file_type: FileType::System,
+                    created: 0,
+                    modified: 0,
                     dir_data: None,
                 });
                 total_size = used_bytes;
@@ -214,13 +232,14 @@ pub async fn start_scan(
                 name: CompactString::new("[Other]"),
                 is_dir: false,
                 size: remaining_size,
-                file_type: "Other",
-                created: None,
-                modified: None,
+                file_type: FileType::Other,
+                created: 0,
+                modified: 0,
                 dir_data: None,
             });
         }
     }
+    sorted_children.shrink_to_fit();
 
     let root_name_str = root_path.file_name()
         .map(|s| s.to_string_lossy())
@@ -243,13 +262,15 @@ pub async fn start_scan(
         .map(|meta| {
             let c = meta.created().ok()
                 .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-                .map(|d| d.as_secs() as u32);
+                .map(|d| d.as_secs() as u32)
+                .unwrap_or(0);
             let m = meta.modified().ok()
                 .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-                .map(|d| d.as_secs() as u32);
+                .map(|d| d.as_secs() as u32)
+                .unwrap_or(0);
             (c, m)
         })
-        .unwrap_or((None, None));
+        .unwrap_or((0, 0));
 
     let mut type_sizes = FileTypeSizes::default();
     let mut dir_count = 0;
@@ -269,11 +290,11 @@ pub async fn start_scan(
         } else {
             file_count += 1;
             match child.file_type {
-                "Media" => type_sizes.media += child.size,
-                "Document" => type_sizes.document += child.size,
-                "Archive" => type_sizes.archive += child.size,
-                "Code" => type_sizes.code += child.size,
-                "System" => type_sizes.system += child.size,
+                FileType::Media => type_sizes.media += child.size,
+                FileType::Document => type_sizes.document += child.size,
+                FileType::Archive => type_sizes.archive += child.size,
+                FileType::Code => type_sizes.code += child.size,
+                FileType::System => type_sizes.system += child.size,
                 _ => type_sizes.other += child.size,
             }
         }
@@ -283,7 +304,7 @@ pub async fn start_scan(
         name: root_name,
         is_dir: true,
         size: total_size,
-        file_type: "Folder",
+        file_type: FileType::Folder,
         created: root_created,
         modified: root_modified,
         dir_data: Some(Box::new(DirectoryData {

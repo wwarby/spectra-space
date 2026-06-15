@@ -39,6 +39,44 @@ pub struct DiskSpace {
 
 use compact_str::CompactString;
 
+#[derive(Copy, Clone, Debug, PartialEq, Eq, serde::Serialize)]
+#[repr(u8)]
+pub enum FileType {
+    Folder = 0,
+    Media = 1,
+    Document = 2,
+    Archive = 3,
+    Code = 4,
+    System = 5,
+    Other = 6,
+}
+
+impl FileType {
+    pub fn from_str(s: &str) -> Self {
+        match s {
+            "Folder" => FileType::Folder,
+            "Media" => FileType::Media,
+            "Document" => FileType::Document,
+            "Archive" => FileType::Archive,
+            "Code" => FileType::Code,
+            "System" => FileType::System,
+            _ => FileType::Other,
+        }
+    }
+
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            FileType::Folder => "Folder",
+            FileType::Media => "Media",
+            FileType::Document => "Document",
+            FileType::Archive => "Archive",
+            FileType::Code => "Code",
+            FileType::System => "System",
+            FileType::Other => "Other",
+        }
+    }
+}
+
 // Memory-optimized internal representation of category sizes
 #[derive(Clone, Default)]
 pub struct FileTypeSizes {
@@ -65,8 +103,8 @@ pub struct InMemoryNode {
     pub name: CompactString,
     pub is_dir: bool,
     pub size: u64,
-    pub file_type: &'static str,
-    pub created: Option<u32>,
-    pub modified: Option<u32>,
+    pub file_type: FileType,
+    pub created: u32,
+    pub modified: u32,
     pub dir_data: Option<Box<DirectoryData>>,
 }

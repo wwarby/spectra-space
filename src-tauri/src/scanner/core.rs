@@ -8,7 +8,7 @@ use tauri::Emitter;
 use rayon::prelude::*;
 use compact_str::CompactString;
 
-use super::node::{FileNode, ScanProgress, FileTypeSizes, InMemoryNode};
+use super::node::{FileNode, ScanProgress, FileTypeSizes, InMemoryNode, FileType};
 
 pub static CANCEL: AtomicBool = AtomicBool::new(false);
 
@@ -37,9 +37,9 @@ pub fn to_file_node(node: &InMemoryNode, absolute_path: &str) -> FileNode {
                 is_dir: child.is_dir,
                 size: child.size,
                 children: None,
-                file_type: child.file_type,
-                created: child.created.map(|s| s as u64 * 1000),
-                modified: child.modified.map(|s| s as u64 * 1000),
+                file_type: child.file_type.as_str(),
+                created: if child.created > 0 { Some(child.created as u64 * 1000) } else { None },
+                modified: if child.modified > 0 { Some(child.modified as u64 * 1000) } else { None },
                 type_sizes: child.dir_data.as_ref().map(|d| convert_type_sizes(&d.type_sizes)),
                 dir_count: child.dir_data.as_ref().map(|d| d.dir_count as u64),
                 file_count: child.dir_data.as_ref().map(|d| d.file_count as u64),
@@ -53,9 +53,9 @@ pub fn to_file_node(node: &InMemoryNode, absolute_path: &str) -> FileNode {
         is_dir: node.is_dir,
         size: node.size,
         children,
-        file_type: node.file_type,
-        created: node.created.map(|s| s as u64 * 1000),
-        modified: node.modified.map(|s| s as u64 * 1000),
+        file_type: node.file_type.as_str(),
+        created: if node.created > 0 { Some(node.created as u64 * 1000) } else { None },
+        modified: if node.modified > 0 { Some(node.modified as u64 * 1000) } else { None },
         type_sizes: node.dir_data.as_ref().map(|d| convert_type_sizes(&d.type_sizes)),
         dir_count: node.dir_data.as_ref().map(|d| d.dir_count as u64),
         file_count: node.dir_data.as_ref().map(|d| d.file_count as u64),
@@ -76,9 +76,9 @@ pub fn convert_children(node: &InMemoryNode, parent_path: &str) -> Vec<FileNode>
                 is_dir: child.is_dir,
                 size: child.size,
                 children: None,
-                file_type: child.file_type,
-                created: child.created.map(|s| s as u64 * 1000),
-                modified: child.modified.map(|s| s as u64 * 1000),
+                file_type: child.file_type.as_str(),
+                created: if child.created > 0 { Some(child.created as u64 * 1000) } else { None },
+                modified: if child.modified > 0 { Some(child.modified as u64 * 1000) } else { None },
                 type_sizes: child.dir_data.as_ref().map(|d| convert_type_sizes(&d.type_sizes)),
                 dir_count: child.dir_data.as_ref().map(|d| d.dir_count as u64),
                 file_count: child.dir_data.as_ref().map(|d| d.file_count as u64),
@@ -201,7 +201,7 @@ pub fn scan_path<R: tauri::Runtime>(
 
     if !is_dir {
         let size = metadata.len();
-        let file_type = classify_file(path);
+        let file_type = FileType::from_str(classify_file(path));
         
         progress_bytes.fetch_add(size, Ordering::Relaxed);
         let files = progress_files.fetch_add(1, Ordering::Relaxed);
@@ -224,11 +224,13 @@ pub fn scan_path<R: tauri::Runtime>(
 
         let created = metadata.created().ok()
             .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-            .map(|d| d.as_secs() as u32);
+            .map(|d| d.as_secs() as u32)
+            .unwrap_or(0);
 
         let modified = metadata.modified().ok()
             .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-            .map(|d| d.as_secs() as u32);
+            .map(|d| d.as_secs() as u32)
+            .unwrap_or(0);
 
         return Some(InMemoryNode {
             name,
@@ -253,9 +255,9 @@ pub fn scan_path<R: tauri::Runtime>(
                 name,
                 is_dir: true,
                 size: 0,
-                file_type: "Folder",
-                created: None,
-                modified: None,
+                file_type: FileType::Folder,
+                created: 0,
+                modified: 0,
                 dir_data: Some(Box::new(super::node::DirectoryData {
                     children: Vec::new(),
                     type_sizes: FileTypeSizes::default(),
@@ -275,9 +277,9 @@ pub fn scan_path<R: tauri::Runtime>(
                 name,
                 is_dir: true,
                 size: 0,
-                file_type: "Folder",
-                created: None,
-                modified: None,
+                file_type: FileType::Folder,
+                created: 0,
+                modified: 0,
                 dir_data: Some(Box::new(super::node::DirectoryData {
                     children: Vec::new(),
                     type_sizes: FileTypeSizes::default(),
@@ -296,9 +298,9 @@ pub fn scan_path<R: tauri::Runtime>(
                 name,
                 is_dir: true,
                 size: 0,
-                file_type: "Folder",
-                created: None,
-                modified: None,
+                file_type: FileType::Folder,
+                created: 0,
+                modified: 0,
                 dir_data: Some(Box::new(super::node::DirectoryData {
                     children: Vec::new(),
                     type_sizes: FileTypeSizes::default(),
@@ -382,13 +384,14 @@ pub fn scan_path<R: tauri::Runtime>(
                 name: CompactString::new("[Other]"),
                 is_dir: false,
                 size: remaining_size,
-                file_type: "Other",
-                created: None,
-                modified: None,
+                file_type: FileType::Other,
+                created: 0,
+                modified: 0,
                 dir_data: None,
             });
         }
     }
+    sorted_children.shrink_to_fit();
 
     if depth == 1 {
         top_level_done.fetch_add(1, Ordering::Relaxed);
@@ -396,11 +399,13 @@ pub fn scan_path<R: tauri::Runtime>(
 
     let created = metadata.created().ok()
         .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-        .map(|d| d.as_secs() as u32);
+        .map(|d| d.as_secs() as u32)
+        .unwrap_or(0);
 
     let modified = metadata.modified().ok()
         .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-        .map(|d| d.as_secs() as u32);
+        .map(|d| d.as_secs() as u32)
+        .unwrap_or(0);
 
     let mut type_sizes = FileTypeSizes::default();
     for child in &sorted_children {
@@ -415,11 +420,11 @@ pub fn scan_path<R: tauri::Runtime>(
             }
         } else {
             match child.file_type {
-                "Media" => type_sizes.media += child.size,
-                "Document" => type_sizes.document += child.size,
-                "Archive" => type_sizes.archive += child.size,
-                "Code" => type_sizes.code += child.size,
-                "System" => type_sizes.system += child.size,
+                FileType::Media => type_sizes.media += child.size,
+                FileType::Document => type_sizes.document += child.size,
+                FileType::Archive => type_sizes.archive += child.size,
+                FileType::Code => type_sizes.code += child.size,
+                FileType::System => type_sizes.system += child.size,
                 _ => type_sizes.other += child.size,
             }
         }
@@ -429,7 +434,7 @@ pub fn scan_path<R: tauri::Runtime>(
         name,
         is_dir: true,
         size,
-        file_type: "Folder",
+        file_type: FileType::Folder,
         created,
         modified,
         dir_data: Some(Box::new(super::node::DirectoryData {
@@ -534,11 +539,11 @@ fn recalculate_node(node: &mut InMemoryNode) {
             } else {
                 file_count += 1;
                 match child.file_type {
-                    "Media" => type_sizes.media += child.size,
-                    "Document" => type_sizes.document += child.size,
-                    "Archive" => type_sizes.archive += child.size,
-                    "Code" => type_sizes.code += child.size,
-                    "System" => type_sizes.system += child.size,
+                    FileType::Media => type_sizes.media += child.size,
+                    FileType::Document => type_sizes.document += child.size,
+                    FileType::Archive => type_sizes.archive += child.size,
+                    FileType::Code => type_sizes.code += child.size,
+                    FileType::System => type_sizes.system += child.size,
                     _ => type_sizes.other += child.size,
                 }
             }
@@ -586,9 +591,9 @@ mod tests {
             name: CompactString::new("leaf.txt"),
             is_dir: false,
             size: 100,
-            file_type: "Document",
-            created: None,
-            modified: None,
+            file_type: FileType::Document,
+            created: 0,
+            modified: 0,
             dir_data: None,
         };
 
@@ -596,9 +601,9 @@ mod tests {
             name: CompactString::new("dir"),
             is_dir: true,
             size: 100,
-            file_type: "Folder",
-            created: None,
-            modified: None,
+            file_type: FileType::Folder,
+            created: 0,
+            modified: 0,
             dir_data: Some(Box::new(super::super::node::DirectoryData {
                 children: vec![leaf],
                 type_sizes: FileTypeSizes::default(),
@@ -611,9 +616,9 @@ mod tests {
             name: CompactString::new("root"),
             is_dir: true,
             size: 100,
-            file_type: "Folder",
-            created: None,
-            modified: None,
+            file_type: FileType::Folder,
+            created: 0,
+            modified: 0,
             dir_data: Some(Box::new(super::super::node::DirectoryData {
                 children: vec![dir],
                 type_sizes: FileTypeSizes::default(),
@@ -640,9 +645,9 @@ mod tests {
             name: CompactString::new("child1.txt"),
             is_dir: false,
             size: 50,
-            file_type: "Document",
-            created: None,
-            modified: None,
+            file_type: FileType::Document,
+            created: 0,
+            modified: 0,
             dir_data: None,
         };
 
@@ -650,9 +655,9 @@ mod tests {
             name: CompactString::new("child2.txt"),
             is_dir: false,
             size: 30,
-            file_type: "Document",
-            created: None,
-            modified: None,
+            file_type: FileType::Document,
+            created: 0,
+            modified: 0,
             dir_data: None,
         };
 
@@ -660,9 +665,9 @@ mod tests {
             name: CompactString::new("root"),
             is_dir: true,
             size: 80,
-            file_type: "Folder",
-            created: None,
-            modified: None,
+            file_type: FileType::Folder,
+            created: 0,
+            modified: 0,
             dir_data: Some(Box::new(super::super::node::DirectoryData {
                 children: vec![child1, child2],
                 type_sizes: FileTypeSizes {
@@ -741,18 +746,18 @@ mod tests {
             name: CompactString::new("child.txt"),
             is_dir: false,
             size: 10,
-            file_type: "Other",
-            created: Some(12345),
-            modified: Some(67890),
+            file_type: FileType::Other,
+            created: 12345,
+            modified: 67890,
             dir_data: None,
         };
         let dir = InMemoryNode {
             name: CompactString::new("dir"),
             is_dir: true,
             size: 10,
-            file_type: "Folder",
-            created: None,
-            modified: None,
+            file_type: FileType::Folder,
+            created: 0,
+            modified: 0,
             dir_data: Some(Box::new(super::super::node::DirectoryData {
                 children: vec![child],
                 type_sizes: FileTypeSizes::default(),
