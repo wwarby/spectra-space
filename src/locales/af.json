@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Boomkaart-broodkrummel",
   "audio": "Oudio",
   "video": "Video's",
-  "image": "Beelde"
+  "image": "Beelde",
+  "view_sunburst": "Sonstraal",
+  "sunburst_breadcrumb": "Sonstraal navigasie"
 }

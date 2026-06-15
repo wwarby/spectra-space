@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Treemap breadcrumb",
   "audio": "Audios",
   "video": "Videos",
-  "image": "Images"
+  "image": "Images",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Sunburst breadcrumb"
 }

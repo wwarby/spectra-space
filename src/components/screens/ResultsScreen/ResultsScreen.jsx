@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { LayoutList, LayoutGrid } from "lucide-react";
+import { LayoutList, LayoutGrid, PieChart } from "lucide-react";
 import { t } from "../../../i18n";
 import ColumnView from "../../ColumnView/ColumnView";
 import TreemapView from "../../TreemapView/TreemapView";
+import SunburstView from "../../SunburstView/SunburstView";
 import DetailsSidebar from "../../DetailsSidebar/DetailsSidebar";
 import styles from "./ResultsScreen.module.css";
 
@@ -10,6 +11,7 @@ export default function ResultsScreen({
   navigationPath,
   checkedItems,
   scanResult,
+  loadTrigger,
   onColumnSelect,
   onCheckedChange,
   onTriggerTrash,
@@ -53,11 +55,20 @@ export default function ResultsScreen({
               <LayoutGrid size={14} aria-hidden="true" />
               <span className={styles.viewToggleLabel}>{t("view_treemap")}</span>
             </button>
+            <button
+              className={`${styles.viewToggleBtn} ${viewMode === "sunburst" ? styles.viewToggleActive : ""}`}
+              onClick={() => setViewMode("sunburst")}
+              title={t("view_sunburst")}
+              aria-pressed={viewMode === "sunburst"}
+            >
+              <PieChart size={14} aria-hidden="true" />
+              <span className={styles.viewToggleLabel}>{t("view_sunburst")}</span>
+            </button>
           </div>
         </div>
 
         <div className={styles.viewContent}>
-          {viewMode === "column" ? (
+          {viewMode === "column" && (
             <ColumnView
               path={navigationPath}
               checkedItems={checkedItems}
@@ -65,11 +76,24 @@ export default function ResultsScreen({
               onCheckedChange={onCheckedChange}
               onTriggerTrash={onTriggerTrash}
             />
-          ) : (
+          )}
+          {viewMode === "treemap" && (
             <TreemapView
               currentNode={currentNode}
               navigationPath={navigationPath}
               checkedItems={checkedItems}
+              onSelect={onColumnSelect}
+              onCheckedChange={onCheckedChange}
+              onNavigateToDepth={onNavigateToDepth}
+              onTriggerTrash={onTriggerTrash}
+            />
+          )}
+          {viewMode === "sunburst" && (
+            <SunburstView
+              currentNode={currentNode}
+              navigationPath={navigationPath}
+              checkedItems={checkedItems}
+              loadTrigger={loadTrigger}
               onSelect={onColumnSelect}
               onCheckedChange={onCheckedChange}
               onNavigateToDepth={onNavigateToDepth}
@@ -83,7 +107,7 @@ export default function ResultsScreen({
         checkedItems={checkedItems}
         scanResult={scanResult}
         onTriggerTrash={onTriggerTrash}
-        hideDeleteBtn={viewMode === "treemap"}
+        hideDeleteBtn={viewMode !== "column"}
       />
     </div>
   );

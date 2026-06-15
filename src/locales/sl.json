@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Drobtinasta navigacija drevesnega zemljevida",
   "audio": "Zvoki",
   "video": "Videoposnetki",
-  "image": "Slike"
+  "image": "Slike",
+  "view_sunburst": "Sončni žarki",
+  "sunburst_breadcrumb": "Drobtinasta pot sončnih žarkov"
 }

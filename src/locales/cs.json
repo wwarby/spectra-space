@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Drobečková navigace stromové mapy",
   "audio": "Zvuky",
   "video": "Videa",
-  "image": "Obrázky"
+  "image": "Obrázky",
+  "view_sunburst": "Paprskový",
+  "sunburst_breadcrumb": "Drobečková navigace paprskového grafu"
 }

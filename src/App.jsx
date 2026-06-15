@@ -62,6 +62,7 @@ function App() {
   
   const [scanResult, setScanResult] = useState(null);
   const [navigationPath, setNavigationPath] = useState([]); // Array of nodes in current path
+  const [loadTrigger, setLoadTrigger] = useState(0); // Trigger re-renders when lazy folder children are loaded in the background
   const [errorMsg, setErrorMsg] = useState("");
   const [isRestoring, setIsRestoring] = useState(false);
 
@@ -292,6 +293,7 @@ function App() {
       .then(loaded => {
         item.children = loaded;
         pendingLoadsRef.current.delete(item.path);
+        setLoadTrigger(prev => prev + 1);
         return loaded;
       })
       .catch(err => {
@@ -982,6 +984,7 @@ function App() {
           navigationPath={navigationPath}
           checkedItems={checkedItems}
           scanResult={scanResult}
+          loadTrigger={loadTrigger}
           onColumnSelect={handle.columnSelect}
           onCheckedChange={setCheckedItems}
           onTriggerTrash={handle.triggerTrash}

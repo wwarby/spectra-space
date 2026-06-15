@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Ağaç haritası içerik haritası",
   "audio": "Ses",
   "video": "Videolar",
-  "image": "Görseller"
+  "image": "Görseller",
+  "view_sunburst": "Güneş Patlaması",
+  "sunburst_breadcrumb": "Sunburst yol tarifi"
 }

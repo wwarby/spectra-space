@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Léarscáil crainn breadcrumb",
   "audio": "Fuaimeanna",
   "video": "Físeáin",
-  "image": "Íomhánna"
+  "image": "Íomhánna",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Bealach nasctha Sunburst"
 }

@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Navigacijski put mape stabla",
   "audio": "Audio",
   "video": "Videozapisi",
-  "image": "Slike"
+  "image": "Slike",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Navigacijski put Sunburst"
 }

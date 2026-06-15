@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Baumdiagramm kruimelpad",
   "audio": "Audio",
   "video": "Video's",
-  "image": "Afbeeldingen"
+  "image": "Afbeeldingen",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Sunburst broodkruimel"
 }

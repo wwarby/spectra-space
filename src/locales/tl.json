@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Bakás ng pag-navigate sa mapa ng puno",
   "audio": "Audio",
   "video": "Mga Video",
-  "image": "Mga Larawan"
+  "image": "Mga Larawan",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Bakas ng tinapay ng Sunburst"
 }

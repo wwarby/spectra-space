@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Путања навигације стабла",
   "audio": "Аудио",
   "video": "Видео",
-  "image": "Слике"
+  "image": "Слике",
+  "view_sunburst": "Зракасти графикон",
+  "sunburst_breadcrumb": "Навигација зракастог графикона"
 }

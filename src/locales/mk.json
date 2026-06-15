@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Навигација на дрвовидната карта",
   "audio": "Аудио",
   "video": "Видео",
-  "image": "Слики"
+  "image": "Слики",
+  "view_sunburst": "Зрачен графикон",
+  "sunburst_breadcrumb": "Навигација на зрачен графикон"
 }

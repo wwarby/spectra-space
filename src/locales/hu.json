@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Fatérkép kenyérmorzsa",
   "audio": "Hangok",
   "video": "Videók",
-  "image": "Képek"
+  "image": "Képek",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Sunburst navigáció"
 }

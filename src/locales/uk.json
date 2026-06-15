@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Навігаційна цепочка древовидної карти",
   "audio": "Аудіо",
   "video": "Відео",
-  "image": "Зображення"
+  "image": "Зображення",
+  "view_sunburst": "Сонячні промені",
+  "sunburst_breadcrumb": "Навігаційна цепочка Sunburst"
 }

@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Stromavietės kelias",
   "audio": "Garso įrašai",
   "video": "Vaizdo įrašai",
-  "image": "Vaizdai"
+  "image": "Vaizdai",
+  "view_sunburst": "Saulės spindulių diagrama",
+  "sunburst_breadcrumb": "Saulės spindulių diagramos navigacijos kelias"
 }

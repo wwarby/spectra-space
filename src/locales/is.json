@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Brauðmolar stromvakorts",
   "audio": "Hljóð",
   "video": "Myndbönd",
-  "image": "Myndir"
+  "image": "Myndir",
+  "view_sunburst": "Sólargeisli",
+  "sunburst_breadcrumb": "Sólargeisla slóð"
 }

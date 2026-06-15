@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Caminho de navegação do mapa de árvore",
   "audio": "Áudios",
   "video": "Vídeos",
-  "image": "Imagens"
+  "image": "Imagens",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Caminho de navegação Sunburst"
 }

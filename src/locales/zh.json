@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "树状图面包屑",
   "audio": "音频",
   "video": "视频",
-  "image": "图像"
+  "image": "图像",
+  "view_sunburst": "旭日图",
+  "sunburst_breadcrumb": "旭日图面包屑"
 }

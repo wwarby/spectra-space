@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Brödsmulor för trädmapp",
   "audio": "Ljud",
   "video": "Videor",
-  "image": "Bilder"
+  "image": "Bilder",
+  "view_sunburst": "Solstråle",
+  "sunburst_breadcrumb": "Sunburst brödsmulor"
 }

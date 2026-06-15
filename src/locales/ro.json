@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Calea de navigare a hărții arborescente",
   "audio": "Audio",
   "video": "Videoclipuri",
-  "image": "Imagini"
+  "image": "Imagini",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Cale de navigare Sunburst"
 }
