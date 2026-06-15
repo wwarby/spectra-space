@@ -87,5 +87,9 @@
   "video": "Video",
   "image": "Attēli",
   "view_sunburst": "Saules staru diagramma",
-  "sunburst_breadcrumb": "Saules staru diagrammas navigācijas ceļš"
+  "sunburst_breadcrumb": "Saules staru diagrammas navigācijas ceļš",
+  "view_list": "Saraksts",
+  "column_name": "Nosaukums",
+  "column_size": "Izmērs",
+  "column_kind": "Veids"
 }

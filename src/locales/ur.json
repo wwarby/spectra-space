@@ -87,5 +87,9 @@
   "video": "ویڈیو",
   "image": "تصاویر",
   "view_sunburst": "سن برسٹ",
-  "sunburst_breadcrumb": "سن برسٹ نیویگیشن"
+  "sunburst_breadcrumb": "سن برسٹ نیویگیشن",
+  "view_list": "فہرست",
+  "column_name": "نام",
+  "column_size": "سائز",
+  "column_kind": "قسم"
 }

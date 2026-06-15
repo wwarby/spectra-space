@@ -87,5 +87,9 @@
   "video": "Bideoak",
   "image": "Irudiak",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Sunburst nabigazio-bidea"
+  "sunburst_breadcrumb": "Sunburst nabigazio-bidea",
+  "view_list": "Zerrenda",
+  "column_name": "Izena",
+  "column_size": "Tamaina",
+  "column_kind": "Mota"
 }

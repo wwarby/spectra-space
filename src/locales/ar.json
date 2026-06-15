@@ -87,5 +87,9 @@
   "video": "الفيديوهات",
   "image": "الصور",
   "view_sunburst": "مخطط شمس",
-  "sunburst_breadcrumb": "مسار التنقل مخطط شمس"
+  "sunburst_breadcrumb": "مسار التنقل مخطط شمس",
+  "view_list": "قائمة",
+  "column_name": "الاسم",
+  "column_size": "الحجم",
+  "column_kind": "النوع"
 }

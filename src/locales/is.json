@@ -87,5 +87,9 @@
   "video": "Myndbönd",
   "image": "Myndir",
   "view_sunburst": "Sólargeisli",
-  "sunburst_breadcrumb": "Sólargeisla slóð"
+  "sunburst_breadcrumb": "Sólargeisla slóð",
+  "view_list": "Listi",
+  "column_name": "Nafn",
+  "column_size": "Stærð",
+  "column_kind": "Tegund"
 }

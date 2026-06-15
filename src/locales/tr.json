@@ -87,5 +87,9 @@
   "video": "Videolar",
   "image": "Görseller",
   "view_sunburst": "Güneş Patlaması",
-  "sunburst_breadcrumb": "Sunburst yol tarifi"
+  "sunburst_breadcrumb": "Sunburst yol tarifi",
+  "view_list": "Liste",
+  "column_name": "Ad",
+  "column_size": "Boyut",
+  "column_kind": "Tür"
 }

@@ -87,5 +87,9 @@
   "video": "ವಿಡಿಯೋ",
   "image": "ಚಿತ್ರಗಳು",
   "view_sunburst": "ಸನ್ ಬರ್ಸ್ಟ್",
-  "sunburst_breadcrumb": "ಸನ್ ಬರ್സ്റ്റ് ಬ್ರೆಡ್ ಕ್ರಂಬ್"
+  "sunburst_breadcrumb": "ಸನ್ ಬರ್സ്റ്റ് ಬ್ರೆಡ್ ಕ್ರಂಬ್",
+  "view_list": "ಪಟ್ಟಿ",
+  "column_name": "ಹೆಸರು",
+  "column_size": "ಗಾತ್ರ",
+  "column_kind": "ಪ್ರಕಾರ"
 }

@@ -87,5 +87,9 @@
   "video": "Videos",
   "image": "Images",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Sunburst breadcrumb"
+  "sunburst_breadcrumb": "Sunburst breadcrumb",
+  "view_list": "List",
+  "column_name": "Name",
+  "column_size": "Size",
+  "column_kind": "Kind"
 }

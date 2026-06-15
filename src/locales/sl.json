@@ -87,5 +87,9 @@
   "video": "Videoposnetki",
   "image": "Slike",
   "view_sunburst": "Sončni žarki",
-  "sunburst_breadcrumb": "Drobtinasta pot sončnih žarkov"
+  "sunburst_breadcrumb": "Drobtinasta pot sončnih žarkov",
+  "view_list": "Seznam",
+  "column_name": "Ime",
+  "column_size": "Velikost",
+  "column_kind": "Vrsta"
 }

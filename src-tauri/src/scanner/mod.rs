@@ -535,6 +535,30 @@ pub fn get_home_dir() -> Result<String, String> {
         .ok_or_else(|| "Failed to resolve home directory".to_string())
 }
 
+#[tauri::command]
+pub fn get_extension_kind(ext: String) -> String {
+    #[cfg(target_os = "macos")]
+    {
+        use std::ffi::{CString, CStr};
+        
+        extern "C" {
+            fn get_macos_extension_kind(ext: *const libc::c_char) -> *mut libc::c_char;
+        }
+
+        if let Ok(c_ext) = CString::new(ext) {
+            unsafe {
+                let ptr = get_macos_extension_kind(c_ext.as_ptr());
+                if !ptr.is_null() {
+                    let kind = CStr::from_ptr(ptr).to_string_lossy().into_owned();
+                    libc::free(ptr as *mut libc::c_void);
+                    return kind;
+                }
+            }
+        }
+    }
+    "Document".to_string()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

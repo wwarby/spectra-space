@@ -87,5 +87,9 @@
   "video": "Videozapisi",
   "image": "Slike",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Navigacijski put Sunburst"
+  "sunburst_breadcrumb": "Navigacijski put Sunburst",
+  "view_list": "Popis",
+  "column_name": "Naziv",
+  "column_size": "Veličina",
+  "column_kind": "Vrsta"
 }

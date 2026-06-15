@@ -87,5 +87,9 @@
   "video": "ビデオ",
   "image": "画像",
   "view_sunburst": "サンバースト",
-  "sunburst_breadcrumb": "サンバーストのパンくず"
+  "sunburst_breadcrumb": "サンバーストのパンくず",
+  "view_list": "リスト",
+  "column_name": "名前",
+  "column_size": "サイズ",
+  "column_kind": "種類"
 }

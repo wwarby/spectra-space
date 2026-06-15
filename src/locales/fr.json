@@ -87,5 +87,9 @@
   "video": "Vidéos",
   "image": "Images",
   "view_sunburst": "Rayons de soleil",
-  "sunburst_breadcrumb": "Fil d'Ariane Sunburst"
+  "sunburst_breadcrumb": "Fil d'Ariane Sunburst",
+  "view_list": "Liste",
+  "column_name": "Nom",
+  "column_size": "Taille",
+  "column_kind": "Type"
 }

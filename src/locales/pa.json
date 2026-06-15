@@ -87,5 +87,9 @@
   "video": "ਵੀਡੀਓ",
   "image": "ਚਿੱਤਰ",
   "view_sunburst": "ਸਨਬਰਸਟ",
-  "sunburst_breadcrumb": "ਸਨਬਰਸਟ ਬ੍ਰੈਡਕ੍ਰੰਬ"
+  "sunburst_breadcrumb": "ਸਨਬਰਸਟ ਬ੍ਰੈਡਕ੍ਰੰਬ",
+  "view_list": "ਸੂਚੀ",
+  "column_name": "ਨਾਮ",
+  "column_size": "ਅਕਾਰ",
+  "column_kind": "ਕਿਸਮ"
 }

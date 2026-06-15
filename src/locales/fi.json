@@ -87,5 +87,9 @@
   "video": "Videot",
   "image": "Kuvat",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Sunburst-murupolku"
+  "sunburst_breadcrumb": "Sunburst-murupolku",
+  "view_list": "Luettelo",
+  "column_name": "Nimi",
+  "column_size": "Koko",
+  "column_kind": "Laji"
 }

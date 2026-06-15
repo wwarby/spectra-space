@@ -87,5 +87,9 @@
   "video": "Video",
   "image": "Imazhe",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Rruga e lundrimit Sunburst"
+  "sunburst_breadcrumb": "Rruga e lundrimit Sunburst",
+  "view_list": "Listë",
+  "column_name": "Emri",
+  "column_size": "Madhësia",
+  "column_kind": "Lloji"
 }

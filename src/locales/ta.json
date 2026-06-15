@@ -87,5 +87,9 @@
   "video": "வீடியோக்கள்",
   "image": "படங்கள்",
   "view_sunburst": "சன் பர்ஸ்ட்",
-  "sunburst_breadcrumb": "சன் பர்ஸ்ட் வழிசெலுத்தல்"
+  "sunburst_breadcrumb": "சன் பர்ஸ்ட் வழிசெலுத்தல்",
+  "view_list": "பட்டியல்",
+  "column_name": "பெயர்",
+  "column_size": "அளவு",
+  "column_kind": "வகை"
 }

@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <StoreKit/StoreKit.h>
+#import <CoreServices/CoreServices.h>
 #import "storekit.h"
 
 typedef void (*RustStoreKitCallback)(const char* event, const char* payload);
@@ -128,4 +129,17 @@ void storekit_restore_purchases(void) {
     }
     NSLog(@"SpectraSpace: Restoring purchases");
     [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
+}
+
+const char* get_macos_extension_kind(const char* ext) {
+    @autoreleasepool {
+        NSString *extension = [NSString stringWithUTF8String:ext];
+        CFStringRef kindString = NULL;
+        OSStatus status = LSCopyKindStringForTypeInfo(0, 0, (__bridge CFStringRef)extension, &kindString);
+        if (status == noErr && kindString != NULL) {
+            NSString *nsKind = (__bridge_transfer NSString *)kindString;
+            return strdup([nsKind UTF8String]); // Caller in Rust must free this pointer
+        }
+        return NULL;
+    }
 }

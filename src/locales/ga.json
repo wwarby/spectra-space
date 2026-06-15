@@ -87,5 +87,9 @@
   "video": "Físeáin",
   "image": "Íomhánna",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Bealach nasctha Sunburst"
+  "sunburst_breadcrumb": "Bealach nasctha Sunburst",
+  "view_list": "Liosta",
+  "column_name": "Ainm",
+  "column_size": "Méid",
+  "column_kind": "Cineál"
 }

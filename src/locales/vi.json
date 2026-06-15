@@ -87,5 +87,9 @@
   "video": "Video",
   "image": "Hình ảnh",
   "view_sunburst": "Tia nắng",
-  "sunburst_breadcrumb": "Đường dẫn liên kết Tia nắng"
+  "sunburst_breadcrumb": "Đường dẫn liên kết Tia nắng",
+  "view_list": "Danh sách",
+  "column_name": "Tên",
+  "column_size": "Kích thước",
+  "column_kind": "Loại"
 }

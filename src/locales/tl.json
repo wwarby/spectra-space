@@ -87,5 +87,9 @@
   "video": "Mga Video",
   "image": "Mga Larawan",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Bakas ng tinapay ng Sunburst"
+  "sunburst_breadcrumb": "Bakas ng tinapay ng Sunburst",
+  "view_list": "Listahan",
+  "column_name": "Pangalan",
+  "column_size": "Laki",
+  "column_kind": "Uri"
 }

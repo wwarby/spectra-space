@@ -87,5 +87,9 @@
   "video": "व्हिडिओ",
   "image": "प्रतिमा",
   "view_sunburst": "सनबर्स्ट",
-  "sunburst_breadcrumb": "सनबर्स्ट ब्रेडक्रंब"
+  "sunburst_breadcrumb": "सनबर्स्ट ब्रेडक्रंब",
+  "view_list": "यादी",
+  "column_name": "नाव",
+  "column_size": "आकार",
+  "column_kind": "प्रकार"
 }

@@ -87,5 +87,9 @@
   "video": "वीडियो",
   "image": "छवियां",
   "view_sunburst": "सनबर्स्ट",
-  "sunburst_breadcrumb": "सनबर्स्ट ब्रेडक्रम्ब"
+  "sunburst_breadcrumb": "सनबर्स्ट ब्रेडक्रम्ब",
+  "view_list": "सूची",
+  "column_name": "नाम",
+  "column_size": "आकार",
+  "column_kind": "प्रकार"
 }

@@ -87,5 +87,9 @@
   "video": "วิดีโอ",
   "image": "รูปภาพ",
   "view_sunburst": "ซันเบิร์สต์",
-  "sunburst_breadcrumb": "ลิงก์นำทางซันเบิร์สต์"
+  "sunburst_breadcrumb": "ลิงก์นำทางซันเบิร์สต์",
+  "view_list": "รายการ",
+  "column_name": "ชื่อ",
+  "column_size": "ขนาด",
+  "column_kind": "ชนิด"
 }

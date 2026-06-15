@@ -87,5 +87,9 @@
   "video": "Vídeos",
   "image": "Imagens",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Caminho de navegação Sunburst"
+  "sunburst_breadcrumb": "Caminho de navegação Sunburst",
+  "view_list": "Lista",
+  "column_name": "Nome",
+  "column_size": "Tamanho",
+  "column_kind": "Tipo"
 }

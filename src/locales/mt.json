@@ -87,5 +87,9 @@
   "video": "Vidjows",
   "image": "Stampi",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Frak tal-ħobż Sunburst"
+  "sunburst_breadcrumb": "Frak tal-ħobż Sunburst",
+  "view_list": "Lista",
+  "column_name": "Isem",
+  "column_size": "Daqs",
+  "column_kind": "Tip"
 }
