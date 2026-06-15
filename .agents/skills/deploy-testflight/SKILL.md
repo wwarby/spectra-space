@@ -9,8 +9,8 @@ Execute the deployment script whenever a Pull Request (PR) that touches the app 
 
 ## Policy & Trigger Rules
 - **PR Stage**: ALWAYS ask the user once for permission to commit, push, create a PR, merge, and deploy to TestFlight in a single question.
-- **Version Bump**: If the user approves, ensure the version is bumped and matched in `src-tauri/tauri.conf.json` and `package.json` before raising the PR. Run `npm install --package-lock-only` to sync `package-lock.json`, and ensure both lock and package files are staged and committed together.
-- **Deployment**: After the PR is merged, execute the deployment script immediately to release the new build to TestFlight without asking for permission again.
+- **Unified Execution**: If the user approves (e.g. says "yes"), execute all of these actions sequentially at once without asking for permission again. If they want to skip any parts, they will specify them.
+- **Version Bump**: Ensure the version is bumped and matched in `src-tauri/tauri.conf.json` and `package.json` before raising the PR. Run `npm install --package-lock-only` to sync `package-lock.json`, and ensure both lock and package files are staged and committed together.
 
 ## Prerequisites
 1. Ensure the App Store Connect credentials, certificates, and provisioning profile are set up in `credentials/`.

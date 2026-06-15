@@ -222,8 +222,8 @@ pub fn run() {
                 ]
             )?;
 
-            // Check if developer mode is enabled via debug profile or environment variable
-            let is_dev_mode = cfg!(debug_assertions) || std::env::var("SPECTRASPACE_DEV").unwrap_or_default() == "1";
+            // Check if developer mode is enabled via debug profile
+            let is_dev_mode = cfg!(debug_assertions);
             
             // Build menu
             let menu = if is_dev_mode {

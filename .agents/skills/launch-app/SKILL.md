@@ -8,7 +8,7 @@ description: How to launch the SpectraSpace Tauri application in development mod
 To launch the app on macOS with the Developer menu and tools active:
 
 ```bash
-SPECTRASPACE_DEV=1 PATH="/opt/homebrew/Cellar/rustup/1.29.0_2/bin:$PATH" npx tauri dev
+PATH="/opt/homebrew/Cellar/rustup/1.29.0_2/bin:$PATH" npx tauri dev
 ```
 
 ## Launch the Website locally (on port 3000)
