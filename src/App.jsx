@@ -658,9 +658,31 @@ function App() {
         }
         const homePath = await invoke("get_home_dir");
         if (homePath) {
-          handle.startScanWithPath(homePath);
+          const hasPermission = await invoke("check_directory_read_permission", { path: homePath });
+          if (hasPermission) {
+            handle.startScanWithPath(homePath);
+          } else {
+            // We do not have permission (sandboxed). Prompt the user by opening the picker directly, 
+            // pre-set to the home directory so they can authorize it.
+            const path = await invoke("select_directory", { defaultPath: homePath });
+            if (path) {
+              const cleanPath = path.replace(/\/$/, "").toLowerCase();
+              const cleanHome = homePath.replace(/\/$/, "").toLowerCase();
+              if (cleanPath === cleanHome || cleanPath.startsWith(cleanHome + "/")) {
+                handle.startScanWithPath(path);
+              } else {
+                if (!isProRef.current) {
+                  nudgeTriggerSourceRef.current = "free_sandbox_home_bypass";
+                  setShowUpgradeModal(true);
+                } else {
+                  handle.startScanWithPath(path);
+                }
+              }
+            }
+          }
         }
-      } catch {
+      } catch (err) {
+        console.error("Error in scanHome:", err);
         setErrorMsg(t("err_resolve_home"));
       }
     },
@@ -677,7 +699,7 @@ function App() {
           handle.startScanWithPath("/Users/demo-user/Developer");
           return;
         }
-        const path = await invoke("select_directory");
+        const path = await invoke("select_directory", { defaultPath: null });
         if (path) {
           handle.startScanWithPath(path);
         }
@@ -1187,7 +1209,13 @@ function App() {
           onColumnSelect={handle.columnSelect}
           onCheckedChange={setCheckedItems}
           onTriggerTrash={handle.triggerTrash}
+          onNavigateToDepth={(depth) => {
+            const newPath = navigationPath.slice(0, depth + 1);
+            setNavigationPath(newPath);
+            setCheckedItems([newPath[newPath.length - 1]]);
+          }}
         />
+
       )}
 
       <Footer 
