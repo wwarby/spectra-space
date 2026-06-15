@@ -30,7 +30,7 @@ export function removePathAndRecalculate(node, targetPath) {
     
     if (changed) {
       const newSize = newChildren.reduce((sum, c) => sum + c.size, 0);
-      const newTypeSizes = { Media: 0, Document: 0, Archive: 0, Code: 0, System: 0, Other: 0 };
+      const newTypeSizes = { Audio: 0, Video: 0, Image: 0, Document: 0, Archive: 0, Code: 0, System: 0, Other: 0 };
       let dirCount = 0;
       let fileCount = 0;
       for (const child of newChildren) {
@@ -75,7 +75,7 @@ export function prepareTree(node) {
     node.children.sort((a, b) => b.size - a.size);
     node.size = node.children.reduce((sum, c) => sum + c.size, 0);
 
-    const typeSizes = { Media: 0, Document: 0, Archive: 0, Code: 0, System: 0, Other: 0 };
+    const typeSizes = { Audio: 0, Video: 0, Image: 0, Document: 0, Archive: 0, Code: 0, System: 0, Other: 0 };
     let dirCount = 0;
     let fileCount = 0;
     for (const child of node.children) {
