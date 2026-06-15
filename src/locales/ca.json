@@ -59,8 +59,6 @@
   "system_reserved_area": "Àrea reservada del sistema",
   "system_overhead_desc1": "Això representa l'espai d'emmagatzematge utilitzat pel sistema operatiu macOS i altres volums APFS que comparteixen el mateix contenidor.",
   "system_overhead_desc2": "Inclou l'espai d'intercanvi (swap), particions de prearrencada/recuperació, instantànies locals i fitxers protegits per la Protecció d'Integritat del Sistema (SIP) de macOS ou restriccions de sandbox.",
-  "sandbox_title": "Sandbox de macOS",
-  "sandbox_desc": "El Sandbox de l'App Store restringeix l'accés directe al disc de sistema. Per analitzar el disc, feu clic a sota per seleccionar una carpeta o disc.",
   "restoring": "Restaurant...",
   "restore_purchases": "Restaurar compres",
   "err_resolve_home": "No s'ha pogut localitzar la carpeta de l'usuari.",

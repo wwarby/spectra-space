@@ -59,8 +59,6 @@
   "system_reserved_area": "Systémem vyhrazená oblast",
   "system_overhead_desc1": "To představuje úložný prostor využívaný operačním systémem macOS a dalšími svazky APFS sdílejícími stejný kontejner.",
   "system_overhead_desc2": "Zahrnuje odkládací prostor (swap), zaváděcí/obnovovací oddíly, lokální snímky a soubory chráněné ochranou integrity systému macOS (SIP) nebo omezeními sandboxu.",
-  "sandbox_title": "macOS Sandbox",
-  "sandbox_desc": "App Store Sandbox omezuje přímý přístup k hlavnímu disku. Chcete-li disk naskenovat, klikněte níže a vyberte složku nebo disk.",
   "restoring": "Obnovování...",
   "restore_purchases": "Obnovit nákupy",
   "err_resolve_home": "Nepodařilo se nalézt domovskou složku.",

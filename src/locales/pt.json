@@ -59,8 +59,6 @@
   "system_reserved_area": "Área reservada do sistema",
   "system_overhead_desc1": "Isto representa o espaço de armazenamento utilizado pelo sistema operativo macOS e outros volumes APFS que partilham o mesmo contentor.",
   "system_overhead_desc2": "Inclui espaço de paginação (swap), partições de pré-inicialização/recuperação, instantâneos locais e ficheiros protegidos pela Proteção de Integridade do Sistema (SIP) do macOS ou restrições de sandbox.",
-  "sandbox_title": "Sandbox do macOS",
-  "sandbox_desc": "A sandbox da App Store restringe o acesso direto à unidade raiz. Para escanear o seu disco, clique abaixo para selecionar uma pasta ou unidade.",
   "restoring": "Restaurando...",
   "restore_purchases": "Restaurar compras",
   "err_resolve_home": "Falha ao resolver o diretório pessoal.",

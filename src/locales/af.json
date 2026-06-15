@@ -59,8 +59,6 @@
   "system_reserved_area": "Stelselgereserveerde Area",
   "system_overhead_desc1": "Dit verteenwoordig stoorspasie wat gebruik word deur die macOS-bedryfstelsel en ander APFS-volumes wat dieselfde houer deel.",
   "system_overhead_desc2": "Dit sluit swap-spasie, voorlaai-/herstelpartisies, plaaslike momentopnames en lêers in wat beskerm word deur macOS Stelselintegriteitsbeskerming (SIP) of sandputbeperkings.",
-  "sandbox_title": "macOS-sandput",
-  "sandbox_desc": "App Store-sandput beperk direkte toegang tot die hoofskyf. Om jou skyf te skandeer, klik asseblief hieronder om 'n gids of skyf te kies.",
   "restoring": "Herstel tans...",
   "restore_purchases": "Herstel Aankope",
   "err_resolve_home": "Kon nie die tuisgids vind nie.",

@@ -59,8 +59,6 @@
   "system_reserved_area": "System Reserved Area",
   "system_overhead_desc1": "This represents storage space used by the macOS operating system and other APFS volumes sharing the same container.",
   "system_overhead_desc2": "It includes swap space, preboot/recovery partitions, local snapshots, and files protected by macOS System Integrity Protection (SIP) or sandbox restrictions.",
-  "sandbox_title": "macOS Sandbox",
-  "sandbox_desc": "App Store Sandboxing restricts direct access to the root drive. To scan your disk, please click below to select a folder or drive.",
   "restoring": "Restoring...",
   "restore_purchases": "Restore Purchases",
   "err_resolve_home": "Failed to resolve home directory.",

@@ -59,8 +59,6 @@
   "system_reserved_area": "Zonă rezervată sistemului",
   "system_overhead_desc1": "Aceasta reprezintă spațiul de stocare utilizat de sistemul de operare macOS și de alte volume APFS care partajează același container.",
   "system_overhead_desc2": "Include spațiul de swap, partițiile de preboot/recuperare, instantaneele locale și fișierele protejate de Protecția integrității sistemului macOS (SIP) sau restricțiile de sandbox.",
-  "sandbox_title": "Sandbox macOS",
-  "sandbox_desc": "Sandbox-ul App Store restricționează accesul direct la discul rădăcină. Pentru a scana discul, faceți clic mai jos pentru a selecta un dosar sau o unitate.",
   "restoring": "Se restabilește...",
   "restore_purchases": "Restabilire achiziții",
   "err_resolve_home": "Nu s-a putut localiza dosarul personal.",

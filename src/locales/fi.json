@@ -59,8 +59,6 @@
   "system_reserved_area": "Järjestelmän varattu alue",
   "system_overhead_desc1": "Tämä edustaa tallennustilaa, jota macOS-käyttöjärjestelmä ja muut saman säiliön jakavat APFS-taltiot käyttävät.",
   "system_overhead_desc2": "Se sisältää sivutustilan, käynnistystä edeltävät/palautusosiot, paikalliset vedokset sekä tiedostot, jotka on suojattu macOS-järjestelmän eheyden suojauksella (SIP) tai hiekkalaatikkorajoituksilla.",
-  "sandbox_title": "macOS-hiekkalaatikko",
-  "sandbox_desc": "App Storen hiekkalaatikkorajoitukset estävät suoran pääsyn juurilevylle. Skannaa levy napsauttamalla alta valitaksesi kansion tai aseman.",
   "restoring": "Palautetaan...",
   "restore_purchases": "Palauta ostokset",
   "err_resolve_home": "Kotihakemiston selvittäminen epäonnistui.",

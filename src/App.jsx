@@ -17,7 +17,7 @@ import AboutModal from "./components/modals/AboutModal";
 import ConfirmTrashModal from "./components/modals/ConfirmTrashModal";
 import BlockedModal from "./components/modals/BlockedModal";
 import SternWarningModal from "./components/modals/SternWarningModal";
-import SandboxModal from "./components/modals/SandboxModal";
+
 import UpgradeModal from "./components/modals/UpgradeModal";
 import UpgradeSuccessModal from "./components/modals/UpgradeSuccessModal";
 
@@ -108,7 +108,7 @@ function App() {
   // Modals
   const [showAboutModal, setShowAboutModal] = useState(false);
   const [showTrashModal, setShowTrashModal] = useState(false);
-  const [showSandboxModal, setShowSandboxModal] = useState(false);
+
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [showUpgradeSuccessModal, setShowUpgradeSuccessModal] = useState(false);
   const [showBlockedModal, setShowBlockedModal] = useState(false);
@@ -618,7 +618,7 @@ function App() {
         return;
       }
       scanTypeRef.current = "disk";
-      setShowSandboxModal(true);
+      handle.startScanWithPath("/");
     },
 
     cancelScan: async () => {
@@ -1309,14 +1309,6 @@ function App() {
         onConfirm={handle.executeActualTrash}
       />
 
-      <SandboxModal
-        isOpen={showSandboxModal}
-        onClose={() => setShowSandboxModal(false)}
-        onConfirm={() => {
-          setShowSandboxModal(false);
-          handle.selectDirectory();
-        }}
-      />
 
       <UpgradeModal
         isOpen={showUpgradeModal}

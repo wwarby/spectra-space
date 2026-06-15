@@ -59,8 +59,6 @@
   "system_reserved_area": "Kawasan Terpelihara Sistem",
   "system_overhead_desc1": "Ini mewakili ruang simpanan yang digunakan oleh sistem operasi macOS & volum APFS lain yang berkongsi bekas yang sama.",
   "system_overhead_desc2": "Ia termasuk ruang swap, partisyen pra-but/pemulihan, paparan snap tempatan, and fail yang dilindungi oleh Perlindungan Integriti Sistem (SIP) macOS atau sekatan sandbox.",
-  "sandbox_title": "Sandbox macOS",
-  "sandbox_desc": "Sandbox App Store mengehadkan akses terus ke pemacu induk. Untuk mengimbas cakera anda, sila klik di bawah untuk memilih folder atau pemacu.",
   "restoring": "Memulihkan...",
   "restore_purchases": "Pulihkan Pembelian",
   "err_resolve_home": "Gagal mendapatkan direktori rumah.",

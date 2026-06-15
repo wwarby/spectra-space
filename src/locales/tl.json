@@ -59,8 +59,6 @@
   "system_reserved_area": "Reserbadong Lugar ng System",
   "system_overhead_desc1": "Kinakatawan nito ang puwang ng imbakan na ginagamit ng macOS operating system at iba pang APFS volume na nagbabahagi ng parehong lalagyan.",
   "system_overhead_desc2": "Kabilang dito ang swap space, preboot/recovery partitions, lokal na snapshots, at mga file na protektado ng macOS System Integrity Protection (SIP) o mga paghihigpit sa sandbox.",
-  "sandbox_title": "macOS Sandbox",
-  "sandbox_desc": "Nililimitahan ng Sandbox ng App Store ang direktang pag-access sa root drive. Upang mai-scan ang iyong disk, paki-click sa ibaba upang pumili ng isang folder o drive.",
   "restoring": "Ipinapanumbalik...",
   "restore_purchases": "Ibalik ang mga Binili",
   "err_resolve_home": "Bigo na mahanap ang home directory.",

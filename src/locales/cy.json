@@ -59,8 +59,6 @@
   "system_reserved_area": "Ardal Gadwedig y System",
   "system_overhead_desc1": "Mae hyn yn cynrychioli gofod storio a ddefnyddir gan system weithredu macOS a chyfrolau APFS eraill sy'n rhannu'r un cynhwysydd.",
   "system_overhead_desc2": "Mae'n cynnwys gofod cyfnewid (swap), parwydydd cyn-ddechrau/hadfer, cipluniau lleol, a ffeiliau a ddiogelir gan Ddiogelwch Cyfanrwydd System (SIP) macOS neu gyfyngiadau sandbox.",
-  "sandbox_title": "Sandbox macOS",
-  "sandbox_desc": "Mae Sandbox yr App Store yn cyfyngu ar fynediad uniongyrchol i'r prif ddisg. I sganio eich disg, cliciwch isod i ddewis ffolder neu ddisg.",
   "restoring": "Yn adfer...",
   "restore_purchases": "Adfer Pryniannau",
   "err_resolve_home": "Methwyd canfod y ffolder cartref.",
