@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "购买失败或已被取消。",
   "copy_full_path": "复制完整路径",
   "created": "创建时间",
-  "modified": "修改时间"
+  "modified": "修改时间",
+  "folder_count": "1 个文件夹",
+  "folders_count": "{count} 个文件夹",
+  "file_count_single": "1 个文件",
+  "files_count": "{count} 个文件"
 }

@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "ಖರೀದಿ ವಿಫಲವಾಗಿದೆ ಅಥವಾ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ.",
   "copy_full_path": "ಪೂರ್ಣ మార్गವನ್ನು నకలించి",
   "created": "ರಚಿಸಲಾಗಿದೆ",
-  "modified": "ಮಾರ್ಪಡಿಸಲಾಗಿದೆ"
+  "modified": "ಮಾರ್ಪಡಿಸಲಾಗಿದೆ",
+  "folder_count": "1 ಫೋಲ್ಡರ್",
+  "folders_count": "{count} ಫೋಲ್ಡರ್‌ಗಳು",
+  "file_count_single": "1 ಫೈಲ್",
+  "files_count": "{count} ಫೈಲ್‌ಗಳು"
 }

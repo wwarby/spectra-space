@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "La compra falló o fue cancelada.",
   "copy_full_path": "Copiar ruta completa",
   "created": "Creado",
-  "modified": "Modificado"
+  "modified": "Modificado",
+  "folder_count": "1 carpeta",
+  "folders_count": "{count} carpetas",
+  "file_count_single": "1 archivo",
+  "files_count": "{count} archivos"
 }

@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "ক্রয় ব্যর্থ হয়েছে বা বাতিল করা হয়েছে।",
   "copy_full_path": "সম্পূর্ণ পাথ কপি করুন",
   "created": "তৈরি করা হয়েছে",
-  "modified": "পরিবর্তিত"
+  "modified": "পরিবর্তিত",
+  "folder_count": "১টি ফোল্ডার",
+  "folders_count": "{count}টি ফোল্ডার",
+  "file_count_single": "১টি ফাইল",
+  "files_count": "{count}টি ফাইল"
 }

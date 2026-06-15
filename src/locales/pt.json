@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "A compra falhou ou foi cancelada.",
   "copy_full_path": "Copiar caminho completo",
   "created": "Criado",
-  "modified": "Modificado"
+  "modified": "Modificado",
+  "folder_count": "1 pasta",
+  "folders_count": "{count} pastas",
+  "file_count_single": "1 arquivo",
+  "files_count": "{count} arquivos"
 }

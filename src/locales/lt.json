@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Pirkimas nepavyko arba buvo atšauktas.",
   "copy_full_path": "Kopijuoti pilną kelią",
   "created": "Sukurta",
-  "modified": "Pakeista"
+  "modified": "Pakeista",
+  "folder_count": "1 aplankas",
+  "folders_count": "{count} aplankai",
+  "file_count_single": "1 failas",
+  "files_count": "{count} failai"
 }

@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "L'achat a échoué ou a été annulé.",
   "copy_full_path": "Copier le chemin complet",
   "created": "Créé",
-  "modified": "Modifié"
+  "modified": "Modifié",
+  "folder_count": "1 dossier",
+  "folders_count": "{count} dossiers",
+  "file_count_single": "1 fichier",
+  "files_count": "{count} fichiers"
 }

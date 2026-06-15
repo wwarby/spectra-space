@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Kupnja nije uspjela ili je otkazana.",
   "copy_full_path": "Kopiraj punu putanju",
   "created": "Stvoreno",
-  "modified": "Izmijenjeno"
+  "modified": "Izmijenjeno",
+  "folder_count": "1 mapa",
+  "folders_count": "{count} mapa",
+  "file_count_single": "1 datoteka",
+  "files_count": "{count} datoteka"
 }

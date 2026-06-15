@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "A compra fallou ou foi cancelada.",
   "copy_full_path": "Copiar ruta completa",
   "created": "Creado",
-  "modified": "Modificado"
+  "modified": "Modificado",
+  "folder_count": "1 cartafol",
+  "folders_count": "{count} cartafoles",
+  "file_count_single": "1 ficheiro",
+  "files_count": "{count} ficheiros"
 }

@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Ununuzi umeshindwa au ulighansishwa.",
   "copy_full_path": "Nakili Njia Kamili",
   "created": "Imeundwa",
-  "modified": "Imebadilishwa"
+  "modified": "Imebadilishwa",
+  "folder_count": "folda 1",
+  "folders_count": "folda {count}",
+  "file_count_single": "faili 1",
+  "files_count": "faili {count}"
 }

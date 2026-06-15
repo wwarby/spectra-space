@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Satın alma başarısız oldu veya iptal edildi.",
   "copy_full_path": "Tam Yolu Kopyala",
   "created": "Oluşturulma",
-  "modified": "Değiştirilme"
+  "modified": "Değiştirilme",
+  "folder_count": "1 klasör",
+  "folders_count": "{count} klasör",
+  "file_count_single": "1 dosya",
+  "files_count": "{count} dosya"
 }

@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Kaf feelgeschloen oder ofgebrach.",
   "copy_full_path": "Komplett de Wee kopéieren",
   "created": "Erstellt",
-  "modified": "Geännert"
+  "modified": "Geännert",
+  "folder_count": "1 Ordner",
+  "folders_count": "{count} Ordner",
+  "file_count_single": "1 Datei",
+  "files_count": "{count} Dateien"
 }

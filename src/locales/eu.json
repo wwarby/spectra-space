@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Erosketak huts egin du edo bertan behera utzi da.",
   "copy_full_path": "Kopiatu bide osoa",
   "created": "Sortua",
-  "modified": "Aldatua"
+  "modified": "Aldatua",
+  "folder_count": "karpeta 1",
+  "folders_count": "{count} karpeta",
+  "file_count_single": "fitxategi 1",
+  "files_count": "{count} fitxategi"
 }

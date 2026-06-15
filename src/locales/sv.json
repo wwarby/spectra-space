@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Köp misslyckades eller avbröts.",
   "copy_full_path": "Kopiera hela sökvägen",
   "created": "Skapad",
-  "modified": "Ändrad"
+  "modified": "Ändrad",
+  "folder_count": "1 mapp",
+  "folders_count": "{count} mappar",
+  "file_count_single": "1 fil",
+  "files_count": "{count} filer"
 }

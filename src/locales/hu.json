@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "A vásárlás sikertelen volt, vagy megszakadt.",
   "copy_full_path": "Teljes útvonal másolása",
   "created": "Létrehozva",
-  "modified": "Módosítva"
+  "modified": "Módosítva",
+  "folder_count": "1 mappa",
+  "folders_count": "{count} mappa",
+  "file_count_single": "1 fájl",
+  "files_count": "{count} fájl"
 }

@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Kauf fehlgeschlagen oder abgebrochen.",
   "copy_full_path": "Vollständigen Pfad kopieren",
   "created": "Erstellt",
-  "modified": "Geändert"
+  "modified": "Geändert",
+  "folder_count": "1 Ordner",
+  "folders_count": "{count} Ordner",
+  "file_count_single": "1 Datei",
+  "files_count": "{count} Dateien"
 }

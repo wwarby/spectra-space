@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Methodd y pryniant neu fe'i canslowyd.",
   "copy_full_path": "Copïo Llwybr Llawn",
   "created": "Crëwyd",
-  "modified": "Addaswyd"
+  "modified": "Addaswyd",
+  "folder_count": "1 ffolder",
+  "folders_count": "{count} ffolder",
+  "file_count_single": "1 ffeil",
+  "files_count": "{count} ffeil"
 }

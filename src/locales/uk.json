@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Купівля не вдалася або була скасована.",
   "copy_full_path": "Копіювати повний шлях",
   "created": "Створено",
-  "modified": "Змінено"
+  "modified": "Змінено",
+  "folder_count": "1 папка",
+  "folders_count": "{count} папок",
+  "file_count_single": "1 файл",
+  "files_count": "{count} файлів"
 }

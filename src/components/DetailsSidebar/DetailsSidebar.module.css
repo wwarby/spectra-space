@@ -68,6 +68,15 @@
   color: var(--text-secondary);
 }
 
+.itemDetailCounts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
 .itemDetailSizeVal {
   font-family: var(--font-mono);
   font-weight: 600;

@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Aankoop het misluk of is gekanselleer.",
   "copy_full_path": "Kopieer volledige pad",
   "created": "Geskep",
-  "modified": "Gewysig"
+  "modified": "Gewysig",
+  "folder_count": "1 gids",
+  "folders_count": "{count} gidse",
+  "file_count_single": "1 lêer",
+  "files_count": "{count} lêers"
 }

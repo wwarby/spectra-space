@@ -339,6 +339,7 @@ function App() {
   const checkedItemsRef = useRef(checkedItems);
   const scanResultRef = useRef(scanResult);
   const scanStateRef = useRef(scanState);
+  const pendingLoadsRef = useRef(new Map()); // path -> Promise
 
   const telemetryInfoRef = useRef({
     os_version: "macOS Unknown",
@@ -508,6 +509,37 @@ function App() {
   const deletedBytesCountRef = useRef(0);
   const activeSessionRef = useRef(false);
 
+  const loadDirectory = (item) => {
+    if (item.children !== null) {
+      return Promise.resolve(item.children);
+    }
+    if (pendingLoadsRef.current.has(item.path)) {
+      return pendingLoadsRef.current.get(item.path);
+    }
+    const promise = invoke("get_directory_children", { path: item.path })
+      .then(loaded => {
+        item.children = loaded;
+        pendingLoadsRef.current.delete(item.path);
+        return loaded;
+      })
+      .catch(err => {
+        pendingLoadsRef.current.delete(item.path);
+        throw err;
+      });
+    pendingLoadsRef.current.set(item.path, promise);
+    return promise;
+  };
+
+  const eagerLoadChildrenOf = (node) => {
+    if (node && node.children) {
+      for (const child of node.children) {
+        if (child.is_dir && child.children === null) {
+          loadDirectory(child).catch(() => {});
+        }
+      }
+    }
+  };
+
   const handle = {
     sendTelemetrySessionEvent: (outcome) => {
       if (!activeSessionRef.current) return;
@@ -552,6 +584,7 @@ function App() {
         handle.sendTelemetrySessionEvent("completed");
       }
 
+      pendingLoadsRef.current.clear();
       setScanState("scanning");
       setErrorMsg("");
       setCheckedItems([]);
@@ -596,6 +629,7 @@ function App() {
             setNavigationPath([result.tree]);
             setCheckedItems([result.tree]);
             setScanState("results");
+            eagerLoadChildrenOf(result.tree);
             
             try {
               const stats = await invoke("get_disk_space", { path });
@@ -670,17 +704,28 @@ function App() {
 
     reset: () => {
       handle.sendTelemetrySessionEvent("completed");
+      pendingLoadsRef.current.clear();
       setScanResult(null);
       setNavigationPath([]);
       setCheckedItems([]);
       setScanState("welcome");
     },
 
-    columnSelect: (colIdx, item) => {
+    columnSelect: async (colIdx, item) => {
+      if (item.is_dir && item.children === null) {
+        try {
+          await loadDirectory(item);
+        } catch (err) {
+          console.error("Failed to load directory children:", err);
+        }
+      }
       const newPath = navigationPath.slice(0, colIdx + 1);
       newPath.push(item);
       setNavigationPath(newPath);
       setCheckedItems([item]);
+
+      // Eagerly load the next level of subfolders (grandchildren of this folder) in the background
+      eagerLoadChildrenOf(item);
     },
 
     selectAllInActiveColumn: () => {

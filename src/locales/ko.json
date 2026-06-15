@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "구매에 실패했거나 취소되었습니다.",
   "copy_full_path": "전체 경로 복사",
   "created": "생성일",
-  "modified": "수정일"
+  "modified": "수정일",
+  "folder_count": "폴더 1개",
+  "folders_count": "폴더 {count}개",
+  "file_count_single": "파일 1개",
+  "files_count": "파일 {count}개"
 }

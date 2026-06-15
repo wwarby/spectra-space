@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Pembelian gagal atau dibatalkan.",
   "copy_full_path": "Salin Jalur Lengkap",
   "created": "Dibuat",
-  "modified": "Diubah"
+  "modified": "Diubah",
+  "folder_count": "1 folder",
+  "folders_count": "{count} folder",
+  "file_count_single": "1 file",
+  "files_count": "{count} file"
 }

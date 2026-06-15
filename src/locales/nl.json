@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Aankoop mislukt of geannuleerd.",
   "copy_full_path": "Volledige pad kopiëren",
   "created": "Aangemaakt",
-  "modified": "Gewijzigd"
+  "modified": "Gewijzigd",
+  "folder_count": "1 map",
+  "folders_count": "{count} mappen",
+  "file_count_single": "1 bestand",
+  "files_count": "{count} bestanden"
 }

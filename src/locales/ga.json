@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Theip ar an gceannachán nó cuireadh ar ceal é.",
   "copy_full_path": "Cóipeáil Conair Iomlán",
   "created": "Cruthaithe",
-  "modified": "Athraithe"
+  "modified": "Athraithe",
+  "folder_count": "1 fhillteán",
+  "folders_count": "{count} fillteán",
+  "file_count_single": "1 chomhad",
+  "files_count": "{count} comhad"
 }

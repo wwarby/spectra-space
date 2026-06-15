@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "การซื้อล้มเหลวหรือถูกยกเลิก",
   "copy_full_path": "คัดลอกเส้นทางแบบเต็ม",
   "created": "สร้างแล้ว",
-  "modified": "แก้ไขเมื่อ"
+  "modified": "แก้ไขเมื่อ",
+  "folder_count": "1 โฟลเดอร์",
+  "folders_count": "{count} โฟลเดอร์",
+  "file_count_single": "1 ไฟล์",
+  "files_count": "{count} ไฟล์"
 }

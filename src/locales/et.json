@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Ost ebaõnnestus või tühistati.",
   "copy_full_path": "Kopeeri täielik tee",
   "created": "Loodud",
-  "modified": "Muudetud"
+  "modified": "Muudetud",
+  "folder_count": "1 kaust",
+  "folders_count": "{count} kausta",
+  "file_count_single": "1 fail",
+  "files_count": "{count} faili"
 }

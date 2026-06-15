@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::fs;
 use std::sync::atomic::{AtomicBool, Ordering, AtomicU64};
 use std::sync::{Arc, Mutex};
-use std::collections::HashSet;
+use std::collections::{HashSet, HashMap};
 use std::os::unix::fs::MetadataExt;
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager};
@@ -48,10 +48,13 @@ struct FileNode {
     path: String,
     is_dir: bool,
     size: u64,
-    children: Vec<FileNode>,
+    children: Option<Vec<FileNode>>,
     file_type: &'static str,
     created: Option<u64>,
     modified: Option<u64>,
+    type_sizes: Option<HashMap<String, u64>>,
+    dir_count: Option<u64>,
+    file_count: Option<u64>,
 }
 
 #[derive(Serialize)]
@@ -225,10 +228,13 @@ fn scan_path<R: tauri::Runtime>(
             path: path_str,
             is_dir: false,
             size,
-            children: Vec::new(),
+            children: None,
             file_type,
             created,
             modified,
+            type_sizes: None,
+            dir_count: None,
+            file_count: None,
         });
     }
 
@@ -248,10 +254,13 @@ fn scan_path<R: tauri::Runtime>(
                 path: path_str,
                 is_dir: true,
                 size: 0,
-                children: Vec::new(),
+                children: Some(Vec::new()),
                 file_type: "Folder",
                 created: None,
                 modified: None,
+                type_sizes: Some(HashMap::new()),
+                dir_count: Some(0),
+                file_count: Some(0),
             });
         }
     }
@@ -268,10 +277,13 @@ fn scan_path<R: tauri::Runtime>(
                 path: path_str,
                 is_dir: true,
                 size: 0,
-                children: Vec::new(),
+                children: Some(Vec::new()),
                 file_type: "Folder",
                 created: None,
                 modified: None,
+                type_sizes: Some(HashMap::new()),
+                dir_count: Some(0),
+                file_count: Some(0),
             });
         }
     }
@@ -285,10 +297,13 @@ fn scan_path<R: tauri::Runtime>(
                 path: path_str,
                 is_dir: true,
                 size: 0,
-                children: Vec::new(),
+                children: Some(Vec::new()),
                 file_type: "Folder",
                 created: None,
                 modified: None,
+                type_sizes: Some(HashMap::new()),
+                dir_count: Some(0),
+                file_count: Some(0),
             });
         }
     };
@@ -341,6 +356,17 @@ fn scan_path<R: tauri::Runtime>(
 
     let size: u64 = children.iter().map(|c| c.size).sum();
 
+    let mut dir_count = 0;
+    let mut file_count = 0;
+    for child in &children {
+        if child.is_dir {
+            dir_count += child.dir_count.unwrap_or(0) + 1;
+            file_count += child.file_count.unwrap_or(0);
+        } else {
+            file_count += 1;
+        }
+    }
+
     let mut sorted_children = children;
     sorted_children.sort_by(|a, b| b.size.cmp(&a.size));
 
@@ -362,10 +388,13 @@ fn scan_path<R: tauri::Runtime>(
                 path: path_other,
                 is_dir: false,
                 size: remaining_size,
-                children: Vec::new(),
+                children: None,
                 file_type: "Other",
                 created: None,
                 modified: None,
+                type_sizes: None,
+                dir_count: None,
+                file_count: None,
             });
         }
     }
@@ -382,16 +411,183 @@ fn scan_path<R: tauri::Runtime>(
         .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
         .map(|d| d.as_millis() as u64);
 
+    let mut type_sizes = HashMap::new();
+    for child in &sorted_children {
+        if child.is_dir {
+            if let Some(ref child_types) = child.type_sizes {
+                for (t, s) in child_types {
+                    *type_sizes.entry(t.clone()).or_insert(0) += s;
+                }
+            }
+        } else {
+            *type_sizes.entry(child.file_type.to_string()).or_insert(0) += child.size;
+        }
+    }
+
     Some(FileNode {
         name,
         path: path_str,
         is_dir: true,
         size,
-        children: sorted_children,
+        children: Some(sorted_children),
         file_type: "Folder",
         created,
         modified,
+        type_sizes: Some(type_sizes),
+        dir_count: Some(dir_count),
+        file_count: Some(file_count),
     })
+}
+
+struct ScanResultState {
+    tree: Mutex<Option<FileNode>>,
+}
+
+fn prune_tree_for_frontend(node: &FileNode) -> FileNode {
+    let pruned_children = node.children.as_ref().map(|children| {
+        children.iter().map(|child| {
+            FileNode {
+                name: child.name.clone(),
+                path: child.path.clone(),
+                is_dir: child.is_dir,
+                size: child.size,
+                children: None,
+                file_type: child.file_type,
+                created: child.created,
+                modified: child.modified,
+                type_sizes: child.type_sizes.clone(),
+                dir_count: child.dir_count,
+                file_count: child.file_count,
+            }
+        }).collect()
+    });
+
+    FileNode {
+        name: node.name.clone(),
+        path: node.path.clone(),
+        is_dir: node.is_dir,
+        size: node.size,
+        children: pruned_children,
+        file_type: node.file_type,
+        created: node.created,
+        modified: node.modified,
+        type_sizes: node.type_sizes.clone(),
+        dir_count: node.dir_count,
+        file_count: node.file_count,
+    }
+}
+
+fn find_node_by_path<'a>(node: &'a FileNode, target_path: &str) -> Option<&'a FileNode> {
+    if node.path == target_path {
+        return Some(node);
+    }
+    if let Some(ref children) = node.children {
+        for child in children {
+            if child.is_dir {
+                let matches = target_path == child.path || target_path.starts_with(&format!("{}/", child.path));
+                if matches {
+                    if let Some(found) = find_node_by_path(child, target_path) {
+                        return Some(found);
+                    }
+                }
+            }
+        }
+    }
+    None
+}
+
+fn remove_path_and_recalculate(node: &mut FileNode, target_path: &str) -> bool {
+    if let Some(ref mut children) = node.children {
+        let original_len = children.len();
+        children.retain(|child| child.path != target_path);
+        if children.len() != original_len {
+            node.size = children.iter().map(|c| c.size).sum();
+            let mut type_sizes = HashMap::new();
+            let mut dir_count = 0;
+            let mut file_count = 0;
+            for child in children.iter() {
+                if child.is_dir {
+                    dir_count += child.dir_count.unwrap_or(0) + 1;
+                    file_count += child.file_count.unwrap_or(0);
+                    if let Some(ref child_types) = child.type_sizes {
+                        for (t, s) in child_types {
+                            *type_sizes.entry(t.clone()).or_insert(0) += s;
+                        }
+                    }
+                } else {
+                    file_count += 1;
+                    *type_sizes.entry(child.file_type.to_string()).or_insert(0) += child.size;
+                }
+            }
+            node.type_sizes = Some(type_sizes);
+            node.dir_count = Some(dir_count);
+            node.file_count = Some(file_count);
+            return true;
+        }
+        
+        for child in children.iter_mut() {
+            if child.is_dir {
+                if target_path.starts_with(&format!("{}/", child.path)) || target_path == child.path {
+                    if remove_path_and_recalculate(child, target_path) {
+                        node.size = children.iter().map(|c| c.size).sum();
+                        let mut type_sizes = HashMap::new();
+                        let mut dir_count = 0;
+                        let mut file_count = 0;
+                        for child in children.iter() {
+                            if child.is_dir {
+                                dir_count += child.dir_count.unwrap_or(0) + 1;
+                                file_count += child.file_count.unwrap_or(0);
+                                if let Some(ref child_types) = child.type_sizes {
+                                    for (t, s) in child_types {
+                                        *type_sizes.entry(t.clone()).or_insert(0) += s;
+                                    }
+                                }
+                            } else {
+                                file_count += 1;
+                                *type_sizes.entry(child.file_type.to_string()).or_insert(0) += child.size;
+                            }
+                        }
+                        node.type_sizes = Some(type_sizes);
+                        node.dir_count = Some(dir_count);
+                        node.file_count = Some(file_count);
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    false
+}
+
+#[tauri::command]
+async fn get_directory_children(
+    path: String,
+    scan_state: tauri::State<'_, ScanResultState>,
+) -> Result<Vec<FileNode>, String> {
+    let guard = scan_state.tree.lock().unwrap();
+    if let Some(ref root) = *guard {
+        if let Some(node) = find_node_by_path(root, &path) {
+            if let Some(ref children) = node.children {
+                let pruned: Vec<FileNode> = children.iter().map(|child| {
+                    FileNode {
+                        name: child.name.clone(),
+                        path: child.path.clone(),
+                        is_dir: child.is_dir,
+                        size: child.size,
+                        children: None,
+                        file_type: child.file_type,
+                        created: child.created,
+                        modified: child.modified,
+                        type_sizes: child.type_sizes.clone(),
+                        dir_count: child.dir_count,
+                        file_count: child.file_count,
+                    }
+                }).collect();
+                return Ok(pruned);
+            }
+        }
+    }
+    Err("Directory not found or scan not initialized".to_string())
 }
 
 #[tauri::command]
@@ -409,22 +605,41 @@ async fn cancel_scan() {
 }
 
 #[tauri::command]
-async fn trash_items(paths: Vec<String>) -> Result<(), String> {
+async fn trash_items(
+    paths: Vec<String>,
+    scan_state: tauri::State<'_, ScanResultState>,
+) -> Result<(), String> {
     let mut path_bufs = Vec::new();
-    for p in paths {
+    for p in &paths {
         let pb = PathBuf::from(p);
         if pb.exists() {
-            path_bufs.push(pb);
+            path_bufs.push(pb.clone());
         }
     }
-    if path_bufs.is_empty() {
-        return Ok(());
+    
+    if !path_bufs.is_empty() {
+        trash::delete_all(&path_bufs).map_err(|e| format!("Failed to move to Trash: {}", e))?;
     }
-    trash::delete_all(&path_bufs).map_err(|e| format!("Failed to move to Trash: {}", e))
+
+    // Update the stored Rust in-memory tree
+    {
+        let mut guard = scan_state.tree.lock().unwrap();
+        if let Some(ref mut root) = *guard {
+            for p in &paths {
+                remove_path_and_recalculate(root, p);
+            }
+        }
+    }
+
+    Ok(())
 }
 
 #[tauri::command]
-async fn start_scan(path: String, app_handle: AppHandle) -> Result<ScanResponse, String> {
+async fn start_scan(
+    path: String,
+    app_handle: AppHandle,
+    scan_state: tauri::State<'_, ScanResultState>,
+) -> Result<ScanResponse, String> {
     CANCEL.store(false, Ordering::Relaxed);
     let root_path = PathBuf::from(&path);
     if !root_path.exists() {
@@ -512,10 +727,13 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<ScanResponse,
                     path: "/[System Overhead]".to_string(),
                     is_dir: false,
                     size: unscanned_bytes,
-                    children: Vec::new(),
+                    children: None,
                     file_type: "System",
                     created: None,
                     modified: None,
+                    type_sizes: None,
+                    dir_count: None,
+                    file_count: None,
                 });
                 total_size = used_bytes;
             }
@@ -542,10 +760,13 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<ScanResponse,
                 path: path_other,
                 is_dir: false,
                 size: remaining_size,
-                children: Vec::new(),
+                children: None,
                 file_type: "Other",
                 created: None,
                 modified: None,
+                type_sizes: None,
+                dir_count: None,
+                file_count: None,
             });
         }
     }
@@ -578,17 +799,48 @@ async fn start_scan(path: String, app_handle: AppHandle) -> Result<ScanResponse,
         })
         .unwrap_or((None, None));
 
+    let mut type_sizes = HashMap::new();
+    let mut dir_count = 0;
+    let mut file_count = 0;
+    for child in &sorted_children {
+        if child.is_dir {
+            dir_count += child.dir_count.unwrap_or(0) + 1;
+            file_count += child.file_count.unwrap_or(0);
+            if let Some(ref child_types) = child.type_sizes {
+                for (t, s) in child_types {
+                    *type_sizes.entry(t.clone()).or_insert(0) += s;
+                }
+            }
+        } else {
+            file_count += 1;
+            *type_sizes.entry(child.file_type.to_string()).or_insert(0) += child.size;
+        }
+    }
+
+    let full_tree = FileNode {
+        name: root_name,
+        path: path.clone(),
+        is_dir: true,
+        size: total_size,
+        children: Some(sorted_children),
+        file_type: "Folder",
+        created: root_created,
+        modified: root_modified,
+        type_sizes: Some(type_sizes),
+        dir_count: Some(dir_count),
+        file_count: Some(file_count),
+    };
+
+    // Store in state
+    {
+        let mut guard = scan_state.tree.lock().unwrap();
+        *guard = Some(full_tree.clone());
+    }
+
+    let pruned_tree = prune_tree_for_frontend(&full_tree);
+
     Ok(ScanResponse {
-        tree: Some(FileNode {
-            name: root_name,
-            path,
-            is_dir: true,
-            size: total_size,
-            children: sorted_children,
-            file_type: "Folder",
-            created: root_created,
-            modified: root_modified,
-        }),
+        tree: Some(pruned_tree),
         blocked_time_ms,
     })
 }
@@ -1002,6 +1254,9 @@ pub fn run() {
             quick_view_menu_item: Mutex::new(None),
             copy_path_menu_item: Mutex::new(None),
         })
+        .manage(ScanResultState {
+            tree: Mutex::new(None),
+        })
         .invoke_handler(tauri::generate_handler![
             select_directory,
             cancel_scan,
@@ -1019,7 +1274,8 @@ pub fn run() {
             restore_purchases_appstore,
             get_system_telemetry,
             open_url,
-            get_sentry_environment
+            get_sentry_environment,
+            get_directory_children
         ])
         .setup(|app| {
             unsafe {

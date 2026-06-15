@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Kjøp mislyktes eller ble avbrutt.",
   "copy_full_path": "Kopier full bane",
   "created": "Opprettet",
-  "modified": "Endret"
+  "modified": "Endret",
+  "folder_count": "1 mappe",
+  "folders_count": "{count} mapper",
+  "file_count_single": "1 fil",
+  "files_count": "{count} filer"
 }

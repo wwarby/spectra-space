@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "הרכישה נכשלה או בוטלה.",
   "copy_full_path": "העתק נתיב מלא",
   "created": "נוצר",
-  "modified": "שונה"
+  "modified": "שונה",
+  "folder_count": "תיקייה אחת",
+  "folders_count": "{count} תיקיות",
+  "file_count_single": "קובץ אחד",
+  "files_count": "{count} קבצים"
 }

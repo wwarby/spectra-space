@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Куповина није успела или је отказана.",
   "copy_full_path": "Копирај пуну путању",
   "created": "Креирано",
-  "modified": "Измењено"
+  "modified": "Измењено",
+  "folder_count": "1 фасцикла",
+  "folders_count": "{count} фасцикли",
+  "file_count_single": "1 датотека",
+  "files_count": "{count} датотека"
 }

@@ -76,5 +76,9 @@
   "err_purchase_cancelled": "Acquisto fallito o annullato.",
   "copy_full_path": "Copia percorso completo",
   "created": "Creato",
-  "modified": "Modificato"
+  "modified": "Modificato",
+  "folder_count": "1 cartella",
+  "folders_count": "{count} cartelle",
+  "file_count_single": "1 file",
+  "files_count": "{count} file"
 }
