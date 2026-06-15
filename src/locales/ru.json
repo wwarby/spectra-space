@@ -87,7 +87,7 @@
   "column_kind": "Вид",
   "rescan": "Сканировать заново",
   "new_scan": "Новое сканирование",
-  "delete_selected": "Удалить выбранное",
+  "move_selected_to_trash": "Переместить выбранное в корзину",
   "duplicate_finder": "Поиск дубликатов",
   "duplicate_finder_desc": "Поиск и удаление точных копий файлов (байт в байт).",
   "no_duplicates_found": "Дубликаты файлов не найдены.",

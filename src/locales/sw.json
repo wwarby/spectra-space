@@ -87,7 +87,7 @@
   "column_kind": "Aina",
   "rescan": "Chunguza Tena",
   "new_scan": "Uchunguzi Mpya",
-  "delete_selected": "Futa Zilizochaguliwa",
+  "move_selected_to_trash": "Hamisha Vilivyochaguliwa kwenye Jalala",
   "duplicate_finder": "Kitafuta Faili Rudufu",
   "duplicate_finder_desc": "Tafuta na ufute faili rudufu za baiti kwa baiti.",
   "no_duplicates_found": "Hakuna faili rudufu zilizopatikana.",

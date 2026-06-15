@@ -87,7 +87,7 @@
   "column_kind": "Tegund",
   "rescan": "Skanna aftur",
   "new_scan": "Ný skönnun",
-  "delete_selected": "Eyða völdu",
+  "move_selected_to_trash": "Flytja valið í ruslið",
   "duplicate_finder": "Tvíteknar skrár",
   "duplicate_finder_desc": "Finndu og eyddu tvíteknum skrám bæt af bæti.",
   "no_duplicates_found": "Engar tvíteknar skrár fundust.",

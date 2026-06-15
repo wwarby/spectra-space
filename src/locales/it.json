@@ -87,7 +87,7 @@
   "column_kind": "Genere",
   "rescan": "Rianalizza",
   "new_scan": "Nuova scansione",
-  "delete_selected": "Elimina selezionati",
+  "move_selected_to_trash": "Sposta selezionati nel cestino",
   "duplicate_finder": "Trova Duplicati",
   "duplicate_finder_desc": "Trova ed elimina file duplicati byte per byte.",
   "no_duplicates_found": "Nessun file duplicato trovato.",

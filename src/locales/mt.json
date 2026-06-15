@@ -87,7 +87,7 @@
   "column_kind": "Tip",
   "rescan": "Skennja mill-ġdid",
   "new_scan": "Skennjar ġdid",
-  "delete_selected": "Ħassar Magħżula",
+  "move_selected_to_trash": "Mexxi l-Magħżula għall-Trash",
   "duplicate_finder": "Finder ta' Duplikati",
   "duplicate_finder_desc": "Sib u ħassar fajls duplikati byte b'byte.",
   "no_duplicates_found": "Ma nstabu l-ebda fajls duplikati.",

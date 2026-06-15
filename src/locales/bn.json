@@ -87,7 +87,7 @@
   "column_kind": "ধরন",
   "rescan": "পুনরায় স্ক্যান",
   "new_scan": "নতুন স্ক্যান",
-  "delete_selected": "নির্বাচিতগুলি মুছুন",
+  "move_selected_to_trash": "নির্বাচিতগুলি ট্র্যাশে সরান",
   "duplicate_finder": "ডুপ্লিকেট ফাইন্ডার",
   "duplicate_finder_desc": "নকল ফাইল খুঁজুন এবং মুছুন।",
   "no_duplicates_found": "কোনো ডুপ্লিকেট ফাইল পাওয়া যায়নি।",

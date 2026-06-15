@@ -87,7 +87,7 @@
   "column_kind": "प्रकार",
   "rescan": "पुन्हा स्कॅन करा",
   "new_scan": "नवीन स्कॅन",
-  "delete_selected": "निवडलेले हटवा",
+  "move_selected_to_trash": "निवडलेले कचरापेटीत टाका",
   "duplicate_finder": "डुप्लिकेट शोधक",
   "duplicate_finder_desc": "ड्युप्लिकेट फाइल्स शोधा आणि हटवा.",
   "no_duplicates_found": "कोणत्याही डुप्लिकेट फाइल्स सापडल्या नाहीत.",

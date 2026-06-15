@@ -87,7 +87,7 @@
   "column_kind": "Veids",
   "rescan": "Skenēt vēlreiz",
   "new_scan": "Jauna skenēšana",
-  "delete_selected": "Dzēst atlasītos",
+  "move_selected_to_trash": "Pārvietot atlasītos uz miskasti",
   "duplicate_finder": "Dublikātu meklētājs",
   "duplicate_finder_desc": "Atrodiet un izdzēsiet dublētos failus baits pret baitu.",
   "no_duplicates_found": "Netika atrasts neviens dublēts fails.",

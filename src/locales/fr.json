@@ -87,7 +87,7 @@
   "column_kind": "Type",
   "rescan": "Analyser à nouveau",
   "new_scan": "Nouveau scan",
-  "delete_selected": "Supprimer la sélection",
+  "move_selected_to_trash": "Déplacer la sélection dans la corbeille",
   "duplicate_finder": "Doublons",
   "duplicate_finder_desc": "Recherchez et supprimez les fichiers en double à l'identique.",
   "no_duplicates_found": "Aucun doublon trouvé.",

@@ -87,7 +87,7 @@
   "column_kind": "Είδος",
   "rescan": "Επανασάρωση",
   "new_scan": "Νέα σάρωση",
-  "delete_selected": "Διαγραφή επιλεγμένων",
+  "move_selected_to_trash": "Μεταφορά επιλεγμένων στα απορρίμματα",
   "duplicate_finder": "Εντοπισμός διπλότυπων",
   "duplicate_finder_desc": "Βρείτε και διαγράψτε διπλότυπα αρχεία.",
   "no_duplicates_found": "Δεν βρέθηκαν διπλότυπα αρχεία.",

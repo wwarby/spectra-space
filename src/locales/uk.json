@@ -87,7 +87,7 @@
   "column_kind": "Вид",
   "rescan": "Сканувати знову",
   "new_scan": "Нове сканування",
-  "delete_selected": "Видалити вибране",
+  "move_selected_to_trash": "Перемістити вибране в смітник",
   "duplicate_finder": "Пошук дублікатів",
   "duplicate_finder_desc": "Знайти та видалити дублікати файлів.",
   "no_duplicates_found": "Дублікатів файлів не знайдено.",

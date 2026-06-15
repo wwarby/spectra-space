@@ -87,7 +87,7 @@
   "column_kind": "Vrsta",
   "rescan": "Ponovno skeniraj",
   "new_scan": "Novo skeniranje",
-  "delete_selected": "Obriši odabrano",
+  "move_selected_to_trash": "Premjesti odabrano u smeće",
   "duplicate_finder": "Pronalazač duplikata",
   "duplicate_finder_desc": "Pronađite i izbrišite duplicirane datoteke bajt po bajt.",
   "no_duplicates_found": "Nisu pronađene duplicirane datoteke.",

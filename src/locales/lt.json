@@ -87,7 +87,7 @@
   "column_kind": "Tipas",
   "rescan": "Nuskaityti iš naujo",
   "new_scan": "Naujas nuskaitymas",
-  "delete_selected": "Ištrinti pasirinktus",
+  "move_selected_to_trash": "Perkelti pasirinktus į šiukšlinę",
   "duplicate_finder": "Dublikatų ieškiklis",
   "duplicate_finder_desc": "Raskite ir ištrinkite identiškus pasikartojančius failus baitas po baito.",
   "no_duplicates_found": "Dubliuotų failų nerasta.",

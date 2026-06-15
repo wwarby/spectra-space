@@ -87,7 +87,7 @@
   "column_kind": "Druh",
   "rescan": "Znovu skenovat",
   "new_scan": "Nový sken",
-  "delete_selected": "Smazat vybrané",
+  "move_selected_to_trash": "Přesunout vyбранé do koše",
   "duplicate_finder": "Vyhledávač duplicit",
   "duplicate_finder_desc": "Najděte a smažte duplicitní soubory bajt po bajtu.",
   "no_duplicates_found": "Nebyly nalezeny žádné duplicitní soubory.",

@@ -87,7 +87,7 @@
   "column_kind": "Classe",
   "rescan": "Tornar a analitzar",
   "new_scan": "Nou escaneig",
-  "delete_selected": "Suprimeix els seleccionats",
+  "move_selected_to_trash": "Moure els seleccionats a la paperera",
   "duplicate_finder": "Cercador de duplicats",
   "duplicate_finder_desc": "Cerca i elimina fitxers duplicats byte per byte.",
   "no_duplicates_found": "No s'han trobat fitxers duplicats.",

@@ -87,7 +87,7 @@
   "column_kind": "种类",
   "rescan": "重新扫描",
   "new_scan": "新建扫描",
-  "delete_selected": "删除选中项",
+  "move_selected_to_trash": "将选中项移至废纸篓",
   "duplicate_finder": "重复文件查找",
   "duplicate_finder_desc": "查找并删除逐字节相同的重复文件。",
   "no_duplicates_found": "未发现重复文件。",

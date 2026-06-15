@@ -87,7 +87,7 @@
   "column_kind": "Cineál",
   "rescan": "Athscan",
   "new_scan": "Scan nua",
-  "delete_selected": "Scrios Roghnaithe",
+  "move_selected_to_trash": "Bog Roghnaithe go dtí an Bruscar",
   "duplicate_finder": "Aimsitheoir Dúblach",
   "duplicate_finder_desc": "Aimsigh agus scrios comhaid dhúblacha beart ar bheart.",
   "no_duplicates_found": "Níor aimsíodh aon chomhaid dhúblacha.",

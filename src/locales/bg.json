@@ -87,7 +87,7 @@
   "column_kind": "Вид",
   "rescan": "Повторно сканиране",
   "new_scan": "Ново сканиране",
-  "delete_selected": "Изтриване на избраните",
+  "move_selected_to_trash": "Преместване на избраните в кошчето",
   "duplicate_finder": "Търсач на дубликати",
   "duplicate_finder_desc": "Намиране и изтриване на дублиращи се файлове.",
   "no_duplicates_found": "Не са намерени дублиращи се файлове.",

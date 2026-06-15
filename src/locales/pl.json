@@ -87,7 +87,7 @@
   "column_kind": "Rodzaj",
   "rescan": "Skanuj ponownie",
   "new_scan": "Nowe skanowanie",
-  "delete_selected": "Usuń zaznaczone",
+  "move_selected_to_trash": "Przenieś zaznaczone do kosza",
   "duplicate_finder": "Wyszukiwarka duplikatów",
   "duplicate_finder_desc": "Znajdź i usuń identyczne pliki bajt po bajcie.",
   "no_duplicates_found": "Nie znaleziono duplikatów plików.",

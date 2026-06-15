@@ -87,7 +87,7 @@
   "column_kind": "Mota",
   "rescan": "Breskaneatu",
   "new_scan": "Eskaneatze berria",
-  "delete_selected": "Ezabatu hautatutakoak",
+  "move_selected_to_trash": "Mugitu hautatutakoak zakarrontzira",
   "duplicate_finder": "Bikoiztutako fitxategien bilatzailea",
   "duplicate_finder_desc": "Bilatu eta ezabatu bikoiztutako fitxategiak bytez byte.",
   "no_duplicates_found": "Ez da bikoiztutako fitxategirik aurkitu.",

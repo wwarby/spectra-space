@@ -87,7 +87,7 @@
   "column_kind": "Tip",
   "rescan": "Rescanează",
   "new_scan": "Scanare nouă",
-  "delete_selected": "Șterge selectate",
+  "move_selected_to_trash": "Mută elementele selectate în coș",
   "duplicate_finder": "Detector de duplicate",
   "duplicate_finder_desc": "Găsiți și ștergeți fișierele duplicate octet cu octet.",
   "no_duplicates_found": "Nu s-au găsit fișiere duplicate.",

@@ -87,7 +87,7 @@
   "column_kind": "Тип",
   "rescan": "Скенирај повторно",
   "new_scan": "Ново скенирање",
-  "delete_selected": "Избриши ги избраните",
+  "move_selected_to_trash": "Премести ги избраните во корпа",
   "duplicate_finder": "Пронаоѓач на дупликати",
   "duplicate_finder_desc": "Пронајдете и избришете ги дупликатите датотеки.",
   "no_duplicates_found": "Не се пронајдени дупликат датотеки.",

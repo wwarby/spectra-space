@@ -87,7 +87,7 @@
   "column_kind": "Typ",
   "rescan": "Skanna igen",
   "new_scan": "Ny skanning",
-  "delete_selected": "Ta bort markerade",
+  "move_selected_to_trash": "Flytta markerade till papperskorgen",
   "duplicate_finder": "Dubblettsökare",
   "duplicate_finder_desc": "Hitta och ta bort duplikatfiler byte för byte.",
   "no_duplicates_found": "Inga dubblettfiler hittades.",

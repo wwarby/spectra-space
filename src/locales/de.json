@@ -87,7 +87,7 @@
   "column_kind": "Art",
   "rescan": "Erneut scannen",
   "new_scan": "Neuer Scan",
-  "delete_selected": "Auswahl löschen",
+  "move_selected_to_trash": "Auswahl in den Papierkorb verschieben",
   "duplicate_finder": "Duplikat-Finder",
   "duplicate_finder_desc": "Finden und Löschen Sie Byte-für-Byte identische Duplikate.",
   "no_duplicates_found": "Keine doppelten Dateien gefunden.",

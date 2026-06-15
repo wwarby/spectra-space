@@ -87,7 +87,7 @@
   "column_kind": "Math",
   "rescan": "Ailsganio",
   "new_scan": "Sgan Newydd",
-  "delete_selected": "Dileu'r Dewis",
+  "move_selected_to_trash": "Symud y dewis i'r bin",
   "duplicate_finder": "Darganfyddwr Dyblygion",
   "duplicate_finder_desc": "Dod o hyd i ffeiliau dyblyg beit-am-feit a'u dileu.",
   "no_duplicates_found": "Ni ddarganfuwyd unrhyw ffeiliau dyblyg.",

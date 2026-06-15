@@ -87,7 +87,7 @@
   "column_kind": "Tür",
   "rescan": "Yeniden Tara",
   "new_scan": "Yeni Tarama",
-  "delete_selected": "Seçilenleri Sil",
+  "move_selected_to_trash": "Seçilenleri Çöpe Taşı",
   "duplicate_finder": "Kopya Dosya Bulucu",
   "duplicate_finder_desc": "Bayt bayt aynı olan kopya dosyaları bulun ve silin.",
   "no_duplicates_found": "Kopya dosya bulunamadı.",

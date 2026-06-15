@@ -87,7 +87,7 @@
   "column_kind": "Soort",
   "rescan": "Opnieuw scannen",
   "new_scan": "Nieuwe scan",
-  "delete_selected": "Selectie verwijderen",
+  "move_selected_to_trash": "Selectie naar prullenbak verplaatsen",
   "duplicate_finder": "Duplicatenzoeker",
   "duplicate_finder_desc": "Zoek en verwijder byte-voor-byte dubbele bestanden.",
   "no_duplicates_found": "Geen dubbele bestanden gevonden.",
