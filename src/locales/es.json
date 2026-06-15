@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Ruta de navegación del mapa de árbol",
   "audio": "Audios",
   "video": "Videos",
-  "image": "Imágenes"
+  "image": "Imágenes",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Miga de pan Sunburst"
 }

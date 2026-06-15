@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Навигация на дървовидната карта",
   "audio": "Аудио",
   "video": "Видео",
-  "image": "Изображения"
+  "image": "Изображения",
+  "view_sunburst": "Слънчеви лъчи",
+  "sunburst_breadcrumb": "Навигационна пътека Sunburst"
 }

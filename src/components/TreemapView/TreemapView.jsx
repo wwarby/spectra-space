@@ -213,52 +213,48 @@ export default function TreemapView({
   // Sort children by size descending
   const sortedChildren = [...children].sort((a, b) => b.size - a.size);
 
+  const MIN_FRACTION = 0.012; // 1.2% threshold for sliver prevention
+  const minSize = totalSize * MIN_FRACTION;
+
+  // Separate naturally large items
+  const largeItems = sortedChildren.filter(c => c.size >= minSize);
+
+  // Target displaying at least 12 items (or all items if total items < 12)
+  const targetCount = Math.min(sortedChildren.length, 12);
+
+  let displayItems = [];
+  if (largeItems.length >= targetCount) {
+    // If we have enough large items, show them (up to 40 max)
+    displayItems = largeItems.slice(0, 40);
+  } else {
+    // Otherwise, show the top targetCount items to ensure view is rich and interactive
+    displayItems = sortedChildren.slice(0, targetCount);
+  }
+
+  const displayPaths = new Set(displayItems.map(c => c.path));
+  const otherChildren = sortedChildren.filter(c => !displayPaths.has(c.path));
+  const otherSize = otherChildren.reduce((sum, c) => sum + c.size, 0);
+  const otherCount = otherChildren.length;
+
   const significantItems = [];
-  let otherSize = 0;
-  let otherCount = 0;
 
-  // We want the "Other" group to take up at most 1.5% of total space
-  const MAX_OTHER_FRACTION = 0.015;
-  const maxOtherSize = totalSize * MAX_OTHER_FRACTION;
+  // Add display items with layout size adjusted to minSize to prevent slivers
+  displayItems.forEach(item => {
+    significantItems.push({
+      ...item,
+      size: Math.max(item.size, minSize),
+      actualSize: item.size
+    });
+  });
 
-  // Render cap to ensure we don't crash or freeze on directories with huge numbers of files
-  const MAX_RENDERED_ITEMS = 250;
-
-  // Identify where to split. We iterate from the smallest item up.
-  let accumOtherSize = 0;
-  let splitIndex = sortedChildren.length;
-
-  for (let i = sortedChildren.length - 1; i >= 0; i--) {
-    const itemSize = sortedChildren[i].size;
-    if (accumOtherSize + itemSize <= maxOtherSize) {
-      accumOtherSize += itemSize;
-      splitIndex = i;
-    } else {
-      break;
-    }
-  }
-
-  // If the number of remaining significant items exceeds the cap, we must force-group more
-  if (splitIndex > MAX_RENDERED_ITEMS) {
-    splitIndex = MAX_RENDERED_ITEMS - 1;
-  }
-
-  // Push significant items
-  for (let i = 0; i < splitIndex; i++) {
-    significantItems.push(sortedChildren[i]);
-  }
-
-  // Group everything else into "Other"
-  const otherItems = sortedChildren.slice(splitIndex);
-  otherSize = otherItems.reduce((sum, c) => sum + c.size, 0);
-  otherCount = otherItems.length;
-
+  // Add "Other" group if it contains items
   if (otherCount > 0) {
     significantItems.push({
       name: `${otherCount} ${t("other").toLowerCase()}`,
       path: currentNode.path + "/[treemap-other]",
       is_dir: false,
-      size: otherSize,
+      size: Math.max(otherSize, minSize),
+      actualSize: otherSize,
       file_type: "Other",
       _isAggregate: true
     });
@@ -361,10 +357,11 @@ export default function TreemapView({
 
       tooltipTimeoutRef.current = setTimeout(() => {
         const rect = containerRef.current.getBoundingClientRect();
-        const percent = totalSize > 0 ? ((item.size / totalSize) * 100).toFixed(1) : "0";
+        const actualItemSize = item.actualSize !== undefined ? item.actualSize : item.size;
+        const percent = totalSize > 0 ? ((actualItemSize / totalSize) * 100).toFixed(1) : "0";
         setTooltip({
           name: item._isAggregate ? item.name : item.name,
-          size: formatBytes(item.size),
+          size: formatBytes(actualItemSize),
           percent,
           isDir: item.is_dir,
           type: item.file_type || "Other",
@@ -465,7 +462,7 @@ export default function TreemapView({
         )}
         {showSize && (
           <span className={styles.rectSize}>
-            {formatBytes(item.size)}
+            {formatBytes(item.actualSize !== undefined ? item.actualSize : item.size)}
           </span>
         )}
       </div>

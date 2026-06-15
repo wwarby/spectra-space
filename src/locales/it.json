@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Percorso di navigazione della mappa ad albero",
   "audio": "Audio",
   "video": "Video",
-  "image": "Immagini"
+  "image": "Immagini",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Briciole di pane Sunburst"
 }

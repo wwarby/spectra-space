@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "เส้นทางนำทางแผนผังต้นไม้",
   "audio": "เสียง",
   "video": "วิดีโอ",
-  "image": "รูปภาพ"
+  "image": "รูปภาพ",
+  "view_sunburst": "ซันเบิร์สต์",
+  "sunburst_breadcrumb": "ลิงก์นำทางซันเบิร์สต์"
 }

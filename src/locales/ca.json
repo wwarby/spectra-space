@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Ruta de navegació del mapa d'arbre",
   "audio": "Àudios",
   "video": "Vídeos",
-  "image": "Imatges"
+  "image": "Imatges",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Ruta de navegació Sunburst"
 }

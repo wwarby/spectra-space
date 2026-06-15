@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Trækort brødkrumme",
   "audio": "Lyd",
   "video": "Videoer",
-  "image": "Billeder"
+  "image": "Billeder",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Sunburst brødkrumme"
 }

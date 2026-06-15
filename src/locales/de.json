@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Baumdiagramm-Brotkrumen",
   "audio": "Audios",
   "video": "Videos",
-  "image": "Bilder"
+  "image": "Bilder",
+  "view_sunburst": "Sonnenstrahl",
+  "sunburst_breadcrumb": "Sunburst Brotkrümel"
 }

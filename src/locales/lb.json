@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Broutgrimmelen vum Baumdiagramm",
   "audio": "Audio",
   "video": "Videoen",
-  "image": "Biller"
+  "image": "Biller",
+  "view_sunburst": "Sonnenstrahl",
+  "sunburst_breadcrumb": "Sunburst Brotkromm"
 }

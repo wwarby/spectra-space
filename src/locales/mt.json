@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Ruta ta' navigazzjoni tal-mappa tas-siġra",
   "audio": "Awdjo",
   "video": "Vidjows",
-  "image": "Stampi"
+  "image": "Stampi",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Frak tal-ħobż Sunburst"
 }

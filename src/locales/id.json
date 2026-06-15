@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Jejak navigasi peta pohon",
   "audio": "Audio",
   "video": "Video",
-  "image": "Gambar"
+  "image": "Gambar",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Jejak tautan Sunburst"
 }

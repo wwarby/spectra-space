@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "مسار التنقل للخريطة الشجرية",
   "audio": "الصوتيات",
   "video": "الفيديوهات",
-  "image": "الصور"
+  "image": "الصور",
+  "view_sunburst": "مخطط شمس",
+  "sunburst_breadcrumb": "مسار التنقل مخطط شمس"
 }

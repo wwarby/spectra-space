@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Zuhaitz-maparen nabigazioa",
   "audio": "Audioak",
   "video": "Bideoak",
-  "image": "Irudiak"
+  "image": "Irudiak",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Sunburst nabigazio-bidea"
 }

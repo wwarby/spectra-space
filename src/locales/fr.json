@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Fil d'Ariane de l'arborescence",
   "audio": "Audios",
   "video": "Vidéos",
-  "image": "Images"
+  "image": "Images",
+  "view_sunburst": "Rayons de soleil",
+  "sunburst_breadcrumb": "Fil d'Ariane Sunburst"
 }

@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "ツリーマップブレッドクラム",
   "audio": "オーディオ",
   "video": "ビデオ",
-  "image": "画像"
+  "image": "画像",
+  "view_sunburst": "サンバースト",
+  "sunburst_breadcrumb": "サンバーストのパンくず"
 }

@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Πλοήγηση δενδροχάρτη",
   "audio": "Ήχοι",
   "video": "Βίντεο",
-  "image": "Εικόνες"
+  "image": "Εικόνες",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Ίχνη πλοήγησης Sunburst"
 }

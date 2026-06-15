@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Jejak pelayaran peta pokok",
   "audio": "Audio",
   "video": "Video",
-  "image": "Imej"
+  "image": "Imej",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Jejak navigasi Sunburst"
 }

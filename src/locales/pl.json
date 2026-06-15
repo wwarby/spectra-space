@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Ścieżka nawigacji mapy drzewa",
   "audio": "Audio",
   "video": "Wideo",
-  "image": "Obrazy"
+  "image": "Obrazy",
+  "view_sunburst": "Wykres słoneczny",
+  "sunburst_breadcrumb": "Ścieżka nawigacji wykresu słonecznego"
 }

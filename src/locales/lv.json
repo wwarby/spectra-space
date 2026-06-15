@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Koka kartes navigācijas ceļš",
   "audio": "Audio",
   "video": "Video",
-  "image": "Attēli"
+  "image": "Attēli",
+  "view_sunburst": "Saules staru diagramma",
+  "sunburst_breadcrumb": "Saules staru diagrammas navigācijas ceļš"
 }

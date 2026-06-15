@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Навигационная цепочка древовидной карты",
   "audio": "Аудио",
   "video": "Видео",
-  "image": "Изображения"
+  "image": "Изображения",
+  "view_sunburst": "Солнечные лучи",
+  "sunburst_breadcrumb": "Навигационная цепочка Sunburst"
 }

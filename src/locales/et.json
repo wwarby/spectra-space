@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Puukaardi navigatsioon",
   "audio": "Helifailid",
   "video": "Videod",
-  "image": "Pildid"
+  "image": "Pildid",
+  "view_sunburst": "Kiirtediagramm",
+  "sunburst_breadcrumb": "Kiirtediagrammi navigatsiooneelement"
 }

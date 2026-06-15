@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Rruga e lundrimit të hartës së pemës",
   "audio": "Audio",
   "video": "Video",
-  "image": "Imazhe"
+  "image": "Imazhe",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Rruga e lundrimit Sunburst"
 }

@@ -85,5 +85,7 @@
   "treemap_breadcrumb": "Puukartan leivänmuru",
   "audio": "Äänitiedostot",
   "video": "Videot",
-  "image": "Kuvat"
+  "image": "Kuvat",
+  "view_sunburst": "Sunburst",
+  "sunburst_breadcrumb": "Sunburst-murupolku"
 }
