@@ -12,6 +12,25 @@ use super::node::{FileNode, ScanProgress, FileTypeSizes, InMemoryNode, FileType}
 
 pub static CANCEL: AtomicBool = AtomicBool::new(false);
 
+pub struct VisitedDirs {
+    shards: [Mutex<HashSet<(u64, u64)>>; 16],
+}
+
+impl VisitedDirs {
+    pub fn new() -> Self {
+        Self {
+            shards: std::array::from_fn(|_| Mutex::new(HashSet::new())),
+        }
+    }
+
+    pub fn insert(&self, key: (u64, u64)) -> bool {
+        let hash = key.0 ^ key.1;
+        let shard_idx = (hash % 16) as usize;
+        let mut shard = self.shards[shard_idx].lock().unwrap();
+        shard.insert(key)
+    }
+}
+
 pub fn convert_type_sizes(sizes: &FileTypeSizes) -> HashMap<String, u64> {
     let mut map = HashMap::new();
     if sizes.audio > 0 { map.insert("Audio".to_string(), sizes.audio); }
@@ -181,7 +200,7 @@ pub fn scan_path<R: tauri::Runtime>(
     last_emit: &Arc<Mutex<std::time::Instant>>,
     top_level_total: usize,
     top_level_done: &Arc<AtomicU64>,
-    visited_dirs: &Arc<Mutex<HashSet<(u64, u64)>>>,
+    visited_dirs: &Arc<VisitedDirs>,
     scan_start: std::time::Instant,
     blocked_intervals: &Arc<Mutex<Vec<(u64, u64)>>>,
 ) -> Option<InMemoryNode> {
@@ -274,24 +293,21 @@ pub fn scan_path<R: tauri::Runtime>(
 
     let dev = metadata.dev();
     let ino = metadata.ino();
-    {
-        let mut visited = visited_dirs.lock().unwrap();
-        if !visited.insert((dev, ino)) {
-            return Some(InMemoryNode {
-                name,
-                is_dir: true,
-                size: 0,
-                file_type: FileType::Folder,
-                created: 0,
-                modified: 0,
-                dir_data: Some(Box::new(super::node::DirectoryData {
-                    children: Vec::new(),
-                    type_sizes: FileTypeSizes::default(),
-                    dir_count: 0,
-                    file_count: 0,
-                })),
-            });
-        }
+    if !visited_dirs.insert((dev, ino)) {
+        return Some(InMemoryNode {
+            name,
+            is_dir: true,
+            size: 0,
+            file_type: FileType::Folder,
+            created: 0,
+            modified: 0,
+            dir_data: Some(Box::new(super::node::DirectoryData {
+                children: Vec::new(),
+                type_sizes: FileTypeSizes::default(),
+                dir_count: 0,
+                file_count: 0,
+            })),
+        });
     }
 
     let read_start = std::time::Instant::now();
@@ -339,24 +355,45 @@ pub fn scan_path<R: tauri::Runtime>(
 
     progress_files.fetch_add(1, Ordering::Relaxed);
 
-    let children: Vec<InMemoryNode> = paths.into_par_iter()
-        .filter_map(|(p, meta)| {
-            scan_path(
-                &p,
-                Some(meta),
-                depth + 1,
-                progress_bytes,
-                progress_files,
-                app_handle,
-                last_emit,
-                top_level_total,
-                top_level_done,
-                visited_dirs,
-                scan_start,
-                &blocked_intervals,
-            )
-        })
-        .collect();
+    let children: Vec<InMemoryNode> = if depth < 3 {
+        paths.into_par_iter()
+            .filter_map(|(p, meta)| {
+                scan_path(
+                    &p,
+                    Some(meta),
+                    depth + 1,
+                    progress_bytes,
+                    progress_files,
+                    app_handle,
+                    last_emit,
+                    top_level_total,
+                    top_level_done,
+                    visited_dirs,
+                    scan_start,
+                    &blocked_intervals,
+                )
+            })
+            .collect()
+    } else {
+        paths.into_iter()
+            .filter_map(|(p, meta)| {
+                scan_path(
+                    &p,
+                    Some(meta),
+                    depth + 1,
+                    progress_bytes,
+                    progress_files,
+                    app_handle,
+                    last_emit,
+                    top_level_total,
+                    top_level_done,
+                    visited_dirs,
+                    scan_start,
+                    &blocked_intervals,
+                )
+            })
+            .collect()
+    };
 
     let size: u64 = children.iter().map(|c| c.size).sum();
 
@@ -723,7 +760,7 @@ mod tests {
         let progress_files = Arc::new(AtomicU64::new(0));
         let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
         let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(Mutex::new(HashSet::new()));
+        let visited_dirs = Arc::new(VisitedDirs::new());
         let scan_start = std::time::Instant::now();
         let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
 
@@ -809,7 +846,7 @@ mod tests {
         let progress_files = Arc::new(AtomicU64::new(0));
         let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
         let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(Mutex::new(HashSet::new()));
+        let visited_dirs = Arc::new(VisitedDirs::new());
         let scan_start = std::time::Instant::now();
         let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
 
@@ -853,12 +890,12 @@ mod tests {
         let progress_files = Arc::new(AtomicU64::new(0));
         let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
         let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(Mutex::new(HashSet::new()));
+        let visited_dirs = Arc::new(VisitedDirs::new());
         let scan_start = std::time::Instant::now();
         let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
 
         let metadata = std::fs::symlink_metadata(&temp_dir).unwrap();
-        visited_dirs.lock().unwrap().insert((metadata.dev(), metadata.ino()));
+        visited_dirs.insert((metadata.dev(), metadata.ino()));
 
         let result = scan_path(
             &temp_dir,
@@ -907,7 +944,7 @@ mod tests {
         let progress_files = Arc::new(AtomicU64::new(0));
         let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
         let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(Mutex::new(HashSet::new()));
+        let visited_dirs = Arc::new(VisitedDirs::new());
         let scan_start = std::time::Instant::now();
         let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
 
@@ -954,7 +991,7 @@ mod tests {
         let progress_files = Arc::new(AtomicU64::new(0));
         let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
         let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(Mutex::new(HashSet::new()));
+        let visited_dirs = Arc::new(VisitedDirs::new());
         let scan_start = std::time::Instant::now();
         let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
 
@@ -983,5 +1020,31 @@ mod tests {
         assert_eq!(other_item.size, 5);
 
         let _ = std::fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn test_visited_dirs_sharding() {
+        use std::sync::Arc;
+        let visited = Arc::new(VisitedDirs::new());
+        
+        // Single thread checks
+        assert!(visited.insert((1, 10)));
+        assert!(!visited.insert((1, 10)));
+        assert!(visited.insert((2, 20)));
+        
+        // Concurrency check
+        let mut handles = vec![];
+        for i in 0..100 {
+            let v = Arc::clone(&visited);
+            handles.push(std::thread::spawn(move || {
+                let res1 = v.insert((3, i));
+                let res2 = v.insert((3, i));
+                assert!(res1); // first insert should succeed
+                assert!(!res2); // duplicate insert should fail
+            }));
+        }
+        for h in handles {
+            h.join().unwrap();
+        }
     }
 }

@@ -342,21 +342,33 @@ function App() {
   }, []);
 
   useEffect(() => {
+    let active = true;
     let unlistenProgress;
     let unlistenStarted;
     
     async function initListeners() {
-      unlistenProgress = await listen("scan-progress", (event) => {
-        setProgress(event.payload);
+      const uProgress = await listen("scan-progress", (event) => {
+        if (active) setProgress(event.payload);
       });
-      unlistenStarted = await listen("scan-started", () => {
-        scanStartTimeRef.current = performance.now();
+      const uStarted = await listen("scan-started", () => {
+        if (active) {
+          scanStartTimeRef.current = performance.now();
+        }
       });
+      
+      if (!active) {
+        uProgress();
+        uStarted();
+      } else {
+        unlistenProgress = uProgress;
+        unlistenStarted = uStarted;
+      }
     }
     
     initListeners();
     
     return () => {
+      active = false;
       if (unlistenProgress) unlistenProgress();
       if (unlistenStarted) unlistenStarted();
     };
@@ -926,33 +938,39 @@ function App() {
 
   // Listen to native StoreKit App Store events
   useEffect(() => {
+    let active = true;
     let unlistenSuccess;
     let unlistenFailed;
     let unlistenRestoreFinished;
 
     async function setupStoreKitListeners() {
-      unlistenSuccess = await listen("pro-purchased-success", (_event) => {
+      const uSuccess = await listen("pro-purchased-success", (_event) => {
+        if (!active) return;
         setIsPro(true);
         setIsRestoring(false);
         setShowUpgradeModal(false);
         setShowUpgradeSuccessModal(true);
         
         import("@sentry/react").then((Sentry) => {
-          Sentry.metrics.count("pro_purchase_completed", 1, {
-            attributes: {
-              ...telemetryInfoRef.current
-            }
-          });
+          if (active) {
+            Sentry.metrics.count("pro_purchase_completed", 1, {
+              attributes: {
+                ...telemetryInfoRef.current
+              }
+            });
+          }
         });
       });
 
-      unlistenFailed = await listen("pro-purchased-failed", (event) => {
+      const uFailed = await listen("pro-purchased-failed", (event) => {
+        if (!active) return;
         const errorMsg = event.payload || t("err_purchase_cancelled");
         setErrorMsg(errorMsg);
         setIsRestoring(false);
       });
 
-      unlistenRestoreFinished = await listen("pro-restore-finished", (_event) => {
+      const uRestoreFinished = await listen("pro-restore-finished", (_event) => {
+        if (!active) return;
         setIsRestoring(false);
         setIsPro((currentPro) => {
           if (!currentPro) {
@@ -961,11 +979,22 @@ function App() {
           return currentPro;
         });
       });
+
+      if (!active) {
+        uSuccess();
+        uFailed();
+        uRestoreFinished();
+      } else {
+        unlistenSuccess = uSuccess;
+        unlistenFailed = uFailed;
+        unlistenRestoreFinished = uRestoreFinished;
+      }
     }
 
     setupStoreKitListeners();
 
     return () => {
+      active = false;
       if (unlistenSuccess) unlistenSuccess();
       if (unlistenFailed) unlistenFailed();
       if (unlistenRestoreFinished) unlistenRestoreFinished();
@@ -983,93 +1012,105 @@ function App() {
       window.__triggerSternWarningModal = () => setShowSternWarningModal(true);
     }
   }, []);
-
   // Listen to Tauri application menu events
   useEffect(() => {
+    let active = true;
     const unlisteners = [];
 
     async function setupMenuListeners() {
-      unlisteners.push(await listen("menu-about", () => {
-        setShowAboutModal(true);
-      }));
-      unlisteners.push(await listen("menu-select-folder", () => {
-        scanTriggerSourceRef.current = "menu";
-        handle.selectDirectory();
-      }));
-      unlisteners.push(await listen("menu-scan-whole-disk", () => {
-        scanTriggerSourceRef.current = "menu";
-        handle.scanWholeDisk();
-      }));
-      unlisteners.push(await listen("menu-select-all", () => {
-        handle.selectAllInActiveColumn();
-      }));
-      unlisteners.push(await listen("menu-move-to-trash", () => {
-        if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
-          const hasRootNode = checkedItemsRef.current.some(x => x.path === scanResultRef.current.path);
-          if (!hasRootNode) {
-            handle.triggerTrash(checkedItemsRef.current);
+      const listenersToSetup = [
+        ["menu-about", () => {
+          setShowAboutModal(true);
+        }],
+        ["menu-select-folder", () => {
+          scanTriggerSourceRef.current = "menu";
+          handle.selectDirectory();
+        }],
+        ["menu-scan-whole-disk", () => {
+          scanTriggerSourceRef.current = "menu";
+          handle.scanWholeDisk();
+        }],
+        ["menu-select-all", () => {
+          handle.selectAllInActiveColumn();
+        }],
+        ["menu-move-to-trash", () => {
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
+            const hasRootNode = checkedItemsRef.current.some(x => x.path === scanResultRef.current.path);
+            if (!hasRootNode) {
+              handle.triggerTrash(checkedItemsRef.current);
+            }
           }
+        }],
+        ["menu-scan-home", () => {
+          scanTriggerSourceRef.current = "menu";
+          handle.scanHome();
+        }],
+        ["menu-open", () => {
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
+            checkedItemsRef.current.forEach(item => {
+              invoke("open_item", { path: item.path }).catch(err => console.error(err));
+            });
+          }
+        }],
+        ["menu-reveal", () => {
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
+            const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
+            invoke("quicklook_item", { path: item.path }).catch(err => console.error(err));
+          }
+        }],
+        ["menu-quick-view", () => {
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
+            const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
+            invoke("quicklook_preview", { path: item.path }).catch(err => console.error(err));
+          }
+        }],
+        ["menu-copy-path", () => {
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
+            const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
+            navigator.clipboard.writeText(item.path)
+              .catch(err => console.error("Failed to copy path to clipboard:", err));
+          }
+        }],
+        ["menu-set-pro", (event) => {
+          setIsPro(event.payload);
+        }],
+        ["menu-set-demo-data", (event) => {
+          setUseDemoData(event.payload);
+        }],
+        ["menu-change-lang", (event) => {
+          const langCode = event.payload;
+          setLanguage(langCode);
+          setActiveLanguage(langCode);
+          setCheckedItems(prev => [...prev]);
+        }],
+        ["menu-reset-warnings", () => {
+          localStorage.removeItem("spectraspace_skip_stern_warning");
+          setSkipSternWarning(false);
+          alert(t("warnings_reset_msg"));
+        }]
+      ];
+
+      for (const [event, cb] of listenersToSetup) {
+        if (!active) break;
+        const unlisten = await listen(event, cb);
+        if (!active) {
+          unlisten();
+        } else {
+          unlisteners.push(unlisten);
         }
-      }));
-      unlisteners.push(await listen("menu-scan-home", () => {
-        scanTriggerSourceRef.current = "menu";
-        handle.scanHome();
-      }));
-      unlisteners.push(await listen("menu-open", () => {
-        if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
-          checkedItemsRef.current.forEach(item => {
-            invoke("open_item", { path: item.path }).catch(err => console.error(err));
-          });
-        }
-      }));
-      unlisteners.push(await listen("menu-reveal", () => {
-        if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
-          const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
-          invoke("quicklook_item", { path: item.path }).catch(err => console.error(err));
-        }
-      }));
-      unlisteners.push(await listen("menu-quick-view", () => {
-        if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
-          const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
-          invoke("quicklook_preview", { path: item.path }).catch(err => console.error(err));
-        }
-      }));
-      unlisteners.push(await listen("menu-copy-path", () => {
-        if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
-          const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
-          navigator.clipboard.writeText(item.path)
-            .catch(err => console.error("Failed to copy path to clipboard:", err));
-        }
-      }));
-      unlisteners.push(await listen("menu-set-pro", (event) => {
-        setIsPro(event.payload);
-      }));
-      unlisteners.push(await listen("menu-set-demo-data", (event) => {
-        setUseDemoData(event.payload);
-      }));
-      unlisteners.push(await listen("menu-change-lang", (event) => {
-        const langCode = event.payload;
-        setLanguage(langCode);
-        setActiveLanguage(langCode);
-        setCheckedItems(prev => [...prev]);
-      }));
-      unlisteners.push(await listen("menu-reset-warnings", () => {
-        localStorage.removeItem("spectraspace_skip_stern_warning");
-        setSkipSternWarning(false);
-        alert(t("warnings_reset_msg"));
-      }));
+      }
     }
 
     setupMenuListeners();
 
     return () => {
+      active = false;
       unlisteners.forEach(unlisten => {
         if (unlisten) unlisten();
       });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
   // Listen for global keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e) => {

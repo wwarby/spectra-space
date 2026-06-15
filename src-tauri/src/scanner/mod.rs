@@ -14,7 +14,8 @@ use self::node::{FileNode, ScanResponse, DiskSpace, FileTypeSizes, InMemoryNode,
 pub use self::core::CANCEL;
 use self::core::{
     scan_path, to_file_node, convert_children, get_relative_components,
-    find_node_by_components, remove_by_components, calculate_blocked_time
+    find_node_by_components, remove_by_components, calculate_blocked_time,
+    VisitedDirs
 };
 
 pub struct ScanResultState {
@@ -91,22 +92,6 @@ pub fn trash_items_internal(
     root_path_str: &str,
 ) -> Result<(), String> {
     eprintln!("DEBUG: trash_items called with paths: {:?}", paths);
-    
-    // Log to a file in the workspace
-    if let Ok(mut log_file) = std::fs::OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open("/Users/wwarby/GIT/spectra-space/trash_log.txt")
-    {
-        use std::io::Write;
-        let _ = writeln!(log_file, "--- trash_items called ---");
-        let _ = writeln!(log_file, "paths: {:?}", paths);
-        let _ = writeln!(log_file, "root_path: {:?}", root_path_str);
-        for p in &paths {
-            let pb = PathBuf::from(p);
-            let _ = writeln!(log_file, "path: {:?}, exists: {}", pb, pb.exists());
-        }
-    }
 
     let mut path_bufs = Vec::new();
     for p in &paths {
@@ -174,7 +159,7 @@ pub async fn start_scan(
     let progress_files = Arc::new(AtomicU64::new(0));
     let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
     let top_level_done = Arc::new(AtomicU64::new(0));
-    let visited_dirs = Arc::new(Mutex::new(HashSet::new()));
+    let visited_dirs = Arc::new(VisitedDirs::new());
 
     // Read top level children
     let entries = fs::read_dir(&root_path)
@@ -202,7 +187,7 @@ pub async fn start_scan(
         use std::os::unix::fs::MetadataExt;
         let dev = m.dev();
         let ino = m.ino();
-        visited_dirs.lock().unwrap().insert((dev, ino));
+        visited_dirs.insert((dev, ino));
     }
 
     let scan_start = std::time::Instant::now();
