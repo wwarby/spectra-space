@@ -455,11 +455,11 @@ export default function DuplicateFinderScreen({
             <span className={styles.pathLabel}>{t("in_folder")}:</span>
             <div className={styles.pathSelector}>
               <span className={styles.pathValue} title={scanPath}>
-                {scanPath || "Whole Scanned Area (Default)"}
+                {scanPath || t("whole_scanned_area_default")}
               </span>
-              <button className={styles.selectFolderBtn} onClick={handleSelectFolder} title="Choose Folder">
+              <button className={styles.selectFolderBtn} onClick={handleSelectFolder}>
                 <FolderOpen size={14} />
-                <span>Select Folder...</span>
+                <span>{t("select_folder_btn")}</span>
               </button>
             </div>
           </div>

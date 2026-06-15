@@ -81,17 +81,17 @@ export default function Header({ lang, t }) {
           <span className={styles['logo-text']}>SpectraSpace</span>
         </Link>
 
-        <nav className={styles['desktop-nav']} aria-label="Main Navigation">
+        <nav className={styles['desktop-nav']} aria-label={t('aria_main_navigation')}>
           {desktopNavElements}
         </nav>
 
         <div className={styles['header-actions']}>
-          <LanguageSwitcher lang={lang} onChange={handle.languageChange} />
+          <LanguageSwitcher lang={lang} onChange={handle.languageChange} t={t} />
 
           <button 
             className={styles['mobile-menu-toggle']} 
             onClick={handle.toggleMobileMenu}
-            aria-label="Toggle Menu"
+            aria-label={t('aria_toggle_menu')}
             aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -100,7 +100,7 @@ export default function Header({ lang, t }) {
       </div>
 
       {isMobileMenuOpen && (
-        <nav className={styles['mobile-nav-drawer']} aria-label="Mobile Navigation">
+        <nav className={styles['mobile-nav-drawer']} aria-label={t('aria_mobile_navigation')}>
           {mobileNavElements}
         </nav>
       )}

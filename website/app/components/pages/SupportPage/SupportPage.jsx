@@ -143,7 +143,7 @@ export default function SupportPage({ dict }) {
         type="button" 
         className={styles['remove-att-btn']} 
         onClick={() => handle.removeAttachment(idx)}
-        aria-label="Remove attachment"
+        aria-label={t('aria_remove_attachment')}
       >
         <X size={14} />
       </button>

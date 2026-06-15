@@ -17,7 +17,7 @@ export default function AboutModal({ isOpen, onClose }) {
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className={styles.header}>
         <div className={styles.logoBox}>
-          <img src={logoSquare} className={styles.logo} alt="SpectraSpace Logo" />
+          <img src={logoSquare} className={styles.logo} alt={t("logo_alt")} />
         </div>
         <h2 className={styles.title}>{t("about_title")}</h2>
       </div>

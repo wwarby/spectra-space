@@ -278,7 +278,7 @@ export default function ListView({
   return (
     <div className={styles.listWrapper}>
       {/* Breadcrumb path navigation bar */}
-      <div className={styles.breadcrumbBar} role="navigation" aria-label="List View Breadcrumbs">
+      <div className={styles.breadcrumbBar} role="navigation" aria-label={t("aria_list_view_breadcrumbs")}>
         {breadcrumbElements}
       </div>
 
@@ -326,7 +326,7 @@ export default function ListView({
                       <button
                         className={styles.disclosureBtn}
                         onClick={(e) => handle.toggleExpand(item, e)}
-                        aria-label={isExpanded ? "Collapse Folder" : "Expand Folder"}
+                        aria-label={isExpanded ? t("collapse_folder") : t("expand_folder")}
                       >
                         {isLoading ? (
                           <RefreshCw size={12} className={styles.spinning} />

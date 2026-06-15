@@ -74,7 +74,7 @@ export default function WelcomeScreen({
       setTrashSize(0);
     } catch (err) {
       console.error("Failed to empty trash:", err);
-      setLocalError("Failed to empty trash: " + err.toString());
+      setLocalError(t("err_empty_trash_prefix") + err.toString());
     } finally {
       setEmptyingTrash(false);
     }
@@ -132,7 +132,7 @@ export default function WelcomeScreen({
         {/* Header section with Logo and Title */}
         <div className={styles.welcomeHeaderRow}>
           <div className={styles.welcomeLogoBox}>
-            <img src={logoSquare} className={styles.welcomeLogo} alt="SpectraSpace Logo" />
+            <img src={logoSquare} className={styles.welcomeLogo} alt={t("logo_alt")} />
           </div>
           <div className={styles.welcomeTitleBlock}>
             <h1 className={styles.welcomeTitle}>SpectraSpace</h1>
@@ -236,7 +236,6 @@ export default function WelcomeScreen({
 
           {/* Panel 2: Quick Cleanups */}
           <div className={styles.gridColumn}>
-            <h2 className={styles.gridSectionTitle}>{t("cleanup_tools")}</h2>
             <div className={styles.btnList}>
               {/* Duplicate Finder */}
               <button

@@ -49,6 +49,35 @@ function loadDemoTree() {
 
 const FAKE_DEMO_TREE = loadDemoTree();
 
+function mapBackendError(err) {
+  const errMsg = err.toString();
+  if (errMsg.includes("Directory not found or scan not initialized")) {
+    return t("err_dir_not_found_or_uninitialized");
+  }
+  if (errMsg.includes("Path does not exist")) {
+    return t("err_path_not_exist");
+  }
+  if (errMsg.includes("Failed to allocate NSString path")) {
+    return t("err_nsstring_allocation_failed");
+  }
+  if (errMsg.includes("Failed to create NSURL")) {
+    return t("err_nsurl_creation_failed");
+  }
+  if (errMsg.includes("Failed to allocate NSString keys")) {
+    return t("err_nsstring_keys_failed");
+  }
+  if (errMsg.includes("Failed to query disk space via statvfs")) {
+    return t("err_statvfs_query_failed");
+  }
+  if (errMsg.includes("Reveal in Finder is only supported on macOS")) {
+    return t("err_reveal_unsupported");
+  }
+  if (errMsg.includes("Could not resolve home directory")) {
+    return t("err_resolve_home");
+  }
+  return errMsg;
+}
+
 function App() {
   const [scanState, setScanState] = useState("welcome"); // welcome | scanning | results
   const [previousScanState, setPreviousScanState] = useState(null);
@@ -215,7 +244,9 @@ function App() {
       setScanResult(sortedTree);
       setNavigationPath([sortedTree]);
       setCheckedItems([sortedTree]);
-      setScanState("results");
+      if (scanStateRef.current !== "welcome") {
+        setScanState("results");
+      }
     } else {
       if (scanResultRef.current && scanResultRef.current.path === "/Users/demo-user") {
         setScanResult(null);
@@ -444,7 +475,7 @@ function App() {
           }
         } catch (err) {
           if (useDemoDataRef.current) return;
-          setErrorMsg(err.toString());
+          setErrorMsg(mapBackendError(err));
           setScanState("welcome");
           activeSessionRef.current = false;
         }
