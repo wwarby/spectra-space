@@ -11,6 +11,13 @@
   margin-bottom: 20px;
 }
 
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
 .backBtn {
   display: flex;
   align-items: center;
@@ -21,12 +28,63 @@
   font-size: 0.9rem;
   cursor: pointer;
   padding: 0;
-  margin-bottom: 12px;
   transition: color 0.2s ease;
 }
 
 .backBtn:hover {
   color: var(--text-primary);
+}
+
+.pathSelectorContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pathSelector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgb(255 255 255 / 5%);
+  border-radius: 6px;
+  padding: 3px 3px 3px 10px;
+  backdrop-filter: var(--glass-blur);
+}
+
+.pathLabel {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.pathValue {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectFolderBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 8%);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.selectFolderBtn:hover {
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 14%);
 }
 
 .title {
@@ -98,6 +156,17 @@
   animation: fade-in 0.3s ease;
 }
 
+.errorAlert {
+  background: rgb(239 68 68 / 10%);
+  border: 1px solid rgb(239 68 68 / 30%);
+  color: #ef4444;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  animation: fade-in 0.3s ease;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -141,13 +210,71 @@
   border-color: rgb(6 182 212 / 45%);
 }
 
-.wastedSpaceLabel {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.wastedSpaceLabel strong {
+.unselectBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.unselectBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.unselectBtn:hover:not(:disabled) {
+  background: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 20%);
   color: var(--text-primary);
+}
+
+.wastedSpaceBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgb(6 182 212 / 6%);
+  border: 1px solid rgb(6 182 212 / 15%);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  backdrop-filter: var(--glass-blur);
+}
+
+.wastedSpaceBadge strong {
+  color: var(--accent-cyan);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.badgeIcon {
+  color: var(--accent-cyan);
+  animation: badge-pulse 2s infinite ease-in-out;
+}
+
+@keyframes badge-pulse {
+  0%, 100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
 .groupsList {
@@ -322,16 +449,59 @@
   margin-top: 16px;
 }
 
-.actionStats {
+.statsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actionStatsRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.statCard {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  background: rgb(255 255 255 / 1.5%);
+  border: 1px solid rgb(255 255 255 / 5%);
+  padding: 8px 16px;
+  border-radius: 8px;
+  min-width: 140px;
+  box-sizing: border-box;
 }
 
-.actionStats strong {
+.statLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.statValue {
+  font-size: 1.05rem;
+  font-weight: 700;
   color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.reclaimableValue {
+  color: var(--accent-cyan);
+}
+
+.limitNotice {
+  font-size: 0.8rem;
+  color: var(--accent-pink);
+  background: rgb(236 72 153 / 6%);
+  border: 1px solid rgb(236 72 153 / 15%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  align-self: flex-start;
+  font-weight: 500;
 }
 
 .cleanBtn {
@@ -364,3 +534,103 @@
 .cleanBtn:active:not(:disabled) {
   transform: translateY(1px);
 }
+
+.progressTrack {
+  width: 280px;
+  height: 6px;
+  background: rgb(255 255 255 / 8%);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 4%);
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  border-radius: 999px;
+  transition: width 0.15s ease-out;
+}
+
+.progressPercent {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.loadingText {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Rescan Button */
+.rescanBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: var(--glass-blur);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.rescanBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 8px rgb(6 182 212 / 15%);
+  background: rgb(255 255 255 / 4%);
+}
+
+.rescanBtn:active {
+  transform: translateY(1px);
+}
+
+.rescanBtnLabel {
+  letter-spacing: 0.2px;
+}
+
+/* New Scan Button */
+.newScanBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: var(--glass-blur);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.newScanBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 8px rgb(168 85 247 / 15%);
+  background: rgb(255 255 255 / 4%);
+}
+
+.newScanBtn:active {
+  transform: translateY(1px);
+}
+
+.newScanBtnLabel {
+  letter-spacing: 0.2px;
+}
+

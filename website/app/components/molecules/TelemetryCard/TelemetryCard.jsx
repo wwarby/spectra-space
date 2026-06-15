@@ -42,6 +42,24 @@ export default function TelemetryCard({ t, onTelemetryReady }) {
     }
   }, []);
 
+  const getLocalizedOs = (osVal) => {
+    if (osVal === 'Detecting...') return t('telemetry_detecting');
+    if (osVal === 'macOS (Likely)') return t('telemetry_os_macos_likely');
+    if (osVal === 'Windows') return t('telemetry_os_windows');
+    if (osVal === 'Linux') return t('telemetry_os_linux');
+    if (osVal === 'Android') return t('telemetry_os_android');
+    if (osVal === 'iOS') return t('telemetry_os_ios');
+    return osVal;
+  };
+
+  const getLocalizedArch = (archVal) => {
+    if (archVal === 'Detecting...') return t('telemetry_detecting');
+    if (archVal === 'Unknown') return t('telemetry_arch_unknown');
+    if (archVal === 'Apple Silicon (ARM64)') return t('telemetry_arch_apple_silicon');
+    if (archVal === 'Intel x86_64') return t('telemetry_arch_intel');
+    return archVal;
+  };
+
   return (
     <div className={`${styles['telemetry-info-card']} ${styles['glass-panel']}`}>
       <div className={styles['card-header']}>
@@ -53,11 +71,11 @@ export default function TelemetryCard({ t, onTelemetryReady }) {
       <div className={styles['telemetry-grid']}>
         <div className={styles['telemetry-row']}>
           <span className={styles['telemetry-label']}>{t('tel_os')}</span>
-          <span className={styles['telemetry-value']}>{telemetry.os}</span>
+          <span className={styles['telemetry-value']}>{getLocalizedOs(telemetry.os)}</span>
         </div>
         <div className={styles['telemetry-row']}>
           <span className={styles['telemetry-label']}>{t('tel_arch')}</span>
-          <span className={styles['telemetry-value']}>{telemetry.arch}</span>
+          <span className={styles['telemetry-value']}>{getLocalizedArch(telemetry.arch)}</span>
         </div>
         <div className={styles['telemetry-row']}>
           <span className={styles['telemetry-label']}>{t('tel_locale')}</span>

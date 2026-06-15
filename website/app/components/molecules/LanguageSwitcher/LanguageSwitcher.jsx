@@ -19,7 +19,7 @@ const languageNames = {
   kn: "ಕನ್ನಡ", ml: "മലയാളം", mr: "मराठी", or: "ଓଡ଼ିଆ", pa: "ਪੰਜਾਬੀ", ur: "اردو"
 };
 
-export default function LanguageSwitcher({ lang, onChange }) {
+export default function LanguageSwitcher({ lang, onChange, t }) {
   const handle = {
     change(e) {
       onChange(e.target.value);
@@ -38,7 +38,7 @@ export default function LanguageSwitcher({ lang, onChange }) {
       <select 
         value={lang} 
         onChange={handle.change}
-        aria-label="Select Language"
+        aria-label={t('select_language')}
       >
         {optionElements}
       </select>

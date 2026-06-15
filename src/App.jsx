@@ -49,8 +49,45 @@ function loadDemoTree() {
 
 const FAKE_DEMO_TREE = loadDemoTree();
 
+function mapBackendError(err) {
+  const errMsg = err.toString();
+  if (errMsg.includes("Directory not found or scan not initialized")) {
+    return t("err_dir_not_found_or_uninitialized");
+  }
+  if (errMsg.includes("Path does not exist")) {
+    return t("err_path_not_exist");
+  }
+  if (errMsg.includes("Failed to allocate NSString path")) {
+    return t("err_nsstring_allocation_failed");
+  }
+  if (errMsg.includes("Failed to create NSURL")) {
+    return t("err_nsurl_creation_failed");
+  }
+  if (errMsg.includes("Failed to allocate NSString keys")) {
+    return t("err_nsstring_keys_failed");
+  }
+  if (errMsg.includes("Failed to query disk space via statvfs")) {
+    return t("err_statvfs_query_failed");
+  }
+  if (errMsg.includes("Reveal in Finder is only supported on macOS")) {
+    return t("err_reveal_unsupported");
+  }
+  if (errMsg.includes("Could not resolve home directory")) {
+    return t("err_resolve_home");
+  }
+  return errMsg;
+}
+
 function App() {
   const [scanState, setScanState] = useState("welcome"); // welcome | scanning | results
+  const [previousScanState, setPreviousScanState] = useState(null);
+  const [duplicateResults, setDuplicateResults] = useState(null);
+
+  useEffect(() => {
+    if (scanState === "results" || scanState === "duplicate-finder") {
+      setPreviousScanState(scanState);
+    }
+  }, [scanState]);
   const [diskStats, setDiskStats] = useState(null);
   const [checkedItems, setCheckedItems] = useState([]); // Array of checked node objects
   const [progress, setProgress] = useState({
@@ -207,7 +244,9 @@ function App() {
       setScanResult(sortedTree);
       setNavigationPath([sortedTree]);
       setCheckedItems([sortedTree]);
-      setScanState("results");
+      if (scanStateRef.current !== "welcome") {
+        setScanState("results");
+      }
     } else {
       if (scanResultRef.current && scanResultRef.current.path === "/Users/demo-user") {
         setScanResult(null);
@@ -365,6 +404,7 @@ function App() {
       pendingLoadsRef.current.clear();
       setScanPath(path);
       setScanState("scanning");
+      setDuplicateResults(null);
       setErrorMsg("");
       setCheckedItems([]);
       setProgress({
@@ -435,7 +475,7 @@ function App() {
           }
         } catch (err) {
           if (useDemoDataRef.current) return;
-          setErrorMsg(err.toString());
+          setErrorMsg(mapBackendError(err));
           setScanState("welcome");
           activeSessionRef.current = false;
         }
@@ -716,12 +756,42 @@ function App() {
       });
     },
 
-    selectCleanup: (mode) => {
-      if (scanResultRef.current) {
-        setScanState(mode);
+    selectCleanup: async (mode) => {
+      if (mode === "duplicate-finder") {
+        let isDev = false;
+        try {
+          isDev = !!(import.meta.env && import.meta.env.DEV);
+        } catch {
+          isDev = false;
+        }
+
+        if (!isProRef.current && !isDev) {
+          nudgeTriggerSourceRef.current = "button_duplicate_finder";
+          setShowUpgradeModal(true);
+          return;
+        }
+        if (useDemoDataRef.current) {
+          setScanPath("/Users/demo-user/Developer");
+          setScanState(mode);
+          return;
+        }
+        try {
+          const path = await invoke("select_directory", { defaultPath: null });
+          if (path) {
+            setScanPath(path);
+            setScanState(mode);
+          }
+        } catch (err) {
+          console.error("Failed to select folder for duplicate finder:", err);
+          setErrorMsg(t("err_open_picker"));
+        }
       } else {
-        targetCleanupModeRef.current = mode;
-        handle.scanHome();
+        if (scanResultRef.current) {
+          setScanState(mode);
+        } else {
+          targetCleanupModeRef.current = mode;
+          handle.scanHome();
+        }
       }
     },
 
@@ -733,10 +803,12 @@ function App() {
         }
 
         let updatedTree = scanResultRef.current;
-        for (const p of paths) {
-          updatedTree = removePathAndRecalculate(updatedTree, p);
+        if (updatedTree) {
+          for (const p of paths) {
+            updatedTree = removePathAndRecalculate(updatedTree, p);
+          }
+          setScanResult(updatedTree);
         }
-        setScanResult(updatedTree);
 
         if (updatedTree) {
           const newNavPath = [...navigationPathRef.current];
@@ -1038,7 +1110,13 @@ function App() {
           onSelectCleanup={handle.selectCleanup}
           scanTriggerSourceRef={scanTriggerSourceRef}
           nudgeTriggerSourceRef={nudgeTriggerSourceRef}
-          onCancel={scanResult ? () => setScanState("results") : null}
+          onCancel={
+            previousScanState
+              ? () => setScanState(previousScanState)
+              : scanResult
+              ? () => setScanState("results")
+              : null
+          }
         />
       )}
 
@@ -1073,8 +1151,12 @@ function App() {
 
       {scanState === "duplicate-finder" && (
         <DuplicateFinderScreen
+          defaultPath={scanPath}
           onBack={() => setScanState("welcome")}
           onTrashPaths={handle.trashPaths}
+          duplicateResults={duplicateResults}
+          onSaveDuplicateResults={setDuplicateResults}
+          useDemoData={useDemoData}
         />
       )}
 

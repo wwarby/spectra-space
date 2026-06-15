@@ -32,6 +32,15 @@ export default function FAQPage({ dict }) {
 
       <h3>{t('faq_q7_title')}</h3>
       <p>{t('faq_q7_body')}</p>
+
+      <h3>{t('faq_q8_title')}</h3>
+      <p>{t('faq_q8_body')}</p>
+
+      <h3>{t('faq_q9_title')}</h3>
+      <p>{t('faq_q9_body')}</p>
+
+      <h3>{t('faq_q10_title')}</h3>
+      <p>{t('faq_q10_body')}</p>
     </InfoPageLayout>
   );
 }

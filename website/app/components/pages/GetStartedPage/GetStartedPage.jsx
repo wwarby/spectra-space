@@ -40,7 +40,7 @@ export default function GetStartedPage({ dict }) {
       visual={
         <Image 
           src="/logo_square_240.webp" 
-          alt="SpectraSpace Logo" 
+          alt={t('logo_alt')} 
           width={120} 
           height={120} 
           sizes="120px"
@@ -75,7 +75,7 @@ export default function GetStartedPage({ dict }) {
       {/* Step 2: Scan Home Directory */}
       <div className={styles['gs-feature-row']}>
         <div className={styles['gs-feature-text-card']}>
-          <Badge variant="featured">Scan your Home Dir Free</Badge>
+          <Badge variant="featured">{t('scan_home_dir_free')}</Badge>
           <h3>{t('gs_step_2_title')}</h3>
           <ul className={styles['gs-bullet-list']}>
             <li className={styles['gs-bullet-item']}>{t('gs_step_2_bullet_1')}</li>
@@ -87,7 +87,7 @@ export default function GetStartedPage({ dict }) {
         <div className={styles['gs-screenshot-frame']}>
           <Image 
             src="/gs_feature_03.webp" 
-            alt="SpectraSpace Home Directory Scan View" 
+            alt={t('home_scan_view_alt')}  
             width={856}
             height={902}
             sizes="(max-width: 900px) calc(100vw - 32px), 625px"
@@ -99,7 +99,7 @@ export default function GetStartedPage({ dict }) {
       {/* Step 3: Column Analysis */}
       <div className={`${styles['gs-feature-row']} ${styles.reverse}`}>
         <div className={styles['gs-feature-text-card']}>
-          <Badge variant="featured">Visual Inspector</Badge>
+          <Badge variant="featured">{t('visual_inspector')}</Badge>
           <h3>{t('gs_col_analysis_title')}</h3>
           <ul className={styles['gs-bullet-list']}>
             <li className={styles['gs-bullet-item']}>{t('gs_col_analysis_bullet_1')}</li>
@@ -111,7 +111,7 @@ export default function GetStartedPage({ dict }) {
         <div className={styles['gs-screenshot-frame']}>
           <Image 
             src="/gs_feature_01.webp" 
-            alt="SpectraSpace Storage Breakdown View" 
+            alt={t('breakdown_view_alt')} 
             width={856}
             height={902}
             sizes="(max-width: 900px) calc(100vw - 32px), 512px"
@@ -122,7 +122,7 @@ export default function GetStartedPage({ dict }) {
       {/* Step 4: Choose Folders / Pro Features */}
       <div className={styles['gs-feature-row']}>
         <div className={styles['gs-feature-text-card']}>
-          <Badge variant="featured">Pro Features</Badge>
+          <Badge variant="featured">{t('pro_features')}</Badge>
           <h3>{t('gs_step_3_title')}</h3>
           <ul className={styles['gs-bullet-list']}>
             <li className={styles['gs-bullet-item']}>{t('gs_step_3_bullet_1')}</li>
@@ -134,7 +134,7 @@ export default function GetStartedPage({ dict }) {
         <div className={styles['gs-screenshot-frame']}>
           <Image 
             src="/gs_feature_02.webp" 
-            alt="SpectraSpace Welcome Scan Mode Selection" 
+            alt={t('mode_selection_alt')} 
             width={856}
             height={902}
             sizes="(max-width: 900px) calc(100vw - 32px), 625px"

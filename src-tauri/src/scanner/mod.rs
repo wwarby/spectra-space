@@ -85,38 +85,71 @@ pub async fn clear_scan_state(
     Ok(())
 }
 
-#[tauri::command]
-pub async fn trash_items(
+pub fn trash_items_internal(
     paths: Vec<String>,
-    scan_state: tauri::State<'_, ScanResultState>,
+    tree: &mut Option<InMemoryNode>,
+    root_path_str: &str,
 ) -> Result<(), String> {
+    eprintln!("DEBUG: trash_items called with paths: {:?}", paths);
+    
+    // Log to a file in the workspace
+    if let Ok(mut log_file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open("/Users/wwarby/GIT/spectra-space/trash_log.txt")
+    {
+        use std::io::Write;
+        let _ = writeln!(log_file, "--- trash_items called ---");
+        let _ = writeln!(log_file, "paths: {:?}", paths);
+        let _ = writeln!(log_file, "root_path: {:?}", root_path_str);
+        for p in &paths {
+            let pb = PathBuf::from(p);
+            let _ = writeln!(log_file, "path: {:?}, exists: {}", pb, pb.exists());
+        }
+    }
+
     let mut path_bufs = Vec::new();
     for p in &paths {
         let pb = PathBuf::from(p);
         if pb.exists() {
+            eprintln!("DEBUG: path exists: {:?}", pb);
             path_bufs.push(pb.clone());
+        } else {
+            eprintln!("DEBUG: path DOES NOT exist: {:?}", pb);
         }
     }
     
     if !path_bufs.is_empty() {
-        trash::delete_all(&path_bufs).map_err(|e| format!("Failed to move to Trash: {}", e))?;
+        eprintln!("DEBUG: trashing paths: {:?}", path_bufs);
+        let res = trash::delete_all(&path_bufs);
+        eprintln!("DEBUG: trash::delete_all result: {:?}", res);
+        res.map_err(|e| format!("Failed to move to Trash: {}", e))?;
+    } else {
+        eprintln!("DEBUG: no paths to trash");
     }
 
     // Update the stored Rust in-memory tree
-    {
-        let root_path = scan_state.root_path.lock().unwrap().clone();
-        let mut guard = scan_state.tree.lock().unwrap();
-        if let Some(ref mut root) = *guard {
-            for p in &paths {
-                if let Some(components) = get_relative_components(&root_path, p) {
-                    remove_by_components(root, &components);
-                }
+    if let Some(ref mut root) = *tree {
+        for p in &paths {
+            if let Some(components) = get_relative_components(root_path_str, p) {
+                remove_by_components(root, &components);
             }
         }
     }
 
     Ok(())
 }
+
+#[tauri::command]
+pub async fn trash_items(
+    paths: Vec<String>,
+    scan_state: tauri::State<'_, ScanResultState>,
+) -> Result<(), String> {
+    let mut guard = scan_state.tree.lock().unwrap();
+    let root_path_str = scan_state.root_path.lock().unwrap().clone();
+    trash_items_internal(paths, &mut *guard, &root_path_str)
+}
+
 
 #[tauri::command]
 pub async fn start_scan(
@@ -456,43 +489,20 @@ pub async fn open_item(path: String) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub async fn quicklook_item(path: String, app: AppHandle) {
+pub async fn quicklook_item(path: String, _app: AppHandle) -> Result<(), String> {
     #[cfg(target_os = "macos")]
     {
-        use objc::{msg_send, sel, sel_impl};
-        use std::ffi::CString;
-
-        let path_c = CString::new(path).unwrap();
-        let _ = app.run_on_main_thread(move || {
-            unsafe {
-                let ns_workspace: *mut objc::runtime::Object = msg_send![objc::class!(NSWorkspace), sharedWorkspace];
-                if !ns_workspace.is_null() {
-                    let ns_string_class = objc::class!(NSString);
-                    
-                    let ns_path: *mut objc::runtime::Object = msg_send![ns_string_class, alloc];
-                    let ns_path: *mut objc::runtime::Object = msg_send![
-                        ns_path,
-                        initWithUTF8String: path_c.as_ptr()
-                    ];
-                    
-                    let empty_c = CString::new("").unwrap();
-                    let ns_empty: *mut objc::runtime::Object = msg_send![ns_string_class, alloc];
-                    let ns_empty: *mut objc::runtime::Object = msg_send![
-                        ns_empty,
-                        initWithUTF8String: empty_c.as_ptr()
-                    ];
-
-                    let _: bool = msg_send![
-                        ns_workspace,
-                        selectFile: ns_path
-                        inFileViewerRootedAtPath: ns_empty
-                    ];
-                    
-                    let _: () = msg_send![ns_path, release];
-                    let _: () = msg_send![ns_empty, release];
-                }
-            }
-        });
+        use std::process::Command;
+        Command::new("open")
+            .arg("-R")
+            .arg(path)
+            .spawn()
+            .map_err(|e| format!("Failed to reveal item in Finder: {}", e))?;
+        Ok(())
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        Err("Reveal in Finder is only supported on macOS".to_string())
     }
 }
 
@@ -573,7 +583,9 @@ fn find_all_files(
             }
         }
     } else {
-        files.push((node_path, node.size, node.modified));
+        if node.size >= 1024 * 1024 {
+            files.push((node_path, node.size, node.modified));
+        }
     }
 }
 
@@ -617,74 +629,176 @@ pub struct DuplicateGroup {
     pub files: Vec<DuplicateFile>,
 }
 
-#[tauri::command]
-pub async fn get_duplicate_files(
-    scan_state: tauri::State<'_, ScanResultState>,
-) -> Result<Vec<DuplicateGroup>, String> {
-    let root_path_str = scan_state.root_path.lock().unwrap().clone();
+fn collect_files_from_filesystem(dir: &Path, is_root: bool) -> Vec<(PathBuf, u64, u32)> {
+    use rayon::prelude::*;
+
+    // Check if the directory name matches virtual, developer, or library directories to skip early
+    if !is_root {
+        if let Some(name) = dir.file_name().and_then(|n| n.to_str()) {
+            let is_excluded = name.starts_with('.')
+                || name == "node_modules"
+                || name == "target"
+                || name == "Library"
+                || name == "dev"
+                || name == "proc"
+                || name == "sys"
+                || name == "Volumes"
+                || name == "Network"
+                || name == "CloudStorage";
+            if is_excluded {
+                return Vec::new();
+            }
+        }
+    }
+
+    let entries = match fs::read_dir(dir) {
+        Ok(e) => e,
+        Err(_) => return Vec::new(),
+    };
+
+    let mut paths = Vec::new();
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if let Ok(meta) = fs::symlink_metadata(&path) {
+            if meta.is_symlink() {
+                continue;
+            }
+            paths.push((path, meta));
+        }
+    }
+
+    paths.into_par_iter()
+        .flat_map(|(path, meta): (PathBuf, fs::Metadata)| {
+            if meta.is_dir() {
+                collect_files_from_filesystem(&path, false)
+            } else if meta.is_file() {
+                let size = meta.len();
+                if size >= 1024 * 1024 {
+                    // Skip hidden files starting with .
+                    if let Some(name) = path.file_name().and_then(|n| n.to_str()) {
+                        if name.starts_with('.') {
+                            return Vec::new();
+                        }
+                    }
+                    let modified = meta.modified()
+                        .ok()
+                        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                        .map(|d| d.as_secs() as u32)
+                        .unwrap_or(0);
+                    vec![(path, size, modified)]
+                } else {
+                    Vec::new()
+                }
+            } else {
+                Vec::new()
+            }
+        })
+        .collect()
+}
+
+fn get_first_block_hash(path: &Path) -> std::io::Result<u64> {
+    use std::fs::File;
+    use std::io::Read;
+    use std::collections::hash_map::DefaultHasher;
+    use std::hash::Hasher;
+
+    let mut f = File::open(path)?;
+    let mut buf = [0; 4096];
+    let n = f.read(&mut buf)?;
     
+    let mut hasher = DefaultHasher::new();
+    hasher.write(&buf[..n]);
+    Ok(hasher.finish())
+}
+
+pub fn get_duplicate_files_internal(
+    tree: &Option<InMemoryNode>,
+    root_path_str: &str,
+    path: Option<String>,
+) -> Result<Vec<DuplicateGroup>, String> {
     let mut all_files = Vec::new();
-    {
-        let guard = scan_state.tree.lock().unwrap();
-        if let Some(ref root) = *guard {
-            let root_path = PathBuf::from(&root_path_str);
+    
+    if let Some(target_path_str) = path {
+        if !target_path_str.is_empty() {
+            let target_path = PathBuf::from(&target_path_str);
+            eprintln!("get_duplicate_files: Scanning filesystem target: {:?}", target_path);
+            all_files = collect_files_from_filesystem(&target_path, true);
+            eprintln!("get_duplicate_files: Found {} files under {:?}", all_files.len(), target_path);
+        }
+    } else {
+        if let Some(ref root) = *tree {
+            let root_path = PathBuf::from(root_path_str);
             let parent_path = root_path.parent().unwrap_or(&root_path);
             find_all_files(root, parent_path, &mut all_files);
         }
     }
 
-    // Group files by size
+    // Group files by size (only consider files larger than 1 MB)
     let mut size_groups: HashMap<u64, Vec<(PathBuf, u32)>> = HashMap::new();
     for (path, size, modified) in all_files {
-        // Only consider files larger than 10 KB
-        if size >= 10 * 1024 {
+        if size >= 1024 * 1024 {
             size_groups.entry(size).or_default().push((path, modified));
         }
     }
 
     let mut duplicate_groups = Vec::new();
 
-    // For each size group with size >= 2, check for identical files
+    // For each size group with size >= 2, check for identical files using first-block hashing
     for (size, paths) in size_groups {
         if paths.len() < 2 {
             continue;
         }
 
-        let mut subgroups: Vec<Vec<(PathBuf, u32)>> = Vec::new();
+        // Group files by their first-block hash
+        let mut hash_groups: HashMap<u64, Vec<(PathBuf, u32)>> = HashMap::new();
         for (path, modified) in paths {
-            let mut matched = false;
-            for subgroup in &mut subgroups {
-                if let Some((ref representative, _)) = subgroup.first() {
-                    if let Ok(true) = files_are_identical(&path, representative) {
-                        subgroup.push((path.clone(), modified));
-                        matched = true;
-                        break;
-                    }
-                }
-            }
-            if !matched {
-                subgroups.push(vec![(path, modified)]);
+            if let Ok(hash) = get_first_block_hash(&path) {
+                hash_groups.entry(hash).or_default().push((path, modified));
             }
         }
 
-        for subgroup in subgroups {
-            if subgroup.len() >= 2 {
-                let files = subgroup.into_iter().map(|(path, modified)| {
-                    let name = path.file_name()
-                        .map(|n| n.to_string_lossy().into_owned())
-                        .unwrap_or_default();
-                    DuplicateFile {
-                        path: path.to_string_lossy().into_owned(),
-                        name,
-                        size,
-                        modified: modified as u64,
-                    }
-                }).collect();
+        // For each hash group with >= 2 candidates, do a full comparison check
+        for (_hash, candidates) in hash_groups {
+            if candidates.len() < 2 {
+                continue;
+            }
 
-                duplicate_groups.push(DuplicateGroup {
-                    size,
-                    files,
-                });
+            let mut subgroups: Vec<Vec<(PathBuf, u32)>> = Vec::new();
+            for (path, modified) in candidates {
+                let mut matched = false;
+                for subgroup in &mut subgroups {
+                    if let Some((ref representative, _)) = subgroup.first() {
+                        if let Ok(true) = files_are_identical(&path, representative) {
+                            subgroup.push((path.clone(), modified));
+                            matched = true;
+                            break;
+                        }
+                    }
+                }
+                if !matched {
+                    subgroups.push(vec![(path, modified)]);
+                }
+            }
+
+            for subgroup in subgroups {
+                if subgroup.len() >= 2 {
+                    let files = subgroup.into_iter().map(|(path, modified)| {
+                        let name = path.file_name()
+                            .map(|n| n.to_string_lossy().into_owned())
+                            .unwrap_or_default();
+                        DuplicateFile {
+                            path: path.to_string_lossy().into_owned(),
+                            name,
+                            size,
+                            modified: modified as u64,
+                        }
+                    }).collect();
+
+                    duplicate_groups.push(DuplicateGroup {
+                        size,
+                        files,
+                    });
+                }
             }
         }
     }
@@ -697,6 +811,16 @@ pub async fn get_duplicate_files(
     });
 
     Ok(duplicate_groups)
+}
+
+#[tauri::command]
+pub async fn get_duplicate_files(
+    scan_state: tauri::State<'_, ScanResultState>,
+    path: Option<String>,
+) -> Result<Vec<DuplicateGroup>, String> {
+    let guard = scan_state.tree.lock().unwrap();
+    let root_path_str = scan_state.root_path.lock().unwrap().clone();
+    get_duplicate_files_internal(&*guard, &root_path_str, path)
 }
 
 
@@ -813,5 +937,65 @@ mod tests {
             }
         }
         assert!(res.is_ok());
+    }
+
+    #[test]
+    fn test_duplicate_trash_flow() {
+        use std::fs::{self, File};
+        use std::io::Write;
+
+        let temp_dir = std::env::temp_dir().join("spectra_space_test_dup");
+        if temp_dir.exists() {
+            let _ = fs::remove_dir_all(&temp_dir);
+        }
+        fs::create_dir_all(&temp_dir).unwrap();
+
+        // Create two identical files (each > 1MB)
+        let file1_path = temp_dir.join("dup1.bin");
+        let file2_path = temp_dir.join("dup2.bin");
+
+        let mut data = vec![0u8; 1024 * 1024 + 10]; // 1.00001 MB
+        data[0] = 42;
+        data[100] = 99;
+
+        let mut f1 = File::create(&file1_path).unwrap();
+        f1.write_all(&data).unwrap();
+        drop(f1);
+
+        let mut f2 = File::create(&file2_path).unwrap();
+        f2.write_all(&data).unwrap();
+        drop(f2);
+
+        // 1. Find duplicates
+        let tree = None;
+        let root_path_str = "";
+        let res = get_duplicate_files_internal(&tree, root_path_str, Some(temp_dir.to_string_lossy().to_string()));
+        
+        assert!(res.is_ok());
+        let groups = res.unwrap();
+        assert_eq!(groups.len(), 1);
+        assert_eq!(groups[0].files.len(), 2);
+        
+        let path_to_trash = groups[0].files[1].path.clone();
+        let path_to_keep = groups[0].files[0].path.clone();
+
+        assert_eq!(path_to_trash, file2_path.to_string_lossy().to_string());
+        assert_eq!(path_to_keep, file1_path.to_string_lossy().to_string());
+
+        // Ensure both files exist initially
+        assert!(PathBuf::from(&path_to_trash).exists());
+        assert!(PathBuf::from(&path_to_keep).exists());
+
+        // 2. Trash one of the duplicate files
+        let mut mock_tree = None;
+        let trash_res = trash_items_internal(vec![path_to_trash.clone()], &mut mock_tree, "");
+        assert!(trash_res.is_ok(), "trash_items_internal returned error: {:?}", trash_res);
+
+        // 3. Verify that the file was deleted/moved to trash
+        assert!(!PathBuf::from(&path_to_trash).exists(), "File was not removed: {:?}", path_to_trash);
+        assert!(PathBuf::from(&path_to_keep).exists(), "Keep file was mistakenly removed: {:?}", path_to_keep);
+
+        // Clean up
+        let _ = fs::remove_dir_all(&temp_dir);
     }
 }
