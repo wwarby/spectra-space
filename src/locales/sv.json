@@ -59,8 +59,6 @@
   "system_reserved_area": "Systemreserverat område",
   "system_overhead_desc1": "Detta representerar lagringsutrymme som används av macOS-operativsystemet och andra APFS-volymer som delar samma behållare.",
   "system_overhead_desc2": "Det inkluderar växlingsutrymme, preboot-/återställningspartitioner, lokala ögonblicksbilder och filer som skyddas av macOS System Integrity Protection (SIP) eller sandbox-begränsningar.",
-  "sandbox_title": "macOS-sandbox",
-  "sandbox_desc": "App Store-sandbox begränsar direkt åtkomst till rotkatalogen. För att skanna din disk, klicka nedan för att välja en mapp eller enhet.",
   "restoring": "Återställer...",
   "restore_purchases": "Återställ köp",
   "err_resolve_home": "Misslyckades med att hitta hemkatalogen.",

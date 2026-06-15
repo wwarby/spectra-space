@@ -59,8 +59,6 @@
   "system_reserved_area": "Systemreservert område",
   "system_overhead_desc1": "Dette representerer lagringsplass som brukes av macOS-operativsystemet og andre APFS-volumer som deler samme beholder.",
   "system_overhead_desc2": "Det inkluderer vekslefilplass (swap), preboot-/gjenopprettingspartisjoner, lokale øyeblikksbilder og filer som er beskyttet av macOS System Integrity Protection (SIP) eller sandkassebegrensninger.",
-  "sandbox_title": "macOS sandkasse",
-  "sandbox_desc": "App Store-sandkassen begrenser direkte tilgang til rotstasjonen. For å skanne disken, vennligst klikk nedenfor for å velge en mappe eller stasjon.",
   "restoring": "Gjenoppretter...",
   "restore_purchases": "Gjenopprett kjøp",
   "err_resolve_home": "Kunne ikke finne hjemmemappen.",

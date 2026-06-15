@@ -59,8 +59,6 @@
   "system_reserved_area": "Obszar zastrzeżony dla systemu",
   "system_overhead_desc1": "Reprezentuje to przestrzeń dyskową używaną przez system operacyjny macOS i inne woluminy APFS współdzielące ten sam kontener.",
   "system_overhead_desc2": "Obejmuje przestrzeń wymiany (swap), partycje rozruchowe/odzyskiwania, lokalne migawki oraz pliki chronione przez zabezpieczenie integralności systemu macOS (SIP) lub ograniczenia piaskownicy (sandbox).",
-  "sandbox_title": "Piaskownica macOS",
-  "sandbox_desc": "Piaskownica App Store ogranicza bezpośredni dostęp do dysku głównego. Aby przeskanować dysk, kliknij poniżej, aby wybrać folder lub napęd.",
   "restoring": "Przywracanie...",
   "restore_purchases": "Przywróć zakupy",
   "err_resolve_home": "Nie udało się ustalić katalogu domowego.",

@@ -355,45 +355,24 @@ pub fn scan_path<R: tauri::Runtime>(
 
     progress_files.fetch_add(1, Ordering::Relaxed);
 
-    let children: Vec<InMemoryNode> = if depth < 3 {
-        paths.into_par_iter()
-            .filter_map(|(p, meta)| {
-                scan_path(
-                    &p,
-                    Some(meta),
-                    depth + 1,
-                    progress_bytes,
-                    progress_files,
-                    app_handle,
-                    last_emit,
-                    top_level_total,
-                    top_level_done,
-                    visited_dirs,
-                    scan_start,
-                    &blocked_intervals,
-                )
-            })
-            .collect()
-    } else {
-        paths.into_iter()
-            .filter_map(|(p, meta)| {
-                scan_path(
-                    &p,
-                    Some(meta),
-                    depth + 1,
-                    progress_bytes,
-                    progress_files,
-                    app_handle,
-                    last_emit,
-                    top_level_total,
-                    top_level_done,
-                    visited_dirs,
-                    scan_start,
-                    &blocked_intervals,
-                )
-            })
-            .collect()
-    };
+    let children: Vec<InMemoryNode> = paths.into_par_iter()
+        .filter_map(|(p, meta)| {
+            scan_path(
+                &p,
+                Some(meta),
+                depth + 1,
+                progress_bytes,
+                progress_files,
+                app_handle,
+                last_emit,
+                top_level_total,
+                top_level_done,
+                visited_dirs,
+                scan_start,
+                &blocked_intervals,
+            )
+        })
+        .collect();
 
     let size: u64 = children.iter().map(|c| c.size).sum();
 

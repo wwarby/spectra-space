@@ -59,8 +59,6 @@
   "system_reserved_area": "Frátekið svæði kerfis",
   "system_overhead_desc1": "Þetta táknar geymslupláss sem notað er af macOS stýrikerfinu og öðrum APFS drifum sem deila sama gámi.",
   "system_overhead_desc2": "Það felur í sér sýndarminni (swap), ræsingu/endurheimtuhluta, staðbundnar skyndimyndir og skrár sem eru verndaðar af macOS kerfisheilsugæslu (SIP) eða sandkassa-takmörkunum.",
-  "sandbox_title": "macOS Sandkassi",
-  "sandbox_desc": "App Store sandkassinn takmarkar beinan aðgang að kerfisdrifinu. Til að skanna diskinn skaltu smella fyrir neðan til að velja möppu eða drif.",
   "restoring": "Endurheimtir...",
   "restore_purchases": "Endurheimta kaup",
   "err_resolve_home": "Ekki tókst að finna heimamöppuna.",

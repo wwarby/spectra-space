@@ -59,8 +59,6 @@
   "system_reserved_area": "Rendszer által fenntartott terület",
   "system_overhead_desc1": "Ez a macOS operációs rendszer és az azonos konténeren osztozó egyéb APFS kötetek által használt tárhelyet jelenti.",
   "system_overhead_desc2": "Magában foglalja a swap területet, az előindítási/helyreállítási partíciókat, a helyi pillanatképeket, valamint a macOS Rendszerintegritás-védelem (SIP) vagy sandbox korlátozások által védett fájlokat.",
-  "sandbox_title": "macOS Sandbox",
-  "sandbox_desc": "Az App Store Sandbox korlátozza a közvetlen hozzáférést a főmeghajtóhoz. A lemez szkenneléséhez kattintson az alábbi gombra egy mappa vagy meghajtó kiválasztásához.",
   "restoring": "Visszaállítás...",
   "restore_purchases": "Vásárlások visszaállítása",
   "err_resolve_home": "Nem sikerült meghatározni a saját mappát.",

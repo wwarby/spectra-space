@@ -59,8 +59,6 @@
   "system_reserved_area": "Eneo Lililotengwa la Mfumo",
   "system_overhead_desc1": "Hii inawakilisha nafasi ya kuhifadhi inayotumiwa na mfumo wa uendeshaji wa macOS na sauti zingine za APFS zinazoshiriki kontena moja.",
   "system_overhead_desc2": "Inajumuisha nafasi ya swap, sehemu za preboot/kurejesha, snapshots za kienyeji, na faili zilizolindwa na Ulinzi wa Uadilifu wa Mfumo wa macOS (SIP) ou vizuizi vya sandbox.",
-  "sandbox_title": "Sandbox ya macOS",
-  "sandbox_desc": "Uwekaji Sandbox wa App Store huzuia ufikiaji wa moja kwa moja kwenye gari kuu. Ili kuchanganua diski yako, tafadhali bonyeza hapa chini kuchagua folda au gari.",
   "restoring": "Inarejesha...",
   "restore_purchases": "Rejesha Ununuzi",
   "err_resolve_home": "Imeshindwa kupata saraka ya nyumbani.",
