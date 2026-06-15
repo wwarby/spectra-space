@@ -8,8 +8,9 @@ use std::sync::{Arc, Mutex};
 use std::sync::atomic::AtomicU64;
 use std::collections::{HashMap, HashSet};
 use tauri::{AppHandle, Emitter, Manager};
+use compact_str::CompactString;
 
-use self::node::{FileNode, ScanResponse, DiskSpace, FileTypeSizes, InMemoryNode, ScanProgress};
+use self::node::{FileNode, ScanResponse, DiskSpace, FileTypeSizes, InMemoryNode, ScanProgress, DirectoryData};
 pub use self::core::CANCEL;
 use self::core::{
     scan_path, to_file_node, convert_children, get_relative_components,
@@ -186,16 +187,13 @@ pub async fn start_scan(
             if used_bytes > total_size {
                 let unscanned_bytes = used_bytes - total_size;
                 sorted_children.push(InMemoryNode {
-                    name: "Unscanned Space & System Overhead".to_string(),
+                    name: CompactString::new("Unscanned Space & System Overhead"),
                     is_dir: false,
                     size: unscanned_bytes,
-                    children: None,
                     file_type: "System",
                     created: None,
                     modified: None,
-                    type_sizes: None,
-                    dir_count: None,
-                    file_count: None,
+                    dir_data: None,
                 });
                 total_size = used_bytes;
             }
@@ -213,23 +211,21 @@ pub async fn start_scan(
         
         if remaining_size > 0 {
             sorted_children.push(InMemoryNode {
-                name: "[Other]".to_string(),
+                name: CompactString::new("[Other]"),
                 is_dir: false,
                 size: remaining_size,
-                children: None,
                 file_type: "Other",
                 created: None,
                 modified: None,
-                type_sizes: None,
-                dir_count: None,
-                file_count: None,
+                dir_data: None,
             });
         }
     }
 
-    let root_name = root_path.file_name()
-        .map(|s| s.to_string_lossy().into_owned())
-        .unwrap_or_else(|| root_path.to_string_lossy().into_owned());
+    let root_name_str = root_path.file_name()
+        .map(|s| s.to_string_lossy())
+        .unwrap_or_else(|| root_path.to_string_lossy());
+    let root_name = CompactString::new(&root_name_str);
 
     // Final emit
     let _ = app_handle.emit("scan-progress", ScanProgress {
@@ -260,15 +256,15 @@ pub async fn start_scan(
     let mut file_count = 0;
     for child in &sorted_children {
         if child.is_dir {
-            dir_count += child.dir_count.unwrap_or(0) + 1;
-            file_count += child.file_count.unwrap_or(0);
-            if let Some(ref child_types) = child.type_sizes {
-                type_sizes.media += child_types.media;
-                type_sizes.document += child_types.document;
-                type_sizes.archive += child_types.archive;
-                type_sizes.code += child_types.code;
-                type_sizes.system += child_types.system;
-                type_sizes.other += child_types.other;
+            if let Some(ref d) = child.dir_data {
+                dir_count += d.dir_count + 1;
+                file_count += d.file_count;
+                type_sizes.media += d.type_sizes.media;
+                type_sizes.document += d.type_sizes.document;
+                type_sizes.archive += d.type_sizes.archive;
+                type_sizes.code += d.type_sizes.code;
+                type_sizes.system += d.type_sizes.system;
+                type_sizes.other += d.type_sizes.other;
             }
         } else {
             file_count += 1;
@@ -287,13 +283,15 @@ pub async fn start_scan(
         name: root_name,
         is_dir: true,
         size: total_size,
-        children: Some(sorted_children),
         file_type: "Folder",
         created: root_created,
         modified: root_modified,
-        type_sizes: Some(Box::new(type_sizes)),
-        dir_count: Some(dir_count),
-        file_count: Some(file_count),
+        dir_data: Some(Box::new(DirectoryData {
+            children: sorted_children,
+            type_sizes,
+            dir_count,
+            file_count,
+        })),
     };
 
     // Store in state

@@ -37,6 +37,8 @@ pub struct DiskSpace {
     pub available: u64,
 }
 
+use compact_str::CompactString;
+
 // Memory-optimized internal representation of category sizes
 #[derive(Clone, Default)]
 pub struct FileTypeSizes {
@@ -48,17 +50,23 @@ pub struct FileTypeSizes {
     pub other: u64,
 }
 
+// Memory-optimized representation of directory-specific data
+#[derive(Clone)]
+pub struct DirectoryData {
+    pub children: Vec<InMemoryNode>,
+    pub type_sizes: FileTypeSizes,
+    pub dir_count: u32,
+    pub file_count: u32,
+}
+
 // Memory-optimized internal representation of the scanned file tree
 #[derive(Clone)]
 pub struct InMemoryNode {
-    pub name: String,
+    pub name: CompactString,
     pub is_dir: bool,
     pub size: u64,
-    pub children: Option<Vec<InMemoryNode>>,
     pub file_type: &'static str,
     pub created: Option<u32>,
     pub modified: Option<u32>,
-    pub type_sizes: Option<Box<FileTypeSizes>>,
-    pub dir_count: Option<u32>,
-    pub file_count: Option<u32>,
+    pub dir_data: Option<Box<DirectoryData>>,
 }

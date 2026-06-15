@@ -6,6 +6,7 @@ use std::collections::{HashSet, HashMap};
 use std::os::unix::fs::MetadataExt;
 use tauri::Emitter;
 use rayon::prelude::*;
+use compact_str::CompactString;
 
 use super::node::{FileNode, ScanProgress, FileTypeSizes, InMemoryNode};
 
@@ -23,15 +24,15 @@ pub fn convert_type_sizes(sizes: &FileTypeSizes) -> HashMap<String, u64> {
 }
 
 pub fn to_file_node(node: &InMemoryNode, absolute_path: &str) -> FileNode {
-    let children = node.children.as_ref().map(|children| {
-        children.iter().map(|child| {
+    let children = node.dir_data.as_ref().map(|data| {
+        data.children.iter().map(|child| {
             let child_path = if absolute_path.ends_with('/') {
                 format!("{}{}", absolute_path, child.name)
             } else {
                 format!("{}/{}", absolute_path, child.name)
             };
             FileNode {
-                name: child.name.clone(),
+                name: child.name.to_string(),
                 path: child_path,
                 is_dir: child.is_dir,
                 size: child.size,
@@ -39,15 +40,15 @@ pub fn to_file_node(node: &InMemoryNode, absolute_path: &str) -> FileNode {
                 file_type: child.file_type,
                 created: child.created.map(|s| s as u64 * 1000),
                 modified: child.modified.map(|s| s as u64 * 1000),
-                type_sizes: child.type_sizes.as_ref().map(|t| convert_type_sizes(t)),
-                dir_count: child.dir_count.map(|c| c as u64),
-                file_count: child.file_count.map(|c| c as u64),
+                type_sizes: child.dir_data.as_ref().map(|d| convert_type_sizes(&d.type_sizes)),
+                dir_count: child.dir_data.as_ref().map(|d| d.dir_count as u64),
+                file_count: child.dir_data.as_ref().map(|d| d.file_count as u64),
             }
         }).collect()
     });
 
     FileNode {
-        name: node.name.clone(),
+        name: node.name.to_string(),
         path: absolute_path.to_string(),
         is_dir: node.is_dir,
         size: node.size,
@@ -55,22 +56,22 @@ pub fn to_file_node(node: &InMemoryNode, absolute_path: &str) -> FileNode {
         file_type: node.file_type,
         created: node.created.map(|s| s as u64 * 1000),
         modified: node.modified.map(|s| s as u64 * 1000),
-        type_sizes: node.type_sizes.as_ref().map(|t| convert_type_sizes(t)),
-        dir_count: node.dir_count.map(|c| c as u64),
-        file_count: node.file_count.map(|c| c as u64),
+        type_sizes: node.dir_data.as_ref().map(|d| convert_type_sizes(&d.type_sizes)),
+        dir_count: node.dir_data.as_ref().map(|d| d.dir_count as u64),
+        file_count: node.dir_data.as_ref().map(|d| d.file_count as u64),
     }
 }
 
 pub fn convert_children(node: &InMemoryNode, parent_path: &str) -> Vec<FileNode> {
-    if let Some(ref children) = node.children {
-        children.iter().map(|child| {
+    if let Some(ref data) = node.dir_data {
+        data.children.iter().map(|child| {
             let child_path = if parent_path.ends_with('/') {
                 format!("{}{}", parent_path, child.name)
             } else {
                 format!("{}/{}", parent_path, child.name)
             };
             FileNode {
-                name: child.name.clone(),
+                name: child.name.to_string(),
                 path: child_path,
                 is_dir: child.is_dir,
                 size: child.size,
@@ -78,9 +79,9 @@ pub fn convert_children(node: &InMemoryNode, parent_path: &str) -> Vec<FileNode>
                 file_type: child.file_type,
                 created: child.created.map(|s| s as u64 * 1000),
                 modified: child.modified.map(|s| s as u64 * 1000),
-                type_sizes: child.type_sizes.as_ref().map(|t| convert_type_sizes(t)),
-                dir_count: child.dir_count.map(|c| c as u64),
-                file_count: child.file_count.map(|c| c as u64),
+                type_sizes: child.dir_data.as_ref().map(|d| convert_type_sizes(&d.type_sizes)),
+                dir_count: child.dir_data.as_ref().map(|d| d.dir_count as u64),
+                file_count: child.dir_data.as_ref().map(|d| d.file_count as u64),
             }
         }).collect()
     } else {
@@ -193,9 +194,10 @@ pub fn scan_path<R: tauri::Runtime>(
     };
 
     let is_dir = metadata.is_dir();
-    let name = path.file_name()
-        .map(|s| s.to_string_lossy().into_owned())
-        .unwrap_or_else(|| path.to_string_lossy().into_owned());
+    let name_str = path.file_name()
+        .map(|s| s.to_string_lossy())
+        .unwrap_or_else(|| path.to_string_lossy());
+    let name = CompactString::new(&name_str);
 
     if !is_dir {
         let size = metadata.len();
@@ -232,13 +234,10 @@ pub fn scan_path<R: tauri::Runtime>(
             name,
             is_dir: false,
             size,
-            children: None,
             file_type,
             created,
             modified,
-            type_sizes: None,
-            dir_count: None,
-            file_count: None,
+            dir_data: None,
         });
     }
 
@@ -254,13 +253,15 @@ pub fn scan_path<R: tauri::Runtime>(
                 name,
                 is_dir: true,
                 size: 0,
-                children: Some(Vec::new()),
                 file_type: "Folder",
                 created: None,
                 modified: None,
-                type_sizes: Some(Box::new(FileTypeSizes::default())),
-                dir_count: Some(0),
-                file_count: Some(0),
+                dir_data: Some(Box::new(super::node::DirectoryData {
+                    children: Vec::new(),
+                    type_sizes: FileTypeSizes::default(),
+                    dir_count: 0,
+                    file_count: 0,
+                })),
             });
         }
     }
@@ -274,13 +275,15 @@ pub fn scan_path<R: tauri::Runtime>(
                 name,
                 is_dir: true,
                 size: 0,
-                children: Some(Vec::new()),
                 file_type: "Folder",
                 created: None,
                 modified: None,
-                type_sizes: Some(Box::new(FileTypeSizes::default())),
-                dir_count: Some(0),
-                file_count: Some(0),
+                dir_data: Some(Box::new(super::node::DirectoryData {
+                    children: Vec::new(),
+                    type_sizes: FileTypeSizes::default(),
+                    dir_count: 0,
+                    file_count: 0,
+                })),
             });
         }
     }
@@ -293,13 +296,15 @@ pub fn scan_path<R: tauri::Runtime>(
                 name,
                 is_dir: true,
                 size: 0,
-                children: Some(Vec::new()),
                 file_type: "Folder",
                 created: None,
                 modified: None,
-                type_sizes: Some(Box::new(FileTypeSizes::default())),
-                dir_count: Some(0),
-                file_count: Some(0),
+                dir_data: Some(Box::new(super::node::DirectoryData {
+                    children: Vec::new(),
+                    type_sizes: FileTypeSizes::default(),
+                    dir_count: 0,
+                    file_count: 0,
+                })),
             });
         }
     };
@@ -353,8 +358,10 @@ pub fn scan_path<R: tauri::Runtime>(
     let mut file_count = 0;
     for child in &children {
         if child.is_dir {
-            dir_count += child.dir_count.unwrap_or(0) + 1;
-            file_count += child.file_count.unwrap_or(0);
+            if let Some(ref d) = child.dir_data {
+                dir_count += d.dir_count + 1;
+                file_count += d.file_count;
+            }
         } else {
             file_count += 1;
         }
@@ -372,16 +379,13 @@ pub fn scan_path<R: tauri::Runtime>(
         
         if remaining_size > 0 {
             sorted_children.push(InMemoryNode {
-                name: "[Other]".to_string(),
+                name: CompactString::new("[Other]"),
                 is_dir: false,
                 size: remaining_size,
-                children: None,
                 file_type: "Other",
                 created: None,
                 modified: None,
-                type_sizes: None,
-                dir_count: None,
-                file_count: None,
+                dir_data: None,
             });
         }
     }
@@ -401,13 +405,13 @@ pub fn scan_path<R: tauri::Runtime>(
     let mut type_sizes = FileTypeSizes::default();
     for child in &sorted_children {
         if child.is_dir {
-            if let Some(ref child_types) = child.type_sizes {
-                type_sizes.media += child_types.media;
-                type_sizes.document += child_types.document;
-                type_sizes.archive += child_types.archive;
-                type_sizes.code += child_types.code;
-                type_sizes.system += child_types.system;
-                type_sizes.other += child_types.other;
+            if let Some(ref d) = child.dir_data {
+                type_sizes.media += d.type_sizes.media;
+                type_sizes.document += d.type_sizes.document;
+                type_sizes.archive += d.type_sizes.archive;
+                type_sizes.code += d.type_sizes.code;
+                type_sizes.system += d.type_sizes.system;
+                type_sizes.other += d.type_sizes.other;
             }
         } else {
             match child.file_type {
@@ -425,13 +429,15 @@ pub fn scan_path<R: tauri::Runtime>(
         name,
         is_dir: true,
         size,
-        children: Some(sorted_children),
         file_type: "Folder",
         created,
         modified,
-        type_sizes: Some(Box::new(type_sizes)),
-        dir_count: Some(dir_count),
-        file_count: Some(file_count),
+        dir_data: Some(Box::new(super::node::DirectoryData {
+            children: sorted_children,
+            type_sizes,
+            dir_count,
+            file_count,
+        })),
     })
 }
 
@@ -463,9 +469,9 @@ pub fn find_node_by_components<'a>(node: &'a InMemoryNode, components: &[String]
         return Some(node);
     }
     
-    if let Some(ref children) = node.children {
+    if let Some(ref data) = node.dir_data {
         let next_name = &components[0];
-        for child in children {
+        for child in &data.children {
             if child.name == *next_name {
                 if components.len() == 1 {
                     return Some(child);
@@ -483,18 +489,18 @@ pub fn remove_by_components(node: &mut InMemoryNode, components: &[String]) -> b
         return false;
     }
     
-    if let Some(ref mut children) = node.children {
+    if let Some(ref mut data) = node.dir_data {
         if components.len() == 1 {
             let target_name = &components[0];
-            let original_len = children.len();
-            children.retain(|child| &child.name != target_name);
-            if children.len() != original_len {
+            let original_len = data.children.len();
+            data.children.retain(|child| &child.name != target_name);
+            if data.children.len() != original_len {
                 recalculate_node(node);
                 return true;
             }
         } else {
             let next_dir_name = &components[0];
-            for child in children.iter_mut() {
+            for child in data.children.iter_mut() {
                 if child.is_dir && &child.name == next_dir_name {
                     if remove_by_components(child, &components[1..]) {
                         recalculate_node(node);
@@ -508,22 +514,22 @@ pub fn remove_by_components(node: &mut InMemoryNode, components: &[String]) -> b
 }
 
 fn recalculate_node(node: &mut InMemoryNode) {
-    if let Some(ref children) = node.children {
-        node.size = children.iter().map(|c| c.size).sum();
+    if let Some(ref mut data) = node.dir_data {
+        node.size = data.children.iter().map(|c| c.size).sum();
         let mut type_sizes = FileTypeSizes::default();
         let mut dir_count = 0;
         let mut file_count = 0;
-        for child in children {
+        for child in &data.children {
             if child.is_dir {
-                dir_count += child.dir_count.unwrap_or(0) + 1;
-                file_count += child.file_count.unwrap_or(0);
-                if let Some(ref child_types) = child.type_sizes {
-                    type_sizes.media += child_types.media;
-                    type_sizes.document += child_types.document;
-                    type_sizes.archive += child_types.archive;
-                    type_sizes.code += child_types.code;
-                    type_sizes.system += child_types.system;
-                    type_sizes.other += child_types.other;
+                if let Some(ref d) = child.dir_data {
+                    dir_count += d.dir_count + 1;
+                    file_count += d.file_count;
+                    type_sizes.media += d.type_sizes.media;
+                    type_sizes.document += d.type_sizes.document;
+                    type_sizes.archive += d.type_sizes.archive;
+                    type_sizes.code += d.type_sizes.code;
+                    type_sizes.system += d.type_sizes.system;
+                    type_sizes.other += d.type_sizes.other;
                 }
             } else {
                 file_count += 1;
@@ -537,9 +543,9 @@ fn recalculate_node(node: &mut InMemoryNode) {
                 }
             }
         }
-        node.type_sizes = Some(Box::new(type_sizes));
-        node.dir_count = Some(dir_count);
-        node.file_count = Some(file_count);
+        data.type_sizes = type_sizes;
+        data.dir_count = dir_count;
+        data.file_count = file_count;
     }
 }
 
@@ -577,42 +583,43 @@ mod tests {
     #[test]
     fn test_find_node_by_components() {
         let leaf = InMemoryNode {
-            name: "leaf.txt".to_string(),
+            name: CompactString::new("leaf.txt"),
             is_dir: false,
             size: 100,
-            children: None,
             file_type: "Document",
             created: None,
             modified: None,
-            type_sizes: None,
-            dir_count: None,
-            file_count: None,
+            dir_data: None,
         };
 
         let dir = InMemoryNode {
-            name: "dir".to_string(),
+            name: CompactString::new("dir"),
             is_dir: true,
             size: 100,
-            children: Some(vec![leaf]),
             file_type: "Folder",
             created: None,
             modified: None,
-            type_sizes: Some(Box::new(FileTypeSizes::default())),
-            dir_count: Some(0),
-            file_count: Some(1),
+            dir_data: Some(Box::new(super::super::node::DirectoryData {
+                children: vec![leaf],
+                type_sizes: FileTypeSizes::default(),
+                dir_count: 0,
+                file_count: 1,
+            })),
         };
 
         let root = InMemoryNode {
-            name: "root".to_string(),
+            name: CompactString::new("root"),
             is_dir: true,
             size: 100,
-            children: Some(vec![dir]),
             file_type: "Folder",
             created: None,
             modified: None,
-            type_sizes: Some(Box::new(FileTypeSizes::default())),
-            dir_count: Some(1),
-            file_count: Some(1),
+            dir_data: Some(Box::new(super::super::node::DirectoryData {
+                children: vec![dir],
+                type_sizes: FileTypeSizes::default(),
+                dir_count: 1,
+                file_count: 1,
+            })),
         };
 
         let found = find_node_by_components(&root, &["dir".to_string()]);
@@ -630,53 +637,49 @@ mod tests {
     #[test]
     fn test_remove_by_components() {
         let child1 = InMemoryNode {
-            name: "child1.txt".to_string(),
+            name: CompactString::new("child1.txt"),
             is_dir: false,
             size: 50,
-            children: None,
             file_type: "Document",
             created: None,
             modified: None,
-            type_sizes: None,
-            dir_count: None,
-            file_count: None,
+            dir_data: None,
         };
 
         let child2 = InMemoryNode {
-            name: "child2.txt".to_string(),
+            name: CompactString::new("child2.txt"),
             is_dir: false,
             size: 30,
-            children: None,
             file_type: "Document",
             created: None,
             modified: None,
-            type_sizes: None,
-            dir_count: None,
-            file_count: None,
+            dir_data: None,
         };
 
         let mut root = InMemoryNode {
-            name: "root".to_string(),
+            name: CompactString::new("root"),
             is_dir: true,
             size: 80,
-            children: Some(vec![child1, child2]),
             file_type: "Folder",
             created: None,
             modified: None,
-            type_sizes: Some(Box::new(FileTypeSizes {
-                document: 80,
-                ..Default::default()
+            dir_data: Some(Box::new(super::super::node::DirectoryData {
+                children: vec![child1, child2],
+                type_sizes: FileTypeSizes {
+                    document: 80,
+                    ..Default::default()
+                },
+                dir_count: 0,
+                file_count: 2,
             })),
-            dir_count: Some(0),
-            file_count: Some(2),
         };
 
         let removed = remove_by_components(&mut root, &["child1.txt".to_string()]);
         assert!(removed);
         assert_eq!(root.size, 30);
-        assert_eq!(root.file_count.unwrap(), 1);
-        assert_eq!(root.children.as_ref().unwrap().len(), 1);
-        assert_eq!(root.type_sizes.as_ref().unwrap().document, 30);
+        assert_eq!(root.dir_data.as_ref().unwrap().file_count, 1);
+        assert_eq!(root.dir_data.as_ref().unwrap().children.len(), 1);
+        assert_eq!(root.dir_data.as_ref().unwrap().type_sizes.document, 30);
     }
 
     #[test]
@@ -727,7 +730,7 @@ mod tests {
         assert_eq!(root_node.name, "spectra_space_test_dir_optimize");
         assert!(root_node.is_dir);
         assert_eq!(root_node.size, 19 + 12);
-        assert_eq!(root_node.children.as_ref().unwrap().len(), 2);
+        assert_eq!(root_node.dir_data.as_ref().unwrap().children.len(), 2);
         
         let _ = std::fs::remove_dir_all(&temp_dir);
     }
@@ -735,28 +738,27 @@ mod tests {
     #[test]
     fn test_to_file_node() {
         let child = InMemoryNode {
-            name: "child.txt".to_string(),
+            name: CompactString::new("child.txt"),
             is_dir: false,
             size: 10,
-            children: None,
             file_type: "Other",
             created: Some(12345),
             modified: Some(67890),
-            type_sizes: None,
-            dir_count: None,
-            file_count: None,
+            dir_data: None,
         };
         let dir = InMemoryNode {
-            name: "dir".to_string(),
+            name: CompactString::new("dir"),
             is_dir: true,
             size: 10,
-            children: Some(vec![child]),
             file_type: "Folder",
             created: None,
             modified: None,
-            type_sizes: Some(Box::new(FileTypeSizes::default())),
-            dir_count: Some(0),
-            file_count: Some(1),
+            dir_data: Some(Box::new(super::super::node::DirectoryData {
+                children: vec![child],
+                type_sizes: FileTypeSizes::default(),
+                dir_count: 0,
+                file_count: 1,
+            })),
         };
         let converted = to_file_node(&dir, "/root/dir");
         assert_eq!(converted.name, "dir");
@@ -811,10 +813,10 @@ mod tests {
 
         assert!(result.is_some());
         let root = result.unwrap();
-        let children = root.children.as_ref().unwrap();
+        let children = &root.dir_data.as_ref().unwrap().children;
         let volumes_node = children.iter().find(|c| c.name == "Volumes").unwrap();
         assert_eq!(volumes_node.size, 0);
-        assert_eq!(volumes_node.children.as_ref().unwrap().len(), 0);
+        assert_eq!(volumes_node.dir_data.as_ref().unwrap().children.len(), 0);
         
         let _ = std::fs::remove_dir_all(&temp_dir);
     }
@@ -859,7 +861,7 @@ mod tests {
         assert!(result.is_some());
         let root = result.unwrap();
         assert_eq!(root.size, 0);
-        assert_eq!(root.children.as_ref().unwrap().len(), 0);
+        assert_eq!(root.dir_data.as_ref().unwrap().children.len(), 0);
 
         let _ = std::fs::remove_dir_all(&temp_dir);
     }
@@ -909,8 +911,8 @@ mod tests {
 
         assert!(result.is_some());
         let root = result.unwrap();
-        assert_eq!(root.dir_count.unwrap(), 1);
-        assert_eq!(root.file_count.unwrap(), 2);
+        assert_eq!(root.dir_data.as_ref().unwrap().dir_count, 1);
+        assert_eq!(root.dir_data.as_ref().unwrap().file_count, 2);
 
         let _ = std::fs::remove_dir_all(&temp_dir);
     }
@@ -956,7 +958,7 @@ mod tests {
 
         assert!(result.is_some());
         let root = result.unwrap();
-        let children = root.children.as_ref().unwrap();
+        let children = &root.dir_data.as_ref().unwrap().children;
         
         assert_eq!(children.len(), 501);
         let other_item = children.last().unwrap();
