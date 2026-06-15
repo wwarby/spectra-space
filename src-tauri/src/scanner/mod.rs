@@ -216,7 +216,7 @@ pub async fn start_scan(
             if used_bytes > total_size {
                 let unscanned_bytes = used_bytes - total_size;
                 sorted_children.push(InMemoryNode {
-                    name: CompactString::new("Unscanned Space & System Overhead"),
+                    name: CompactString::new("[System Overhead]"),
                     is_dir: false,
                     size: unscanned_bytes,
                     file_type: FileType::System,

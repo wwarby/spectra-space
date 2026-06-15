@@ -33,19 +33,12 @@ const TYPE_COLORS = {
 
 function getNodeColor(node) {
   if (node.is_dir) {
-    // For directories, use type_sizes to pick the dominant type
-    if (node.type_sizes) {
-      let maxType = "Other";
-      let maxSize = 0;
-      for (const [type, size] of Object.entries(node.type_sizes)) {
-        if (size > maxSize) {
-          maxSize = size;
-          maxType = type;
-        }
-      }
-      return TYPE_COLORS[maxType] || TYPE_COLORS.Other;
-    }
-    return TYPE_COLORS.Other;
+    // Folders display structural paths and use a uniform translucent indigo color
+    return {
+      bg: "rgb(99 102 241 / 12%)",
+      border: "rgb(99 102 241 / 30%)",
+      label: "#6366f1"
+    };
   }
   return TYPE_COLORS[node.file_type] || TYPE_COLORS.Other;
 }
@@ -360,7 +353,7 @@ export default function TreemapView({
         const actualItemSize = item.actualSize !== undefined ? item.actualSize : item.size;
         const percent = totalSize > 0 ? ((actualItemSize / totalSize) * 100).toFixed(1) : "0";
         setTooltip({
-          name: item._isAggregate ? item.name : item.name,
+          name: item.path === "/[System Overhead]" ? t("unscanned_space") : item.path?.endsWith("/[Other]") ? t("other") : item.name,
           size: formatBytes(actualItemSize),
           percent,
           isDir: item.is_dir,
@@ -410,7 +403,7 @@ export default function TreemapView({
         onClick={() => handle.breadcrumbClick(i)}
         disabled={isLast}
       >
-        {i === 0 ? node.name : node.name}
+        {node.path === "/[System Overhead]" ? t("unscanned_space") : node.path?.endsWith("/[Other]") ? t("other") : node.name}
       </button>
     );
     if (!isLast) {
@@ -456,8 +449,8 @@ export default function TreemapView({
           <Folder size={14} className={styles.rectFolderIcon} style={{ color: color.label }} aria-hidden="true" />
         )}
         {showLabel && (
-          <span className={styles.rectLabel} title={item.name}>
-            {item.name}
+          <span className={styles.rectLabel} title={item.path === "/[System Overhead]" ? t("unscanned_space") : item.path?.endsWith("/[Other]") ? t("other") : item.name}>
+            {item.path === "/[System Overhead]" ? t("unscanned_space") : item.path?.endsWith("/[Other]") ? t("other") : item.name}
           </span>
         )}
         {showSize && (
