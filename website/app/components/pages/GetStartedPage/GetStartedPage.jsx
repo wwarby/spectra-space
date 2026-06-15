@@ -11,6 +11,8 @@ export default function GetStartedPage({ dict }) {
   const t = (key) => dict?.[key] || key;
   const tableRows = [
     { name: t('table_feat_visual'), free: '✔', pro: '✔', isProOnly: false },
+    { name: t('table_feat_visualizers'), free: '—', pro: '✔', isProOnly: true },
+    { name: t('table_feat_duplicate'), free: '—', pro: '✔', isProOnly: true },
     { name: t('table_feat_sandbox'), free: '✔', pro: '✔', isProOnly: false },
     { name: t('table_feat_bulk'), free: '✔', pro: '✔', isProOnly: false },
     { name: t('table_feat_protection'), free: '✔', pro: '✔', isProOnly: false },
