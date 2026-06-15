@@ -206,19 +206,19 @@ export default function TreemapView({
   // Sort children by size descending
   const sortedChildren = [...children].sort((a, b) => b.size - a.size);
 
-  const MIN_FRACTION = 0.012; // 1.2% threshold for sliver prevention
+  const MIN_FRACTION = 0.002; // 0.2% threshold for sliver prevention
   const minSize = totalSize * MIN_FRACTION;
 
   // Separate naturally large items
   const largeItems = sortedChildren.filter(c => c.size >= minSize);
 
-  // Target displaying at least 12 items (or all items if total items < 12)
-  const targetCount = Math.min(sortedChildren.length, 12);
+  // Target displaying at least 100 items (or all items if total items < 100)
+  const targetCount = Math.min(sortedChildren.length, 100);
 
   let displayItems = [];
   if (largeItems.length >= targetCount) {
-    // If we have enough large items, show them (up to 40 max)
-    displayItems = largeItems.slice(0, 40);
+    // If we have enough large items, show them (up to 150 max)
+    displayItems = largeItems.slice(0, 150);
   } else {
     // Otherwise, show the top targetCount items to ensure view is rich and interactive
     displayItems = sortedChildren.slice(0, targetCount);

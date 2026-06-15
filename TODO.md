@@ -4,4 +4,4 @@ This file is maintained by the AI assistant (Antigravity), but the assistant sho
 
 - [ ] Investigate whether we have any cookies on the marketing site that make us legally required to show a cookie banner
 - [x] Create a radial visualization (e.g., sunburst chart/radial tree) for disk space distribution, similar to what competitor analysis highlights
-- [ ] Investigate what paths can be reached outside the sandbox
+- [x] Investigate what paths can be reached outside the sandbox
