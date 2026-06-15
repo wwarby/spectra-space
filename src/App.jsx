@@ -17,6 +17,7 @@ import AboutModal from "./components/modals/AboutModal";
 import ConfirmTrashModal from "./components/modals/ConfirmTrashModal";
 import BlockedModal from "./components/modals/BlockedModal";
 import SternWarningModal from "./components/modals/SternWarningModal";
+import SandboxModal from "./components/modals/SandboxModal";
 
 import UpgradeModal from "./components/modals/UpgradeModal";
 import UpgradeSuccessModal from "./components/modals/UpgradeSuccessModal";
@@ -108,6 +109,7 @@ function App() {
   // Modals
   const [showAboutModal, setShowAboutModal] = useState(false);
   const [showTrashModal, setShowTrashModal] = useState(false);
+  const [showSandboxModal, setShowSandboxModal] = useState(false);
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [showUpgradeSuccessModal, setShowUpgradeSuccessModal] = useState(false);
@@ -611,33 +613,14 @@ function App() {
       }
     },
 
-    scanWholeDisk: async () => {
+    scanWholeDisk: () => {
       if (!isProRef.current) {
         nudgeTriggerSourceRef.current = scanTriggerSourceRef.current === "menu" ? "menu_scan_disk" : "button_scan_disk";
         setShowUpgradeModal(true);
         return;
       }
       scanTypeRef.current = "disk";
-      if (useDemoDataRef.current) {
-        handle.startScanWithPath("/");
-        return;
-      }
-      try {
-        const hasPermission = await invoke("check_directory_read_permission", { path: "/" });
-        if (hasPermission) {
-          handle.startScanWithPath("/");
-        } else {
-          // We do not have permission (sandboxed). Prompt the user by opening the picker directly,
-          // pre-set to "/" so they can authorize it.
-          const path = await invoke("select_directory", { defaultPath: "/" });
-          if (path) {
-            handle.startScanWithPath(path);
-          }
-        }
-      } catch (err) {
-        console.error("Error in scanWholeDisk:", err);
-        setErrorMsg(t("err_open_picker"));
-      }
+      setShowSandboxModal(true);
     },
 
     cancelScan: async () => {
@@ -1326,6 +1309,15 @@ function App() {
           localStorage.setItem("spectraspace_skip_stern_warning", checked ? "true" : "false");
         }}
         onConfirm={handle.executeActualTrash}
+      />
+
+      <SandboxModal
+        isOpen={showSandboxModal}
+        onClose={() => setShowSandboxModal(false)}
+        onConfirm={() => {
+          setShowSandboxModal(false);
+          handle.selectDirectory();
+        }}
       />
 
 

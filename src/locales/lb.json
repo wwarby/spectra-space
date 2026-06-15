@@ -59,6 +59,8 @@
   "system_reserved_area": "System-reservéiert Zone",
   "system_overhead_desc1": "Dëst representéiert de Späicherplatz dee vum macOS Betribssystem an aneren APFS Volumen am selwechte Container benotzt gëtt.",
   "system_overhead_desc2": "Et enthält Swap-Speicher, Preboot-/Erstellungspartitiounen, lokal Schnappschëss a Dateien déi duerch de macOS Systemintegritéitsschutz (SIP) oder Sandbox-Restriktiounen geschützt sinn.",
+  "sandbox_title": "macOS Sandbox",
+  "sandbox_desc": "App Store Sandboxing beschränkt den direkten Zougrëff op d'Haaptlaufwierk. Fir Ären Disk ze scannen, klickt wgl. hei drënner fir en Dossier oder Laufwierk auszewielen.",
   "restoring": "Restauréiert...",
   "restore_purchases": "Käif restauréieren",
   "err_resolve_home": "Konnt den Heemdossier net fannen.",

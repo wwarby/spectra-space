@@ -59,6 +59,8 @@
   "system_reserved_area": "Gereserveerd systeemgebied",
   "system_overhead_desc1": "Dit vertegenwoordigt de opslagruimte die wordt gebruikt door het macOS-besturingssysteem en andere APFS-volumes in dezelfde container.",
   "system_overhead_desc2": "Het omvat swapruimte, preboot-/herstelpartities, lokale snapshots en bestanden die zijn beveiligd met macOS System Integrity Protection (SIP) of sandbox-beperkingen.",
+  "sandbox_title": "macOS-sandbox",
+  "sandbox_desc": "De App Store-sandbox beperkt directe toegang tot de hoofdschijf. Klik hieronder om een map of schijf te selecteren om te scannen.",
   "restoring": "Herstellen...",
   "restore_purchases": "Aankopen herstellen",
   "err_resolve_home": "Kan thuismap niet vinden.",

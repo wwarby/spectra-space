@@ -59,6 +59,8 @@
   "system_reserved_area": "시스템 예약 영역",
   "system_overhead_desc1": "이는 macOS 운영 체제 및 동일한 컨테이너를 공유하는 다른 APFS 볼륨에서 사용하는 저장 공간을 나타냅니다.",
   "system_overhead_desc2": "여기에는 스왑 공간, 프리부트/복구 파تي션, 로컬 스냅샷, macOS 시스템 무결성 보호(SIP) 또는 샌드박스 제한으로 보호되는 파일이 포함됩니다.",
+  "sandbox_title": "macOS 샌드박스",
+  "sandbox_desc": "App Store 샌드박스 정책으로 인해 루트 드라이브에 직접 접근할 수 없습니다. 디스크를 스캔하려면 아래를 클릭하여 폴더나 드라이브를 선택하십시오.",
   "restoring": "복원 중...",
   "restore_purchases": "구매 항목 복원",
   "err_resolve_home": "홈 디렉토리를 찾지 못했습니다.",

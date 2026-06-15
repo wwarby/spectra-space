@@ -59,6 +59,8 @@
   "system_reserved_area": "Sistēmas rezervētā zona",
   "system_overhead_desc1": "Tas atspoguļo krātuves vietu, ko izmanto macOS operētājsistēma un citi APFS sējumi, kuriem ir kopīgs viens konteiners.",
   "system_overhead_desc2": "Tas ietver maiņvietu (swap), pirmslejuplādes/atkopšanas nodalījumus, lokālos uzņēmumus un failus, kurus aizsargā macOS sistēmas integritātes aizsardzība (SIP) vai smilškastes (sandbox) ierobežojumi.",
+  "sandbox_title": "macOS smilškaste",
+  "sandbox_desc": "App Store smilškaste ierobežo tiešu piekļuvi sistēmas diskam. Lai skenētu disku, lūdzu, noklikšķiniet zemāk, lai izvēlētos mapi vai disku.",
   "restoring": "Atjauno...",
   "restore_purchases": "Atjaunot pirkumus",
   "err_resolve_home": "Neizdevās noteikt mājas mapi.",

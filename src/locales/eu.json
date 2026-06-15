@@ -59,6 +59,8 @@
   "system_reserved_area": "Sistemarentzat erreserbatutako eremua",
   "system_overhead_desc1": "Horrek macOS sistema eragileak eta edukiontzi bera partekatzen duten APFS beste bolumen batzuek erabiltzen duten biltegiratze lekua adierazten du.",
   "system_overhead_desc2": "Swap lekua, abiarazi aurreko/berreskuratzeko partizioak, tokiko argazkiak eta macOS Sistemaren Osotasun Babesak (SIP) edo sandbox mugek babestutako fitxategiak barne hartzen ditu.",
+  "sandbox_title": "macOS Sandbox",
+  "sandbox_desc": "App Store Sandbox-ak disko nagusirako sarbide zuzena mugatzen du. Zure diskoa eskaneatzeko, egin klik behean karpeta edo disko bat hautatzeko.",
   "restoring": "Leheneratzen...",
   "restore_purchases": "Leheneratu erosketak",
   "err_resolve_home": "Ezin izan da erabiltzailearen karpeta nagusia aurkitu.",

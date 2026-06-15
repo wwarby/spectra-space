@@ -59,6 +59,8 @@
   "system_reserved_area": "Khu vực dành riêng cho hệ thống",
   "system_overhead_desc1": "Điều này đại diện cho không gian lưu trữ được sử dụng bởi hệ điều hành macOS và các phân vùng APFS khác dùng chung một container.",
   "system_overhead_desc2": "Nó bao gồm bộ nhớ đệm (swap), các phân vùng khởi động trước/khôi phục, ảnh chụp nhanh cục bộ (local snapshots) và các tệp được bảo vệ bởi Tính năng bảo vệ toàn vẹn hệ thống (SIP) của macOS hoặc các hạn chế hộp cát (sandbox).",
+  "sandbox_title": "Hộp cát macOS",
+  "sandbox_desc": "Cơ chế Hộp cát App Store giới hạn quyền truy cập trực tiếp vào ổ đĩa gốc. Để quét đĩa, vui lòng nhấp vào bên dưới để chọn một thư mục hoặc ổ đĩa.",
   "restoring": "Đang khôi phục...",
   "restore_purchases": "Khôi phục giao dịch",
   "err_resolve_home": "Không thể định vị thư mục cá nhân.",

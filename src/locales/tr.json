@@ -59,6 +59,8 @@
   "system_reserved_area": "Sistem Ayrılmış Alanı",
   "system_overhead_desc1": "Bu, macOS işletim sistemi ve aynı konteyneri paylaşan diğer APFS birimleri tarafından kullanılan depolama alanını temsil eder.",
   "system_overhead_desc2": "Takas alanı, ön yükleme/kurtarma bölümleri, yerel anlık görüntüler ve macOS Sistem Bütünlüğü Koruması (SIP) veya korumalı alan (sandbox) kısıtlamaları tarafından korunan dosyaları içerir.",
+  "sandbox_title": "macOS Korumalı Alan",
+  "sandbox_desc": "App Store Korumalı Alan kısıtlamaları kök sürücüye doğrudan erişimi engeller. Diskinizi taramak için lütfen aşağıya tıklayarak bir klasör veya sürücü seçin.",
   "restoring": "Geri yükleniyor...",
   "restore_purchases": "Satın Alımları Geri Yükle",
   "err_resolve_home": "Ana dizin çözülemedi.",

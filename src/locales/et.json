@@ -59,6 +59,8 @@
   "system_reserved_area": "Süsteemi reserveeritud ala",
   "system_overhead_desc1": "See esindab salvestusruumi, mida kasutavad macOS-operatsioonisüsteem ja teised sama konteinerit jagavad APFS-kettad.",
   "system_overhead_desc2": "See sisaldab saaleala (swap), eelkäivitus-/taastepartitsioone, kohalikke kopeerimistõmmiseid (snapshots) ning faile, mis on kaitstud macOS-i süsteemitervikluse kaitse (SIP) või liivakasti piirangutega.",
+  "sandbox_title": "macOS-i liivakast",
+  "sandbox_desc": "App Store-i liivakast piirab otsest juurdepääsu juurkettale. Ketta skannimiseks klõpsake allpool kausta või ketta valimiseks.",
   "restoring": "Taastamine...",
   "restore_purchases": "Taasta ostud",
   "err_resolve_home": "Kodukataloogi tuvastamine ebaõnnestus.",
