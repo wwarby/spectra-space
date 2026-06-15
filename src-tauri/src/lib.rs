@@ -15,7 +15,7 @@ use menu::{AppMenuState, update_menu_state, update_pro_status, update_demo_data_
 use scanner::{
     ScanResultState, start_scan, cancel_scan, trash_items, get_disk_space,
     quicklook_item, quicklook_preview, get_home_dir, get_directory_children,
-    select_directory, open_item
+    select_directory, open_item, clear_scan_state
 };
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -59,7 +59,8 @@ pub fn run() {
             get_system_telemetry,
             open_url,
             get_sentry_environment,
-            get_directory_children
+            get_directory_children,
+            clear_scan_state
         ])
         .setup(|app| {
             unsafe {

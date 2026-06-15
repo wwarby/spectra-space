@@ -699,16 +699,30 @@ function App() {
     cancelScan: async () => {
       await invoke("cancel_scan");
       handle.sendTelemetrySessionEvent("aborted");
+      pendingLoadsRef.current.clear();
+      setScanResult(null);
+      setNavigationPath([]);
+      setCheckedItems([]);
       setScanState("welcome");
+      try {
+        await invoke("clear_scan_state");
+      } catch (err) {
+        console.error("Failed to clear scan state:", err);
+      }
     },
 
-    reset: () => {
+    reset: async () => {
       handle.sendTelemetrySessionEvent("completed");
       pendingLoadsRef.current.clear();
       setScanResult(null);
       setNavigationPath([]);
       setCheckedItems([]);
       setScanState("welcome");
+      try {
+        await invoke("clear_scan_state");
+      } catch (err) {
+        console.error("Failed to clear scan state:", err);
+      }
     },
 
     columnSelect: async (colIdx, item) => {
