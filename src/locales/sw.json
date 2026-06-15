@@ -91,5 +91,7 @@
   "view_list": "Orodha",
   "column_name": "Jina",
   "column_size": "Ukubwa",
-  "column_kind": "Aina"
+  "column_kind": "Aina",
+  "rescan": "Chunguza Tena",
+  "new_scan": "Uchunguzi Mpya"
 }

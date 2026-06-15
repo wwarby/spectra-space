@@ -91,5 +91,7 @@
   "view_list": "Saraksts",
   "column_name": "Nosaukums",
   "column_size": "Izmērs",
-  "column_kind": "Veids"
+  "column_kind": "Veids",
+  "rescan": "Skenēt vēlreiz",
+  "new_scan": "Jauna skenēšana"
 }

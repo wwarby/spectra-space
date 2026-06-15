@@ -91,5 +91,7 @@
   "view_list": "Листа",
   "column_name": "Име",
   "column_size": "Големина",
-  "column_kind": "Тип"
+  "column_kind": "Тип",
+  "rescan": "Скенирај повторно",
+  "new_scan": "Ново скенирање"
 }

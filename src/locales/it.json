@@ -91,5 +91,7 @@
   "view_list": "Lista",
   "column_name": "Nome",
   "column_size": "Dimensione",
-  "column_kind": "Genere"
+  "column_kind": "Genere",
+  "rescan": "Rianalizza",
+  "new_scan": "Nuova scansione"
 }

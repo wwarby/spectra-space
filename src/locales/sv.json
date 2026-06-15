@@ -91,5 +91,7 @@
   "view_list": "Lista",
   "column_name": "Namn",
   "column_size": "Storlek",
-  "column_kind": "Typ"
+  "column_kind": "Typ",
+  "rescan": "Skanna igen",
+  "new_scan": "Ny skanning"
 }

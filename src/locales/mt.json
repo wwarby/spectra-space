@@ -91,5 +91,7 @@
   "view_list": "Lista",
   "column_name": "Isem",
   "column_size": "Daqs",
-  "column_kind": "Tip"
+  "column_kind": "Tip",
+  "rescan": "Skennja mill-ġdid",
+  "new_scan": "Skennjar ġdid"
 }

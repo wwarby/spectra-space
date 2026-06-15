@@ -91,5 +91,7 @@
   "view_list": "Sąrašas",
   "column_name": "Pavadinimas",
   "column_size": "Dydis",
-  "column_kind": "Tipas"
+  "column_kind": "Tipas",
+  "rescan": "Nuskaityti iš naujo",
+  "new_scan": "Naujas nuskaitymas"
 }

@@ -91,5 +91,7 @@
   "view_list": "Daftar",
   "column_name": "Nama",
   "column_size": "Ukuran",
-  "column_kind": "Jenis"
+  "column_kind": "Jenis",
+  "rescan": "Pindai Ulang",
+  "new_scan": "Pindaian Baru"
 }

@@ -6,6 +6,8 @@
   flex-direction: column;
   min-width: 0;
   height: 100%;
+  padding: 12px;
+  background: rgb(0 0 0 / 10%);
 }
 
 /* Breadcrumb navigation bar */

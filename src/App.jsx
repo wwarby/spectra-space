@@ -973,6 +973,7 @@ function App() {
           onShowUpgradeModal={setShowUpgradeModal}
           scanTriggerSourceRef={scanTriggerSourceRef}
           nudgeTriggerSourceRef={nudgeTriggerSourceRef}
+          onCancel={scanResult ? () => setScanState("results") : null}
         />
       )}
 
@@ -998,8 +999,9 @@ function App() {
             setNavigationPath(newPath);
             setCheckedItems([newPath[newPath.length - 1]]);
           }}
+          onRescan={() => handle.startScanWithPath(scanPath)}
+          onNewScan={() => setScanState("welcome")}
         />
-
       )}
 
       <Footer 

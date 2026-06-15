@@ -91,5 +91,7 @@
   "view_list": "Λίστα",
   "column_name": "Όνομα",
   "column_size": "Μέγεθος",
-  "column_kind": "Είδος"
+  "column_kind": "Είδος",
+  "rescan": "Επανασάρωση",
+  "new_scan": "Νέα σάρωση"
 }

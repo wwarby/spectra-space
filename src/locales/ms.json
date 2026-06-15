@@ -91,5 +91,7 @@
   "view_list": "Senarai",
   "column_name": "Nama",
   "column_size": "Saiz",
-  "column_kind": "Jenis"
+  "column_kind": "Jenis",
+  "rescan": "Imbas Semula",
+  "new_scan": "Imbasan Baru"
 }

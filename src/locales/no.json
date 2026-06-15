@@ -91,5 +91,7 @@
   "view_list": "Liste",
   "column_name": "Navn",
   "column_size": "Størrelse",
-  "column_kind": "Type"
+  "column_kind": "Type",
+  "rescan": "Skann på nytt",
+  "new_scan": "Ny skanning"
 }

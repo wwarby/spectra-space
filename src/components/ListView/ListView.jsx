@@ -34,6 +34,31 @@ export default function ListView({
   const [contextMenu, setContextMenu] = useState(null); // { x, y, item }
   const [, setRenderTrigger] = useState(0);
 
+  // Construct flat list of items that are visible based on expanded paths
+  const getFlatVisibleItems = () => {
+    const list = [];
+    
+    const flatten = (node, depth) => {
+      if (!node || !node.children) return;
+      
+      node.children.forEach(child => {
+        list.push({
+          item: child,
+          depth
+        });
+        
+        if (child.is_dir && expandedPaths.has(child.path)) {
+          flatten(child, depth + 1);
+        }
+      });
+    };
+    
+    flatten(currentNode, 0);
+    return list;
+  };
+
+  const flatVisibleItems = getFlatVisibleItems();
+
   // Resolve kind descriptions from macOS in the background
   useEffect(() => {
     let hasNew = false;
@@ -75,31 +100,6 @@ export default function ListView({
       document.removeEventListener("click", handleDocumentClick);
     };
   }, []);
-
-  // Construct flat list of items that are visible based on expanded paths
-  const getFlatVisibleItems = () => {
-    const list = [];
-    
-    const flatten = (node, depth) => {
-      if (!node || !node.children) return;
-      
-      node.children.forEach(child => {
-        list.push({
-          item: child,
-          depth
-        });
-        
-        if (child.is_dir && expandedPaths.has(child.path)) {
-          flatten(child, depth + 1);
-        }
-      });
-    };
-    
-    flatten(currentNode, 0);
-    return list;
-  };
-
-  const flatVisibleItems = getFlatVisibleItems();
 
   const getKindString = (item) => {
     if (item.is_dir) {

@@ -91,5 +91,7 @@
   "view_list": "Lista",
   "column_name": "Nazwa",
   "column_size": "Rozmiar",
-  "column_kind": "Rodzaj"
+  "column_kind": "Rodzaj",
+  "rescan": "Skanuj ponownie",
+  "new_scan": "Nowe skanowanie"
 }

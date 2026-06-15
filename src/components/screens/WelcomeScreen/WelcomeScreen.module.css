@@ -212,3 +212,33 @@
   font-size: 0.85rem;
   margin-top: 10px;
 }
+
+.cancelBtn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  margin-top: 12px;
+}
+
+.cancelBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-pink);
+  background: rgb(244 63 94 / 8%);
+  box-shadow: 0 0 12px rgb(244 63 94 / 12%);
+}
+
+.cancelBtn:active {
+  transform: translateY(1px);
+}

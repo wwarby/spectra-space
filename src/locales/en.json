@@ -91,5 +91,7 @@
   "view_list": "List",
   "column_name": "Name",
   "column_size": "Size",
-  "column_kind": "Kind"
+  "column_kind": "Kind",
+  "rescan": "Rescan",
+  "new_scan": "New Scan"
 }

@@ -91,5 +91,7 @@
   "view_list": "목록",
   "column_name": "이름",
   "column_size": "크기",
-  "column_kind": "종류"
+  "column_kind": "종류",
+  "rescan": "재스캔",
+  "new_scan": "새 스캔"
 }

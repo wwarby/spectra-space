@@ -91,5 +91,7 @@
   "view_list": "Llista",
   "column_name": "Nom",
   "column_size": "Mida",
-  "column_kind": "Classe"
+  "column_kind": "Classe",
+  "rescan": "Tornar a analitzar",
+  "new_scan": "Nou escaneig"
 }

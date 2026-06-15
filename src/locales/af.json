@@ -91,5 +91,7 @@
   "view_list": "Lys",
   "column_name": "Naam",
   "column_size": "Grootte",
-  "column_kind": "Tipe"
+  "column_kind": "Tipe",
+  "rescan": "Herskandeer",
+  "new_scan": "Nuwe Skandering"
 }

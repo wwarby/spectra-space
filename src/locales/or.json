@@ -91,5 +91,7 @@
   "view_list": "ତାଲିକା",
   "column_name": "ନାମ",
   "column_size": "ଆକାର",
-  "column_kind": "ପ୍ରକାର"
+  "column_kind": "ପ୍ରକାର",
+  "rescan": "ପୁନର୍ବାର ସ୍କାନ କରନ୍ତୁ",
+  "new_scan": "ନୂତന ସ୍କାନ"
 }

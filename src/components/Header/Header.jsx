@@ -1,17 +1,10 @@
 import React from "react";
-import { ArrowLeft } from "lucide-react";
 import { t } from "../../i18n";
 import { formatBytes } from "../../utils";
 import styles from "./Header.module.css";
 
-export default function Header({ scanState, scanResult, onReset }) {
+export default function Header({ scanState, scanResult }) {
   if (scanState === "welcome") return null;
-
-  const handle = {
-    reset: () => {
-      if (onReset) onReset();
-    }
-  };
 
   return (
     <header className={styles.appHeader}>
@@ -29,9 +22,6 @@ export default function Header({ scanState, scanResult, onReset }) {
           <span className={styles.path} title={scanResult.path}>{scanResult.path}</span>
           <span>{t("total_size")}:</span>
           <strong>{formatBytes(scanResult.size)}</strong>
-          <button className={styles.backBtn} onClick={handle.reset}>
-            <ArrowLeft size={14} aria-hidden="true" /> {t("back")}
-          </button>
         </div>
       )}
     </header>

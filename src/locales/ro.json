@@ -91,5 +91,7 @@
   "view_list": "Listă",
   "column_name": "Nume",
   "column_size": "Dimensiune",
-  "column_kind": "Tip"
+  "column_kind": "Tip",
+  "rescan": "Rescanează",
+  "new_scan": "Scanare nouă"
 }

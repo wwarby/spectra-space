@@ -91,5 +91,7 @@
   "view_list": "સૂચિ",
   "column_name": "નામ",
   "column_size": "કદ",
-  "column_kind": "પ્રકાર"
+  "column_kind": "પ્રકાર",
+  "rescan": "ફરીથી સ્કેน કરો",
+  "new_scan": "નવું સ્કેન"
 }

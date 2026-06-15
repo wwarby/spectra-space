@@ -91,5 +91,7 @@
   "view_list": "Lëscht",
   "column_name": "Numm",
   "column_size": "Gréisst",
-  "column_kind": "Typ"
+  "column_kind": "Typ",
+  "rescan": "Scann weiderhuelen",
+  "new_scan": "Neie Scann"
 }

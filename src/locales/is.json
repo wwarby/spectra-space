@@ -91,5 +91,7 @@
   "view_list": "Listi",
   "column_name": "Nafn",
   "column_size": "Stærð",
-  "column_kind": "Tegund"
+  "column_kind": "Tegund",
+  "rescan": "Skanna aftur",
+  "new_scan": "Ný skönnun"
 }

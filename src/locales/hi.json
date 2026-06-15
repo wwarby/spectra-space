@@ -91,5 +91,7 @@
   "view_list": "सूची",
   "column_name": "नाम",
   "column_size": "आकार",
-  "column_kind": "प्रकार"
+  "column_kind": "प्रकार",
+  "rescan": "पुनः स्कैन करें",
+  "new_scan": "नया स्कैन"
 }

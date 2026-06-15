@@ -91,5 +91,7 @@
   "view_list": "Rhestr",
   "column_name": "Enw",
   "column_size": "Maint",
-  "column_kind": "Math"
+  "column_kind": "Math",
+  "rescan": "Ailsganio",
+  "new_scan": "Sgan Newydd"
 }

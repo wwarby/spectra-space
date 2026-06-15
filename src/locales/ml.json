@@ -91,5 +91,7 @@
   "view_list": "ലിസ്റ്റ്",
   "column_name": "പേര്",
   "column_size": "വലുപ്പം",
-  "column_kind": "തരം"
+  "column_kind": "തരം",
+  "rescan": "വീണ്ടും സ്കാൻ ചെയ്യുക",
+  "new_scan": "പുതിയ സ്കാൻ"
 }

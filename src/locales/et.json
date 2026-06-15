@@ -91,5 +91,7 @@
   "view_list": "Loend",
   "column_name": "Nimi",
   "column_size": "Suurus",
-  "column_kind": "Tüüp"
+  "column_kind": "Tüüp",
+  "rescan": "Skanni uuesti",
+  "new_scan": "Uus skannimine"
 }

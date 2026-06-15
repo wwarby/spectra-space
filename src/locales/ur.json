@@ -91,5 +91,7 @@
   "view_list": "فہرست",
   "column_name": "نام",
   "column_size": "سائز",
-  "column_kind": "قسم"
+  "column_kind": "قسم",
+  "rescan": "دوبارہ اسکین کریں",
+  "new_scan": "نیا اسکین"
 }
