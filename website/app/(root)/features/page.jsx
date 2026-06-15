@@ -1,19 +1,19 @@
-import GetStartedPage from '../../components/pages/GetStartedPage/GetStartedPage';
+import FeaturesPage from '../../components/pages/FeaturesPage/FeaturesPage';
 import PageLayout from '../../components/organisms/PageLayout/PageLayout';
 import { makeGenerateMetadata, getPageProps } from '../../route-helpers';
 
 export const generateMetadata = makeGenerateMetadata({
-  path: 'get-started',
-  titleKey: 'nav_get_started',
-  descKey: 'get_started_seo_desc',
-  fallbackTitle: 'Get Started'
+  path: 'features',
+  titleKey: 'nav_features',
+  descKey: 'features_seo_desc',
+  fallbackTitle: 'Features'
 });
 
-export default function GetStarted() {
+export default function Features() {
   const { lang, dict } = getPageProps();
   return (
     <PageLayout lang={lang} dict={dict}>
-      <GetStartedPage dict={dict} />
+      <FeaturesPage dict={dict} />
     </PageLayout>
   );
 }

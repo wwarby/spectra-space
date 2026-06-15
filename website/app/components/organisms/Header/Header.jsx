@@ -18,7 +18,7 @@ export default function Header({ lang, t }) {
   if (pathname) {
     const segments = pathname.split('/').filter(Boolean);
     const lastSegment = segments[segments.length - 1];
-    if (lastSegment && ['get-started', 'faq', 'support', 'privacy', 'terms', 'license'].includes(lastSegment)) {
+    if (lastSegment && ['features', 'faq', 'support', 'privacy', 'terms', 'license'].includes(lastSegment)) {
       tab = lastSegment;
     }
   }
@@ -47,7 +47,7 @@ export default function Header({ lang, t }) {
 
   const navItems = [
     { id: 'home', label: t('nav_home') },
-    { id: 'get-started', label: t('nav_get_started') },
+    { id: 'features', label: t('nav_features') },
     { id: 'faq', label: t('nav_faq') },
     { id: 'support', label: t('nav_support') }
   ];

@@ -26,6 +26,9 @@ export default function PrivacyPage({ dict }) {
 
       <h3>{t('privacy_sec_3_title')}</h3>
       <p>{t('privacy_sec_3_body')}</p>
+
+      <h3>{t('privacy_sec_4_title')}</h3>
+      <p>{t('privacy_sec_4_body')}</p>
     </InfoPageLayout>
   );
 }

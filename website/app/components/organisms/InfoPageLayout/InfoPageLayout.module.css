@@ -99,3 +99,11 @@
     margin-bottom: 0.7rem;
   }
 }
+
+.info-page-section.no-frame {
+  max-width: 1200px;
+}
+
+.info-page-body-noframe {
+  line-height: 1.65;
+}
