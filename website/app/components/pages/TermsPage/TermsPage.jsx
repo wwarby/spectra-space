@@ -12,16 +12,16 @@ export default function TermsPage({ dict }) {
       title={t('terms_title')}
       subtitle={t('terms_last_updated')}
     >
-      <h3>{t('terms_sec_1_title')}</h3>
+      <h2>{t('terms_sec_1_title')}</h2>
       <p>{t('terms_sec_1_body')}</p>
 
-      <h3>{t('terms_sec_2_title')}</h3>
+      <h2>{t('terms_sec_2_title')}</h2>
       <p>{t('terms_sec_2_body')}</p>
 
-      <h3>{t('terms_sec_3_title')}</h3>
+      <h2>{t('terms_sec_3_title')}</h2>
       <p>{t('terms_sec_3_body')}</p>
 
-      <h3>{t('terms_sec_4_title')}</h3>
+      <h2>{t('terms_sec_4_title')}</h2>
       <p>{t('terms_sec_4_body')}</p>
     </InfoPageLayout>
   );

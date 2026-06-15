@@ -44,14 +44,16 @@
   line-height: 1.65;
 }
 
-.info-page-body h3 {
+.info-page-body h3,
+.info-page-body h2 {
   font-size: 1.15rem;
   font-weight: 700;
   margin: 1.25rem 0 0.5rem;
   color: #fff;
 }
 
-.info-page-body h3:first-of-type {
+.info-page-body h3:first-of-type,
+.info-page-body h2:first-of-type {
   margin-top: 0;
 }
 
@@ -89,7 +91,8 @@
     -webkit-backdrop-filter: none !important;
   }
 
-  .info-page-body h3 {
+  .info-page-body h3,
+  .info-page-body h2 {
     margin: 1.15rem 0 0.45rem;
     font-size: 1.1rem;
   }
