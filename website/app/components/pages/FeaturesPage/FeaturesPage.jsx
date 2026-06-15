@@ -219,6 +219,7 @@ export default function FeaturesPage({ dict }) {
                     sizes="(max-width: 900px) 100vw, 750px"
                     className={styles['carousel-image']}
                     priority={idx === 0}
+                    fetchPriority={idx === 0 ? "high" : "low"}
                   />
                 </div>
               ))}
