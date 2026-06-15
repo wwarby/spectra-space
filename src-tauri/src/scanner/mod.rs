@@ -809,78 +809,7 @@ pub async fn get_duplicate_files(
 }
 
 
-#[tauri::command]
-pub fn get_trash_size() -> Result<u64, String> {
-    let home = get_real_home_dir()
-        .or_else(|| dirs::home_dir().map(|p| p.to_string_lossy().into_owned()));
-    if let Some(home_path) = home {
-        let trash_path = PathBuf::from(home_path).join(".Trash");
-        if trash_path.exists() {
-            let mut total_size = 0;
-            
-            // We want to return an error if we cannot read the Trash directory at all,
-            // so the OS prompts the user and we don't silently show "0 B".
-            let entries = std::fs::read_dir(&trash_path)
-                .map_err(|e| format!("Failed to read Trash directory: {}", e))?;
-
-            for entry in entries.flatten() {
-                let path = entry.path();
-                if let Ok(metadata) = std::fs::symlink_metadata(&path) {
-                    if metadata.is_dir() {
-                        let mut sub_size = 0;
-                        fn dir_size(dir: &Path, total: &mut u64) {
-                            if let Ok(entries) = std::fs::read_dir(dir) {
-                                for entry in entries.flatten() {
-                                    let path = entry.path();
-                                    if let Ok(metadata) = std::fs::symlink_metadata(&path) {
-                                        if metadata.is_dir() {
-                                            dir_size(&path, total);
-                                        } else {
-                                            *total += metadata.len();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        dir_size(&path, &mut sub_size);
-                        total_size += sub_size;
-                    } else {
-                        total_size += metadata.len();
-                    }
-                }
-            }
-            Ok(total_size)
-        } else {
-            Ok(0)
-        }
-    } else {
-        Err("Could not resolve home directory".to_string())
-    }
-}
-
-#[tauri::command]
-pub fn empty_trash() -> Result<(), String> {
-    let home = get_real_home_dir()
-        .or_else(|| dirs::home_dir().map(|p| p.to_string_lossy().into_owned()));
-    if let Some(home_path) = home {
-        let trash_path = PathBuf::from(home_path).join(".Trash");
-        if trash_path.exists() {
-            if let Ok(entries) = std::fs::read_dir(&trash_path) {
-                for entry in entries.flatten() {
-                    let path = entry.path();
-                    if path.is_dir() {
-                        let _ = std::fs::remove_dir_all(&path);
-                    } else {
-                        let _ = std::fs::remove_file(&path);
-                    }
-                }
-            }
-        }
-        Ok(())
-    } else {
-        Err("Could not resolve home directory".to_string())
-    }
-}
+// Trash measuring and emptying commands removed
 
 #[cfg(test)]
 mod tests {
@@ -896,33 +825,7 @@ mod tests {
         assert!(disk_space.total >= disk_space.available);
     }
 
-    #[test]
-    fn test_get_trash_size() {
-        let home = get_real_home_dir()
-            .or_else(|| dirs::home_dir().map(|p| p.to_string_lossy().into_owned()));
-        println!("RESOLVED HOME DIR: {:?}", home);
-        if let Some(ref h) = home {
-            let trash_path = PathBuf::from(h).join(".Trash");
-            println!("TRASH PATH: {:?}", trash_path);
-            println!("TRASH PATH EXISTS: {:?}", trash_path.exists());
-            println!("TRASH PATH READ_DIR OK: {:?}", std::fs::read_dir(&trash_path).is_ok());
-            if let Ok(entries) = std::fs::read_dir(&trash_path) {
-                for entry in entries.flatten() {
-                    println!("TRASH ENTRY: {:?}", entry.path());
-                }
-            }
-        }
-        let res = get_trash_size();
-        println!("TRASH SIZE RESULT: {:?}", res);
-        if let Some(ref h) = home {
-            let trash_path = PathBuf::from(h).join(".Trash");
-            if std::fs::read_dir(&trash_path).is_err() {
-                assert!(res.is_err());
-                return;
-            }
-        }
-        assert!(res.is_ok());
-    }
+    // test_get_trash_size removed
 
     #[test]
     fn test_duplicate_trash_flow() {
