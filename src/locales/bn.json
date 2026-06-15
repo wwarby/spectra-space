@@ -32,8 +32,7 @@
   "items_count": "{count}টি আইটেম",
   "item_count": "১টি আইটেম",
   "total_size": "মোট সাইজ",
-  "media": "মিডিয়া",
-  "document": "নথি",
+  "document": "নথিপত্র",
   "archive": "আর্কাইভ",
   "code": "কোড",
   "system": "সিস্টেম",
@@ -80,5 +79,11 @@
   "folder_count": "১টি ফোল্ডার",
   "folders_count": "{count}টি ফোল্ডার",
   "file_count_single": "১টি ফাইল",
-  "files_count": "{count}টি ফাইল"
+  "files_count": "{count}টি ফাইল",
+  "view_columns": "কলাম",
+  "view_treemap": "ট্রিম্যাপ",
+  "treemap_breadcrumb": "ট্রিম্যাপ ব্রেดক্রাম্ব",
+  "audio": "অডিও",
+  "video": "ভিডিও",
+  "image": "ছবি"
 }

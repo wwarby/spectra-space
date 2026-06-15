@@ -32,9 +32,8 @@
   "items_count": "{count} elementu",
   "item_count": "Elementu 1",
   "total_size": "Tamaina osoa",
-  "media": "Multimedia",
-  "document": "Dokumentua",
-  "archive": "Artxiboa",
+  "document": "Dokumentuak",
+  "archive": "Artxiboak",
   "code": "Kodea",
   "system": "Sistema",
   "other": "Besterik",
@@ -80,5 +79,11 @@
   "folder_count": "karpeta 1",
   "folders_count": "{count} karpeta",
   "file_count_single": "fitxategi 1",
-  "files_count": "{count} fitxategi"
+  "files_count": "{count} fitxategi",
+  "view_columns": "Zutabeak",
+  "view_treemap": "Zuhaitz-mapa",
+  "treemap_breadcrumb": "Zuhaitz-maparen nabigazioa",
+  "audio": "Audioak",
+  "video": "Bideoak",
+  "image": "Irudiak"
 }

@@ -32,9 +32,8 @@
   "items_count": "{count} položek",
   "item_count": "1 položka",
   "total_size": "Celková velikost",
-  "media": "Média",
-  "document": "Dokument",
-  "archive": "Archiv",
+  "document": "Dokumenty",
+  "archive": "Archivy",
   "code": "Kód",
   "system": "Systém",
   "other": "Ostatní",
@@ -80,5 +79,11 @@
   "folder_count": "1 složka",
   "folders_count": "{count} složek",
   "file_count_single": "1 soubor",
-  "files_count": "{count} souborů"
+  "files_count": "{count} souborů",
+  "view_columns": "Sloupce",
+  "view_treemap": "Stromová mapa",
+  "treemap_breadcrumb": "Drobečková navigace stromové mapy",
+  "audio": "Zvuky",
+  "video": "Videa",
+  "image": "Obrázky"
 }

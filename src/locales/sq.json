@@ -32,9 +32,8 @@
   "items_count": "{count} artikuj",
   "item_count": "1 artikull",
   "total_size": "Madhësia totale",
-  "media": "Media",
-  "document": "Dokument",
-  "archive": "Arkiv",
+  "document": "Dokumente",
+  "archive": "Arkiva",
   "code": "Kod",
   "system": "Sistem",
   "other": "Tjetër",
@@ -80,5 +79,11 @@
   "folder_count": "1 folder",
   "folders_count": "{count} foldera",
   "file_count_single": "1 skedar",
-  "files_count": "{count} skedarë"
+  "files_count": "{count} skedarë",
+  "view_columns": "Kolonat",
+  "view_treemap": "Hartë peme",
+  "treemap_breadcrumb": "Rruga e lundrimit të hartës së pemës",
+  "audio": "Audio",
+  "video": "Video",
+  "image": "Imazhe"
 }

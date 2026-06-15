@@ -32,9 +32,8 @@
   "items_count": "{count} öge",
   "item_count": "1 öge",
   "total_size": "Toplam boyut",
-  "media": "Medya",
-  "document": "Belge",
-  "archive": "Arşiv",
+  "document": "Belgeler",
+  "archive": "Arşivler",
   "code": "Kod",
   "system": "Sistem",
   "other": "Diğer",
@@ -80,5 +79,11 @@
   "folder_count": "1 klasör",
   "folders_count": "{count} klasör",
   "file_count_single": "1 dosya",
-  "files_count": "{count} dosya"
+  "files_count": "{count} dosya",
+  "view_columns": "Sütunlar",
+  "view_treemap": "Ağaç Haritası",
+  "treemap_breadcrumb": "Ağaç haritası içerik haritası",
+  "audio": "Ses",
+  "video": "Videolar",
+  "image": "Görseller"
 }

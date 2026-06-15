@@ -42,12 +42,14 @@ if (SENTRY_DSN) {
   }
 }
 
-// Intercept browser default context menu in production / release mode
-if (process.env.NODE_ENV === "production" || !import.meta.env.DEV) {
-  document.addEventListener("contextmenu", (e) => {
-    e.preventDefault();
-  });
-}
+// Intercept browser default context menu
+document.addEventListener("contextmenu", (e) => {
+  // Allow default context menu (inspect element) in dev mode with modifier keys
+  if (import.meta.env.DEV && (e.altKey || e.metaKey || e.ctrlKey)) {
+    return;
+  }
+  e.preventDefault();
+});
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

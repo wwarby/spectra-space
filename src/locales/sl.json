@@ -32,9 +32,8 @@
   "items_count": "{count} elementov",
   "item_count": "1 element",
   "total_size": "Skupna velikost",
-  "media": "Mediji",
-  "document": "Dokument",
-  "archive": "Arhiv",
+  "document": "Dokumenti",
+  "archive": "Arhivi",
   "code": "Koda",
   "system": "Sistem",
   "other": "Drugo",
@@ -80,5 +79,11 @@
   "folder_count": "1 mapa",
   "folders_count": "{count} map",
   "file_count_single": "1 datoteka",
-  "files_count": "{count} datotek"
+  "files_count": "{count} datotek",
+  "view_columns": "Stolpci",
+  "view_treemap": "Drevesna karta",
+  "treemap_breadcrumb": "Drobtinasta navigacija drevesnega zemljevida",
+  "audio": "Zvoki",
+  "video": "Videoposnetki",
+  "image": "Slike"
 }

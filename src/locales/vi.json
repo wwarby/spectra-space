@@ -32,7 +32,6 @@
   "items_count": "{count} mục",
   "item_count": "1 mục",
   "total_size": "Tổng dung lượng",
-  "media": "Phương tiện",
   "document": "Tài liệu",
   "archive": "Lưu trữ",
   "code": "Mã",
@@ -80,5 +79,11 @@
   "folder_count": "1 thư mục",
   "folders_count": "{count} thư mục",
   "file_count_single": "1 tệp",
-  "files_count": "{count} tệp"
+  "files_count": "{count} tệp",
+  "view_columns": "Cột",
+  "view_treemap": "Bản đồ cây",
+  "treemap_breadcrumb": "Đường dẫn định vị sơ đồ cây",
+  "audio": "Âm thanh",
+  "video": "Video",
+  "image": "Hình ảnh"
 }

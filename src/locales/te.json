@@ -32,9 +32,8 @@
   "items_count": "{count} అంశాలు",
   "item_count": "1 అంశం",
   "total_size": "మొత్తం పరిమాణం",
-  "media": "మీడియా",
-  "document": "పత్రం",
-  "archive": "ఆర్కైవ్",
+  "document": "పత్రాలు",
+  "archive": "ఆర్కైవ్‌లు",
   "code": "కోడ్",
   "system": "సిస్టమ్",
   "other": "ఇతర",
@@ -80,5 +79,11 @@
   "folder_count": "1 ఫోల్డర్",
   "folders_count": "{count} ఫోల్డర్లు",
   "file_count_single": "1 ఫైల్",
-  "files_count": "{count} ఫైళ్లు"
+  "files_count": "{count} ఫైళ్లు",
+  "view_columns": "నిలువు వరుసలు",
+  "view_treemap": "ట్రీమ్యాప్",
+  "treemap_breadcrumb": "ట్రీమ్యాప్ బ్రెడ్‌క్రంబ్",
+  "audio": "ఆడియోలు",
+  "video": "వీడియోలు",
+  "image": "చిత్రాలు"
 }

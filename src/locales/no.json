@@ -32,8 +32,7 @@
   "items_count": "{count} elementer",
   "item_count": "1 element",
   "total_size": "Total størrelse",
-  "media": "Medier",
-  "document": "Dokument",
+  "document": "Dokumenter",
   "archive": "Arkiv",
   "code": "Kode",
   "system": "System",
@@ -80,5 +79,11 @@
   "folder_count": "1 mappe",
   "folders_count": "{count} mapper",
   "file_count_single": "1 fil",
-  "files_count": "{count} filer"
+  "files_count": "{count} filer",
+  "view_columns": "Kolonner",
+  "view_treemap": "Trekart",
+  "treemap_breadcrumb": "Trækort brødsmule",
+  "audio": "Lyd",
+  "video": "Videoer",
+  "image": "Bilder"
 }

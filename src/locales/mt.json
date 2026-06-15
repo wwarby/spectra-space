@@ -32,9 +32,8 @@
   "items_count": "{count} oġġett",
   "item_count": "Oġġett wieħed",
   "total_size": "Daqs totali",
-  "media": "Medja",
-  "document": "Dokument",
-  "archive": "Arkivju",
+  "document": "Dokumenti",
+  "archive": "Arkivji",
   "code": "Kodiċi",
   "system": "Sistema",
   "other": "Oħrajn",
@@ -80,5 +79,11 @@
   "folder_count": "fowlder wieħed",
   "folders_count": "{count} fowlders",
   "file_count_single": "fajl wieħed",
-  "files_count": "{count} fajls"
+  "files_count": "{count} fajls",
+  "view_columns": "Kolonni",
+  "view_treemap": "Mappa tas-Siġra",
+  "treemap_breadcrumb": "Ruta ta' navigazzjoni tal-mappa tas-siġra",
+  "audio": "Awdjo",
+  "video": "Vidjows",
+  "image": "Stampi"
 }

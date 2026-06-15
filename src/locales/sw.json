@@ -32,7 +32,6 @@
   "items_count": "Vitu {count}",
   "item_count": "Kitu 1",
   "total_size": "Jumla ya ukubwa",
-  "media": "Vyombo vya habari",
   "document": "Nyaraka",
   "archive": "Kumbukumbu",
   "code": "Simbo",
@@ -80,5 +79,11 @@
   "folder_count": "folda 1",
   "folders_count": "folda {count}",
   "file_count_single": "faili 1",
-  "files_count": "faili {count}"
+  "files_count": "faili {count}",
+  "view_columns": "Safu",
+  "view_treemap": "Ramani ya Mti",
+  "treemap_breadcrumb": "Njia ya urambazaji ya ramani ya mti",
+  "audio": "Sauti",
+  "video": "Video",
+  "image": "Picha"
 }

@@ -32,9 +32,8 @@
   "items_count": "{count} உருப்படிகள்",
   "item_count": "1 உருப்படி",
   "total_size": "மொத்த அளவு",
-  "media": "ஊடகம்",
-  "document": "ஆவணம்",
-  "archive": "காப்பகம்",
+  "document": "ஆவணங்கள்",
+  "archive": "காப்பகங்கள்",
   "code": "குறியீடு",
   "system": "அமைப்பு",
   "other": "மற்றவை",
@@ -80,5 +79,11 @@
   "folder_count": "1 கோப்புறை",
   "folders_count": "{count} கோப்புறைகள்",
   "file_count_single": "1 கோப்பு",
-  "files_count": "{count} கோப்புகள்"
+  "files_count": "{count} கோப்புகள்",
+  "view_columns": "நெடுவரிசைகள்",
+  "view_treemap": "ட்ரீமேப்",
+  "treemap_breadcrumb": "டிரீமேப் பிரட்க்ரம்ப்",
+  "audio": "ஆடியோக்கள்",
+  "video": "வீடியோக்கள்",
+  "image": "படங்கள்"
 }

@@ -32,9 +32,8 @@
   "items_count": "{count} פריטים",
   "item_count": "פריต אחד",
   "total_size": "גודל כולל",
-  "media": "מדיה",
-  "document": "מסמך",
-  "archive": "ארכיון",
+  "document": "מסมכים",
+  "archive": "ארכיונים",
   "code": "קוד",
   "system": "מערכת",
   "other": "אחר",
@@ -80,5 +79,11 @@
   "folder_count": "תיקייה אחת",
   "folders_count": "{count} תיקיות",
   "file_count_single": "קובץ אחד",
-  "files_count": "{count} קבצים"
+  "files_count": "{count} קבצים",
+  "view_columns": "עמודות",
+  "view_treemap": "מפת עץ",
+  "treemap_breadcrumb": "נתיב ניווט מפת עץ",
+  "audio": "קבצי שמע",
+  "video": "סרטונים",
+  "image": "תמונות"
 }

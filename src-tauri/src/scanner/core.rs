@@ -14,7 +14,9 @@ pub static CANCEL: AtomicBool = AtomicBool::new(false);
 
 pub fn convert_type_sizes(sizes: &FileTypeSizes) -> HashMap<String, u64> {
     let mut map = HashMap::new();
-    if sizes.media > 0 { map.insert("Media".to_string(), sizes.media); }
+    if sizes.audio > 0 { map.insert("Audio".to_string(), sizes.audio); }
+    if sizes.video > 0 { map.insert("Video".to_string(), sizes.video); }
+    if sizes.image > 0 { map.insert("Image".to_string(), sizes.image); }
     if sizes.document > 0 { map.insert("Document".to_string(), sizes.document); }
     if sizes.archive > 0 { map.insert("Archive".to_string(), sizes.archive); }
     if sizes.code > 0 { map.insert("Code".to_string(), sizes.code); }
@@ -137,10 +139,12 @@ pub fn classify_file(path: &Path) -> &'static str {
 
 fn match_ext(ext_lower: &str) -> &'static str {
     match ext_lower {
-        "mp4" | "mkv" | "avi" | "mov" | "webm" | "m4v" | "flv" | "3gp" | "wmv" | "mpeg" | "mpg" | "ogv" |
-        "mp3" | "wav" | "flac" | "m4a" | "aac" | "wma" | "ogg" | "mid" | "midi" | "aif" | "aiff" | "opus" |
+        "mp3" | "wav" | "flac" | "m4a" | "aac" | "wma" | "ogg" | "mid" | "midi" | "aif" | "aiff" | "opus" => "Audio",
+
+        "mp4" | "mkv" | "avi" | "mov" | "webm" | "m4v" | "flv" | "3gp" | "wmv" | "mpeg" | "mpg" | "ogv" => "Video",
+
         "png" | "jpg" | "jpeg" | "gif" | "webp" | "heic" | "heif" | "bmp" | "tiff" | "tif" | "svg" | "ico" |
-        "psd" | "ai" | "raw" | "nef" | "cr2" | "eps" | "exr" | "hdr" | "tga" | "dds" | "sketch" | "fig" => "Media",
+        "psd" | "ai" | "raw" | "nef" | "cr2" | "eps" | "exr" | "hdr" | "tga" | "dds" | "sketch" | "fig" => "Image",
         
         "pdf" | "docx" | "doc" | "xlsx" | "xls" | "pptx" | "ppt" | "pages" | "numbers" | "key" |
         "txt" | "md" | "rtf" | "csv" | "epub" | "mobi" | "azw" | "odt" | "ods" | "odp" |
@@ -411,7 +415,9 @@ pub fn scan_path<R: tauri::Runtime>(
     for child in &sorted_children {
         if child.is_dir {
             if let Some(ref d) = child.dir_data {
-                type_sizes.media += d.type_sizes.media;
+                type_sizes.audio += d.type_sizes.audio;
+                type_sizes.video += d.type_sizes.video;
+                type_sizes.image += d.type_sizes.image;
                 type_sizes.document += d.type_sizes.document;
                 type_sizes.archive += d.type_sizes.archive;
                 type_sizes.code += d.type_sizes.code;
@@ -420,7 +426,9 @@ pub fn scan_path<R: tauri::Runtime>(
             }
         } else {
             match child.file_type {
-                FileType::Media => type_sizes.media += child.size,
+                FileType::Audio => type_sizes.audio += child.size,
+                FileType::Video => type_sizes.video += child.size,
+                FileType::Image => type_sizes.image += child.size,
                 FileType::Document => type_sizes.document += child.size,
                 FileType::Archive => type_sizes.archive += child.size,
                 FileType::Code => type_sizes.code += child.size,
@@ -529,7 +537,9 @@ fn recalculate_node(node: &mut InMemoryNode) {
                 if let Some(ref d) = child.dir_data {
                     dir_count += d.dir_count + 1;
                     file_count += d.file_count;
-                    type_sizes.media += d.type_sizes.media;
+                    type_sizes.audio += d.type_sizes.audio;
+                    type_sizes.video += d.type_sizes.video;
+                    type_sizes.image += d.type_sizes.image;
                     type_sizes.document += d.type_sizes.document;
                     type_sizes.archive += d.type_sizes.archive;
                     type_sizes.code += d.type_sizes.code;
@@ -539,7 +549,9 @@ fn recalculate_node(node: &mut InMemoryNode) {
             } else {
                 file_count += 1;
                 match child.file_type {
-                    FileType::Media => type_sizes.media += child.size,
+                    FileType::Audio => type_sizes.audio += child.size,
+                    FileType::Video => type_sizes.video += child.size,
+                    FileType::Image => type_sizes.image += child.size,
                     FileType::Document => type_sizes.document += child.size,
                     FileType::Archive => type_sizes.archive += child.size,
                     FileType::Code => type_sizes.code += child.size,
@@ -561,8 +573,8 @@ mod tests {
 
     #[test]
     fn test_classify_file() {
-        assert_eq!(classify_file(Path::new("video.mp4")), "Media");
-        assert_eq!(classify_file(Path::new("image.PNG")), "Media");
+        assert_eq!(classify_file(Path::new("video.mp4")), "Video");
+        assert_eq!(classify_file(Path::new("image.PNG")), "Image");
         assert_eq!(classify_file(Path::new("document.pdf")), "Document");
         assert_eq!(classify_file(Path::new("archive.tar.gz")), "Archive");
         assert_eq!(classify_file(Path::new("code.rs")), "Code");

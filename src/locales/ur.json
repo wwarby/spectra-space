@@ -32,9 +32,8 @@
   "items_count": "{count} اشیاء",
   "item_count": "۱ آئٹم",
   "total_size": "کل سائز",
-  "media": "میڈیا",
-  "document": "دستاویز",
-  "archive": "آرکائیو",
+  "document": "دستاویزات",
+  "archive": "آرکائیوز",
   "code": "کوڈ",
   "system": "سسٹم",
   "other": "دیگر",
@@ -80,5 +79,11 @@
   "folder_count": "1 فولڈر",
   "folders_count": "{count} فولڈرز",
   "file_count_single": "1 فائل",
-  "files_count": "{count} فائلیں"
+  "files_count": "{count} فائلیں",
+  "view_columns": "کالم",
+  "view_treemap": "ٹری میپ",
+  "treemap_breadcrumb": "شجرہ نقشہ کا راستہ",
+  "audio": "آڈیو",
+  "video": "ویڈیو",
+  "image": "تصاویر"
 }

@@ -32,9 +32,8 @@
   "items_count": "{count} Elementer",
   "item_count": "1 Element",
   "total_size": "Gesamtgréisst",
-  "media": "Medien",
-  "document": "Dokument",
-  "archive": "Archiv",
+  "document": "Dokumenter",
+  "archive": "Archiver",
   "code": "Code",
   "system": "System",
   "other": "Aneres",
@@ -80,5 +79,11 @@
   "folder_count": "1 Ordner",
   "folders_count": "{count} Ordner",
   "file_count_single": "1 Datei",
-  "files_count": "{count} Dateien"
+  "files_count": "{count} Dateien",
+  "view_columns": "Spalten",
+  "view_treemap": "Baamkaart",
+  "treemap_breadcrumb": "Broutgrimmelen vum Baumdiagramm",
+  "audio": "Audio",
+  "video": "Videoen",
+  "image": "Biller"
 }

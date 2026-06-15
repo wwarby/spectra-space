@@ -32,7 +32,6 @@
   "items_count": "{count} objekt",
   "item_count": "1 objekt",
   "total_size": "Total storlek",
-  "media": "Media",
   "document": "Dokument",
   "archive": "Arkiv",
   "code": "Kod",
@@ -80,5 +79,11 @@
   "folder_count": "1 mapp",
   "folders_count": "{count} mappar",
   "file_count_single": "1 fil",
-  "files_count": "{count} filer"
+  "files_count": "{count} filer",
+  "view_columns": "Kolumner",
+  "view_treemap": "Trädkarta",
+  "treemap_breadcrumb": "Brödsmulor för trädmapp",
+  "audio": "Ljud",
+  "video": "Videor",
+  "image": "Bilder"
 }

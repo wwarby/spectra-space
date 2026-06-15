@@ -32,7 +32,6 @@
   "items_count": "{count} 個の項目",
   "item_count": "1 個の項目",
   "total_size": "合計サイズ",
-  "media": "メディア",
   "document": "ドキュメント",
   "archive": "アーカイブ",
   "code": "コード",
@@ -80,5 +79,11 @@
   "folder_count": "1 個のフォルダー",
   "folders_count": "{count} 個 of フォルダー",
   "file_count_single": "1 個のファイル",
-  "files_count": "{count} 個のファイル"
+  "files_count": "{count} 個のファイル",
+  "view_columns": "カラム",
+  "view_treemap": "ツリーマップ",
+  "treemap_breadcrumb": "ツリーマップブレッドクラム",
+  "audio": "オーディオ",
+  "video": "ビデオ",
+  "image": "画像"
 }

@@ -32,9 +32,8 @@
   "items_count": "{count} elem",
   "item_count": "1 elem",
   "total_size": "Teljes méret",
-  "media": "Média",
-  "document": "Dokumentum",
-  "archive": "Archívum",
+  "document": "Dokumentumok",
+  "archive": "Archívumok",
   "code": "Kód",
   "system": "Rendszer",
   "other": "Egyéb",
@@ -80,5 +79,11 @@
   "folder_count": "1 mappa",
   "folders_count": "{count} mappa",
   "file_count_single": "1 fájl",
-  "files_count": "{count} fájl"
+  "files_count": "{count} fájl",
+  "view_columns": "Oszlopok",
+  "view_treemap": "Fatérkép",
+  "treemap_breadcrumb": "Fatérkép kenyérmorzsa",
+  "audio": "Hangok",
+  "video": "Videók",
+  "image": "Képek"
 }

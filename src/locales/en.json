@@ -32,9 +32,8 @@
   "items_count": "{count} items",
   "item_count": "1 item",
   "total_size": "Total size",
-  "media": "Media",
-  "document": "Document",
-  "archive": "Archive",
+  "document": "Documents",
+  "archive": "Archives",
   "code": "Code",
   "system": "System",
   "other": "Other",
@@ -80,5 +79,11 @@
   "folder_count": "1 folder",
   "folders_count": "{count} folders",
   "file_count_single": "1 file",
-  "files_count": "{count} files"
+  "files_count": "{count} files",
+  "view_columns": "Columns",
+  "view_treemap": "Treemap",
+  "treemap_breadcrumb": "Treemap breadcrumb",
+  "audio": "Audios",
+  "video": "Videos",
+  "image": "Images"
 }

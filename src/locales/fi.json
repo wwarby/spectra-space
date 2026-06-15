@@ -32,9 +32,8 @@
   "items_count": "{count} kohdetta",
   "item_count": "1 kohde",
   "total_size": "Kokonaiskoko",
-  "media": "Media",
-  "document": "Asiakirja",
-  "archive": "Arkisto",
+  "document": "Asiakirjat",
+  "archive": "Arkistot",
   "code": "Koodi",
   "system": "Järjestelmä",
   "other": "Muu",
@@ -80,5 +79,11 @@
   "folder_count": "1 kansio",
   "folders_count": "{count} kansiota",
   "file_count_single": "1 tiedosto",
-  "files_count": "{count} tiedostoa"
+  "files_count": "{count} tiedostoa",
+  "view_columns": "Sarakkeet",
+  "view_treemap": "Puukartta",
+  "treemap_breadcrumb": "Puukartan leivänmuru",
+  "audio": "Äänitiedostot",
+  "video": "Videot",
+  "image": "Kuvat"
 }

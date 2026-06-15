@@ -32,9 +32,8 @@
   "items_count": "{count} mír",
   "item_count": "1 mhír",
   "total_size": "Méid iomlán",
-  "media": "Meáin",
-  "document": "Doiciméad",
-  "archive": "Cartlann",
+  "document": "Cáipéisí",
+  "archive": "Cartlanna",
   "code": "Cód",
   "system": "Córas",
   "other": "Eile",
@@ -80,5 +79,11 @@
   "folder_count": "1 fhillteán",
   "folders_count": "{count} fillteán",
   "file_count_single": "1 chomhad",
-  "files_count": "{count} comhad"
+  "files_count": "{count} comhad",
+  "view_columns": "Colúin",
+  "view_treemap": "Léarscáil Crainn",
+  "treemap_breadcrumb": "Léarscáil crainn breadcrumb",
+  "audio": "Fuaimeanna",
+  "video": "Físeáin",
+  "image": "Íomhánna"
 }

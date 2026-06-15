@@ -21,7 +21,7 @@ const formatDate = (timestamp) => {
   }
 };
 
-export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTrash }) {
+export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTrash, hideDeleteBtn }) {
   if (!checkedItems || checkedItems.length === 0) return null;
 
   const handle = {
@@ -159,7 +159,7 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
       {!isOverhead && <DistributionChart selectedItems={checkedItems} />}
 
       {/* Delete button (block deleting root scan path or system overhead) */}
-      {checkedItems.every(x => x.path !== scanResult.path && x.path !== "/[System Overhead]" && !x.path.endsWith("/[Other]")) && (
+      {!hideDeleteBtn && checkedItems.every(x => x.path !== scanResult.path && x.path !== "/[System Overhead]" && !x.path.endsWith("/[Other]")) && (
         <div className={styles.actionButtons}>
           <button className={styles.trashBtn} onClick={handle.triggerTrash}>
             <Trash2 size={16} aria-hidden="true" />

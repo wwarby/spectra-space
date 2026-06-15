@@ -32,9 +32,8 @@
   "items_count": "{count} στοιχεία",
   "item_count": "1 στοιχείο",
   "total_size": "Συνολικό μέγεθος",
-  "media": "Πολυμέσα",
-  "document": "Έγγραφο",
-  "archive": "Αρχειοθήκη",
+  "document": "Έγγραφα",
+  "archive": "Αρχειοθήκες",
   "code": "Κώδικας",
   "system": "Σύστημα",
   "other": "Άλλο",
@@ -80,5 +79,11 @@
   "folder_count": "1 φάκελος",
   "folders_count": "{count} φάκελοι",
   "file_count_single": "1 αρχείο",
-  "files_count": "{count} αρχεία"
+  "files_count": "{count} αρχεία",
+  "view_columns": "Στήλες",
+  "view_treemap": "Δενδροχάρτης",
+  "treemap_breadcrumb": "Πλοήγηση δενδροχάρτη",
+  "audio": "Ήχοι",
+  "video": "Βίντεο",
+  "image": "Εικόνες"
 }

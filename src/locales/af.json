@@ -32,9 +32,8 @@
   "items_count": "{count} items",
   "item_count": "1 item",
   "total_size": "Totale grootte",
-  "media": "Media",
-  "document": "Dokument",
-  "archive": "Argief",
+  "document": "Dokumente",
+  "archive": "Argiewe",
   "code": "Kode",
   "system": "Stelsel",
   "other": "Ander",
@@ -80,5 +79,11 @@
   "folder_count": "1 gids",
   "folders_count": "{count} gidse",
   "file_count_single": "1 lêer",
-  "files_count": "{count} lêers"
+  "files_count": "{count} lêers",
+  "view_columns": "Kolomme",
+  "view_treemap": "Boomkaart",
+  "treemap_breadcrumb": "Boomkaart-broodkrummel",
+  "audio": "Oudio",
+  "video": "Video's",
+  "image": "Beelde"
 }

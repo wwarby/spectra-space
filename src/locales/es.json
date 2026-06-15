@@ -32,9 +32,8 @@
   "items_count": "{count} elementos",
   "item_count": "1 elemento",
   "total_size": "Tamaño total",
-  "media": "Multimedia",
-  "document": "Documento",
-  "archive": "Archivo comprimido",
+  "document": "Documentos",
+  "archive": "Archivos",
   "code": "Código",
   "system": "Sistema",
   "other": "Otro",
@@ -80,5 +79,11 @@
   "folder_count": "1 carpeta",
   "folders_count": "{count} carpetas",
   "file_count_single": "1 archivo",
-  "files_count": "{count} archivos"
+  "files_count": "{count} archivos",
+  "view_columns": "Columnas",
+  "view_treemap": "Mapa de árbol",
+  "treemap_breadcrumb": "Ruta de navegación del mapa de árbol",
+  "audio": "Audios",
+  "video": "Videos",
+  "image": "Imágenes"
 }

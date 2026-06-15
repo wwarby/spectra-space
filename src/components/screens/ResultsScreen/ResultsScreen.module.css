@@ -3,12 +3,76 @@
 .resultsWorkspace {
   flex: 1;
   display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+
+.mainViewArea {
+  flex: 1;
+  display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-.workspacePanels {
+.viewContent {
   flex: 1;
   display: flex;
   overflow: hidden;
 }
+
+/* View mode toggle bar */
+.viewToggleBar {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px 0;
+  flex-shrink: 0;
+}
+
+.viewToggle {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  padding: 2px;
+  backdrop-filter: var(--glass-blur);
+  gap: 2px;
+}
+
+.viewToggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.viewToggleBtn:hover {
+  color: var(--text-secondary);
+  background: rgb(255 255 255 / 4%);
+}
+
+.viewToggleActive {
+  background: rgb(99 102 241 / 20%);
+  color: var(--text-primary);
+  box-shadow: 0 0 8px rgb(99 102 241 / 15%);
+}
+
+.viewToggleActive:hover {
+  background: rgb(99 102 241 / 25%);
+  color: var(--text-primary);
+}
+
+.viewToggleLabel {
+  letter-spacing: 0.2px;
+}
+
