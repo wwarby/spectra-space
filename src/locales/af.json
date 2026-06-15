@@ -87,5 +87,9 @@
   "video": "Video's",
   "image": "Beelde",
   "view_sunburst": "Sonstraal",
-  "sunburst_breadcrumb": "Sonstraal navigasie"
+  "sunburst_breadcrumb": "Sonstraal navigasie",
+  "view_list": "Lys",
+  "column_name": "Naam",
+  "column_size": "Grootte",
+  "column_kind": "Tipe"
 }

@@ -87,5 +87,9 @@
   "video": "视频",
   "image": "图像",
   "view_sunburst": "旭日图",
-  "sunburst_breadcrumb": "旭日图面包屑"
+  "sunburst_breadcrumb": "旭日图面包屑",
+  "view_list": "列表",
+  "column_name": "名称",
+  "column_size": "大小",
+  "column_kind": "种类"
 }

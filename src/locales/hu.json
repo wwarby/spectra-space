@@ -87,5 +87,9 @@
   "video": "Videók",
   "image": "Képek",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Sunburst navigáció"
+  "sunburst_breadcrumb": "Sunburst navigáció",
+  "view_list": "Lista",
+  "column_name": "Név",
+  "column_size": "Méret",
+  "column_kind": "Típus"
 }

@@ -87,5 +87,9 @@
   "video": "Vídeos",
   "image": "Imatges",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Ruta de navegació Sunburst"
+  "sunburst_breadcrumb": "Ruta de navegació Sunburst",
+  "view_list": "Llista",
+  "column_name": "Nom",
+  "column_size": "Mida",
+  "column_kind": "Classe"
 }

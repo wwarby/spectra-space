@@ -87,5 +87,9 @@
   "video": "סרטונים",
   "image": "תמונות",
   "view_sunburst": "קרני שמש",
-  "sunburst_breadcrumb": "פירורי לחם קרני שמש"
+  "sunburst_breadcrumb": "פירורי לחם קרני שמש",
+  "view_list": "רשימה",
+  "column_name": "שם",
+  "column_size": "גודל",
+  "column_kind": "סוג"
 }

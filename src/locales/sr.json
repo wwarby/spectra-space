@@ -87,5 +87,9 @@
   "video": "Видео",
   "image": "Слике",
   "view_sunburst": "Зракасти графикон",
-  "sunburst_breadcrumb": "Навигација зракастог графикона"
+  "sunburst_breadcrumb": "Навигација зракастог графикона",
+  "view_list": "Листа",
+  "column_name": "Име",
+  "column_size": "Величина",
+  "column_kind": "Врста"
 }

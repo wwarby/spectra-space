@@ -87,5 +87,9 @@
   "video": "ভিডিও",
   "image": "ছবি",
   "view_sunburst": "সানবার্স্ট",
-  "sunburst_breadcrumb": "সানবার্স্ট ব্রেڈক্রাম্ব"
+  "sunburst_breadcrumb": "সানবার্স্ট ব্রেڈক্রাম্ব",
+  "view_list": "তালিকা",
+  "column_name": "নাম",
+  "column_size": "আকার",
+  "column_kind": "ধরন"
 }

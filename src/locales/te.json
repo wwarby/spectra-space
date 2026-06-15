@@ -87,5 +87,9 @@
   "video": "వీడియోలు",
   "image": "చిత్రాలు",
   "view_sunburst": "సన్ బర్స్ట్",
-  "sunburst_breadcrumb": "సన్ బర్స్ట్ నావిగేషన్"
+  "sunburst_breadcrumb": "సన్ బర్స్ట్ నావిగేషన్",
+  "view_list": "జాబితా",
+  "column_name": "పేరు",
+  "column_size": "పరిమాణం",
+  "column_kind": "రకం"
 }

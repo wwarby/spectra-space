@@ -87,5 +87,9 @@
   "video": "Videoer",
   "image": "Bilder",
   "view_sunburst": "Solstråle",
-  "sunburst_breadcrumb": "Sunburst brødsmuler"
+  "sunburst_breadcrumb": "Sunburst brødsmuler",
+  "view_list": "Liste",
+  "column_name": "Navn",
+  "column_size": "Størrelse",
+  "column_kind": "Type"
 }

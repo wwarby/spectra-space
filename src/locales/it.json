@@ -87,5 +87,9 @@
   "video": "Video",
   "image": "Immagini",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Briciole di pane Sunburst"
+  "sunburst_breadcrumb": "Briciole di pane Sunburst",
+  "view_list": "Lista",
+  "column_name": "Nome",
+  "column_size": "Dimensione",
+  "column_kind": "Genere"
 }

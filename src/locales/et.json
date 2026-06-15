@@ -87,5 +87,9 @@
   "video": "Videod",
   "image": "Pildid",
   "view_sunburst": "Kiirtediagramm",
-  "sunburst_breadcrumb": "Kiirtediagrammi navigatsiooneelement"
+  "sunburst_breadcrumb": "Kiirtediagrammi navigatsiooneelement",
+  "view_list": "Loend",
+  "column_name": "Nimi",
+  "column_size": "Suurus",
+  "column_kind": "Tüüp"
 }

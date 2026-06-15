@@ -87,5 +87,9 @@
   "video": "Videa",
   "image": "Obrázky",
   "view_sunburst": "Paprskový",
-  "sunburst_breadcrumb": "Drobečková navigace paprskového grafu"
+  "sunburst_breadcrumb": "Drobečková navigace paprskového grafu",
+  "view_list": "Seznam",
+  "column_name": "Název",
+  "column_size": "Velikost",
+  "column_kind": "Druh"
 }

@@ -87,5 +87,9 @@
   "video": "Video",
   "image": "Imej",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Jejak navigasi Sunburst"
+  "sunburst_breadcrumb": "Jejak navigasi Sunburst",
+  "view_list": "Senarai",
+  "column_name": "Nama",
+  "column_size": "Saiz",
+  "column_kind": "Jenis"
 }

@@ -87,5 +87,9 @@
   "video": "비디오",
   "image": "이미지",
   "view_sunburst": "선버스트",
-  "sunburst_breadcrumb": "선버스트 이동 경로"
+  "sunburst_breadcrumb": "선버스트 이동 경로",
+  "view_list": "목록",
+  "column_name": "이름",
+  "column_size": "크기",
+  "column_kind": "종류"
 }

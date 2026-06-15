@@ -87,5 +87,9 @@
   "video": "Vaizdo įrašai",
   "image": "Vaizdai",
   "view_sunburst": "Saulės spindulių diagrama",
-  "sunburst_breadcrumb": "Saulės spindulių diagramos navigacijos kelias"
+  "sunburst_breadcrumb": "Saulės spindulių diagramos navigacijos kelias",
+  "view_list": "Sąrašas",
+  "column_name": "Pavadinimas",
+  "column_size": "Dydis",
+  "column_kind": "Tipas"
 }

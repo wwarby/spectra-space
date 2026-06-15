@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { LayoutList, LayoutGrid, PieChart } from "lucide-react";
+import { Columns, List, LayoutGrid, PieChart } from "lucide-react";
 import { t } from "../../../i18n";
 import ColumnView from "../../ColumnView/ColumnView";
+import ListView from "../../ListView/ListView";
 import TreemapView from "../../TreemapView/TreemapView";
 import SunburstView from "../../SunburstView/SunburstView";
 import DetailsSidebar from "../../DetailsSidebar/DetailsSidebar";
@@ -43,8 +44,17 @@ export default function ResultsScreen({
               title={t("view_columns")}
               aria-pressed={viewMode === "column"}
             >
-              <LayoutList size={14} aria-hidden="true" />
+              <Columns size={14} aria-hidden="true" />
               <span className={styles.viewToggleLabel}>{t("view_columns")}</span>
+            </button>
+            <button
+              className={`${styles.viewToggleBtn} ${viewMode === "list" ? styles.viewToggleActive : ""}`}
+              onClick={() => setViewMode("list")}
+              title={t("view_list")}
+              aria-pressed={viewMode === "list"}
+            >
+              <List size={14} aria-hidden="true" />
+              <span className={styles.viewToggleLabel}>{t("view_list")}</span>
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "treemap" ? styles.viewToggleActive : ""}`}
@@ -74,6 +84,17 @@ export default function ResultsScreen({
               checkedItems={checkedItems}
               onSelect={onColumnSelect}
               onCheckedChange={onCheckedChange}
+              onTriggerTrash={onTriggerTrash}
+            />
+          )}
+          {viewMode === "list" && (
+            <ListView
+              currentNode={currentNode}
+              navigationPath={navigationPath}
+              checkedItems={checkedItems}
+              onSelect={onColumnSelect}
+              onCheckedChange={onCheckedChange}
+              onNavigateToDepth={onNavigateToDepth}
               onTriggerTrash={onTriggerTrash}
             />
           )}
@@ -107,7 +128,7 @@ export default function ResultsScreen({
         checkedItems={checkedItems}
         scanResult={scanResult}
         onTriggerTrash={onTriggerTrash}
-        hideDeleteBtn={viewMode !== "column"}
+        hideDeleteBtn={viewMode !== "column" && viewMode !== "list"}
       />
     </div>
   );

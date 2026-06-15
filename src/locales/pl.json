@@ -87,5 +87,9 @@
   "video": "Wideo",
   "image": "Obrazy",
   "view_sunburst": "Wykres słoneczny",
-  "sunburst_breadcrumb": "Ścieżka nawigacji wykresu słonecznego"
+  "sunburst_breadcrumb": "Ścieżka nawigacji wykresu słonecznego",
+  "view_list": "Lista",
+  "column_name": "Nazwa",
+  "column_size": "Rozmiar",
+  "column_kind": "Rodzaj"
 }

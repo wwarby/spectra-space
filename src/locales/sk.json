@@ -87,5 +87,9 @@
   "video": "Videá",
   "image": "Obrázky",
   "view_sunburst": "Paprskový",
-  "sunburst_breadcrumb": "Drobková navigácia paprskového grafu"
+  "sunburst_breadcrumb": "Drobková navigácia paprskového grafu",
+  "view_list": "Zoznam",
+  "column_name": "Názov",
+  "column_size": "Veľkosť",
+  "column_kind": "Druh"
 }

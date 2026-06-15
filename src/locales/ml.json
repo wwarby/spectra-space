@@ -87,5 +87,9 @@
   "video": "വീഡിയോ",
   "image": "ചിത്രങ്ങൾ",
   "view_sunburst": "സൺബർസ്റ്റ്",
-  "sunburst_breadcrumb": "സൺബർസ്റ്റ് ബ്രെഡ്ക്രംബ്"
+  "sunburst_breadcrumb": "സൺബർസ്റ്റ് ബ്രെഡ്ക്രംബ്",
+  "view_list": "ലിസ്റ്റ്",
+  "column_name": "പേര്",
+  "column_size": "വലുപ്പം",
+  "column_kind": "തരം"
 }

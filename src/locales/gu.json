@@ -87,5 +87,9 @@
   "video": "વિડિઓ",
   "image": "છબીઓ",
   "view_sunburst": "સનબર્સ્ટ",
-  "sunburst_breadcrumb": "સનબર્સ્ટ બ્રેડક્રમ્બ"
+  "sunburst_breadcrumb": "સનબર્સ્ટ બ્રેડક્રમ્બ",
+  "view_list": "સૂચિ",
+  "column_name": "નામ",
+  "column_size": "કદ",
+  "column_kind": "પ્રકાર"
 }

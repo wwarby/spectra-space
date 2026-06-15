@@ -87,5 +87,9 @@
   "video": "Video's",
   "image": "Afbeeldingen",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Sunburst broodkruimel"
+  "sunburst_breadcrumb": "Sunburst broodkruimel",
+  "view_list": "Lijst",
+  "column_name": "Naam",
+  "column_size": "Grootte",
+  "column_kind": "Soort"
 }

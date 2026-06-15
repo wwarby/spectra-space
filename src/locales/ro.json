@@ -87,5 +87,9 @@
   "video": "Videoclipuri",
   "image": "Imagini",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Cale de navigare Sunburst"
+  "sunburst_breadcrumb": "Cale de navigare Sunburst",
+  "view_list": "Listă",
+  "column_name": "Nume",
+  "column_size": "Dimensiune",
+  "column_kind": "Tip"
 }

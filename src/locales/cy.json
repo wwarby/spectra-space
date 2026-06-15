@@ -87,5 +87,9 @@
   "video": "Fideos",
   "image": "Delweddau",
   "view_sunburst": "Sunburst",
-  "sunburst_breadcrumb": "Briwsion bara Sunburst"
+  "sunburst_breadcrumb": "Briwsion bara Sunburst",
+  "view_list": "Rhestr",
+  "column_name": "Enw",
+  "column_size": "Maint",
+  "column_kind": "Math"
 }
