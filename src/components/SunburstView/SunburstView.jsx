@@ -33,17 +33,11 @@ const TYPE_COLORS = {
 
 function getNodeColor(node) {
   if (node.is_dir) {
-    // Generate a beautiful, stable HSL color based on the folder path
-    let hash = 0;
-    const path = node.path || "";
-    for (let i = 0; i < path.length; i++) {
-      hash = path.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    const hue = Math.abs(hash) % 360;
+    // Folders in the sunburst display structural paths and use a uniform translucent indigo color
     return {
-      bg: `hsla(${hue}, 75%, 50%, 0.35)`,
-      border: `hsla(${hue}, 75%, 50%, 0.55)`,
-      label: `hsl(${hue}, 85%, 65%)`
+      bg: "rgb(99 102 241 / 12%)",
+      border: "rgb(99 102 241 / 30%)",
+      label: "#6366f1"
     };
   }
   return TYPE_COLORS[node.file_type] || TYPE_COLORS.Other;
@@ -372,7 +366,7 @@ export default function SunburstView({
         const actualItemSize = item.actualSize !== undefined ? item.actualSize : item.size;
         const percent = totalSize > 0 ? ((actualItemSize / totalSize) * 100).toFixed(1) : "0";
         setTooltip({
-          name: item.name,
+          name: item.path === "/[System Overhead]" ? t("unscanned_space") : item.path?.endsWith("/[Other]") ? t("other") : item.name,
           size: formatBytes(actualItemSize),
           percent,
           isDir: item.is_dir,
@@ -429,7 +423,7 @@ export default function SunburstView({
         onClick={() => handle.breadcrumbClick(i)}
         disabled={isLast}
       >
-        {node.name}
+        {node.path === "/[System Overhead]" ? t("unscanned_space") : node.path?.endsWith("/[Other]") ? t("other") : node.name}
       </button>
     );
     if (!isLast) {
@@ -514,11 +508,11 @@ export default function SunburstView({
   if (isCenterHovered && canGoUp && parentNode) {
     isDisplayingGoUp = true;
     centerLabel = t("back");
-    centerSize = parentNode.name;
+    centerSize = parentNode.path === "/[System Overhead]" ? t("unscanned_space") : parentNode.path?.endsWith("/[Other]") ? t("other") : parentNode.name;
     centerPercent = "";
     centerMeta = t("reveal_in_finder");
   } else if (hoveredNode) {
-    centerLabel = hoveredNode.name;
+    centerLabel = hoveredNode.path === "/[System Overhead]" ? t("unscanned_space") : hoveredNode.path?.endsWith("/[Other]") ? t("other") : hoveredNode.name;
     const actualHoveredSize = hoveredNode.actualSize !== undefined ? hoveredNode.actualSize : hoveredNode.size;
     centerSize = formatBytes(actualHoveredSize);
     const percentVal = totalSize > 0 ? ((actualHoveredSize / totalSize) * 100).toFixed(1) : "0";
@@ -533,7 +527,7 @@ export default function SunburstView({
       centerMeta = hoveredNode.file_type || t("file");
     }
   } else {
-    centerLabel = currentNode.name;
+    centerLabel = currentNode.path === "/[System Overhead]" ? t("unscanned_space") : currentNode.path?.endsWith("/[Other]") ? t("other") : currentNode.name;
     centerSize = formatBytes(currentNode.size);
     centerPercent = "100%";
     const fc = currentNode.file_count || 0;

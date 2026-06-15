@@ -90,12 +90,14 @@
 
 /* Annular Sectors */
 .sector {
-  transition: filter 0.18s ease, stroke-width 0.15s ease, opacity 0.15s ease;
+  transition: filter 0.22s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.15s ease;
   cursor: pointer;
 }
 
 .sector:hover {
-  filter: brightness(1.25) drop-shadow(0 0 8px var(--accent-indigo));
+  filter: brightness(1.18) drop-shadow(0 0 14px rgb(99 102 241 / 20%)) drop-shadow(0 0 4px rgb(99 102 241 / 15%));
+  stroke: rgb(255 255 255 / 45%) !important;
+  stroke-width: 1.5px !important;
   opacity: 1 !important;
 }
 
