@@ -91,5 +91,7 @@
   "view_list": "Liste",
   "column_name": "Name",
   "column_size": "Größe",
-  "column_kind": "Art"
+  "column_kind": "Art",
+  "rescan": "Erneut scannen",
+  "new_scan": "Neuer Scan"
 }

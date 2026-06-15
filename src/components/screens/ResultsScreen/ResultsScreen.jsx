@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Columns, List, LayoutGrid, PieChart } from "lucide-react";
+import { Columns, List, LayoutGrid, PieChart, RefreshCw, Plus } from "lucide-react";
 import { t } from "../../../i18n";
 import ColumnView from "../../ColumnView/ColumnView";
 import ListView from "../../ListView/ListView";
@@ -16,9 +16,18 @@ export default function ResultsScreen({
   onColumnSelect,
   onCheckedChange,
   onTriggerTrash,
-  onNavigateToDepth
+  onNavigateToDepth,
+  onRescan,
+  onNewScan
 }) {
-  const [viewMode, setViewMode] = useState("column");
+  const [viewMode, setViewMode] = useState(() => {
+    return localStorage.getItem("spectra-space-view-mode") || "column";
+  });
+
+  const handleSetViewMode = (mode) => {
+    setViewMode(mode);
+    localStorage.setItem("spectra-space-view-mode", mode);
+  };
 
   // For treemap, we need the deepest directory in the path
   // If the last item is a file, go one level up to its parent directory
@@ -40,7 +49,7 @@ export default function ResultsScreen({
           <div className={styles.viewToggle}>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "column" ? styles.viewToggleActive : ""}`}
-              onClick={() => setViewMode("column")}
+              onClick={() => handleSetViewMode("column")}
               title={t("view_columns")}
               aria-pressed={viewMode === "column"}
             >
@@ -49,7 +58,7 @@ export default function ResultsScreen({
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "list" ? styles.viewToggleActive : ""}`}
-              onClick={() => setViewMode("list")}
+              onClick={() => handleSetViewMode("list")}
               title={t("view_list")}
               aria-pressed={viewMode === "list"}
             >
@@ -58,7 +67,7 @@ export default function ResultsScreen({
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "treemap" ? styles.viewToggleActive : ""}`}
-              onClick={() => setViewMode("treemap")}
+              onClick={() => handleSetViewMode("treemap")}
               title={t("view_treemap")}
               aria-pressed={viewMode === "treemap"}
             >
@@ -67,7 +76,7 @@ export default function ResultsScreen({
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "sunburst" ? styles.viewToggleActive : ""}`}
-              onClick={() => setViewMode("sunburst")}
+              onClick={() => handleSetViewMode("sunburst")}
               title={t("view_sunburst")}
               aria-pressed={viewMode === "sunburst"}
             >
@@ -75,6 +84,24 @@ export default function ResultsScreen({
               <span className={styles.viewToggleLabel}>{t("view_sunburst")}</span>
             </button>
           </div>
+
+          <button
+            className={styles.rescanBtn}
+            onClick={onRescan}
+            title={t("rescan")}
+          >
+            <RefreshCw size={14} aria-hidden="true" />
+            <span className={styles.rescanBtnLabel}>{t("rescan")}</span>
+          </button>
+
+          <button
+            className={styles.newScanBtn}
+            onClick={onNewScan}
+            title={t("new_scan")}
+          >
+            <Plus size={14} aria-hidden="true" />
+            <span className={styles.newScanBtnLabel}>{t("new_scan")}</span>
+          </button>
         </div>
 
         <div className={styles.viewContent}>

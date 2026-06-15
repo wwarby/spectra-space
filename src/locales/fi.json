@@ -91,5 +91,7 @@
   "view_list": "Luettelo",
   "column_name": "Nimi",
   "column_size": "Koko",
-  "column_kind": "Laji"
+  "column_kind": "Laji",
+  "rescan": "Skannaa uudelleen",
+  "new_scan": "Uusi skannaus"
 }

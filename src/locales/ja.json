@@ -91,5 +91,7 @@
   "view_list": "リスト",
   "column_name": "名前",
   "column_size": "サイズ",
-  "column_kind": "種類"
+  "column_kind": "種類",
+  "rescan": "再スキャン",
+  "new_scan": "新規スキャン"
 }

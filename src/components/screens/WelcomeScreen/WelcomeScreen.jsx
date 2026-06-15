@@ -12,7 +12,8 @@ export default function WelcomeScreen({
   onScanWholeDisk,
   onShowUpgradeModal,
   scanTriggerSourceRef,
-  nudgeTriggerSourceRef
+  nudgeTriggerSourceRef,
+  onCancel
 }) {
   const handle = {
     scanHome: () => {
@@ -79,6 +80,12 @@ export default function WelcomeScreen({
             {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
           </button>
         </div>
+
+        {onCancel && (
+          <button className={styles.cancelBtn} onClick={onCancel}>
+            {t("cancel")}
+          </button>
+        )}
 
         {/* Freemium Upgrade Nudge Banner */}
         {!isPro && (

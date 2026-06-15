@@ -91,5 +91,7 @@
   "view_list": "Список",
   "column_name": "Имя",
   "column_size": "Размер",
-  "column_kind": "Вид"
+  "column_kind": "Вид",
+  "rescan": "Сканировать заново",
+  "new_scan": "Новое сканирование"
 }

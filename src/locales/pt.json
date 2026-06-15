@@ -91,5 +91,7 @@
   "view_list": "Lista",
   "column_name": "Nome",
   "column_size": "Tamanho",
-  "column_kind": "Tipo"
+  "column_kind": "Tipo",
+  "rescan": "Reanalisar",
+  "new_scan": "Novo escaneamento"
 }

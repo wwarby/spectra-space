@@ -91,5 +91,7 @@
   "view_list": "ಪಟ್ಟಿ",
   "column_name": "ಹೆಸರು",
   "column_size": "ಗಾತ್ರ",
-  "column_kind": "ಪ್ರಕಾರ"
+  "column_kind": "ಪ್ರಕಾರ",
+  "rescan": "ಮತ್ತೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+  "new_scan": "ಹೊಸ ಸ್ಕ್ಯಾನ್"
 }

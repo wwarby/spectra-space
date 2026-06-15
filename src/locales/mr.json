@@ -91,5 +91,7 @@
   "view_list": "यादी",
   "column_name": "नाव",
   "column_size": "आकार",
-  "column_kind": "प्रकार"
+  "column_kind": "प्रकार",
+  "rescan": "पुन्हा स्कॅन करा",
+  "new_scan": "नवीन स्कॅन"
 }

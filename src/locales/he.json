@@ -91,5 +91,7 @@
   "view_list": "רשימה",
   "column_name": "שם",
   "column_size": "גודל",
-  "column_kind": "סוג"
+  "column_kind": "סוג",
+  "rescan": "סרוק שוב",
+  "new_scan": "סריקה חדשה"
 }

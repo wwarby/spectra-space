@@ -91,5 +91,7 @@
   "view_list": "Liosta",
   "column_name": "Ainm",
   "column_size": "Méid",
-  "column_kind": "Cineál"
+  "column_kind": "Cineál",
+  "rescan": "Athscan",
+  "new_scan": "Scan nua"
 }

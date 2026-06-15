@@ -91,5 +91,7 @@
   "view_list": "Lijst",
   "column_name": "Naam",
   "column_size": "Grootte",
-  "column_kind": "Soort"
+  "column_kind": "Soort",
+  "rescan": "Opnieuw scannen",
+  "new_scan": "Nieuwe scan"
 }

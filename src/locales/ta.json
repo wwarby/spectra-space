@@ -91,5 +91,7 @@
   "view_list": "பட்டியல்",
   "column_name": "பெயர்",
   "column_size": "அளவு",
-  "column_kind": "வகை"
+  "column_kind": "வகை",
+  "rescan": "மீண்டும் ஸ்கேன் செய்",
+  "new_scan": "புதிய ஸ்கேன்"
 }

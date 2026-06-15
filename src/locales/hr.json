@@ -91,5 +91,7 @@
   "view_list": "Popis",
   "column_name": "Naziv",
   "column_size": "Veličina",
-  "column_kind": "Vrsta"
+  "column_kind": "Vrsta",
+  "rescan": "Ponovno skeniraj",
+  "new_scan": "Novo skeniranje"
 }

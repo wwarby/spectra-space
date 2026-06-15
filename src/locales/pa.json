@@ -91,5 +91,7 @@
   "view_list": "ਸੂਚੀ",
   "column_name": "ਨਾਮ",
   "column_size": "ਅਕਾਰ",
-  "column_kind": "ਕਿਸਮ"
+  "column_kind": "ਕਿਸਮ",
+  "rescan": "ਦੁਬਾਰਾ ਸਕੈਨ ਕਰੋ",
+  "new_scan": "ਨਵਾਂ ਸਕੈਨ"
 }

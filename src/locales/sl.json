@@ -91,5 +91,7 @@
   "view_list": "Seznam",
   "column_name": "Ime",
   "column_size": "Velikost",
-  "column_kind": "Vrsta"
+  "column_kind": "Vrsta",
+  "rescan": "Ponovno optično branje",
+  "new_scan": "Novo optično branje"
 }

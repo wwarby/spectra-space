@@ -91,5 +91,7 @@
   "view_list": "Seznam",
   "column_name": "Název",
   "column_size": "Velikost",
-  "column_kind": "Druh"
+  "column_kind": "Druh",
+  "rescan": "Znovu skenovat",
+  "new_scan": "Nový sken"
 }

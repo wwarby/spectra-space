@@ -91,5 +91,7 @@
   "view_list": "Listë",
   "column_name": "Emri",
   "column_size": "Madhësia",
-  "column_kind": "Lloji"
+  "column_kind": "Lloji",
+  "rescan": "Rifillo skanimin",
+  "new_scan": "Skanim i ri"
 }

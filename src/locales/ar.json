@@ -91,5 +91,7 @@
   "view_list": "قائمة",
   "column_name": "الاسم",
   "column_size": "الحجم",
-  "column_kind": "النوع"
+  "column_kind": "النوع",
+  "rescan": "إعادة الفحص",
+  "new_scan": "فحص جديد"
 }

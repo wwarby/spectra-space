@@ -91,5 +91,7 @@
   "view_list": "Lista",
   "column_name": "Név",
   "column_size": "Méret",
-  "column_kind": "Típus"
+  "column_kind": "Típus",
+  "rescan": "Újraszkennelés",
+  "new_scan": "Új szkennelés"
 }

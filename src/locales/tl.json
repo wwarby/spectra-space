@@ -91,5 +91,7 @@
   "view_list": "Listahan",
   "column_name": "Pangalan",
   "column_size": "Laki",
-  "column_kind": "Uri"
+  "column_kind": "Uri",
+  "rescan": "I-rescan",
+  "new_scan": "Bagong Skan"
 }

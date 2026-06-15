@@ -91,5 +91,7 @@
   "view_list": "列表",
   "column_name": "名称",
   "column_size": "大小",
-  "column_kind": "种类"
+  "column_kind": "种类",
+  "rescan": "重新扫描",
+  "new_scan": "新建扫描"
 }

@@ -91,5 +91,7 @@
   "view_list": "Zerrenda",
   "column_name": "Izena",
   "column_size": "Tamaina",
-  "column_kind": "Mota"
+  "column_kind": "Mota",
+  "rescan": "Breskaneatu",
+  "new_scan": "Eskaneatze berria"
 }

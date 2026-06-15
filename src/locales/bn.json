@@ -91,5 +91,7 @@
   "view_list": "তালিকা",
   "column_name": "নাম",
   "column_size": "আকার",
-  "column_kind": "ধরন"
+  "column_kind": "ধরন",
+  "rescan": "পুনরায় স্ক্যান",
+  "new_scan": "নতুন স্ক্যান"
 }

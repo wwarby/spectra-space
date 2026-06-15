@@ -91,5 +91,7 @@
   "view_list": "Danh sách",
   "column_name": "Tên",
   "column_size": "Kích thước",
-  "column_kind": "Loại"
+  "column_kind": "Loại",
+  "rescan": "Quét lại",
+  "new_scan": "Quét mới"
 }

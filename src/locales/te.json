@@ -91,5 +91,7 @@
   "view_list": "జాబితా",
   "column_name": "పేరు",
   "column_size": "పరిమాణం",
-  "column_kind": "రకం"
+  "column_kind": "రకం",
+  "rescan": "మళ్లీ స్కాన్ చేయి",
+  "new_scan": "కొత్త స్కాన్"
 }

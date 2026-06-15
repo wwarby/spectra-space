@@ -91,5 +91,7 @@
   "view_list": "Liste",
   "column_name": "Ad",
   "column_size": "Boyut",
-  "column_kind": "Tür"
+  "column_kind": "Tür",
+  "rescan": "Yeniden Tara",
+  "new_scan": "Yeni Tarama"
 }
