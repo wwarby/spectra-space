@@ -104,17 +104,17 @@ export default function HomePage({ lang, dict }) {
           </div>
           <div className={styles['feature-card']}>
             <div className={styles['badge-row']}>
-              <span className={styles['free-badge']}>{t('feat_free')}</span>
+              <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <LayoutGrid className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
+            <LayoutGrid className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
             <h3>{t('feat_tree_title')}</h3>
             <p>{t('feat_tree_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
             <div className={styles['badge-row']}>
-              <span className={styles['free-badge']}>{t('feat_free')}</span>
+              <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <PieChart className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
+            <PieChart className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
             <h3>{t('feat_sun_title')}</h3>
             <p>{t('feat_sun_desc')}</p>
           </div>
