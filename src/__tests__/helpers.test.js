@@ -14,6 +14,25 @@ describe("formatBytes", () => {
     expect(formatBytes(1000000000)).toBe("1 GB");
     expect(formatBytes(1000000000000)).toBe("1 TB");
   });
+
+  it("handles negative and invalid values safely", () => {
+    expect(formatBytes(-500)).toBe("0 B");
+    expect(formatBytes(NaN)).toBe("0 B");
+    expect(formatBytes(null)).toBe("0 B");
+    expect(formatBytes(undefined)).toBe("0 B");
+  });
+
+  it("supports and safely bounds extremely large (Petabytes) sizes", () => {
+    expect(formatBytes(1000000000000000)).toBe("1 PB");
+    expect(formatBytes(1000000000000000000)).toBe("1,000 PB");
+  });
+
+  it("formats localized byte sizes correctly", () => {
+    // German uses comma as decimal separator
+    expect(formatBytes(1500, "de")).toBe("1,5 KB");
+    // English uses period as decimal separator
+    expect(formatBytes(1500, "en")).toBe("1.5 KB");
+  });
 });
 
 describe("removePathAndRecalculate", () => {

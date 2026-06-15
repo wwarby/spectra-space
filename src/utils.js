@@ -1,10 +1,19 @@
-// Helper to format bytes
-export function formatBytes(bytes) {
-  if (bytes === 0) return "0 B";
+import { getActiveLanguage } from "./i18n";
+
+// Helper to format bytes safely (handles negative, invalid, and very large sizes, and localizes separators)
+export function formatBytes(bytes, locale = getActiveLanguage()) {
+  if (!bytes || bytes <= 0 || isNaN(bytes)) return "0 B";
   const k = 1000;
-  const sizes = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  const sizes = ["B", "KB", "MB", "GB", "TB", "PB"];
+  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
+  const val = parseFloat((bytes / Math.pow(k, i)).toFixed(2));
+  
+  const formattedVal = new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(val);
+
+  return `${formattedVal} ${sizes[i]}`;
 }
 
 // Pure helper to remove a path and update sizes up the tree
