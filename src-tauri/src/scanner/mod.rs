@@ -474,14 +474,16 @@ pub async fn open_item(path: String) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub async fn quicklook_item(path: String, _app: AppHandle) -> Result<(), String> {
+pub async fn quicklook_item(paths: Vec<String>, _app: AppHandle) -> Result<(), String> {
     #[cfg(target_os = "macos")]
     {
         use std::process::Command;
-        Command::new("open")
-            .arg("-R")
-            .arg(path)
-            .spawn()
+        let mut cmd = Command::new("open");
+        cmd.arg("-R");
+        for p in paths {
+            cmd.arg(p);
+        }
+        cmd.spawn()
             .map_err(|e| format!("Failed to reveal item in Finder: {}", e))?;
         Ok(())
     }

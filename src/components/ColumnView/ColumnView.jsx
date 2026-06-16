@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Folder, File, ChevronRight, FolderOpen, ExternalLink, Eye, Trash2, Copy } from "lucide-react";
-import { invoke } from "@tauri-apps/api/core";
 import { t } from "../../i18n";
-import { formatBytes } from "../../utils";
+import { formatBytes, invoke } from "../../utils";
 import styles from "./ColumnView.module.css";
 
 export default function ColumnView({ path, checkedItems, onSelect, onCheckedChange, onTriggerTrash }) {
@@ -37,8 +36,10 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
     itemClick: (colIdx, item, index, e) => {
       e.preventDefault();
       let newChecked = [];
+      let isMultiSelect = false;
       
       if (e.metaKey || e.ctrlKey) {
+        isMultiSelect = true;
         // Toggle item in checked list (Cmd/Ctrl click)
         const exists = checkedItems.some(x => x.path === item.path);
         if (exists) {
@@ -47,6 +48,7 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
           newChecked = [...checkedItems, item];
         }
       } else if (e.shiftKey && checkedItems.length > 0) {
+        isMultiSelect = true;
         // Shift-select range in this column
         const columnNode = path[colIdx];
         const children = columnNode.children || [];
@@ -62,6 +64,14 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
         onSelect(colIdx, item);
       }
       
+      if (isMultiSelect) {
+        if (newChecked.length === 1) {
+          onSelect(colIdx, newChecked[0]);
+        } else {
+          onSelect(colIdx, null);
+        }
+      }
+      
       onCheckedChange(newChecked);
     },
 
@@ -69,9 +79,12 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
       e.preventDefault();
       e.stopPropagation();
       
-      // Set clicked item as the primary active selection
-      onSelect(colIdx, item);
-      onCheckedChange([item]);
+      const isAlreadyChecked = checkedItems.some(x => x.path === item.path);
+      if (!isAlreadyChecked) {
+        // Set clicked item as the primary active selection
+        onSelect(colIdx, item);
+        onCheckedChange([item]);
+      }
 
       if (item.path === "/[System Overhead]") {
         return;
@@ -133,8 +146,10 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
 
     executeReveal: () => {
       if (!contextMenu) return;
-      invoke("quicklook_item", { path: contextMenu.item.path }).catch((err) => {
-        console.error("Failed to reveal item in Finder:", err);
+      const isPart = checkedItems.some(x => x.path === contextMenu.item.path);
+      const paths = isPart ? checkedItems.map(x => x.path) : [contextMenu.item.path];
+      invoke("quicklook_item", { paths }).catch((err) => {
+        console.error("Failed to reveal items in Finder:", err);
       });
       setContextMenu(null);
     },
@@ -260,7 +275,7 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
           style={{ top: contextMenu.y, left: contextMenu.x }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className={styles.contextMenuItem} onClick={handle.executeOpen}>
+          <div className={`${styles.contextMenuItem} ${checkedItems.length > 1 ? styles.disabledMenuItem : ""}`} onClick={handle.executeOpen}>
             <FolderOpen size={14} className={styles.menuItemIcon} aria-hidden="true" />
             <span>{t("open")}</span>
           </div>
@@ -268,11 +283,11 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
             <ExternalLink size={14} className={styles.menuItemIcon} aria-hidden="true" />
             <span>{t("reveal_in_finder")}</span>
           </div>
-          <div className={styles.contextMenuItem} onClick={handle.executeQuickView}>
+          <div className={`${styles.contextMenuItem} ${checkedItems.length > 1 ? styles.disabledMenuItem : ""}`} onClick={handle.executeQuickView}>
             <Eye size={14} className={styles.menuItemIcon} aria-hidden="true" />
             <span>{t("quick_view")}</span>
           </div>
-          <div className={styles.contextMenuItem} onClick={handle.executeCopyPath}>
+          <div className={`${styles.contextMenuItem} ${checkedItems.length > 1 ? styles.disabledMenuItem : ""}`} onClick={handle.executeCopyPath}>
             <Copy size={14} className={styles.menuItemIcon} aria-hidden="true" />
             <span>{t("copy_full_path")}</span>
           </div>

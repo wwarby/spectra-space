@@ -10,6 +10,7 @@
     "tauri": "tauri",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:functional": "node scripts/run_functional_tests.js",
     "lint:js": "eslint 'src/**/*.{js,jsx}'",
     "lint:css": "stylelint 'src/**/*.css'",
     "lint": "npm run lint:js && npm run lint:css",

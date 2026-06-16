@@ -1,4 +1,16 @@
 import { getActiveLanguage } from "./i18n";
+import { invoke as tauriInvoke } from "@tauri-apps/api/core";
+
+export async function invoke(cmd, args) {
+  if (typeof window !== "undefined") {
+    if (!window.__invokes) window.__invokes = [];
+    window.__invokes.push({ cmd, args });
+    if (window.__mockInvokes && window.__mockInvokes[cmd]) {
+      return window.__mockInvokes[cmd](args);
+    }
+  }
+  return tauriInvoke(cmd, args);
+}
 
 // Helper to format bytes safely (handles negative, invalid, and very large sizes, and localizes separators)
 export function formatBytes(bytes, locale = getActiveLanguage()) {

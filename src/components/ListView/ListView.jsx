@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Folder, File, ChevronRight, ChevronDown, FolderOpen, ExternalLink, Eye, Trash2, Copy, RefreshCw } from "lucide-react";
-import { invoke } from "@tauri-apps/api/core";
 import { t } from "../../i18n";
-import { formatBytes } from "../../utils";
+import { formatBytes, invoke } from "../../utils";
 import styles from "./ListView.module.css";
 
 const TYPE_COLORS = {
@@ -192,7 +191,10 @@ export default function ListView({
       e.preventDefault();
       e.stopPropagation();
       
-      onCheckedChange([item]);
+      const isAlreadyChecked = checkedItems.some(x => x.path === item.path);
+      if (!isAlreadyChecked) {
+        onCheckedChange([item]);
+      }
       
       if (item.path === "/[System Overhead]") return;
       
@@ -222,8 +224,10 @@ export default function ListView({
 
     executeReveal: () => {
       if (!contextMenu) return;
-      invoke("quicklook_item", { path: contextMenu.item.path }).catch((err) => {
-        console.error("Failed to reveal item in Finder:", err);
+      const isPart = checkedItems.some(x => x.path === contextMenu.item.path);
+      const paths = isPart ? checkedItems.map(x => x.path) : [contextMenu.item.path];
+      invoke("quicklook_item", { paths }).catch((err) => {
+        console.error("Failed to reveal items in Finder:", err);
       });
       setContextMenu(null);
     },
@@ -388,7 +392,7 @@ export default function ListView({
           style={{ top: contextMenu.y, left: contextMenu.x }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className={styles.contextMenuItem} onClick={handle.executeOpen}>
+          <div className={`${styles.contextMenuItem} ${checkedItems.length > 1 ? styles.disabledMenuItem : ""}`} onClick={handle.executeOpen}>
             <FolderOpen size={14} className={styles.menuItemIcon} aria-hidden="true" />
             <span>{t("open")}</span>
           </div>
@@ -396,11 +400,11 @@ export default function ListView({
             <ExternalLink size={14} className={styles.menuItemIcon} aria-hidden="true" />
             <span>{t("reveal_in_finder")}</span>
           </div>
-          <div className={styles.contextMenuItem} onClick={handle.executeQuickView}>
+          <div className={`${styles.contextMenuItem} ${checkedItems.length > 1 ? styles.disabledMenuItem : ""}`} onClick={handle.executeQuickView}>
             <Eye size={14} className={styles.menuItemIcon} aria-hidden="true" />
             <span>{t("quick_view")}</span>
           </div>
-          <div className={styles.contextMenuItem} onClick={handle.executeCopyPath}>
+          <div className={`${styles.contextMenuItem} ${checkedItems.length > 1 ? styles.disabledMenuItem : ""}`} onClick={handle.executeCopyPath}>
             <Copy size={14} className={styles.menuItemIcon} aria-hidden="true" />
             <span>{t("copy_full_path")}</span>
           </div>

@@ -196,6 +196,12 @@
   color: #fff;
 }
 
+.contextMenuItem.disabledMenuItem {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .contextMenuItem .menuItemIcon {
   color: var(--text-secondary);
   transition: color 0.15s ease;

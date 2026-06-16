@@ -1,9 +1,9 @@
 import React from "react";
 import Modal from "../Modal/Modal";
 import styles from "../Modal/Modal.module.css";
-import { invoke } from "@tauri-apps/api/core";
 import { t } from "../../i18n";
 import logoSquare from "../../assets/logo_square.jpg";
+import { invoke } from "../../utils";
 
 export default function AboutModal({ isOpen, onClose }) {
   const handle = {

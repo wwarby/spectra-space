@@ -70,6 +70,26 @@ npm --prefix website run dev -- -p 3000
 
 ---
 
+## Testing
+
+### Unit and Integration Tests
+Unit and integration tests are written using Vitest. To run them:
+```bash
+npm run test
+```
+
+### Functional Tests
+A comprehensive suite of automated functional/E2E tests is written using Playwright. They run against the local development environment and verify full user flows, including selection logic, menu options, licensing, localization, and deletion/trash workflows.
+
+To run the functional tests, ensure the development server is running, then execute:
+```bash
+npm run test:functional
+```
+
+Refer to [docs/functional_testing_plan.md](docs/functional_testing_plan.md) for the complete list of covered test scenarios and user interaction specifications.
+
+---
+
 ## Development Guidelines
 
 We adhere to the following workflow for all additions and bug fixes:

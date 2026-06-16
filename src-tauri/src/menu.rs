@@ -33,7 +33,7 @@ impl AppMenuState {
 }
 
 #[tauri::command]
-pub fn update_menu_state(app: AppHandle, has_selection: bool) {
+pub fn update_menu_state(app: AppHandle, has_selection: bool, has_single_selection: bool) {
     let state = app.state::<AppMenuState>();
     
     let trash_item = {
@@ -49,7 +49,7 @@ pub fn update_menu_state(app: AppHandle, has_selection: bool) {
         guard.clone()
     };
     if let Some(item) = open_item {
-        let _ = item.set_enabled(has_selection);
+        let _ = item.set_enabled(has_single_selection);
     }
 
     let reveal_item = {
@@ -65,7 +65,7 @@ pub fn update_menu_state(app: AppHandle, has_selection: bool) {
         guard.clone()
     };
     if let Some(item) = quick_view_item {
-        let _ = item.set_enabled(has_selection);
+        let _ = item.set_enabled(has_single_selection);
     }
 
     let copy_path_item = {
@@ -73,7 +73,7 @@ pub fn update_menu_state(app: AppHandle, has_selection: bool) {
         guard.clone()
     };
     if let Some(item) = copy_path_item {
-        let _ = item.set_enabled(has_selection);
+        let _ = item.set_enabled(has_single_selection);
     }
 }
 
