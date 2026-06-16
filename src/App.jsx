@@ -1,5 +1,4 @@
-import { useState, useEffect, useRef } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import React, { useState, useEffect, useRef } from "react";
 import { listen } from "@tauri-apps/api/event";
 
 // Import layout components
@@ -24,7 +23,7 @@ import UpgradeSuccessModal from "./components/modals/UpgradeSuccessModal";
 
 // Import translations & utilities
 import { t, setLanguage, getActiveLanguage } from "./i18n";
-import { removePathAndRecalculate, prepareTree, isBlockedPath, shouldShowSternWarning } from "./utils";
+import { removePathAndRecalculate, prepareTree, isBlockedPath, shouldShowSternWarning, invoke } from "./utils";
 
 import demoTreeData from "./assets/demo_data.json";
 
@@ -245,7 +244,8 @@ function App() {
   useEffect(() => {
     checkedItemsRef.current = checkedItems;
     const hasSelection = checkedItems.length > 0 && checkedItems.some(x => scanResult && x.path !== scanResult.path);
-    invoke("update_menu_state", { hasSelection }).catch(err => {
+    const hasSingleSelection = checkedItems.length === 1 && checkedItems.some(x => scanResult && x.path !== scanResult.path);
+    invoke("update_menu_state", { hasSelection, hasSingleSelection }).catch(err => {
       console.error("Failed to update Tauri menu state:", err);
     });
   }, [checkedItems, scanResult]);
@@ -657,6 +657,12 @@ function App() {
     },
 
     columnSelect: async (colIdx, item) => {
+      if (!item) {
+        const newPath = navigationPath.slice(0, colIdx + 1);
+        setNavigationPath(newPath);
+        viewPathsRef.current[viewMode] = newPath;
+        return;
+      }
       if (item.is_dir && item.children === null) {
         try {
           await loadDirectory(item);
@@ -697,6 +703,10 @@ function App() {
       const targetNode = navPath[targetColIdx];
       if (targetNode && targetNode.is_dir && targetNode.children) {
         setCheckedItems(targetNode.children);
+        // Truncate navigation path to the current column since multiple items are selected
+        const newPath = navPath.slice(0, targetColIdx + 1);
+        setNavigationPath(newPath);
+        viewPathsRef.current[viewMode] = newPath;
       }
     },
 
@@ -1048,27 +1058,26 @@ function App() {
           handle.scanHome();
         }],
         ["menu-open", () => {
-          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
-            checkedItemsRef.current.forEach(item => {
-              invoke("open_item", { path: item.path }).catch(err => console.error(err));
-            });
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length === 1) {
+            const item = checkedItemsRef.current[0];
+            invoke("open_item", { path: item.path }).catch(err => console.error(err));
           }
         }],
         ["menu-reveal", () => {
-          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
-            const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
-            invoke("quicklook_item", { path: item.path }).catch(err => console.error(err));
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length === 1) {
+            const paths = checkedItemsRef.current.map(x => x.path);
+            invoke("quicklook_item", { paths }).catch(err => console.error(err));
           }
         }],
         ["menu-quick-view", () => {
-          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
-            const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length === 1) {
+            const item = checkedItemsRef.current[0];
             invoke("quicklook_preview", { path: item.path }).catch(err => console.error(err));
           }
         }],
         ["menu-copy-path", () => {
-          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
-            const item = checkedItemsRef.current[checkedItemsRef.current.length - 1];
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length === 1) {
+            const item = checkedItemsRef.current[0];
             navigator.clipboard.writeText(item.path)
               .catch(err => console.error("Failed to copy path to clipboard:", err));
           }
@@ -1091,6 +1100,15 @@ function App() {
           alert(t("warnings_reset_msg"));
         }]
       ];
+
+      if (typeof window !== "undefined") {
+        window.__triggerMenuEvent = (event, payload) => {
+          const matched = listenersToSetup.find(([e]) => e === event);
+          if (matched) {
+            matched[1]({ payload });
+          }
+        };
+      }
 
       for (const [event, cb] of listenersToSetup) {
         if (!active) break;
@@ -1126,7 +1144,7 @@ function App() {
       }
 
       if (e.code === "Space" || e.key === " ") {
-        if (scanState === "results" && checkedItems.length > 0) {
+        if (scanState === "results" && checkedItems.length === 1) {
           e.preventDefault();
           const targetItem = checkedItems[0];
           if (targetItem.path !== "/[System Overhead]") {
