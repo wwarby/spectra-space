@@ -1064,7 +1064,7 @@ function App() {
           }
         }],
         ["menu-reveal", () => {
-          if (scanStateRef.current === "results" && checkedItemsRef.current.length > 0) {
+          if (scanStateRef.current === "results" && checkedItemsRef.current.length === 1) {
             const paths = checkedItemsRef.current.map(x => x.path);
             invoke("quicklook_item", { paths }).catch(err => console.error(err));
           }

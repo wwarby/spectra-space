@@ -1069,6 +1069,14 @@
       "file_type": "Other",
       "children": [
         {
+          "name": ".DS_Store",
+          "path": "/Users/demo-user/Desktop/.DS_Store",
+          "is_dir": false,
+          "size": 14336,
+          "file_type": "System",
+          "is_hidden": true
+        },
+        {
           "name": "Old Screenshots",
           "path": "/Users/demo-user/Desktop/Old Screenshots",
           "is_dir": true,

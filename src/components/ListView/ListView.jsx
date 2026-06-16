@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Folder, File, ChevronRight, ChevronDown, FolderOpen, ExternalLink, Eye, Trash2, Copy, RefreshCw } from "lucide-react";
+import { Folder, File, ChevronRight, ChevronDown, RefreshCw } from "lucide-react";
 import { t } from "../../i18n";
-import { formatBytes, invoke } from "../../utils";
+import { formatBytes, invoke, calculateMultiSelection } from "../../utils";
+import ContextMenu from "../ContextMenu/ContextMenu";
 import styles from "./ListView.module.css";
 
 const TYPE_COLORS = {
@@ -153,25 +154,8 @@ export default function ListView({
 
     rowClick: (item, index, e) => {
       e.preventDefault();
-      let newChecked = [];
-      
-      if (e.metaKey || e.ctrlKey) {
-        const exists = checkedItems.some(x => x.path === item.path);
-        if (exists) {
-          newChecked = checkedItems.filter(x => x.path !== item.path);
-        } else {
-          newChecked = [...checkedItems, item];
-        }
-      } else if (e.shiftKey && checkedItems.length > 0) {
-        const lastCheckedIdx = flatVisibleItems.findIndex(f => checkedItems.some(x => x.path === f.item.path));
-        const start = Math.min(lastCheckedIdx >= 0 ? lastCheckedIdx : 0, index);
-        const end = Math.max(lastCheckedIdx >= 0 ? lastCheckedIdx : 0, index);
-        
-        newChecked = flatVisibleItems.slice(start, end + 1).map(f => f.item);
-      } else {
-        newChecked = [item];
-      }
-      
+      const allItems = flatVisibleItems.map(f => f.item);
+      const newChecked = calculateMultiSelection(item, index, e, checkedItems, allItems);
       onCheckedChange(newChecked);
     },
 
@@ -197,7 +181,7 @@ export default function ListView({
       }
       
       if (item.path === "/[System Overhead]") return;
-      
+
       setContextMenu({
         x: e.clientX,
         y: e.clientY,
@@ -207,51 +191,6 @@ export default function ListView({
 
     breadcrumbClick: (depth) => {
       onNavigateToDepth(depth);
-    },
-
-    executeOpen: () => {
-      if (!contextMenu) return;
-      if (contextMenu.item.is_dir) {
-        const colIdx = navigationPath.length - 1;
-        onSelect(colIdx, contextMenu.item);
-      } else {
-        invoke("open_item", { path: contextMenu.item.path }).catch((err) => {
-          console.error("Failed to open item:", err);
-        });
-      }
-      setContextMenu(null);
-    },
-
-    executeReveal: () => {
-      if (!contextMenu) return;
-      const isPart = checkedItems.some(x => x.path === contextMenu.item.path);
-      const paths = isPart ? checkedItems.map(x => x.path) : [contextMenu.item.path];
-      invoke("quicklook_item", { paths }).catch((err) => {
-        console.error("Failed to reveal items in Finder:", err);
-      });
-      setContextMenu(null);
-    },
-
-    executeQuickView: () => {
-      if (!contextMenu) return;
-      invoke("quicklook_preview", { path: contextMenu.item.path }).catch((err) => {
-        console.error("Failed to open QuickLook:", err);
-      });
-      setContextMenu(null);
-    },
-
-    executeCopyPath: () => {
-      if (!contextMenu) return;
-      navigator.clipboard.writeText(contextMenu.item.path).catch((err) => {
-        console.error("Failed to copy path:", err);
-      });
-      setContextMenu(null);
-    },
-
-    executeTrash: () => {
-      if (!contextMenu) return;
-      if (onTriggerTrash) onTriggerTrash();
-      setContextMenu(null);
     }
   };
 
@@ -307,7 +246,7 @@ export default function ListView({
             const isChecked = checkedItems.some(x => x.path === item.path);
             const isExpanded = expandedPaths.has(item.path);
             const isLoading = loadingPaths.has(item.path);
-            const isHidden = item.name.startsWith(".");
+            const isHidden = item.name.startsWith(".") || item.is_hidden;
 
             return (
               <div
@@ -387,33 +326,48 @@ export default function ListView({
 
       {/* Right Click Context Menu */}
       {contextMenu && (
-        <div
-          className={styles.customContextMenu}
-          style={{ top: contextMenu.y, left: contextMenu.x }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className={`${styles.contextMenuItem} ${checkedItems.length > 1 ? styles.disabledMenuItem : ""}`} onClick={handle.executeOpen}>
-            <FolderOpen size={14} className={styles.menuItemIcon} aria-hidden="true" />
-            <span>{t("open")}</span>
-          </div>
-          <div className={styles.contextMenuItem} onClick={handle.executeReveal}>
-            <ExternalLink size={14} className={styles.menuItemIcon} aria-hidden="true" />
-            <span>{t("reveal_in_finder")}</span>
-          </div>
-          <div className={`${styles.contextMenuItem} ${checkedItems.length > 1 ? styles.disabledMenuItem : ""}`} onClick={handle.executeQuickView}>
-            <Eye size={14} className={styles.menuItemIcon} aria-hidden="true" />
-            <span>{t("quick_view")}</span>
-          </div>
-          <div className={`${styles.contextMenuItem} ${checkedItems.length > 1 ? styles.disabledMenuItem : ""}`} onClick={handle.executeCopyPath}>
-            <Copy size={14} className={styles.menuItemIcon} aria-hidden="true" />
-            <span>{t("copy_full_path")}</span>
-          </div>
-          <div className={styles.contextMenuDivider} />
-          <div className={`${styles.contextMenuItem} ${styles.deleteOption}`} onClick={handle.executeTrash}>
-            <Trash2 size={14} className={styles.menuItemIcon} aria-hidden="true" />
-            <span>{t("move_to_trash")}</span>
-          </div>
-        </div>
+        <ContextMenu
+          x={contextMenu.x}
+          y={contextMenu.y}
+          item={contextMenu.item}
+          onClose={() => setContextMenu(null)}
+          onOpen={(item) => {
+            if (item.is_dir) {
+              const colIdx = navigationPath.length - 1;
+              onSelect(colIdx, item);
+            } else {
+              invoke("open_item", { path: item.path }).catch((err) => {
+                console.error("Failed to open item:", err);
+              });
+            }
+          }}
+          onReveal={(item) => {
+            const isPart = checkedItems.some(x => x.path === item.path);
+            const paths = isPart ? checkedItems.map(x => x.path) : [item.path];
+            invoke("quicklook_item", { paths }).catch((err) => {
+              console.error("Failed to reveal items in Finder:", err);
+            });
+          }}
+          onQuickView={(item) => {
+            invoke("quicklook_preview", { path: item.path }).catch((err) => {
+              console.error("Failed to open QuickLook:", err);
+            });
+          }}
+          onCopyPath={(item) => {
+            navigator.clipboard.writeText(item.path).catch((err) => {
+              console.error("Failed to copy path:", err);
+            });
+          }}
+          onTrash={() => {
+            if (onTriggerTrash) onTriggerTrash();
+          }}
+          disabledOptions={{
+            open: checkedItems.length > 1,
+            reveal: checkedItems.length > 1,
+            quickView: checkedItems.length > 1,
+            copyPath: checkedItems.length > 1
+          }}
+        />
       )}
     </div>
   );

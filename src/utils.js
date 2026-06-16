@@ -158,6 +158,10 @@ export function isBlockedPath(path, homePath) {
     return true;
   }
 
+  if (cleanPath === "/users/shared" || cleanPath.startsWith("/users/shared/")) {
+    return true;
+  }
+
   if (cleanHome && cleanPath === cleanHome) {
     return true;
   }
@@ -191,3 +195,24 @@ export function shouldShowSternWarning(path, homePath) {
 
   return false;
 }
+
+// Abstract multi-selection toggling, shift-range selection, and standard selection logic
+export function calculateMultiSelection(item, index, e, checkedItems, allItems) {
+  if (e.metaKey || e.ctrlKey) {
+    const exists = checkedItems.some(x => x.path === item.path);
+    if (exists) {
+      return checkedItems.filter(x => x.path !== item.path);
+    } else {
+      return [...checkedItems, item];
+    }
+  } else if (e.shiftKey && checkedItems.length > 0) {
+    const lastCheckedIdx = allItems.findIndex(x => checkedItems.some(c => c.path === x.path));
+    const start = Math.min(lastCheckedIdx >= 0 ? lastCheckedIdx : 0, index);
+    const end = Math.max(lastCheckedIdx >= 0 ? lastCheckedIdx : 0, index);
+    
+    return allItems.slice(start, end + 1);
+  } else {
+    return [item];
+  }
+}
+

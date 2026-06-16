@@ -57,7 +57,7 @@ pub fn update_menu_state(app: AppHandle, has_selection: bool, has_single_selecti
         guard.clone()
     };
     if let Some(item) = reveal_item {
-        let _ = item.set_enabled(has_selection);
+        let _ = item.set_enabled(has_single_selection);
     }
 
     let quick_view_item = {
