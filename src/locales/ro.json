@@ -44,7 +44,7 @@
   "reveal_in_finder": "Afișează în Finder",
   "quick_view": "Previzualizare rapidă",
   "about_telemetry_desc": "Telemetrie: Colectăm informații anonime despre sistem (versiunea macOS, dispozitivul, rezoluția ecranului) și valori de scanare prin Sentry pentru a îmbunătăți performanța și stabilitatea. Nu se colectează niciodată informații de identificare personală (fără nume, e-mailuri, IP-uri, căi de fișiere sau conținut de foldere).",
-  "about_privacy_link": "Politica de confidențialitate și detalii despre telemetrie",
+  "about_privacy_link": "Politică de confidențialitate",
   "deletion_prevented_title": "Ștergere împiedicată",
   "deletion_prevented_desc": "Pentru siguranța dvs., v-am împiedicat să ștergeți fișiere și dosare esențiale de sistem. Ștergerea directoarelor de sistem ar putea cauza probleme grave ale sistemului de operare.",
   "stern_warning_title": "Avertisment: Fișiere de sistem",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Alocarea cheilor șirului de sistem a eșuat.",
   "err_statvfs_query_failed": "Interogarea spațiului pe disc a eșuat.",
   "err_reveal_unsupported": "Afișarea în Finder este acceptată numai pe macOS.",
-  "tools": "Instrumente"
+  "tools": "Instrumente",
+  "about_website_link": "Site web",
+  "ok": "OK",
+  "close": "Închide"
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Folder, File, ChevronRight, ChevronDown, RefreshCw } from "lucide-react";
 import { t } from "../../i18n";
 import { formatBytes, invoke, calculateMultiSelection } from "../../utils";
@@ -30,6 +30,7 @@ export default function ListView({
 }) {
   const [expandedPaths, setExpandedPaths] = useState(new Set());
   const [loadingPaths, setLoadingPaths] = useState(new Set());
+  const containerRef = useRef(null);
   const [, setLocalTrigger] = useState(0);
   const [contextMenu, setContextMenu] = useState(null); // { x, y, item }
   const [, setRenderTrigger] = useState(0);
@@ -101,6 +102,14 @@ export default function ListView({
     };
   }, []);
 
+  // Reset expanded folders and scroll to top when current directory level changes
+  useEffect(() => {
+    setExpandedPaths(new Set());
+    if (containerRef.current) {
+      containerRef.current.scrollTop = 0;
+    }
+  }, [currentNode]);
+
   const getKindString = (item) => {
     if (item.is_dir) {
       return t("folder");
@@ -117,6 +126,7 @@ export default function ListView({
     toggleExpand: async (item, e) => {
       e.stopPropagation();
       e.preventDefault();
+      setContextMenu(null);
       
       const pathStr = item.path;
       const newExpanded = new Set(expandedPaths);
@@ -157,6 +167,9 @@ export default function ListView({
       const allItems = flatVisibleItems.map(f => f.item);
       const newChecked = calculateMultiSelection(item, index, e, checkedItems, allItems);
       onCheckedChange(newChecked);
+      if (containerRef.current) {
+        containerRef.current.focus();
+      }
     },
 
     rowDoubleClick: (item) => {
@@ -191,6 +204,99 @@ export default function ListView({
 
     breadcrumbClick: (depth) => {
       onNavigateToDepth(depth);
+    },
+
+    keyDown: (e) => {
+      const allItems = flatVisibleItems.map(f => f.item);
+      if (allItems.length === 0) return;
+
+      const selectedIndices = checkedItems
+        .map(item => allItems.findIndex(x => x.path === item.path))
+        .filter(idx => idx >= 0)
+        .sort((a, b) => a - b);
+
+      const isFolderSelected = checkedItems.length === 1 && checkedItems[0].is_dir;
+
+      // cmd+A or ctrl+A selects all top level files and folders
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        if (currentNode && currentNode.children) {
+          onCheckedChange(currentNode.children);
+        }
+        return;
+      }
+
+      switch (e.key) {
+        case "ArrowDown": {
+          e.preventDefault();
+          if (selectedIndices.length === 0) {
+            onCheckedChange([allItems[0]]);
+          } else {
+            const lastIdx = selectedIndices[selectedIndices.length - 1];
+            if (lastIdx < allItems.length - 1) {
+              onCheckedChange([allItems[lastIdx + 1]]);
+            }
+          }
+          break;
+        }
+        case "ArrowUp": {
+          e.preventDefault();
+          if (selectedIndices.length === 0) {
+            onCheckedChange([allItems[allItems.length - 1]]);
+          } else {
+            const firstIdx = selectedIndices[0];
+            if (firstIdx > 0) {
+              onCheckedChange([allItems[firstIdx - 1]]);
+            }
+          }
+          break;
+        }
+        case "ArrowRight": {
+          if (isFolderSelected) {
+            e.preventDefault();
+            const folder = checkedItems[0];
+            if (!expandedPaths.has(folder.path)) {
+              handle.toggleExpand(folder, e);
+            }
+          }
+          break;
+        }
+        case "ArrowLeft": {
+          if (checkedItems.length === 1) {
+            e.preventDefault();
+            const item = checkedItems[0];
+            if (item.is_dir && expandedPaths.has(item.path)) {
+              handle.toggleExpand(item, e);
+            } else {
+              const selectedItemIdx = selectedIndices[0];
+              const selectedFlatItem = flatVisibleItems[selectedItemIdx];
+              if (selectedFlatItem) {
+                if (selectedFlatItem.depth > 0) {
+                  // Find parent row in the flat list
+                  for (let i = selectedItemIdx - 1; i >= 0; i--) {
+                    if (flatVisibleItems[i].depth === selectedFlatItem.depth - 1) {
+                      onCheckedChange([flatVisibleItems[i].item]);
+                      break;
+                    }
+                  }
+                } else if (navigationPath.length > 1 && selectedItemIdx === 0) {
+                  // Top folder in view is selected: move back to parent folder
+                  onNavigateToDepth(navigationPath.length - 2);
+                }
+              }
+            }
+          }
+          break;
+        }
+        case "Enter": {
+          if (isFolderSelected) {
+            e.preventDefault();
+            const folder = checkedItems[0];
+            handle.toggleExpand(folder, e);
+          }
+          break;
+        }
+      }
     }
   };
 
@@ -225,7 +331,13 @@ export default function ListView({
         {breadcrumbElements}
       </div>
 
-      <div className={styles.listContainer}>
+      <div 
+        className={styles.listContainer}
+        tabIndex={0}
+        onKeyDown={handle.keyDown}
+        ref={containerRef}
+        style={{ outline: "none" }}
+      >
         {/* Header Row */}
         <div className={styles.listHeader} role="row">
           <div className={`${styles.listHeaderCell} ${styles.nameHeader}`} role="columnheader">

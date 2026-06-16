@@ -44,7 +44,7 @@
   "reveal_in_finder": "Megjelenítés a Finderben",
   "quick_view": "Gyorsnézet",
   "about_telemetry_desc": "Telemetria: Anonim rendszerinformációkat (macOS verzió, eszköz, képernyőfelbontás) és vizsgálati mérőszámokat gyűjtünk a Sentry segítségével a teljesítmény és stabilitás javítása érdekében. Személyes azonosításra alkalmas adatokat (név, e-mail cím, IP-cím, fájlelérési út vagy mappa tartalma) soha nem gyűjtünk.",
-  "about_privacy_link": "Adatvédelmi irányelvek és telemetria részletei",
+  "about_privacy_link": "Adatvédelmi irányelvek",
   "deletion_prevented_title": "Törlés megakadályozva",
   "deletion_prevented_desc": "Az Ön biztonsága érdekében megakadályoztuk az alapvető rendszerfájlok és mappák törlését. A rendszerkönyvtárak törlése súlyos operációs rendszer problémákat okozhat.",
   "stern_warning_title": "Figyelmeztetés: Rendszerfájlok",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Nem sikerült lefoglalni a rendszer karakterlánc kulcsait.",
   "err_statvfs_query_failed": "Nem sikerült lekérdezni a lemezterületet.",
   "err_reveal_unsupported": "A megjelenítés a Finderben funkció csak macOS rendszeren támogatott.",
-  "tools": "Eszközök"
+  "tools": "Eszközök",
+  "about_website_link": "Weboldal",
+  "ok": "OK",
+  "close": "Bezárás"
 }

@@ -44,7 +44,7 @@
   "reveal_in_finder": "Datgelu yn Finder",
   "quick_view": "Golwg Cyflym",
   "about_telemetry_desc": "Telemetri: Rydym yn cipio gwybodaeth system ddienw (fersiwn macOS, dyfais, cydraniad sgrin) a metrigau sganio trwy Sentry i wella perfformiad a sefydlogrwydd. Ni chesglir unrhyw wybodaeth bersonol adnabyddadwy (dim enwau, e-byst, IPs, llwybrau ffeiliau, na chynnwys ffolderi) erioed.",
-  "about_privacy_link": "Polisi Preifatrwydd a Manylion Telemetri",
+  "about_privacy_link": "Polisi Preifatrwydd",
   "deletion_prevented_title": "Atalwyd y Dileu",
   "deletion_prevented_desc": "Er eich lles eich hun, rydym wedi eich atal rhag dileu ffeiliau a ffolderi system hanfodol. Gallai dileu cyfeiriaduron system achosi problemau difrifol i'r system weithredu.",
   "stern_warning_title": "Rhybudd: Ffeiliau System",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Methu dyrannu allweddau llinyn system.",
   "err_statvfs_query_failed": "Methu ymholi gofod disg.",
   "err_reveal_unsupported": "Dim ond ar macOS y cefnogir Dangos yn Finder.",
-  "tools": "Tools"
+  "tools": "Tools",
+  "about_website_link": "Gwefan",
+  "ok": "Iawn",
+  "close": "Cau"
 }

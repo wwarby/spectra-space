@@ -44,7 +44,7 @@
   "reveal_in_finder": "Im Finder anzeigen",
   "quick_view": "Quick Look",
   "about_telemetry_desc": "Telemetrie: Wir erfassen anonyme Systeminformationen (macOS-Version, Gerät, Bildschirmauflösung) und Scan-Metriken über Sentry, um Leistung und Stabilität zu verbessern. Es werden keinerlei personenbezogene Daten (keine Namen, E-Mails, IPs, Dateipfade oder Ordnerinhalte) erhoben.",
-  "about_privacy_link": "Datenschutzerklärung & Telemetrie-Details",
+  "about_privacy_link": "Datenschutzerklärung",
   "deletion_prevented_title": "Löschen verhindert",
   "deletion_prevented_desc": "Zu Ihrer eigenen Sicherheit haben wir verhindert, dass Sie wichtige Systemdateien und -ordner löschen. Das Löschen von Systemverzeichnissen kann zu schwerwiegenden Problemen mit dem Betriebssystem führen.",
   "stern_warning_title": "Warnung: Systemdateien",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Fehler beim Zuweisen der Systemzeichenfolgenschlüssel.",
   "err_statvfs_query_failed": "Fehler beim Abfragen des Speicherplatzes.",
   "err_reveal_unsupported": "\"Im Finder anzeigen\" wird nur unter macOS unterstützt.",
-  "tools": "Bereinigungswerkzeuge"
+  "tools": "Bereinigungswerkzeuge",
+  "about_website_link": "Website",
+  "ok": "OK",
+  "close": "Schließen"
 }

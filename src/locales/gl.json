@@ -44,7 +44,7 @@
   "reveal_in_finder": "Mostrar no Finder",
   "quick_view": "Vista rápida",
   "about_telemetry_desc": "Telemetria: Capturamos información anónima do sistema (versión de macOS, dispositivo, resolución de pantalla) e métricas de escaneo a través de Sentry para mellorar o rendemento e a estabilidade. Nunca se recompila información de identificación persoal (sen nomes, correos electrónicos, enderezos IP, rutas de ficheiros ou contido de cartafoles).",
-  "about_privacy_link": "Política de privacidade e detalles de telemetría",
+  "about_privacy_link": "Política de privacidade",
   "deletion_prevented_title": "Eliminación impedida",
   "deletion_prevented_desc": "Polo seu propio ben, impedimos que elimine arquivos e cartafoles esenciais do sistema. Eliminar directorios do sistema podería causar graves problemas no sistema operativo.",
   "stern_warning_title": "Aviso: Arquivos do sistema",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Erro ao asignar as claves de cadea do sistema.",
   "err_statvfs_query_failed": "Erro ao consultar o espazo en disco.",
   "err_reveal_unsupported": "Mostrar no Finder só é compatible con macOS.",
-  "tools": "Ferramentas"
+  "tools": "Ferramentas",
+  "about_website_link": "Sitio web",
+  "ok": "Aceptar",
+  "close": "Pechar"
 }

@@ -44,7 +44,7 @@
   "reveal_in_finder": "Reveal in Finder",
   "quick_view": "Quick View",
   "about_telemetry_desc": "Telemetry: We capture anonymous system information (macOS version, device, screen resolution) and scan metrics via Sentry to improve performance and stability. Zero personally identifiable information (no names, emails, IPs, file paths, or folder content) is ever collected.",
-  "about_privacy_link": "Privacy Policy & Telemetry Details",
+  "about_privacy_link": "Privacy Policy",
   "deletion_prevented_title": "Deletion Prevented",
   "deletion_prevented_desc": "For your own good, we have prevented you from deleting essential system files and folders. Deleting system directories could cause severe operating system issues.",
   "stern_warning_title": "Warning: System Files",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Failed to allocate system string keys.",
   "err_statvfs_query_failed": "Failed to query disk space.",
   "err_reveal_unsupported": "Reveal in Finder is only supported on macOS.",
-  "tools": "Tools"
+  "tools": "Tools",
+  "about_website_link": "Website",
+  "ok": "OK",
+  "close": "Close"
 }

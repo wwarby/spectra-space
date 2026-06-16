@@ -3,11 +3,20 @@ import { execSync } from 'child_process';
 console.log("Running all functional test suites...");
 
 try {
-  console.log("\n--- Part 1: UI & Dummy Data Tests ---");
-  execSync('node scripts/tests_dummy_data.js', { stdio: 'inherit' });
+  console.log("\n--- Part 1: Welcome Tests ---");
+  execSync('node scripts/tests_welcome.js', { stdio: 'inherit' });
 
-  console.log("\n--- Part 2: Real Filesystem Tests ---");
-  execSync('node scripts/tests_real_fs.js', { stdio: 'inherit' });
+  console.log("\n--- Part 2: About Tests ---");
+  execSync('node scripts/tests_about.js', { stdio: 'inherit' });
+
+  console.log("\n--- Part 3: Column View Tests ---");
+  execSync('node scripts/tests_column_view.js', { stdio: 'inherit' });
+
+  console.log("\n--- Part 4: Column View with Real Filesystem Tests ---");
+  execSync('node scripts/tests_column_view_real_fs.js', { stdio: 'inherit' });
+
+  console.log("\n--- Part 5: List View Tests ---");
+  execSync('node scripts/tests_list_view.js', { stdio: 'inherit' });
 
   console.log("\n==================================================");
   console.log("🎉 All functional test suites completed successfully!");

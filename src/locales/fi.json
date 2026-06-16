@@ -44,7 +44,7 @@
   "reveal_in_finder": "Näytä Finderissa",
   "quick_view": "Pikakatselu",
   "about_telemetry_desc": "Telemetria: Keräämme nimettömiä järjestelmätietoja (macOS-versio, laite, näytön resoluutio) ja skannaustietoja Sentryn kautta suorituskyvyn ja vakauden parantamiseksi. Henkilökohtaisesti tunnistettavia tietoja (ei nimiä, sähköposteja, IP-osoitteita, tiedostopolkuja tai kansioiden sisältöä) ei kerätä koskaan.",
-  "about_privacy_link": "Tietosuojakäytäntö ja telemetriatiedot",
+  "about_privacy_link": "Tietosuojaseloste",
   "deletion_prevented_title": "Poistaminen estetty",
   "deletion_prevented_desc": "Oman turvallisuutesi vuoksi olemme estäneet sinua poistamasta tärkeitä järjestelmätiedostoja ja -kansioita. Järjestelmähakemistojen poistaminen voi aiheuttaa vakavia ongelmia käyttöjärjestelmälle.",
   "stern_warning_title": "Varoitus: Järjestelmätiedostot",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Järjestelmän merkkijonoavainten varaaminen epäonnistui.",
   "err_statvfs_query_failed": "Levytilan tiedustelu epäonnistui.",
   "err_reveal_unsupported": "Etsi Finderissa -toiminto on tuettu vain macOS-käyttöjärjestelmässä.",
-  "tools": "Työkalut"
+  "tools": "Työkalut",
+  "about_website_link": "Verkkosivusto",
+  "ok": "OK",
+  "close": "Sulje"
 }

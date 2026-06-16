@@ -44,7 +44,7 @@
   "reveal_in_finder": "Erakutsi Finder-en",
   "quick_view": "Ikuspegi azkarra",
   "about_telemetry_desc": "Telemetria: Sentry bidez sistema-informazio anonimoa (macOS bertsioa, gailua, pantailaren bereizmena) eta eskaneatze-metrikak jasotzen ditugu errendimendua eta egonkortasuna hobetzeko. Ez da inoiz identifikazio pertsonalerako balio duen informaziorik biltzen (izenik, posta elektronikorik, IP helbiderik, fitxategi-biderik edo karpetaren edukirik gabe).",
-  "about_privacy_link": "Pribatutasun-politika eta telemetriaren xehetasunak",
+  "about_privacy_link": "Pribatutasun politika",
   "deletion_prevented_title": "Ezabatzea saihestua",
   "deletion_prevented_desc": "Zure segurtasunerako, sistemako fitxategi eta karpeta garrantzitsuak ezabatzea saihestu dugu. Sistemako direktorioak ezabatzeak arazo larriak sor ditzake sistema eragilean.",
   "stern_warning_title": "Abisua: Sistemako fitxategiak",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Ezin izan dira sistemako katearen gakoak esleitu.",
   "err_statvfs_query_failed": "Ezin izan da diskoko lekua kontsultatu.",
   "err_reveal_unsupported": "Finder-en erakustea macOS-en bakarrik onartzen da.",
-  "tools": "Tresnak"
+  "tools": "Tresnak",
+  "about_website_link": "Webgunea",
+  "ok": "Ados",
+  "close": "Itxi"
 }

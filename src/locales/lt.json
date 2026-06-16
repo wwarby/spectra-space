@@ -44,7 +44,7 @@
   "reveal_in_finder": "Rodyti programoje Finder",
   "quick_view": "Greita peržiūra",
   "about_telemetry_desc": "Telemetrija: siekdami pagerinti našumą ir stabilumą, per „Sentry“ renkame anoniminę sistemos informaciją („macOS“ versiją, įrenginį, ekrano skiriamąją gebą) ir nuskaitymo metriką. Jokia asmenį identifikuojanti informacija (vardai, el. pašto adresai, IP adresai, failų keliai ar aplanko turinys) niekada nerenkama.",
-  "about_privacy_link": "Privatumo politika ir telemetrijos informacija",
+  "about_privacy_link": "Privatumo politika",
   "deletion_prevented_title": "Trinimas užkirstas",
   "deletion_prevented_desc": "Jūsų pačių labui neleidome jums ištrinti svarbių sistemos failų ir aplankų. Sistemos aplankų ištrynimas gali sukelti rimtų operacinės sistemos problemų.",
   "stern_warning_title": "Įspėjimas: Sistemos failai",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Nepavyko priskirti sistemos eilutės raktų.",
   "err_statvfs_query_failed": "Nepavyko gauti informacijos apie disko vietą.",
   "err_reveal_unsupported": "Funkcija „Parodyti ieškiklyje“ (Reveal in Finder) palaikoma tik „macOS“.",
-  "tools": "Įrankiai"
+  "tools": "Įrankiai",
+  "about_website_link": "Tinklalapis",
+  "ok": "Gerai",
+  "close": "Uždaryti"
 }

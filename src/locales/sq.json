@@ -44,7 +44,7 @@
   "reveal_in_finder": "Zbulo te gjetësi",
   "quick_view": "Shikim i Shpejt",
   "about_telemetry_desc": "Telemetria: Ne mbledhim informacione anonime të sistemit (versioni i macOS, pajisja, rezolucioni i ekranit) dhe metrikën e skanimit përmes Sentry për të përmirësuar performancën dhe stabilitetin. Nuk mblidhet asnjëherë asnjë informacion personal i identifikueshëm (nuk ka emra, email, IP, shtigje skedarësh ose përmbajtje të dosjeve).",
-  "about_privacy_link": "Politika e Privatësisë dhe Detajet e Telemetrisë",
+  "about_privacy_link": "Politika e privatësisë",
   "deletion_prevented_title": "Fshirja u parandalua",
   "deletion_prevented_desc": "Për sigurinë tuaj, ne ju kemi ndaluar të fshini skedarët dhe dosjet thelbësore të sistemit. Fshirja e direktorive të sistemit mund të shkaktojë probleme serioze të sistemit operativ.",
   "stern_warning_title": "Paralajmërim: Skedarët e sistemit",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Dështoi alokimi i çelësave të vargut të sistemit.",
   "err_statvfs_query_failed": "Dështoi kërkimi për hapësirën e diskut.",
   "err_reveal_unsupported": "Shfaqja në Finder mbështetet vetëm në macOS.",
-  "tools": "Mjetet"
+  "tools": "Mjetet",
+  "about_website_link": "Faqja e internetit",
+  "ok": "OK",
+  "close": "Mbyll"
 }

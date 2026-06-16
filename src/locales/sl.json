@@ -44,7 +44,7 @@
   "reveal_in_finder": "Prikaži v Finderju",
   "quick_view": "Hitri pregled",
   "about_telemetry_desc": "Telemetrija: Za izboljšanje delovanja in stabilnosti prek storitve Sentry zbiramo anonimne sistemske podatke (različica macOS, naprava, ločljivost zaslona) in meritve skeniranja. Nikoli ne zbiramo osebnih podatkov (brez imen, e-pošte, IP-naslovov, poti datotek ali vsebine map).",
-  "about_privacy_link": "Pravilnik o zasebnosti in podrobnosti o telemetriji",
+  "about_privacy_link": "Pravilnik o zasebnosti",
   "deletion_prevented_title": "Brisanje preprečeno",
   "deletion_prevented_desc": "Za vašo lastno varnost smo vam preprečili brisanje pomembnih sistemskih datotek in map. Brisanje sistemskih imenikov lahko povzroči resne težave z operacijskim sistemom.",
   "stern_warning_title": "Opozorilo: Sistemske datoteke",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Dodelitev sistemskih ključev niza ni uspela.",
   "err_statvfs_query_failed": "Poizvedba o prostoru na disku ni uspela.",
   "err_reveal_unsupported": "Prikaz v Finderju je podprt samo v sistemu macOS.",
-  "tools": "Orodja"
+  "tools": "Orodja",
+  "about_website_link": "Spletno mesto",
+  "ok": "V redu",
+  "close": "Zapri"
 }

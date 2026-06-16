@@ -44,7 +44,7 @@
   "reveal_in_finder": "Vis i Finder",
   "quick_view": "Hurtigvisning",
   "about_telemetry_desc": "Telemetri: Vi samler inn anonym systeminformasjon (macOS-versjon, enhet, skjermoppløsning) og skanne-beregninger via Sentry for å forbedre ytelse og stabilitet. Ingen personlig identifiserbar informasjon (ingen navn, e-poster, IP-adresser, filbaner eller mappeinnhold) blir noen gang samlet inn.",
-  "about_privacy_link": "Personvernerklæring og telemetridetaljer",
+  "about_privacy_link": "Personvernerklæring",
   "deletion_prevented_title": "Sletting forhindret",
   "deletion_prevented_desc": "For din egen sikkerhet har vi forhindret deg i å slette viktige systemfiler og -mapper. Sletting av systemmapper kan forårsake alvorlige problemer med operativsystemet.",
   "stern_warning_title": "Advarsel: Systemfiler",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Kunne ikke tildele systemstrengnøkler.",
   "err_statvfs_query_failed": "Kunne ikke hente informasjon om diskplass.",
   "err_reveal_unsupported": "Vis i Finder støttes kun på macOS.",
-  "tools": "Verktøy"
+  "tools": "Verktøy",
+  "about_website_link": "Nettsted",
+  "ok": "OK",
+  "close": "Lukk"
 }

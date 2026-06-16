@@ -44,7 +44,7 @@
   "reveal_in_finder": "Funua katika Mtafutaji",
   "quick_view": "Mwonekano wa Haraka",
   "about_telemetry_desc": "Telemetri: Tunakusanya taarifa zisizotambulisha za mfumo (toleo la macOS, kifaa, azimio la skrini) na vipimo vya skanning kupitia Sentry ili kuboresha utendaji na uthabiti. Hakuna taarifa yoyote ya kibinafsi inayoweza kukutambulisha (hakuna majina, barua pepe, IP, njia za faili, au maudhui ya folda) inayokusanywa.",
-  "about_privacy_link": "Sera ya Faragha & Maelezo ya Telemetri",
+  "about_privacy_link": "Sera ya Faragha",
   "deletion_prevented_title": "Ufutaji Umezuiwa",
   "deletion_prevented_desc": "Kwa usalama wako mwenyewe, tumekuzuia kufuta faili na folda muhimu za mfumo. Kufuta saraka za mfumo kunaweza kusababisha shida kubwa za mfumo wa uendeshaji.",
   "stern_warning_title": "Onyo: Faili za Mfumo",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Imeshindwa kutenga funguo za mfumo wa kamba.",
   "err_statvfs_query_failed": "Imeshindwa kuuliza nafasi ya diski.",
   "err_reveal_unsupported": "Onyesha kwenye Finder inasaidiwa tu kwenye macOS.",
-  "tools": "Zana"
+  "tools": "Zana",
+  "about_website_link": "Tovuti",
+  "ok": "Sawa",
+  "close": "Funga"
 }

@@ -44,7 +44,7 @@
   "reveal_in_finder": "Hiển thị trong Finder",
   "quick_view": "Xem nhanh",
   "about_telemetry_desc": "Đo lường từ xa: Chúng tôi thu thập thông tin hệ thống ẩn danh (phiên bản macOS, thiết bị, độ phân giải màn hình) và các chỉ số quét qua Sentry để cải thiện hiệu suất và độ ổn định. Hoàn toàn không thu thập bất kỳ thông tin nhận dạng cá nhân nào (không có tên, email, IP, đường dẫn tệp hoặc nội dung thư mục).",
-  "about_privacy_link": "Chính sách Bảo mật & Chi tiết Đo lường từ xa",
+  "about_privacy_link": "Chính sách bảo mật",
   "deletion_prevented_title": "Đã chặn việc xóa",
   "deletion_prevented_desc": "Vì sự an toàn của chính bạn, chúng tôi đã chặn bạn xóa các tệp và thư mục hệ thống thiết yếu. Việc xóa các thư mục hệ thống có thể gây ra sự cố nghiêm trọng cho hệ điều hành.",
   "stern_warning_title": "Cảnh báo: Tệp hệ thống",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Không thể cấp phát các khóa chuỗi hệ thống.",
   "err_statvfs_query_failed": "Không thể truy vấn dung lượng đĩa.",
   "err_reveal_unsupported": "Hiển thị trong Finder chỉ được hỗ trợ trên macOS.",
-  "tools": "Công cụ"
+  "tools": "Công cụ",
+  "about_website_link": "Trang web",
+  "ok": "OK",
+  "close": "Đóng"
 }

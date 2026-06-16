@@ -44,7 +44,7 @@
   "reveal_in_finder": "Uri fil-Finder",
   "quick_view": "Dehra mgħaġġla",
   "about_telemetry_desc": "Telemetrija: Aħna niġbru informazzjoni anonima tas-sistema (verżjoni tal-macOS, apparat, riżoluzzjoni tal-iskrin) u metriċi tal-iskannjar permezz Sentry biex intejbu l-prestazzjoni u l-stabbiltà. Ebda informazzjoni personalment identifikabbli (ebda isem, email, IP, mogħdijiet tal-fajls, jew kontenut ta' folder) qatt ma tinġabar.",
-  "about_privacy_link": "Politika tal-Privatezza u Dettalji tat-Telemetrija",
+  "about_privacy_link": "Politika tal-Privatezza",
   "deletion_prevented_title": "Tħassir Evitat",
   "deletion_prevented_desc": "Għas-sigurtà tiegħek stess, aħna żammejniek milli tħassar fajls u folders essenzjali tas-sistema. It-tħassir tad-direttorji tas-sistema jista' jikkawża problemi serji tas-sistema operattiva.",
   "stern_warning_title": "Twissija: Fajls tas-Sistema",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Naqas milli jiġu allokati l-keys tal-istring tas-sistema.",
   "err_statvfs_query_failed": "Naqas milli jinkiseb id-dettall tal-ispazju tad-disk.",
   "err_reveal_unsupported": "Uri fil-Finder huwa appoġġjat biss fuq macOS.",
-  "tools": "Għodod"
+  "tools": "Għodod",
+  "about_website_link": "Websajt",
+  "ok": "OK",
+  "close": "Agħlaq"
 }

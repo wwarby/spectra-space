@@ -23,7 +23,7 @@ import UpgradeSuccessModal from "./components/modals/UpgradeSuccessModal";
 
 // Import translations & utilities
 import { t, setLanguage, getActiveLanguage } from "./i18n";
-import { removePathAndRecalculate, prepareTree, isBlockedPath, shouldShowSternWarning, invoke } from "./utils";
+import { removePathAndRecalculate, prepareTree, isBlockedPath, shouldShowSternWarning, invoke, deduplicateCheckedItems } from "./utils";
 
 import demoTreeData from "./assets/demo_data.json";
 
@@ -149,9 +149,14 @@ function App() {
     viewPathsRef.current[viewMode] = navigationPath;
     
     // Get saved path for new viewMode
-    const savedPath = viewPathsRef.current[newMode] && viewPathsRef.current[newMode].length > 0
+    let savedPath = viewPathsRef.current[newMode] && viewPathsRef.current[newMode].length > 0
       ? viewPathsRef.current[newMode]
       : (scanResult ? [scanResult] : []);
+      
+    if (newMode === "list") {
+      savedPath = scanResult ? [scanResult] : [];
+      viewPathsRef.current["list"] = savedPath;
+    }
       
     setNavigationPath(savedPath);
     if (savedPath.length > 0) {
@@ -754,11 +759,11 @@ function App() {
 
     executeActualTrash: async () => {
       setShowSternWarningModal(false);
-      const itemsToDelete = checkedItems;
+      const itemsToDelete = deduplicateCheckedItems(checkedItems);
       if (itemsToDelete.length === 0) return;
 
       try {
-        if (!useDemoDataRef.current) {
+        if (!useDemoDataRef.current || window.__mockTrashInvoke) {
           const paths = itemsToDelete.map(item => item.path);
           try {
             await invoke("trash_items", { paths });
@@ -883,7 +888,7 @@ function App() {
     trashPaths: async (paths) => {
       if (!paths || paths.length === 0) return;
       try {
-        if (!useDemoDataRef.current) {
+        if (!useDemoDataRef.current || window.__mockTrashInvoke) {
           await invoke("trash_items", { paths });
         }
 
@@ -1175,7 +1180,7 @@ function App() {
         return;
       }
 
-      if (scanState === "results" && navigationPath.length > 0) {
+      if (viewMode === "columns" && scanState === "results" && navigationPath.length > 0) {
         const activeColIdx = navigationPath.length - 1;
         const currentActiveNode = navigationPath[activeColIdx];
         
@@ -1219,7 +1224,7 @@ function App() {
       window.removeEventListener("keydown", handleKeyDown);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scanState, checkedItems, navigationPath, scanResult]);
+  }, [scanState, checkedItems, navigationPath, scanResult, viewMode]);
 
   return (
     <div className="app-container" key={activeLanguage}>

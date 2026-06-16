@@ -6,166 +6,311 @@ The core objective of functional testing is to enable us to release application 
 
 ## Test Suite Architecture
 
-To keep the codebase modular and maintainable, the functional test suite is split into two logical parts executed sequentially by a master orchestrator:
+To keep the codebase modular and maintainable, the functional test suite is split into five logical parts executed sequentially by a master orchestrator:
 
-1. **UI & Dummy Data Suite** ([tests_dummy_data.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_dummy_data.js)): Tests the rich UI layouts, complex multi-selection modes, viewport clamping, localization toggles, and navigation flows using mock data in a sandboxed browser environment.
-2. **Real Filesystem Suite** ([tests_real_fs.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_real_fs.js)): Validates E2E safety logic, deletion restrictions, and file operations (e.g., Open, Copy Path, Reveal in Finder) on real temporary files on the host disk, with a Finder-based AppleScript cleanup step.
+1. **Welcome Suite** ([tests_welcome.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_welcome.js)): Tests the Scan & Cancel flows, Free Mode view, and Pro Mode view on the welcome page.
+2. **About Suite** ([tests_about.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_about.js)): Tests the About Dialog's appearance, closing button, and correctness of the external Website and Privacy Policy links.
+3. **Column View Suite** ([tests_column_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view.js)): Tests the rich UI layouts, complex multi-selection modes, viewport clamping, localization toggles, and navigation flows using mock data in a sandboxed browser environment.
+4. **Column View with Real Filesystem Suite** ([tests_column_view_real_fs.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view_real_fs.js)): Validates E2E safety logic, deletion restrictions, and file operations (e.g., Open, Copy Path, Reveal in Finder) on real temporary files on the host disk, with a Finder-based AppleScript cleanup step.
+5. **List View Suite** ([tests_list_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_list_view.js)): Validates list view rendering, breadcrumb navigation, inline tree expansion/collapse, double-click actions, multi-selection calculations, and keyboard/tab navigation in list layout.
 
 ---
 
-## Part 1: UI & Dummy Data Tests (Scenarios 0 to 23)
+## Welcome Tests
 
-These tests run against the mock data directory hierarchy.
-
-### Scenario 0: Scan Home Directory (Non-Demo Data) & Cancel Scan
+### Scan Home Directory (Non-Demo Data) & Cancel Scan
 *   Triggers home directory scan without demo data.
 *   Asserts scanning progress screen appears with "Cancel Scan" button.
 *   Clicks "Cancel Scan" and verifies return to the welcome screen.
 
-### Scenario 1: Welcome Screen in Free Mode
+### Welcome Screen in Free Mode
 *   Launches app in Free Mode.
 *   Asserts that the "Upgrade to Pro" nudge banner is visible.
 *   Verifies that gated options (Select Folder, Scan Disk, Duplicate Finder) show the Pro badge.
 
-### Scenario 2: Welcome Screen in Pro Mode
+### Welcome Screen in Pro Mode
 *   Launches app in Pro Mode.
 *   Asserts that the "Upgrade to Pro" nudge banner is hidden.
 *   Verifies that gated buttons do not display the Pro badge.
 
-### Scenario 3: About Dialog
+---
+
+## About Tests
+
+### About Dialog Links and Close
 *   Opens the About Dialog via menu trigger.
 *   Verifies the title "About SpectraSpace" is shown.
+*   Clicks the "Website" link and asserts it opens `https://spectraspace.app` via Tauri invoke command.
+*   Clicks the "Privacy Policy" link and asserts it opens `https://wwarby.github.io/spectra-space/privacy.html` via Tauri invoke command.
 *   Closes the dialog and verifies it is hidden.
 
-### Scenario 4: Scan Home Directory (Dummy Data)
+---
+
+## Column View Tests
+
+These tests run against the mock data directory hierarchy.
+
+### Scan Home Directory (Dummy Data)
 *   Scans Home Directory in Dummy Data Mode.
 *   Asserts that the multi-column finder view layout loads.
 
-### Scenario 5: Pictures Directory Check
+### Pictures Directory Check
 *   Selects `Pictures` directory in Column 0.
 *   Asserts that exactly four subdirectories display in Column 1: `Photos Library.photoslibrary`, `Portfolio`, `Screenshots`, and `Wallpapers`.
 
-### Scenario 6: Deep Navigation & Auto-Scroll
+### Deep Navigation & Auto-Scroll
 *   Recursively clicks the first folder in each column until a photo file is reached in Column 4.
 *   Verifies that the column container auto-scrolls to the right to keep the newest column visible.
 
-### Scenario 7: Whitespace Click Visibility
+### Whitespace Click Visibility
 *   Clicks the backdrop whitespace of the leftmost column (Column 0).
 *   Verifies that the view scrolls back to the left to bring Column 0 back into view.
 
-### Scenario 8: Shift-click Range Selection
+### Shift-click Range Selection
 *   Selects the first file in Column 4.
 *   Shift-clicks the fourth file in the same column.
 *   Asserts that exactly 4 files are selected.
 
-### Scenario 9: Cmd-click Toggle Selection
+### Cmd-click Toggle Selection
 *   Command/Control-clicks the sixth file in Column 4.
 *   Asserts that the first four remain selected (total 5 selected files).
 
-### Scenario 10: Cmd-click Deselection
+### Cmd-click Deselection
 *   Command/Control-clicks the third file (already selected).
 *   Asserts that it unselects, leaving exactly 4 files selected.
 
-### Scenario 11: Left-column Selection & Select All
+### Left-column Selection & Select All
 *   Clicks the top item in Column 3 (`originals`).
 *   Triggers the "Select All" menu event.
 *   Asserts that all three year folders in Column 3 are selected, and Column 4 (to the right) disappears.
 
-### Scenario 12: Single-select Details and Disk Space
+### Single-select Details and Disk Space
 *   Selects a single HEIC file in Column 4.
 *   Asserts that the details sidebar shows the correct file name and size.
 *   Verifies that the footer displays the correct disk space calculation (`X free of Y`).
 
-### Scenario 12b: Quick View Triggers
+### Quick View Triggers
 *   Triggers Quick View via Spacebar, Context Menu, and Main Menu.
 *   Asserts that each method correctly opens the Quick View preview for the selected file path.
 
-### Scenario 13: Category Breakdown
+### Category Breakdown
 *   Selects the `Desktop` directory in Column 0.
 *   Asserts that the storage details sidebar changes its title to "Item Details" for the folder, and displays the "Storage Breakdown" chart.
 
-### Scenario 14: Trash Dialog cancellation & backdrop click
+### Trash Dialog cancellation & backdrop click
 *   Selects a `.zip` file on the Desktop.
 *   Clicks "Move to Trash" and confirms the modal dialog appears.
 *   Clicks "Cancel" to dismiss the modal; verifies the file is not deleted.
 *   Re-opens the modal and clicks the backdrop overlay to dismiss; verifies the file is not deleted.
 *   Re-opens the modal and clicks "Confirm"; verifies the file is deleted from the column list.
 
-### Scenario 15: Multi-file selection aggregation & Trash label
+### Multi-file selection aggregation & Trash label
 *   Selects three files in the Desktop folder.
 *   Verifies the selection details count matches.
 *   Asserts that the deletion button text updates to "Move 3 items to Trash".
 
-### Scenario 16: Delete Keys & Menu Actions
+### Delete Keys & Menu Actions
 *   Verifies that pressing the `Delete` key, `Backspace` key, or triggering the "Move to Trash" menu item all successfully trigger the trash confirmation modal.
 
-### Scenario 17: Context Menu Preservation & Selection Gating
+### Context Menu Preservation & Selection Gating
 *   Right-clicks one of the three selected files.
 *   Asserts that the multi-selection of 3 items is preserved (does not reset).
 *   Asserts that "Open", "Quick View", "Reveal in Finder", and "Copy Full Path" options are disabled in the context menu and ignored by top menu triggers.
 
-### Scenario 18: Context Menu Target Swapping
+### Context Menu Target Swapping
 *   Right-clicks a non-selected folder (`Old Screenshots`).
 *   Asserts that the previous selection of three files is cleared, and only `Old Screenshots` is selected.
 
-### Scenario 19: Delete via Context Menu
+### Delete via Context Menu
 *   Clicks "Move to Trash" in the context menu.
 *   Verifies that the warning modal specifies `Old Screenshots`.
 *   Cancels deletion.
 
-### Scenario 20: Empty Folder Deletion & Sorting
+### Empty Folder Deletion & Sorting
 *   Enters `Old Screenshots` folder and triggers "Select All" to select all its files.
 *   Trashes all files and verifies the column displays "Folder Empty".
 *   Asserts that the parent size sorting updates and moves `Old Screenshots` to the bottom of the list (since its size is now 0).
 
-### Scenario 21: Language Switching
+### Language Switching
 *   Switches language to Chinese and asserts the breakdown chart title updates to "存储空间分布".
 *   Switches language back to English and asserts the title restores to "Storage Breakdown".
 
-### Scenario 22: Hidden File Styling
+### Hidden File Styling
 *   Asserts that `.DS_Store` contains the `hiddenFile` CSS styling class (rendered as semi-transparent).
 
-### Scenario 23: Context Menu Viewport Clamping
+### Context Menu Viewport Clamping
 *   Dispatches a contextmenu click event at coordinates (980, 680).
 *   Asserts that the custom context menu is clamped to the viewport (top: 533px, left: 818px) to prevent going off-screen.
 
 ---
 
-## Part 2: Real Filesystem Tests (Scenarios 24 to 30)
+## Column View with Real Filesystem Tests
 
 These scenarios use real temporary files on the host disk to verify critical safety logic, actual deletions to trash, and system calls.
 
-### Scenario 24: Danger Warning Deletion (Stern Warning)
+### Danger Warning Deletion (Stern Warning)
 *   Scans a protected temporary folder `~/Library/Caches/spectra-space-stern-test` containing a test file.
 *   Attempts deletion of the test file; confirms the "Move to Trash" confirmation modal appears.
 *   Confirms the subsequent "Warning: System Files" stern modal appears.
 *   Proceeds with deletion and asserts that the file is deleted from the host disk.
 
-### Scenario 25: Blocked Deletion Refusal (Blocked Modal)
+### Blocked Deletion Refusal (Blocked Modal)
 *   Scans a blocked folder `/Users/Shared/spectra-space-blocked-test` containing a test file.
 *   Attempts deletion of the test file.
 *   Asserts that the "Deletion Prevented" modal appears and that the file is not deleted from the host disk.
 
-### Scenario 26: Normal Deletion (Single File)
+### Normal Deletion (Single File)
 *   Scans a normal folder `~/Downloads/spectra-space-normal-test`.
 *   Selects `temp.txt` and clicks "Move to Trash".
 *   Confirms deletion; polls the disk to assert that `temp.txt` is removed from its original path and is now located in the macOS `~/.Trash` folder.
 
-### Scenario 27: Normal Deletion (Ten Files in One Operation)
+### Normal Deletion (Ten Files in One Operation)
 *   Selects ten files `multi_1.txt` to `multi_10.txt`.
 *   Verifies that the trash button text displays "Move 10 items to Trash".
 *   Confirms deletion; polls the disk to assert that all ten files are removed from the original folder and are now in the macOS `~/.Trash` folder.
 
-### Scenario 28: Open File operations (Right-Click & Main Menu)
+### Open File operations (Right-Click & Main Menu)
 *   Selects `temp_operations.txt`.
 *   Right-clicks and selects "Open"; verifies that the Tauri command `open_item` is invoked with the file path.
 *   Triggers "Open" from the main menu; verifies that `open_item` is invoked with the file path.
 
-### Scenario 29: Copy Path
+### Copy Path
 *   Right-clicks `temp_operations.txt` and clicks "Copy Full Path".
 *   Asserts that the clipboard copy operation stores the correct file path.
 
-### Scenario 30: Reveal in Finder
+### Reveal in Finder
 *   Right-clicks `temp_operations.txt` and clicks "Reveal in Finder".
 *   Asserts that the Tauri command `quicklook_item` is invoked with the path.
 *   Closes the opened Finder window via AppleScript.
+
+---
+
+## List View Tests
+
+These scenarios validate list view rendering, breadcrumb navigation, inline tree expansion/collapse, double-click actions, multi-selection row calculations, and keyboard/focus behaviors.
+
+### Switch to List View
+*   Click the view toggle button (List View icon) in the header.
+*   Verify that the UI transitions from multi-column layout to a list row layout.
+*   Asserts that the table header cells (Name, Size, Kind) are visible.
+
+### Breadcrumb Rendering & Navigation
+*   Navigate deep into a directory structure.
+*   Asserts that the breadcrumb bar displays the correct hierarchical path (e.g., `Whole Disk > Pictures > Originals > 2025`).
+*   Clicks the `Pictures` breadcrumb item and verifies that the directory state is updated and navigation jumps back to the `Pictures` level.
+
+### Expand Directory Inline
+*   Identifies a directory row in the list.
+*   Clicks its disclosure chevron button.
+*   Asserts that a spinning loading indicator appears while children load (if children are un-cached).
+*   Verifies that the directory's children are rendered directly below the parent row, indented by an additional 20px of padding.
+
+### Collapse Directory Inline
+*   Identifies an expanded directory row in the list.
+*   Clicks its disclosure chevron button again.
+*   Asserts that all indented children and descendants of that directory are removed from the flat list.
+
+### File Type Colors in List View
+*   Scans or navigates to a folder containing files of various types (e.g., Audio, Video, Image, Document).
+*   Verifies that each file's icon color matches its type definition (e.g., Image matches `--accent-pink`, Audio matches `--accent-indigo`).
+
+### Double-click Directory to Navigate
+*   Double-clicks a directory row in the list body.
+*   Asserts that the list view navigates into that directory, updating the breadcrumb path and loading the selected directory as the new active root.
+
+### Double-click File to Open
+*   Double-clicks a file row in the list body.
+*   Asserts that the Tauri command `open_item` is invoked with the file's path.
+
+### List View Shift-select Range
+*   Clicks a row in the list body to establish a selection anchor.
+*   Shift-clicks a row located several rows below.
+*   Asserts that all flat visible rows between the first and second row (inclusive) are selected.
+
+### List View Cmd-click Toggle Selection
+*   Command/Control-clicks another row in the list.
+*   Asserts that the clicked row's selection is toggled (added/removed) without clearing the existing checked items.
+
+### Context Menu Clamping in List View
+*   Right-clicks a row near the bottom-right corner of the viewport.
+*   Asserts that the custom context menu coordinates clamp to the viewport boundaries, keeping it fully visible with safety padding.
+
+### Context Menu Disabled Actions on Multi-select
+*   Selects multiple items in the list.
+*   Right-clicks one of the selected rows.
+*   Asserts that the selection count is preserved.
+*   Verifies that "Open", "Reveal in Finder", "Quick View", and "Copy Full Path" options display as disabled in the context menu.
+
+### Deletion from List View
+*   Selects a file row.
+*   Presses the `Delete` or `Backspace` key, or selects "Move to Trash" from the context menu.
+*   Confirms the trash modal warning and verifies that the file is deleted and removed from the list.
+
+### Empty Folder Message in List View
+*   Navigates inline or drilldown into an empty folder.
+*   Asserts that the list body displays the "Folder Empty" localized message.
+
+### Hidden File Styling in List View
+*   Asserts that hidden files (names starting with `.` or flagged as hidden) are rendered with the `.hiddenFile` CSS styling (opacity set to `0.45`).
+
+### Document Kind Verification
+*   Verifies that the document kind shown in the list view (e.g., "JSON document") matches the macOS Finder kind description (resolved asynchronously by the backend using `get_extension_kind` command).
+
+### Size Column Accuracy
+*   Selects a file in list view, checks its size shown in the list, and verifies that the formatted size matches the exact file size on the host disk (formatted via `formatBytes`).
+
+### Selection Deduplication (Anti-Double-Counting size & breakdown)
+*   Selects a folder and a child folder/file underneath it.
+*   Asserts that the selected details size and storage breakdown chart do not double-count the child item size.
+
+### Expand selected folder
+*   Selects a folder row.
+*   Clicks its disclosure chevron to expand the folder.
+*   Asserts that the folder remains selected and selection count remains exactly 1.
+
+### Cmd-click child folder when parent is selected
+*   Selects a parent folder row.
+*   Cmd/Ctrl-clicks a child folder row inside it.
+*   Asserts both items are selected, and the selection count is 2.
+
+### Multiple selection deletion path filtering
+*   Selects a parent folder and a child file inside it.
+*   Clicks "Move to Trash" and confirms deletion.
+*   Asserts that the backend deletion request contains ONLY the parent folder path.
+
+### Preserve selection of collapsed folder child
+*   Expands a folder and selects a child file inside it.
+*   Collapses the parent folder.
+*   Asserts selection count is still 1.
+*   Re-expands the parent folder and verifies that the child file is still rendered as selected.
+
+### Up/Down Arrow selection navigation
+*   Focuses/clicks a row, presses Down Arrow, asserts next row is selected.
+*   Selects multiple rows, presses Down Arrow, asserts item below the last selected row is selected.
+*   Selects multiple rows including the last item, presses Down Arrow, asserts selection does not change.
+*   Repeats all of the above in reverse for the Up Arrow key.
+
+### Right/Left Arrow folder expansion/collapse
+*   Selects a folder row.
+*   Presses Right Arrow key, verifies folder expands.
+*   Presses Left Arrow key, verifies folder collapses.
+
+### Tab/Shift+Tab focus navigation
+*   Presses Tab key, asserts focus moves to the next disclosure arrow button.
+*   Presses Shift+Tab key, asserts focus moves to the previous disclosure arrow button.
+
+### Enter key expansion
+*   Focuses a disclosure button and presses Enter, asserts folder expands.
+*   Selects a folder row, focuses the list container, presses Enter, asserts folder expands.
+
+### Parent drill-down navigation (Left Arrow)
+*   Double-clicks a folder to navigate/drill down into it.
+*   Selects the top item in the view.
+*   Presses Left Arrow key, asserts navigation moves back to the parent folder.
+
+### Left Arrow folder parent selection
+*   Selects a collapsed child folder at depth > 0 in the flat list.
+*   Presses Left Arrow key, asserts that the parent folder row is selected.
+
+### Cmd+A select all top-level items
+*   Presses Cmd+A (or Ctrl+A), asserts all top-level files and folders in the active directory are selected, and child nodes (depth > 0) are deselected.

@@ -162,7 +162,7 @@ function buildFileTree(dirPath, isRoot = true) {
 }
 
 (async () => {
-  console.log("Starting functional integration tests (Real Filesystem)...");
+  console.log("Starting functional integration tests (Column View with Real Filesystem)...");
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
     viewport: { width: 1020, height: 720 },

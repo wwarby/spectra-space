@@ -44,7 +44,7 @@
   "reveal_in_finder": "Zobrazit ve Finderu",
   "quick_view": "Rychlý náhled",
   "about_telemetry_desc": "Telemetrie: Prostřednictvím služby Sentry shromažďujeme anonymní systémové informace (verze macOS, zařízení, rozlišení obrazovky) a metriky skenování za účelem zvýšení výkonu a stability. Nikdy neshromažďujeme žádné osobní údaje (jména, e-maily, IP adresy, cesty k souborům ani obsah složek).",
-  "about_privacy_link": "Zásady ochrany osobních údajů a podrobnosti o telemetrii",
+  "about_privacy_link": "Zásady ochrany osobních údajů",
   "deletion_prevented_title": "Smazání zamezeno",
   "deletion_prevented_desc": "Pro vaše vlastní dobro jsme vám zabránili ve smazání důležitých systémových souborů a složek. Smazání systémových adresářů by mohlo způsobit vážné problémy s operačním systémem.",
   "stern_warning_title": "Varování: Systémové soubory",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Nepodařilo se přidělit klíče systémového řetězce.",
   "err_statvfs_query_failed": "Nepodařilo se zjistit informace o diskovém prostoru.",
   "err_reveal_unsupported": "Zobrazení ve Finderu je podporováno pouze v systému macOS.",
-  "tools": "Nástroje"
+  "tools": "Nástroje",
+  "about_website_link": "Webové stránky",
+  "ok": "OK",
+  "close": "Zavřít"
 }

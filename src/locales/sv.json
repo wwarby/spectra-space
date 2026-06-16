@@ -44,7 +44,7 @@
   "reveal_in_finder": "Visa i Finder",
   "quick_view": "Snabbtitt",
   "about_telemetry_desc": "Telemetri: Vi samlar in anonym systeminformation (macOS-version, enhet, skärmupplösning) och skanningsstatistik via Sentry för att förbättra prestanda och stabilitet. Ingen personligt identifierbar information (inga namn, e-postadresser, IP-adresser, filsökvägar eller mappinnehåll) samlas någonsin in.",
-  "about_privacy_link": "Integritetspolicy och telemetridetaljer",
+  "about_privacy_link": "Integritetspolicy",
   "deletion_prevented_title": "Radering förhindrad",
   "deletion_prevented_desc": "För din egen säkerhet har vi förhindrat dig från att radera viktiga systemfiler och -mappar. Radering av systemkataloger kan leda til allvarliga problem med operativsystemet.",
   "stern_warning_title": "Varning: Systemfiler",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Misslyckades med att allokera systemsökvägsnycklar.",
   "err_statvfs_query_failed": "Misslyckades med att hämta information om diskutrymme.",
   "err_reveal_unsupported": "Visa i Finder stöds endast på macOS.",
-  "tools": "Verktyg"
+  "tools": "Verktyg",
+  "about_website_link": "Webbplats",
+  "ok": "OK",
+  "close": "Stäng"
 }
