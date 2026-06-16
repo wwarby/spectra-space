@@ -44,7 +44,7 @@
   "reveal_in_finder": "Parādīt Finder",
   "quick_view": "Ātrais pārskats",
   "about_telemetry_desc": "Telemetrija: lai uzlabotu veiktspēju un stabilitāti, ar „Sentry“ palīdzību mēs apkopojam anonīmu sistēmas informāciju (macOS versiju, ierīci, ekrāna izšķirtspēju) un skenēšanas metrikas. Nekad netiek vākta personu identificējoša informācija (vārdi, e-pasti, IP adreses, failu ceļi vai mapju saturs).",
-  "about_privacy_link": "Konfidencialitātes politika un telemetrijas informācija",
+  "about_privacy_link": "Privātuma politika",
   "deletion_prevented_title": "Dzēšana novērsta",
   "deletion_prevented_desc": "Jūsu drošības labad mēs esam novērsuši svarīgu sistēmas failu un mapju dzēšanu. Sistēmas direktoriju dzēšana var izraisīt nopietnas operētājsistēmas problēmas.",
   "stern_warning_title": "Brīdinājums: Sistēmas faili",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Neizdevās piešķirt sistēmas virknes atslēgas.",
   "err_statvfs_query_failed": "Neizdevās pieprasīt diska vietu.",
   "err_reveal_unsupported": "Funkcija „Parādīt meklētājā“ (Reveal in Finder) tiek atbalstīta tikai operētājsistēmā macOS.",
-  "tools": "Rīki"
+  "tools": "Rīki",
+  "about_website_link": "Mājaslapa",
+  "ok": "Labi",
+  "close": "Aizvērt"
 }

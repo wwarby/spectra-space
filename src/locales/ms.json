@@ -44,7 +44,7 @@
   "reveal_in_finder": "Tunjukkan dalam Finder",
   "quick_view": "Pandangan Cepat",
   "about_telemetry_desc": "Telemetri: Kami mengumpul maklumat sistem tanpa nama (versi macOS, peranti, resolusi skrin) dan metrik pengimbasan melalui Sentry untuk meningkatkan prestasi an kestabilan. Sifar maklumat pengenalan peribadi (tiada nama, e-mel, IP, laluan fail, atau kandungan folder) pernah dikumpulkan.",
-  "about_privacy_link": "Dasar Privasi & Butiran Telemetri",
+  "about_privacy_link": "Dasar Privasi",
   "deletion_prevented_title": "Padam Dihalang",
   "deletion_prevented_desc": "Untuk keselamatan anda sendiri, kami telah menghalang anda daripada memadam fail dan folder sistem yang penting. Memadam direktori sistem boleh menyebabkan masalah sistem operasi yang serius.",
   "stern_warning_title": "Amaran: Fail Sistem",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Gagal memperuntukkan kunci rentetan sistem.",
   "err_statvfs_query_failed": "Gagal menanyakan ruang cakera.",
   "err_reveal_unsupported": "Tunjukkan dalam Finder hanya disokong pada macOS.",
-  "tools": "Alatan"
+  "tools": "Alatan",
+  "about_website_link": "Laman Web",
+  "ok": "OK",
+  "close": "Tutup"
 }

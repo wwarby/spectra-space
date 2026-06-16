@@ -44,7 +44,7 @@
   "reveal_in_finder": "Mostra al Finder",
   "quick_view": "Vista ràpida",
   "about_telemetry_desc": "Telemetria: Capturem informació anònima del sistema (versió de macOS, dispositiu, resolució de pantalla) i mètriques d'escaneig a través de Sentry per millorar el rendiment i l'estabilitat. No es recopila mai cap informació d'identificació personal (sense noms, correus electrònics, adreces IP, rutes de fitxers ni contingut de carpetes).",
-  "about_privacy_link": "Política de privadesa i detalls de telemetria",
+  "about_privacy_link": "Política de privadesa",
   "deletion_prevented_title": "Supressió Evitada",
   "deletion_prevented_desc": "Per la seva pròpia seguretat, hem evitat que elimini fitxers i carpetes essencials del sistema. Eliminar directoris del sistema podria causar problemes greus al sistema operatiu.",
   "stern_warning_title": "Avís: Fitxers del Sistema",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "No s'ha pogut assignar les claus de cadena del sistema.",
   "err_statvfs_query_failed": "Error en consultar l'espai de disc.",
   "err_reveal_unsupported": "Revelar al Finder només és compatible amb macOS.",
-  "tools": "Eines"
+  "tools": "Eines",
+  "about_website_link": "Lloc web",
+  "ok": "D'acord",
+  "close": "Tanca"
 }

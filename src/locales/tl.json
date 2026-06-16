@@ -44,7 +44,7 @@
   "reveal_in_finder": "Ipakita sa Finder",
   "quick_view": "Mabilisang Tingin",
   "about_telemetry_desc": "Telemetry: Kinukuha namin ang hindi nagpapakilalang impormasyon ng system (bersyon ng macOS, device, resolusyon ng screen) at mga sukatan ng pag-scan sa pamamagitan ng Sentry upang mapabuti ang pagganap at katatagan. Walang personal na makikilalang impormasyon (walang pangalan, email, IP, path ng file, o nilalaman ng folder) ang kinokolekta.",
-  "about_privacy_link": "Patakaran sa Privacy at Mga Detalye ng Telemetry",
+  "about_privacy_link": "Patakaran sa Privacy",
   "deletion_prevented_title": "Pinigilan ang Pagbura",
   "deletion_prevented_desc": "Para sa iyong sariling kabutihan, pinigilan ka naming magbura ng mahahalagang system files at folders. Ang pagbura ng system directories ay maaaring magdulot ng malubhang problema sa operating system.",
   "stern_warning_title": "Babala: System Files",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Bigo sa pag-allocate ng system string keys.",
   "err_statvfs_query_failed": "Bigo sa pag-query ng disk space.",
   "err_reveal_unsupported": "Ang Reveal sa Finder ay suportado lamang sa macOS.",
-  "tools": "Mga Tool"
+  "tools": "Mga Tool",
+  "about_website_link": "Website",
+  "ok": "OK",
+  "close": "Isara"
 }

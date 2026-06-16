@@ -44,7 +44,7 @@
   "reveal_in_finder": "Mostrar en Finder",
   "quick_view": "Vista rápida",
   "about_telemetry_desc": "Telemetría: recopilamos información de sistema anónima (versión de macOS, dispositivo, resolución de pantalla) y métricas de escaneo a través de Sentry para mejorar el rendimiento y la estabilidad. No se recopila información de identificación personal (sin nombres, correos electrónicos, direcciones IP, rutas de archivos o contenido de carpetas).",
-  "about_privacy_link": "Política de privacidad y detalles de telemetría",
+  "about_privacy_link": "Política de privacidad",
   "deletion_prevented_title": "Eliminación Impedida",
   "deletion_prevented_desc": "Por su propia seguridad, hemos impedido que elimine archivos y carpetas esenciales del sistema. Eliminar directorios del sistema podría causar problemas graves en el sistema operativo.",
   "stern_warning_title": "Advertencia: Archivos del Sistema",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Error al asignar las claves de la cadena del sistema.",
   "err_statvfs_query_failed": "Error al consultar el espacio en disco.",
   "err_reveal_unsupported": "Mostrar en el Finder solo es compatible con macOS.",
-  "tools": "Herramientas de Limpieza"
+  "tools": "Herramientas de Limpieza",
+  "about_website_link": "Sitio web",
+  "ok": "Aceptar",
+  "close": "Cerrar"
 }

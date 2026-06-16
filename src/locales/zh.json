@@ -44,7 +44,7 @@
   "reveal_in_finder": "在访达中显示",
   "quick_view": "快速查看",
   "about_telemetry_desc": "遥测：我们通过 Sentry 收集匿名系统信息（macOS 版本、设备、屏幕分辨率）和扫描指标，以提高性能和稳定性。绝对不会收集任何个人身份信息（不收集姓名、电子邮件、IP 地址、文件路径或文件夹内容）。",
-  "about_privacy_link": "隐私政策与遥测细节",
+  "about_privacy_link": "隐私政策",
   "deletion_prevented_title": "已阻止删除",
   "deletion_prevented_desc": "为了您的系统安全，我们已阻止您删除关键系统文件和文件夹。删除系统目录可能会导致严重的操作系统问题。",
   "stern_warning_title": "警告：系统文件",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "无法分配系统字符串键。",
   "err_statvfs_query_failed": "无法查询磁盘空间。",
   "err_reveal_unsupported": "“在 Finder 中显示”仅在 macOS 上受支持。",
-  "tools": "清理工具"
+  "tools": "清理工具",
+  "about_website_link": "官方网站",
+  "ok": "确定",
+  "close": "关闭"
 }

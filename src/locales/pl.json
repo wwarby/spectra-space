@@ -44,7 +44,7 @@
   "reveal_in_finder": "Pokaż w Finderze",
   "quick_view": "Szybki podgląd",
   "about_telemetry_desc": "Telemetria: Zbieramy anonimowe informacje o systemie (wersja systemu macOS, urządzenie, rozdzielczość ekranu) oraz dane o skanowaniu za pośrednictwem Sentry, aby poprawić wydajność i stabilność. Nigdy nie są zbierane żadne dane umożliwiające identyfikację tożsamości (brak nazwisk, adresów e-mail, adresów IP, ścieżek plików czy zawartości folderów).",
-  "about_privacy_link": "Polityka prywatności i szczegóły telemetrii",
+  "about_privacy_link": "Polityka prywatności",
   "deletion_prevented_title": "Zapobieżono usunięciu",
   "deletion_prevented_desc": "Dla Twojego własnego dobra zablokowaliśmy możliwość usunięcia kluczowych plików i folderów systemowych. Usunięcie katalogów systemowych mogłoby spowodować poważne problemy z systemem operacyjnym.",
   "stern_warning_title": "Ostrzeżenie: Pliki systemowe",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Błąd alokacji systemowych kluczy tekstowych.",
   "err_statvfs_query_failed": "Nie udało się pobrać informacji o wolnej przestrzeni dyskowej.",
   "err_reveal_unsupported": "Opcja „Pokaż w Finderze” jest obsługiwana tylko w systemie macOS.",
-  "tools": "Narzędzia"
+  "tools": "Narzędzia",
+  "about_website_link": "Witryna internetowa",
+  "ok": "OK",
+  "close": "Zamknij"
 }

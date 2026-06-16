@@ -216,3 +216,20 @@ export function calculateMultiSelection(item, index, e, checkedItems, allItems) 
   }
 }
 
+// deduplicateCheckedItems filters out any items that are descendants of other selected items
+export function deduplicateCheckedItems(checkedItems) {
+  if (!checkedItems || checkedItems.length === 0) return [];
+  const sorted = [...checkedItems].sort((a, b) => a.path.length - b.path.length);
+  const result = [];
+  
+  for (const item of sorted) {
+    const hasAncestor = result.some(ancestor => 
+      item.path.startsWith(ancestor.path + "/")
+    );
+    if (!hasAncestor) {
+      result.push(item);
+    }
+  }
+  return result;
+}
+

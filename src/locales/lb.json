@@ -44,7 +44,7 @@
   "reveal_in_finder": "Am Finder uweisen",
   "quick_view": "Schnellvisioun",
   "about_telemetry_desc": "Telemetrie: Mir sammelen anonym Systeminformatiounen (macOS-Versioun, Apparat, Bildschiermopléisung) an d'Scann-Metrike via Sentry fir d'Leeschtung an d'Stabilitéit ze verbessern. Et gi guer keng perséinlech identifizéierbar Informatioune (keng Nimm, E-Mailen, IPen, Dateipader oder Uerdnerinhalter) gesammelt.",
-  "about_privacy_link": "Dateschutzerklärung & Telemetrie-Detailer",
+  "about_privacy_link": "Datenschutzpolitik",
   "deletion_prevented_title": "Läschen verhënnert",
   "deletion_prevented_desc": "Fir Är eege Sécherheet hu mir verhënnert, datt Dir wichteg Systemdateien an -ordner läscht. D'Läschen vu Systemverzeechnisser kann zu schwéiere Problemer mam Betribssystem féieren.",
   "stern_warning_title": "Warnung: Systemdateien",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Systemstring-Schlëssel konnte net allouéiert ginn.",
   "err_statvfs_query_failed": "Späicherplaz-Ufro ass feelgeschloen.",
   "err_reveal_unsupported": "\"Am Finder weisen\" gëtt nëmmen op macOS ënnerstëtzt.",
-  "tools": "Tools"
+  "tools": "Tools",
+  "about_website_link": "Websäit",
+  "ok": "OK",
+  "close": "Schléissen"
 }

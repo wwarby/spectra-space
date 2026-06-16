@@ -44,7 +44,7 @@
   "reveal_in_finder": "Kuva Finderis",
   "quick_view": "Kiirvaade",
   "about_telemetry_desc": "Telemeetria: Kogume Sentry kaudu anonüümset süsteemiteavet (macOS-i versioon, seade, ekraani eraldusvõime) ja skannimise meetrikat, et parandada jõudlust ja stabiilsust. Isikuandmeid (nimesid, e-posti aadresse, IP-aadresse, failiteid ega kaustade sisu) ei koguta kunagi.",
-  "about_privacy_link": "Privaatsuspoliitika ja telemeetria üksikasjad",
+  "about_privacy_link": "Privaatsuspoliitika",
   "deletion_prevented_title": "Kustutamine tõkestatud",
   "deletion_prevented_desc": "Teie enda huvides oleme takistanud teil oluliste süsteemifailide ja -kaustade kustutamist. Süsteemikaustade kustutamine võib põhjustada tõsiseid probleeme operatsioonisüsteemiga.",
   "stern_warning_title": "Hoiatus: Süsteemifailid",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Süsteemi stringivõtmete eraldamine ebaõnnestus.",
   "err_statvfs_query_failed": "Kettaruumi päring ebaõnnestus.",
   "err_reveal_unsupported": "Valik \"Näita Finderis\" on toetatud ainult macOS-is.",
-  "tools": "Tööriistad"
+  "tools": "Tööriistad",
+  "about_website_link": "Veebisait",
+  "ok": "OK",
+  "close": "Sulge"
 }

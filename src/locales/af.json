@@ -44,7 +44,7 @@
   "reveal_in_finder": "Wys in Finder",
   "quick_view": "Vinnige oorsig",
   "about_telemetry_desc": "Telemetrie: Ons lêer anonieme stelselinligting vas (macOS-weergawe, toestel, skermresolusie) en skanderingsmetrieke via Sentry om prestasie en stabiliteit te verbeter. Geen persoonlik identifiseerbare inligting (geen name, e-posse, IP-adresse, lêerpaaie of gidsinhoud) word ooit ingesamel nie.",
-  "about_privacy_link": "Privaatheidsbeleid en telemetriebesonderhede",
+  "about_privacy_link": "Privaatheidsbeleid",
   "deletion_prevented_title": "Skraping Verhoed",
   "deletion_prevented_desc": "Vir u eie beswil het ons verhoed dat u noodsaaklike stelsellêers en -vouers skrap. Die skrap van stelselgidse kan ernstige probleme met die bedryfstelsel veroorsaak.",
   "stern_warning_title": "Waarskuwing: Stelsellêers",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Kon nie stelselstringsleutels toewys nie.",
   "err_statvfs_query_failed": "Kon nie skyfspasie navra nie.",
   "err_reveal_unsupported": "Wys in Finder word slegs op macOS ondersteun.",
-  "tools": "Gereedskap"
+  "tools": "Gereedskap",
+  "about_website_link": "Webwerf",
+  "ok": "OK",
+  "close": "Sluit"
 }

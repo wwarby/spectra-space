@@ -44,7 +44,7 @@
   "reveal_in_finder": "Toon in Finder",
   "quick_view": "Snelle weergave",
   "about_telemetry_desc": "Telemetrie: we verzamelen anonieme systeeminformatie (macOS-versie, apparaat, schermresolutie) en scanstatistieken via Sentry om de prestaties en stabiliteit te verbeteren. Er worden nooit persoonlijk identificeerbare gegevens (geen namen, e-mails, IP's, bestandspaden of mapinhoud) verzameld.",
-  "about_privacy_link": "Privacybeleid & Telemetrie details",
+  "about_privacy_link": "Privacybeleid",
   "deletion_prevented_title": "Verwijdering voorkomen",
   "deletion_prevented_desc": "Voor uw eigen veiligheid hebben we voorkomen dat u essentiële systeembestanden en -mappen verwijdert. Het verwijderen van systeemdirectories kan ernstige problemen met het besturingssysteem veroorzaken.",
   "stern_warning_title": "Waarschuwing: Systeembestanden",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Toewijzen van systeemtekenreekssleutels mislukt.",
   "err_statvfs_query_failed": "Opvragen van schijfruimte mislukt.",
   "err_reveal_unsupported": "Toon in Finder wordt alleen ondersteund op macOS.",
-  "tools": "Gereedschap"
+  "tools": "Gereedschap",
+  "about_website_link": "Website",
+  "ok": "OK",
+  "close": "Sluiten"
 }

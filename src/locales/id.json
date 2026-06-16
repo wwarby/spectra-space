@@ -44,7 +44,7 @@
   "reveal_in_finder": "Tampilkan di Finder",
   "quick_view": "Pratinjau Cepat",
   "about_telemetry_desc": "Telemetri: Kami mengumpulkan informasi sistem anonim (versi macOS, perangkat, resolusi layar) dan metrik pemindaian melalui Sentry untuk meningkatkan performa dan stabilitas. Tidak ada informasi identitas pribadi (tidak ada nama, email, IP, jalur file, atau konten folder) yang pernah dikumpulkan.",
-  "about_privacy_link": "Kebijakan Privasi & Detail Telemetri",
+  "about_privacy_link": "Kebijakan Privasi",
   "deletion_prevented_title": "Penghapusan Dicegah",
   "deletion_prevented_desc": "Demi kebaikan Anda sendiri, kami telah mencegah Anda menghapus berkas dan folder sistem yang penting. Menghapus direktori sistem dapat menyebabkan masalah serius pada sistem operasi.",
   "stern_warning_title": "Peringatan: Berkas Sistem",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Gagal mengalokasikan kunci string sistem.",
   "err_statvfs_query_failed": "Gagal meminta ruang disk.",
   "err_reveal_unsupported": "Tampilkan di Finder hanya didukung di macOS.",
-  "tools": "Cleanup Tools"
+  "tools": "Cleanup Tools",
+  "about_website_link": "Situs Web",
+  "ok": "OK",
+  "close": "Tutup"
 }

@@ -1,7 +1,7 @@
 import React from "react";
 import { Folder, File, Trash2, HardDrive } from "lucide-react";
 import { t } from "../../i18n";
-import { formatBytes } from "../../utils";
+import { formatBytes, deduplicateCheckedItems } from "../../utils";
 import DistributionChart from "../DistributionChart/DistributionChart";
 import styles from "./DetailsSidebar.module.css";
 
@@ -31,8 +31,9 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
   };
 
   const isMultiSelect = checkedItems.length > 1;
+  const topLevelItems = deduplicateCheckedItems(checkedItems);
   const totalSize = isMultiSelect 
-    ? checkedItems.reduce((acc, item) => acc + item.size, 0)
+    ? topLevelItems.reduce((acc, item) => acc + item.size, 0)
     : checkedItems[0].size;
 
   const isOverhead = !isMultiSelect && checkedItems[0].path === "/[System Overhead]";
@@ -156,7 +157,7 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
       )}
 
       {/* Show breakdown chart for selected items, except for system overhead */}
-      {!isOverhead && <DistributionChart selectedItems={checkedItems} />}
+      {!isOverhead && <DistributionChart selectedItems={topLevelItems} />}
 
       {/* Delete button (block deleting root scan path or system overhead) */}
       {!hideDeleteBtn && checkedItems.every(x => x.path !== scanResult.path && x.path !== "/[System Overhead]" && !x.path.endsWith("/[Other]")) && (

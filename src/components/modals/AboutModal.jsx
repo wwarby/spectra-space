@@ -10,6 +10,10 @@ export default function AboutModal({ isOpen, onClose }) {
     privacyLinkClick: (e) => {
       e.preventDefault();
       invoke("open_url", { url: "https://wwarby.github.io/spectra-space/privacy.html" });
+    },
+    websiteLinkClick: (e) => {
+      e.preventDefault();
+      invoke("open_url", { url: "https://spectraspace.app" });
     }
   };
 
@@ -30,7 +34,15 @@ export default function AboutModal({ isOpen, onClose }) {
           <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", lineHeight: "1.4", marginBottom: "8px" }}>
             {t("about_telemetry_desc")}
           </p>
-          <div style={{ textAlign: "center", marginTop: "10px" }}>
+          <div style={{ textAlign: "center", marginTop: "10px", display: "flex", justifyContent: "center", gap: "15px", alignItems: "center" }}>
+            <a 
+              href="#" 
+              onClick={handle.websiteLinkClick}
+              style={{ color: "#818cf8", fontSize: "0.8rem", textDecoration: "underline", fontWeight: "600", cursor: "pointer" }}
+            >
+              {t("about_website_link")}
+            </a>
+            <span style={{ color: "var(--text-muted)", fontSize: "0.8rem" }}>•</span>
             <a 
               href="#" 
               onClick={handle.privacyLinkClick}
@@ -42,7 +54,7 @@ export default function AboutModal({ isOpen, onClose }) {
         </div>
       </div>
       <button className={styles.closeBtn} onClick={onClose}>
-        {t("confirm")}
+        {t("close")}
       </button>
     </Modal>
   );

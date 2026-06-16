@@ -44,7 +44,7 @@
   "reveal_in_finder": "Sýna í Finder",
   "quick_view": "Flýtiskoðun",
   "about_telemetry_desc": "Fjarmælingar: Við söfnum nafnlausum kerfisupplýsingum (macOS-útgáfu, tæki, skjáupplausn) og skönnunarmælingum í gegnum Sentry til að bæta afköst og stöðugleika. Engum persónugreinanlegum upplýsingum (engum nöfnum, netföngum, IP-tölum, skráarslóðum eða innihaldi mappa) er nokkurn tíma safnað.",
-  "about_privacy_link": "Persónuverndarstefna og upplýsingar um fjarmælingar",
+  "about_privacy_link": "Persónuverndarstefna",
   "deletion_prevented_title": "Koma í veg fyrir eyðingu",
   "deletion_prevented_desc": "Þér til heilla höfum við komið í veg fyrir að þú eyðir nauðsynlegum kerfisskrám og -möppum. Eyðing kerfismappa gæti valdið alvarlegum vandamálum í stýrikerfinu.",
   "stern_warning_title": "Viðvörun: Kerfisskrár",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Ekki tókst að úthluta lyklum kerfisstrengs.",
   "err_statvfs_query_failed": "Ekki tókst að leita að diskplássi.",
   "err_reveal_unsupported": "Sýna í Finder er eingöngu stutt á macOS.",
-  "tools": "Verkfæri"
+  "tools": "Verkfæri",
+  "about_website_link": "Vefsíða",
+  "ok": "Í lagi",
+  "close": "Loka"
 }

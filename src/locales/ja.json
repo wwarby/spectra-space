@@ -44,7 +44,7 @@
   "reveal_in_finder": "Finderで表示",
   "quick_view": "クイックルック",
   "about_telemetry_desc": "テレメトリ：パフォーマンスと安定性の向上のため、Sentryを介して匿名のシステム情報（macOSバージョン、デバイス、画面解像度）およびスキャンメトリクスを収集します。個人を特定できる情報（名前、メールアドレス、IP、ファイルパス、またはフォルダの内容）は一切収集されません。",
-  "about_privacy_link": "プライバシーポリシーとテレメトリの詳細",
+  "about_privacy_link": "プライバシーポリシー",
   "deletion_prevented_title": "削除が防止されました",
   "deletion_prevented_desc": "安全のため、重要なシステムファイルおよびフォルダーの削除を防止しました。システムディレクトリを削除すると、深刻なオペレーティングシステムの問題が発生する可能性があります。",
   "stern_warning_title": "警告: システムファイル",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "システム文字列キーの割り当てに失敗しました。",
   "err_statvfs_query_failed": "ディスク空き容量のクエリに失敗しました。",
   "err_reveal_unsupported": "「Finderで表示」はmacOSでのみサポートされています。",
-  "tools": "クリーンアップツール"
+  "tools": "クリーンアップツール",
+  "about_website_link": "ウェブサイト",
+  "ok": "OK",
+  "close": "閉じる"
 }

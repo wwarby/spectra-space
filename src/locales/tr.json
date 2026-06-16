@@ -44,7 +44,7 @@
   "reveal_in_finder": "Finder'da Göster",
   "quick_view": "Hızlı Bakış",
   "about_telemetry_desc": "Telemetri: Performansı ve kararlılığı artırmak için Sentry aracılığıyla anonim sistem bilgilerini (macOS sürümü, cihaz, ekran çözünürlüğü) ve tarama metriklerini topluyoruz. Kimliği belirlenebilecek hiçbir kişisel bilgi (ad, e-posta, IP, dosya yolu veya klasör içeriği) kesinlikle toplanmaz.",
-  "about_privacy_link": "Gizlilik Politikası ve Telemetri Ayrıntıları",
+  "about_privacy_link": "Gizlilik Politikası",
   "deletion_prevented_title": "Silme Engellendi",
   "deletion_prevented_desc": "Kendi güvenliğiniz için önemli sistem dosyalarını ve klasörlerini silmenizi engelledik. Sistem dizinlerini silmek ciddi işletim sistemi sorunlarına yol açabilir.",
   "stern_warning_title": "Uyarı: Sistem Dosyaları",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Sistem dizesi anahtarları atanamadı.",
   "err_statvfs_query_failed": "Disk alanı sorgulanamadı.",
   "err_reveal_unsupported": "Finder’da Göster özelliği yalnızca macOS’ta desteklenir.",
-  "tools": "Araçlar"
+  "tools": "Araçlar",
+  "about_website_link": "Web sitesi",
+  "ok": "Tamam",
+  "close": "Kapat"
 }

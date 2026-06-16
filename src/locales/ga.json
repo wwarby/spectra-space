@@ -44,7 +44,7 @@
   "reveal_in_finder": "Taispeáin i Finder",
   "quick_view": "Mearamharc",
   "about_telemetry_desc": "Teiliméadracht: Gabhaimid faisnéis chórais gan ainm (leagan macOS, gléas, réiteach scáileáin) agus méadracht scanta trí Sentry chun feidhmíocht agus cobhsaíocht a fheabhsú. Ní bhailítear aon fhaisnéis in-aithnithe phearsanta (gan ainmneacha, ríomhphoist, IPanna, conairí comhad, nó ábhar fillteáin) riamh.",
-  "about_privacy_link": "Polasaí Príobháideachta & Sonraí Teiliméadrachta",
+  "about_privacy_link": "Polasaí Príobháideachais",
   "deletion_prevented_title": "Cosc ar Scriosadh",
   "deletion_prevented_desc": "Ar mhaithe le do shábháilteacht féin, chuireamar cosc ort comhaid agus fillteáin riachtanacha an chórais a scriosadh. D'fhéadfadh scriosadh fillteáin an chórais a bheith ina chúis le fadhbanna tromchúiseacha don chóras oibriúcháin.",
   "stern_warning_title": "Rabhadh: Comhaid Córais",
@@ -132,5 +132,8 @@
   "err_nsstring_keys_failed": "Theip ar eochracha teaghrán an chórais a leithdháileadh.",
   "err_statvfs_query_failed": "Theip ar spás diosca a fhiosrú.",
   "err_reveal_unsupported": "Ní thacaítear le Taispeáin i Finder ach ar macOS.",
-  "tools": "Uirlisí"
+  "tools": "Uirlisí",
+  "about_website_link": "Suíomh Gréasáin",
+  "ok": "Ceart go leor",
+  "close": "Dún"
 }

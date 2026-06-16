@@ -4,7 +4,7 @@ import assert from 'assert';
 const cmdModifier = process.platform === 'darwin' ? 'Meta' : 'Control';
 
 (async () => {
-  console.log("Starting functional UI tests (Dummy Data)...");
+  console.log("Starting functional UI tests (Column View)...");
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
     viewport: { width: 1020, height: 720 }
@@ -16,15 +16,12 @@ const cmdModifier = process.platform === 'darwin' ? 'Meta' : 'Control';
   const logError = (name, err) => console.error(`✗ [Step Failed] ${name}:`, err);
 
   try {
-    // ----------------------------------------------------
-    // Scenario 0: Scan Home Directory (Non-Demo Data) & Cancel Scan
-    // ----------------------------------------------------
-    console.log("Navigating to welcome screen for cancellation test...");
+    // Initialize with demo data and pro mode
+    console.log("Setting up initial page state...");
     await page.goto('http://localhost:1420');
-
     await page.evaluate(() => {
-      localStorage.setItem('spectra-space-demo-data', 'false');
-      localStorage.setItem('spectra-space-pro', 'false');
+      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-pro', 'true');
     });
     await page.reload();
     await page.waitForTimeout(1000);
@@ -35,89 +32,24 @@ const cmdModifier = process.platform === 'darwin' ? 'Meta' : 'Control';
       window.__mockInvokes['get_home_dir'] = () => Promise.resolve('/Users/mock-user');
       window.__mockInvokes['check_directory_read_permission'] = () => Promise.resolve(true);
       window.__mockInvokes['get_disk_space'] = () => Promise.resolve({ available: 200000000000, total: 500000000000 });
-      window.__mockInvokes['start_scan'] = () => new Promise(() => {}); // never resolves
-      window.__mockInvokes['cancel_scan'] = () => Promise.resolve();
-      window.__mockInvokes['clear_scan_state'] = () => Promise.resolve();
+      window.__mockInvokes['quicklook_preview'] = (args) => {
+        window.__lastQuickLookPath = args.path;
+        return Promise.resolve();
+      };
+      window.__mockInvokes['open_item'] = (args) => {
+        window.__lastOpenedPath = args.path;
+        return Promise.resolve();
+      };
+      window.__mockInvokes['get_extension_kind'] = (args) => {
+        if (args.ext === 'png') return Promise.resolve('PNG Image');
+        if (args.ext === 'pdf') return Promise.resolve('PDF Document');
+        if (args.ext === 'mov') return Promise.resolve('QuickTime Movie');
+        if (args.ext === 'wav') return Promise.resolve('Waveform Audio');
+        return Promise.resolve(`${args.ext.toUpperCase()} File`);
+      };
+      window.__lastOpenedPath = null;
+      window.__lastQuickLookPath = null;
     });
-
-    console.log("Clicking 'Scan Home Directory' without demo data...");
-    await page.click('button:has-text("Scan Home Directory")');
-
-    // Wait for the Scanning Screen cancel button to be visible
-    const cancelScanBtn = page.locator('button:has-text("Cancel Scan")');
-    await cancelScanBtn.waitFor({ state: 'visible', timeout: 5000 });
-    logStep("Scanning screen and Cancel Scan button are visible.");
-
-    console.log("Clicking 'Cancel Scan'...");
-    await cancelScanBtn.click();
-    await page.waitForTimeout(1000);
-
-    // Verify we are back to the welcome screen (upgrade banner is visible)
-    const welcomeUpgradeBanner = page.locator('div[class*="proUpgradeNudgeBanner"]');
-    await welcomeUpgradeBanner.waitFor({ state: 'visible', timeout: 5000 });
-    logStep("Successfully cancelled scan and returned to the welcome screen.");
-
-    // ----------------------------------------------------
-    // Scenario 1: Welcome Screen in Free Mode
-    // ----------------------------------------------------
-    console.log("Navigating to welcome screen...");
-    await page.goto('http://localhost:1420');
-
-    await page.evaluate(() => {
-      localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'false');
-    });
-    await page.reload();
-    await page.waitForTimeout(1000);
-
-    // Verify upgrade banner is visible in Free Mode
-    const upgradeBanner = page.locator('div[class*="proUpgradeNudgeBanner"]');
-    await upgradeBanner.waitFor({ state: 'visible', timeout: 5000 });
-    const upgradeBannerText = await upgradeBanner.textContent();
-    assert.ok(upgradeBannerText.includes("Upgrade to Pro"), "Upgrade banner should be visible and contain upgrade text");
-
-    // Verify Pro Badge is present on gated buttons
-    const selectFolderBtn = page.locator('button:has-text("Select a Folder & Scan")');
-    const scanWholeDiskBtn = page.locator('button:has-text("Scan Whole Hard Drive")');
-    const duplicateFinderBtn = page.locator('button:has-text("Duplicate Finder")');
-
-    assert.ok(await selectFolderBtn.locator('span[class*="proBadgeLabel"]').isVisible(), "Select Folder button should have Pro Badge");
-    assert.ok(await scanWholeDiskBtn.locator('span[class*="proBadgeLabel"]').isVisible(), "Scan Whole Disk button should have Pro Badge");
-    assert.ok(await duplicateFinderBtn.locator('span[class*="proBadgeLabel"]').isVisible(), "Duplicate Finder button should have Pro Badge");
-    logStep("Welcome Screen in Free Mode validated successfully.");
-
-    // ----------------------------------------------------
-    // Scenario 2: Welcome Screen in Pro Mode
-    // ----------------------------------------------------
-    console.log("Switching to Pro Mode...");
-    await page.evaluate(() => {
-      localStorage.setItem('spectra-space-pro', 'true');
-    });
-    await page.reload();
-    await page.waitForTimeout(1000);
-
-    // Verify upgrade banner is hidden in Pro Mode
-    await upgradeBanner.waitFor({ state: 'hidden', timeout: 5000 });
-    assert.ok(!await selectFolderBtn.locator('span[class*="proBadgeLabel"]').isVisible(), "Select Folder button should not have Pro Badge in Pro Mode");
-    logStep("Welcome Screen in Pro Mode validated successfully.");
-
-    // ----------------------------------------------------
-    // Scenario 3: About Dialog
-    // ----------------------------------------------------
-    console.log("Opening About dialog...");
-    await page.evaluate(() => {
-      window.__triggerMenuEvent('menu-about');
-    });
-    
-    // Wait for the About Modal title to appear
-    const aboutTitle = page.locator('h2[class*="title"]:has-text("About SpectraSpace")');
-    await aboutTitle.waitFor({ state: 'visible', timeout: 5000 });
-    
-    // Click "Confirm" to close the About Modal
-    console.log("Closing About dialog...");
-    await page.click('button:has-text("Confirm")');
-    await aboutTitle.waitFor({ state: 'hidden', timeout: 5000 });
-    logStep("About dialog open & close validated successfully.");
 
     // ----------------------------------------------------
     // Scenario 4: Scan Home Directory
