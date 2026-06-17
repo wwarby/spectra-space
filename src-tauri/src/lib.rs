@@ -12,6 +12,18 @@ use tauri::menu::{Menu, MenuItem, Submenu, PredefinedMenuItem, CheckMenuItem, Ch
 use storekit::{rust_storekit_callback, purchase_pro_appstore, restore_purchases_appstore};
 use telemetry::{get_sentry_environment, get_system_telemetry, open_url};
 use menu::{AppMenuState, update_menu_state, update_pro_status, update_demo_data_status};
+
+use std::sync::atomic::{AtomicBool, Ordering};
+
+pub static SIMULATED_SANDBOX: AtomicBool = AtomicBool::new(false);
+
+pub fn is_sandboxed() -> bool {
+    if cfg!(debug_assertions) {
+        SIMULATED_SANDBOX.load(Ordering::Relaxed)
+    } else {
+        std::env::var("APP_SANDBOX_CONTAINER_ID").is_ok()
+    }
+}
 use scanner::{
     ScanResultState, start_scan, cancel_scan, trash_items, get_disk_space,
     quicklook_item, quicklook_preview, get_home_dir, get_directory_children,
@@ -67,6 +79,11 @@ pub fn run() {
             get_duplicate_files
         ])
         .setup(|app| {
+            #[cfg(debug_assertions)]
+            {
+                SIMULATED_SANDBOX.store(std::env::var("APP_SANDBOX_CONTAINER_ID").is_ok(), Ordering::Relaxed);
+            }
+
             unsafe {
                 storekit::APP_HANDLE = Some(app.handle().clone());
             }
@@ -112,6 +129,10 @@ pub fn run() {
                 .id("dev-demo-data")
                 .checked(false)
                 .build(app)?;
+            let sandbox_item = CheckMenuItemBuilder::new("Launched in Sandbox")
+                .id("dev-sandbox")
+                .checked(is_sandboxed())
+                .build(app)?;
             
             // Store items in the AppMenuState
             {
@@ -122,6 +143,7 @@ pub fn run() {
                 *state.mode_free_item.lock().unwrap() = Some(mode_free_item.clone());
                 *state.mode_pro_item.lock().unwrap() = Some(mode_pro_item.clone());
                 *state.demo_data_item.lock().unwrap() = Some(demo_data_item.clone());
+                *state.sandbox_item.lock().unwrap() = Some(sandbox_item.clone());
                 *state.open_menu_item.lock().unwrap() = Some(open_menu_item.clone());
                 *state.reveal_menu_item.lock().unwrap() = Some(reveal_menu_item.clone());
                 *state.quick_view_menu_item.lock().unwrap() = Some(quick_view_menu_item.clone());
@@ -256,6 +278,7 @@ pub fn run() {
                     &[
                         &experience_submenu,
                         &demo_data_item,
+                        &sandbox_item,
                         &PredefinedMenuItem::separator(app)?,
                         &resize_submenu,
                         &PredefinedMenuItem::separator(app)?,
@@ -305,6 +328,34 @@ pub fn run() {
                         guard.as_ref().map(|x| x.is_checked().unwrap_or(false)).unwrap_or(false)
                     };
                     let _ = app_handle.emit("menu-set-demo-data", checked);
+                } else if id == "dev-sandbox" {
+                    let state = app_handle.state::<AppMenuState>();
+                    let checked = {
+                        let guard = state.sandbox_item.lock().unwrap();
+                        guard.as_ref().map(|x| x.is_checked().unwrap_or(false)).unwrap_or(false)
+                    };
+                    
+                    if cfg!(debug_assertions) {
+                        SIMULATED_SANDBOX.store(checked, Ordering::Relaxed);
+                        if let Some(window) = app_handle.get_webview_window("main") {
+                            let _ = window.reload();
+                        }
+                    } else {
+                        let args: Vec<String> = std::env::args().collect();
+                        let mut cmd = std::process::Command::new(&args[0]);
+                        if args.len() > 1 {
+                            cmd.args(&args[1..]);
+                        }
+                        if checked {
+                            cmd.env("APP_SANDBOX_CONTAINER_ID", "1");
+                        } else {
+                            cmd.env_remove("APP_SANDBOX_CONTAINER_ID");
+                        }
+                        if let Err(e) = cmd.spawn() {
+                            eprintln!("Failed to relaunch app: {}", e);
+                        }
+                        std::process::exit(0);
+                    }
                 } else if id == "dev-resize-1440-900" {
                     if let Some(window) = app_handle.get_webview_window("main") {
                         let _ = window.set_size(tauri::Size::Logical(tauri::LogicalSize {

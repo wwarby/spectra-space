@@ -1,3 +1,5 @@
+import * as Sentry from "@sentry/react";
+import { t } from "../i18n";
 import { invoke } from "../utils";
 import { removePathAndRecalculate, deduplicateCheckedItems, isBlockedPath, shouldShowSternWarning } from "../utils";
 
@@ -65,6 +67,7 @@ export default function useTrashActions({
     },
 
     executeActualTrash,
+    confirmPermissionRetry,
 
     trashPaths: async (paths) => {
       if (!paths || paths.length === 0) return;
@@ -99,28 +102,15 @@ export default function useTrashActions({
         }
       } catch (err) {
         console.error("Error trashing paths:", err);
+        Sentry.captureException(err);
         throw err;
       }
     }
   };
 
-  async function executeActualTrash() {
-    if (modalRef.current) modalRef.current.close("sternWarning");
-    const itemsToDelete = deduplicateCheckedItems(checkedItems);
-    if (itemsToDelete.length === 0) return;
-
+  function performLocalDeletion(itemsToDelete) {
     try {
-      if (!demoData.useDemoDataRef.current || window.__mockTrashInvoke) {
-        const paths = itemsToDelete.map(item => item.path);
-        try {
-          await invoke("trash_items", { paths });
-        } catch (err) {
-          console.error("Failed to move items to Trash:", err);
-          return;
-        }
-      }
-
-      let updatedTree = scanResult;
+      let updatedTree = scanResultRef.current || scanResult;
 
       for (const item of itemsToDelete) {
         updatedTree = removePathAndRecalculate(updatedTree, item.path);
@@ -129,12 +119,78 @@ export default function useTrashActions({
 
       setScanResult(updatedTree);
 
-      const syncedNavPath = syncPathWithTree(navigationPath, updatedTree);
+      const syncedNavPath = syncPathWithTree(navigationPathRef.current || navigationPath, updatedTree);
       setNavigationPath(syncedNavPath);
-      setCheckedItems([syncedNavPath[syncedNavPath.length - 1]]);
+      setCheckedItems(syncedNavPath.length > 0 ? [syncedNavPath[syncedNavPath.length - 1]] : []);
 
     } catch (err) {
       console.error("Error updating tree after trash operation:", err);
+      Sentry.captureException(err);
+    }
+  }
+
+  async function executeActualTrash() {
+    if (modalRef.current) modalRef.current.close("sternWarning");
+    const itemsToDelete = deduplicateCheckedItems(checkedItems);
+    if (itemsToDelete.length === 0) return;
+
+    if (!demoData.useDemoDataRef.current || window.__mockTrashInvoke) {
+      const paths = itemsToDelete.map(item => item.path);
+      try {
+        await invoke("trash_items", { paths });
+      } catch (err) {
+        console.error("Failed to move items to Trash:", err);
+        const errStr = String(err).toLowerCase();
+        const isPermissionErr = errStr.includes("permission") || errStr.includes("denied") || errStr.includes("access") || errStr.includes("status -5000");
+
+        if (isPermissionErr) {
+          if (modalRef.current) {
+            modalRef.current.open("permissionDenied");
+          }
+          return;
+        } else {
+          Sentry.captureException(err);
+          if (modalRef.current) {
+            modalRef.current.open("retryFailed");
+          }
+          return;
+        }
+      }
+    }
+
+    performLocalDeletion(itemsToDelete);
+  }
+
+  async function confirmPermissionRetry() {
+    if (modalRef.current) {
+      modalRef.current.close("permissionDenied");
+    }
+    const itemsToDelete = deduplicateCheckedItems(checkedItems);
+    if (itemsToDelete.length === 0) return;
+    const paths = itemsToDelete.map(item => item.path);
+
+    const firstPath = paths[0];
+    const parts = firstPath.split("/");
+    parts.pop();
+    const parentFolder = parts.join("/") || "/";
+
+    try {
+      const newGrantedPath = await invoke("select_directory", { defaultPath: parentFolder });
+      if (newGrantedPath) {
+        try {
+          await invoke("trash_items", { paths });
+          performLocalDeletion(itemsToDelete);
+        } catch (retryErr) {
+          console.error("Failed to move items to Trash after granting permission:", retryErr);
+          Sentry.captureException(retryErr);
+          if (modalRef.current) {
+            modalRef.current.open("retryFailed");
+          }
+        }
+      }
+    } catch (pickerErr) {
+      console.error("Failed to open directory picker for permission retry:", pickerErr);
+      Sentry.captureException(pickerErr);
     }
   }
 }

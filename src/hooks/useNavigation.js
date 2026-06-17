@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import * as Sentry from "@sentry/react";
 import { invoke } from "../utils";
 
 /**
@@ -96,6 +97,7 @@ export default function useNavigation({
         await loadDirectory(item);
       } catch (err) {
         console.error("Failed to load directory children:", err);
+        Sentry.captureException(err);
       }
     }
     const newPath = navigationPath.slice(0, colIdx + 1);

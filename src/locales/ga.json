@@ -135,5 +135,9 @@
   "tools": "Uirlisí",
   "about_website_link": "Suíomh Gréasáin",
   "ok": "Ceart go leor",
-  "close": "Dún"
+  "close": "Dún",
+  "err_permission_denied_title": "Cead ag teastáil",
+  "err_permission_denied_desc": "Tá cead scríofa ag teastáil ó SpectraSpace don fhillteán seo chun míreanna a aistriú go dtí an Bruscar. Ar mhaith leat an fillteán a roghnú chun cead sandbox macOS a dheonú?",
+  "err_retry_failed_title": "Theip ar Scriosadh",
+  "err_retry_failed_desc": "Cuireann sandbox macOS nó Cosaint Sláine an Chórais (SIP) cosc ar scriosadh comhad san fhillteán seo i gcónaí."
 }

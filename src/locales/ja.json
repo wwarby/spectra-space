@@ -135,5 +135,9 @@
   "tools": "クリーンアップツール",
   "about_website_link": "ウェブサイト",
   "ok": "OK",
-  "close": "閉じる"
+  "close": "閉じる",
+  "err_permission_denied_title": "権限が必要です",
+  "err_permission_denied_desc": "アイテムをゴミ箱に移動するには、このフォルダーへの書き込み権限が SpectraSpace に必要です。フォルダーを選択して macOS サンドボックス権限を付与しますか？",
+  "err_retry_failed_title": "削除に失敗しました",
+  "err_retry_failed_desc": "macOS サンドボックスまたはシステム整合性保護（SIP）により、依然としてこのフォルダー内のファイルの削除が妨げられています。"
 }

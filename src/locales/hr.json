@@ -135,5 +135,9 @@
   "tools": "Alati",
   "about_website_link": "Web-mjesto",
   "ok": "U redu",
-  "close": "Zatvori"
+  "close": "Zatvori",
+  "err_permission_denied_title": "Potrebna je dozvola",
+  "err_permission_denied_desc": "SpectraSpace treba dozvolu za pisanje u ovu mapu kako bi premjestio stavke u Smeće. Želite li odabrati mapu kako biste dodijelili macOS sandbox dozvolu?",
+  "err_retry_failed_title": "Brisanje nije uspjelo",
+  "err_retry_failed_desc": "macOS sandbox ili Zaštita integriteta sustava (SIP) i dalje sprječavaju brisanje datoteka u ovoj mapi."
 }

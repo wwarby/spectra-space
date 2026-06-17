@@ -144,6 +144,7 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
     triggerTrash: trash.triggerTrash,
     confirmTrash: trash.confirmTrash,
     executeActualTrash: trash.executeActualTrash,
+    confirmPermissionRetry: trash.confirmPermissionRetry,
     trashPaths: trash.trashPaths,
     // Preferences
     changeLanguage: prefs.changeLanguage,

@@ -135,5 +135,9 @@
   "tools": "Tools",
   "about_website_link": "Website",
   "ok": "OK",
-  "close": "Close"
+  "close": "Close",
+  "err_permission_denied_title": "Permission Required",
+  "err_permission_denied_desc": "SpectraSpace needs write permission for this folder to move items to the Trash. Would you like to select the folder to grant macOS sandbox permission?",
+  "err_retry_failed_title": "Deletion Failed",
+  "err_retry_failed_desc": "macOS sandbox or System Integrity Protection (SIP) still prevents deleting files in this folder."
 }

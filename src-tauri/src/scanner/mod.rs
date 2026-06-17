@@ -93,6 +93,22 @@ pub fn trash_items_internal(
 ) -> Result<(), String> {
     eprintln!("DEBUG: trash_items called with paths: {:?}", paths);
 
+    // Simulate macOS sandbox permission failure for system-protected paths
+    if crate::is_sandboxed() {
+        for p in &paths {
+            let p_lower = p.to_lowercase();
+            if p_lower.starts_with("/system")
+                || p_lower.starts_with("/library")
+                || p_lower.starts_with("/usr")
+                || p_lower.starts_with("/opt/homebrew")
+                || p_lower.starts_with("/bin")
+                || p_lower.starts_with("/sbin")
+            {
+                return Err("Failed to move to Trash: Permission denied (OSStatus error -5000)".to_string());
+            }
+        }
+    }
+
     let mut path_bufs = Vec::new();
     for p in &paths {
         let pb = PathBuf::from(p);

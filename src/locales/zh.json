@@ -135,5 +135,9 @@
   "tools": "清理工具",
   "about_website_link": "官方网站",
   "ok": "确定",
-  "close": "关闭"
+  "close": "关闭",
+  "err_permission_denied_title": "需要权限",
+  "err_permission_denied_desc": "SpectraSpace 需要该文件夹的写入权限才能将项目移至废纸篓。您是否要选择该文件夹以授予 macOS 沙盒权限？",
+  "err_retry_failed_title": "删除失败",
+  "err_retry_failed_desc": "macOS 沙盒或系统完整性保护 (SIP) 仍然阻止删除该文件夹中的文件。"
 }

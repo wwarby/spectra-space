@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { listen } from "@tauri-apps/api/event";
+import * as Sentry from "@sentry/react";
 import { invoke } from "../utils";
 
 /**
@@ -51,9 +52,10 @@ export default function useMenuListeners({ appState, proStatus, modal, demoData 
             appState.checkedItemsRef.current.length === 1
           ) {
             const item = appState.checkedItemsRef.current[0];
-            invoke("open_item", { path: item.path }).catch((err) =>
-              console.error(err)
-            );
+            invoke("open_item", { path: item.path }).catch((err) => {
+              console.error(err);
+              Sentry.captureException(err);
+            });
           }
         }],
         ["menu-reveal", () => {
@@ -62,9 +64,10 @@ export default function useMenuListeners({ appState, proStatus, modal, demoData 
             appState.checkedItemsRef.current.length === 1
           ) {
             const paths = appState.checkedItemsRef.current.map((x) => x.path);
-            invoke("quicklook_item", { paths }).catch((err) =>
-              console.error(err)
-            );
+            invoke("quicklook_item", { paths }).catch((err) => {
+              console.error(err);
+              Sentry.captureException(err);
+            });
           }
         }],
         ["menu-quick-view", () => {
@@ -73,9 +76,10 @@ export default function useMenuListeners({ appState, proStatus, modal, demoData 
             appState.checkedItemsRef.current.length === 1
           ) {
             const item = appState.checkedItemsRef.current[0];
-            invoke("quicklook_preview", { path: item.path }).catch((err) =>
-              console.error(err)
-            );
+            invoke("quicklook_preview", { path: item.path }).catch((err) => {
+              console.error(err);
+              Sentry.captureException(err);
+            });
           }
         }],
         ["menu-copy-path", () => {
@@ -86,9 +90,10 @@ export default function useMenuListeners({ appState, proStatus, modal, demoData 
             const item = appState.checkedItemsRef.current[0];
             navigator.clipboard
               .writeText(item.path)
-              .catch((err) =>
-                console.error("Failed to copy path to clipboard:", err)
-              );
+              .catch((err) => {
+                console.error("Failed to copy path to clipboard:", err);
+                Sentry.captureException(err);
+              });
           }
         }],
         ["menu-set-pro", (event) => {

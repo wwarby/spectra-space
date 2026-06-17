@@ -135,5 +135,9 @@
   "tools": "Инструменти",
   "about_website_link": "Уебсайт",
   "ok": "ОК",
-  "close": "Затвори"
+  "close": "Затвори",
+  "err_permission_denied_title": "Изисква се разрешение",
+  "err_permission_denied_desc": "SpectraSpace се нуждае от разрешение за запис за тази папка, за да премести елементи в кошчето. Искате ли да изберете папката, за да дадете разрешение за macOS sandbox?",
+  "err_retry_failed_title": "Изтриването е неуспешно",
+  "err_retry_failed_desc": "macOS sandbox или System Integrity Protection (SIP) все още предотвратяват изтриването на файлове в тази папка."
 }

@@ -135,5 +135,9 @@
   "tools": "Nástroje",
   "about_website_link": "Webové stránky",
   "ok": "OK",
-  "close": "Zavřít"
+  "close": "Zavřít",
+  "err_permission_denied_title": "Vyžadováno oprávnění",
+  "err_permission_denied_desc": "SpectraSpace vyžaduje oprávnění k zápisu do této složky, aby bylo možné přesunout položky do koše. Chcete složku vybrat a udělit oprávnění pro macOS sandbox?",
+  "err_retry_failed_title": "Odstranění se nezdařilo",
+  "err_retry_failed_desc": "macOS sandbox nebo Ochrana integrity systému (SIP) stále brání mazání souborů v této složce."
 }

@@ -135,5 +135,9 @@
   "tools": "Araçlar",
   "about_website_link": "Web sitesi",
   "ok": "Tamam",
-  "close": "Kapat"
+  "close": "Kapat",
+  "err_permission_denied_title": "İzin Gerekli",
+  "err_permission_denied_desc": "SpectraSpace'in öğeleri Çöp Kutusu'na taşıyabilmesi için bu klasöre yazma izni gerekiyor. macOS sandbox izni vermek için klasörü seçmek ister misiniz?",
+  "err_retry_failed_title": "Silme Başarısız",
+  "err_retry_failed_desc": "macOS sandbox veya Sistem Bütünlüğü Koruması (SIP) hâlâ bu klasördeki dosyaların silinmesini engelliyor."
 }
