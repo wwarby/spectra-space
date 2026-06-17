@@ -1,0 +1,139 @@
+[
+  {
+    "size": 14800000000,
+    "files": [
+      { "path": "/Users/demo-user/Downloads/Xcode_17_Beta_2.xip", "name": "Xcode_17_Beta_2.xip", "modified_days_ago": 3 },
+      { "path": "/Users/demo-user/Library/Caches/Xcode_17_Beta_2.xip", "name": "Xcode_17_Beta_2.xip", "modified_days_ago": 3 },
+      { "path": "/Users/demo-user/Desktop/Xcode_17_Beta_2.xip", "name": "Xcode_17_Beta_2.xip", "modified_days_ago": 2 }
+    ]
+  },
+  {
+    "size": 28400000000,
+    "files": [
+      { "path": "/Users/demo-user/Documents/VMs/virtual_machine_win11.utm", "name": "virtual_machine_win11.utm", "modified_days_ago": 15 },
+      { "path": "/Users/demo-user/Library/Containers/virtual_machine_win11_backup.utm", "name": "virtual_machine_win11.utm", "modified_days_ago": 10 }
+    ]
+  },
+  {
+    "size": 12500000000,
+    "files": [
+      { "path": "/Users/demo-user/Downloads/macOS_Sequoia_Beta.dmg", "name": "macOS_Sequoia_Beta.dmg", "modified_days_ago": 8 },
+      { "path": "/Users/demo-user/Archive/macOS_Sequoia_Beta.dmg", "name": "macOS_Sequoia_Beta.dmg", "modified_days_ago": 7 }
+    ]
+  },
+  {
+    "size": 2450000000,
+    "files": [
+      { "path": "/Users/demo-user/Movies/vacation_video_4k.mov", "name": "vacation_video_4k.mov", "modified_days_ago": 30 },
+      { "path": "/Users/demo-user/Downloads/vacation_video_4k_copy.mov", "name": "vacation_video_4k_copy.mov", "modified_days_ago": 28 },
+      { "path": "/Users/demo-user/Desktop/vacation_video_4k.mov", "name": "vacation_video_4k.mov", "modified_days_ago": 15 }
+    ]
+  },
+  {
+    "size": 950000000,
+    "files": [
+      { "path": "/Users/demo-user/Projects/react-app/node_modules.tar.gz", "name": "node_modules.tar.gz", "modified_days_ago": 6 },
+      { "path": "/Users/demo-user/Archive/project-backups/react-app-node_modules.tar.gz", "name": "node_modules.tar.gz", "modified_days_ago": 5 }
+    ]
+  },
+  {
+    "size": 680000000,
+    "files": [
+      { "path": "/Users/demo-user/Music/podcasts/podcast_episode_102.wav", "name": "podcast_episode_102.wav", "modified_days_ago": 12 },
+      { "path": "/Users/demo-user/Downloads/podcast_episode_102.wav", "name": "podcast_episode_102.wav", "modified_days_ago": 11 }
+    ]
+  },
+  {
+    "size": 420000000,
+    "files": [
+      { "path": "/Users/demo-user/Documents/Design/photoshop_project_v12.psd", "name": "photoshop_project_v12.psd", "modified_days_ago": 2 },
+      { "path": "/Users/demo-user/Desktop/photoshop_project_v12_copy.psd", "name": "photoshop_project_v12_copy.psd", "modified_days_ago": 1 }
+    ]
+  },
+  {
+    "size": 380000000,
+    "files": [
+      { "path": "/Users/demo-user/Docker/docker_image_ubuntu_latest.tar", "name": "docker_image_ubuntu_latest.tar", "modified_days_ago": 20 },
+      { "path": "/Users/demo-user/Downloads/docker_image_ubuntu_latest.tar", "name": "docker_image_ubuntu_latest.tar", "modified_days_ago": 19 }
+    ]
+  },
+  {
+    "size": 180000000,
+    "files": [
+      { "path": "/Users/demo-user/Documents/Presentations/presentation_slides_wwdc.key", "name": "presentation_slides_wwdc.key", "modified_days_ago": 5 },
+      { "path": "/Users/demo-user/Desktop/presentation_slides_wwdc_final.key", "name": "presentation_slides_wwdc_final.key", "modified_days_ago": 4 },
+      { "path": "/Users/demo-user/Downloads/presentation_slides_wwdc.key", "name": "presentation_slides_wwdc.key", "modified_days_ago": 4 }
+    ]
+  },
+  {
+    "size": 124500000,
+    "files": [
+      { "path": "/Users/demo-user/Downloads/vacation_video_large.mp4", "name": "vacation_video_large.mp4", "modified_days_ago": 30 },
+      { "path": "/Users/demo-user/Archive/videos/vacation_video_large_copy.mp4", "name": "vacation_video_large_copy.mp4", "modified_days_ago": 28 },
+      { "path": "/Users/demo-user/Desktop/vacation_video_large.mp4", "name": "vacation_video_large.mp4", "modified_days_ago": 15 }
+    ]
+  },
+  {
+    "size": 120000000,
+    "files": [
+      { "path": "/Users/demo-user/Projects/ml-test/machine_learning_dataset.csv", "name": "machine_learning_dataset.csv", "modified_days_ago": 14 },
+      { "path": "/Users/demo-user/Downloads/machine_learning_dataset.csv", "name": "machine_learning_dataset.csv", "modified_days_ago": 13 }
+    ]
+  },
+  {
+    "size": 85000000,
+    "files": [
+      { "path": "/Users/demo-user/Library/Application Support/Steam/steamapps/common/Game/game_mod_assets.pack", "name": "game_mod_assets.pack", "modified_days_ago": 40 },
+      { "path": "/Users/demo-user/Downloads/game_mod_assets.pack", "name": "game_mod_assets.pack", "modified_days_ago": 38 }
+    ]
+  },
+  {
+    "size": 45000000,
+    "files": [
+      { "path": "/Users/demo-user/Documents/project_backup_2026.zip", "name": "project_backup_2026.zip", "modified_days_ago": 5 },
+      { "path": "/Users/demo-user/Archive/backups/project_backup_2026.zip", "name": "project_backup_2026.zip", "modified_days_ago": 4 }
+    ]
+  },
+  {
+    "size": 45000000,
+    "files": [
+      { "path": "/Users/demo-user/Music/iTunes/Album Artwork/album_art_hq.tiff", "name": "album_art_hq.tiff", "modified_days_ago": 25 },
+      { "path": "/Users/demo-user/Pictures/Artwork/album_art_hq_backup.tiff", "name": "album_art_hq_backup.tiff", "modified_days_ago": 24 }
+    ]
+  },
+  {
+    "size": 35000000,
+    "files": [
+      { "path": "/Users/demo-user/Documents/Finance/annual_report_draft.pdf", "name": "annual_report_draft.pdf", "modified_days_ago": 60 },
+      { "path": "/Users/demo-user/Desktop/annual_report_draft_final.pdf", "name": "annual_report_draft_final.pdf", "modified_days_ago": 59 }
+    ]
+  },
+  {
+    "size": 28000000,
+    "files": [
+      { "path": "/Users/demo-user/Library/Logs/Diagnostics/system_diagnostic_logs.zip", "name": "system_diagnostic_logs.zip", "modified_days_ago": 1 },
+      { "path": "/Users/demo-user/Desktop/system_diagnostic_logs.zip", "name": "system_diagnostic_logs.zip", "modified_days_ago": 1 }
+    ]
+  },
+  {
+    "size": 15000000,
+    "files": [
+      { "path": "/Users/demo-user/Projects/backup/code_backup.zip", "name": "code_backup.zip", "modified_days_ago": 7 },
+      { "path": "/Users/demo-user/Archive/code_backup.zip", "name": "code_backup.zip", "modified_days_ago": 6 }
+    ]
+  },
+  {
+    "size": 8200000,
+    "files": [
+      { "path": "/Users/demo-user/Pictures/wedding_photo.png", "name": "wedding_photo.png", "modified_days_ago": 12 },
+      { "path": "/Users/demo-user/Pictures/Duplicates/wedding_photo_duplicate.png", "name": "wedding_photo_duplicate.png", "modified_days_ago": 10 }
+    ]
+  },
+  {
+    "size": 1250000,
+    "files": [
+      { "path": "/Users/demo-user/Documents/tax_return_2025.pdf", "name": "tax_return_2025.pdf", "modified_days_ago": 60 },
+      { "path": "/Users/demo-user/Desktop/tax_return_2025_copy.pdf", "name": "tax_return_2025_copy.pdf", "modified_days_ago": 59 }
+    ]
+  }
+]

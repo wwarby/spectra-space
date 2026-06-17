@@ -1,58 +1,65 @@
 import React from "react";
 import { Home, FolderOpen, HardDrive, Copy } from "lucide-react";
 import { t } from "../../../i18n";
+import { formatBytes } from "../../../utils";
+import useAppStateContext from "../../../providers/useAppStateContext";
+import useProStatus from "../../../providers/useProStatus";
+import useModal from "../../../providers/useModal";
 import logoSquare from "../../../assets/logo_square.jpg";
 import styles from "./WelcomeScreen.module.css";
 
 
-export default function WelcomeScreen({
-  isPro,
-  errorMsg,
-  diskStats,
-  onScanHome,
-  onSelectFolder,
-  onScanWholeDisk,
-  onShowUpgradeModal,
-  onSelectCleanup,
-  scanTriggerSourceRef,
-  nudgeTriggerSourceRef,
-  onCancel
-}) {
-  const handleCleanupClick = (type) => {
-    onSelectCleanup(type);
-  };
+export default function WelcomeScreen() {
+  const {
+    errorMsg,
+    diskStats,
+    previousScanState,
+    scanResult,
+    setScanState,
+    scanTriggerSourceRef,
+    nudgeTriggerSourceRef,
+    handle: ctxHandle
+  } = useAppStateContext();
+  const { isPro } = useProStatus();
+  const modal = useModal();
+
+  const onCancel = previousScanState
+    ? () => setScanState(previousScanState)
+    : scanResult
+    ? () => setScanState("results")
+    : null;
 
   const handle = {
     scanHome: () => {
       if (scanTriggerSourceRef) scanTriggerSourceRef.current = "button";
-      onScanHome();
+      ctxHandle.scanHome();
     },
     selectFolder: () => {
       if (scanTriggerSourceRef) scanTriggerSourceRef.current = "button";
-      onSelectFolder();
+      ctxHandle.selectDirectory();
     },
     scanWholeDisk: () => {
       if (scanTriggerSourceRef) scanTriggerSourceRef.current = "button";
-      onScanWholeDisk();
+      ctxHandle.scanWholeDisk();
+    },
+    cleanupClick: (type) => {
+      ctxHandle.selectCleanup(type);
     },
     upgradeNudge: () => {
       if (nudgeTriggerSourceRef) nudgeTriggerSourceRef.current = "banner_nudge";
-      onShowUpgradeModal(true);
+      modal.open("upgrade");
     },
     upgradeNudgeKeyDown: (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         handle.upgradeNudge();
       }
+    },
+    backdropClick: (e) => {
+      if (e.target === e.currentTarget && onCancel) {
+        onCancel();
+      }
     }
-  };
-
-  const formatSize = (bytes) => {
-    if (!bytes) return "0 B";
-    const k = 1024;
-    const sizes = ["B", "KB", "MB", "GB", "TB"];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
   };
 
   // Disk space calculations
@@ -62,14 +69,8 @@ export default function WelcomeScreen({
   const percentFree = totalDisk ? Math.round((freeDisk / totalDisk) * 100) : 0;
   const percentUsed = 100 - percentFree;
 
-  const handleBackdropClick = (e) => {
-    if (e.target === e.currentTarget && onCancel) {
-      onCancel();
-    }
-  };
-
   return (
-    <div className={styles.welcomeScreen} onClick={handleBackdropClick}>
+    <div className={styles.welcomeScreen} onClick={handle.backdropClick}>
       <div className={styles.welcomeCard}>
         {/* Header section with Logo and Title */}
         <div className={styles.welcomeHeaderRow}>
@@ -103,8 +104,8 @@ export default function WelcomeScreen({
             <div className={styles.diskStatsRow}>
               {diskStats ? (
                 <>
-                  <span>{formatSize(usedDisk)} {t("selected_items").toLowerCase().replace("selected items", "used")}</span>
-                  <span>{formatSize(totalDisk)} {t("total_size").toLowerCase().replace("total size", "total")}</span>
+                  <span>{formatBytes(usedDisk)} {t("selected_items").toLowerCase().replace("selected items", "used")}</span>
+                  <span>{formatBytes(totalDisk)} {t("total_size").toLowerCase().replace("total size", "total")}</span>
                 </>
               ) : (
                 <span>{t("loading_storage_info")}</span>
@@ -154,7 +155,7 @@ export default function WelcomeScreen({
               {/* Duplicate Finder */}
               <button
                 className={`${styles.selectBtn} ${styles.cleanupBtn} ${!isPro ? styles.proLockedBtn : ""}`}
-                onClick={() => handleCleanupClick("duplicate-finder")}
+                onClick={() => handle.cleanupClick("duplicate-finder")}
                 title={t("duplicate_finder_desc")}
               >
                 <Copy size={16} style={{ color: isPro ? "var(--accent-cyan)" : "inherit" }} aria-hidden="true" />

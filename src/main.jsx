@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import * as Sentry from "@sentry/react";
-import App from "./App";
+import AppShell from "./AppShell";
 import "./index.css";
 
 const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN;
@@ -53,6 +53,6 @@ document.addEventListener("contextmenu", (e) => {
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <App />
+    <AppShell />
   </React.StrictMode>,
 );

@@ -2,14 +2,11 @@ import React from "react";
 import { RefreshCw } from "lucide-react";
 import { t } from "../../../i18n";
 import { formatBytes } from "../../../utils";
+import useAppStateContext from "../../../providers/useAppStateContext";
 import styles from "./ScanningScreen.module.css";
 
-export default function ScanningScreen({ progress, scanPath, onCancelScan }) {
-  const handle = {
-    cancelScan: () => {
-      if (onCancelScan) onCancelScan();
-    }
-  };
+export default function ScanningScreen() {
+  const { progress, scanPath, handle } = useAppStateContext();
 
   const progressPercent = progress.top_level_total > 0 
     ? (progress.top_level_done / progress.top_level_total) * 100 

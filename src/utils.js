@@ -129,6 +129,34 @@ export function prepareTree(node) {
   return node;
 }
 
+// Format a millisecond timestamp to a full date+time string (used by detail views)
+export function formatDate(timestamp) {
+  if (!timestamp) return null;
+  try {
+    return new Date(timestamp).toLocaleString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+  } catch {
+    return null;
+  }
+}
+
+// Format a seconds-since-epoch timestamp to a short date string (used by duplicate finder)
+export function formatDateShort(timestampSec) {
+  if (!timestampSec) return "";
+  const date = new Date(timestampSec * 1000);
+  return date.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  });
+}
+
 const SYSTEM_DIRECTORIES = [
   "/system",
   "/library",
