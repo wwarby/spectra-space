@@ -1,29 +1,33 @@
 import React from "react";
 import { Columns, List, LayoutGrid, PieChart, RefreshCw, Plus } from "lucide-react";
 import { t } from "../../../i18n";
-import ColumnView from "../../ColumnView/ColumnView";
-import ListView from "../../ListView/ListView";
-import TreemapView from "../../TreemapView/TreemapView";
-import SunburstView from "../../SunburstView/SunburstView";
-import DetailsSidebar from "../../DetailsSidebar/DetailsSidebar";
+import useAppStateContext from "../../../providers/useAppStateContext";
+import useProStatus from "../../../providers/useProStatus";
+import useModal from "../../../providers/useModal";
+import ColumnView from "../../organisms/ColumnView/ColumnView";
+import ListView from "../../organisms/ListView/ListView";
+import TreemapView from "../../organisms/TreemapView/TreemapView";
+import SunburstView from "../../organisms/SunburstView/SunburstView";
+import DetailsSidebar from "../../organisms/DetailsSidebar/DetailsSidebar";
 import styles from "./ResultsScreen.module.css";
 
-export default function ResultsScreen({
-  navigationPath,
-  checkedItems,
-  scanResult,
-  loadTrigger,
-  onColumnSelect,
-  onCheckedChange,
-  onTriggerTrash,
-  onNavigateToDepth,
-  onRescan,
-  onNewScan,
-  isPro,
-  onUpgrade,
-  viewMode,
-  onViewModeChange
-}) {
+export default function ResultsScreen() {
+  const {
+    navigationPath,
+    checkedItems,
+    scanResult,
+    loadTrigger,
+    scanPath,
+    viewMode,
+    setScanState,
+    setCheckedItems,
+    handle
+  } = useAppStateContext();
+  const { isPro } = useProStatus();
+  const modal = useModal();
+
+  if (!scanResult) return null;
+
   // For treemap, we need the deepest directory in the path
   // If the last item is a file, go one level up to its parent directory
   let currentNode = scanResult;
@@ -46,7 +50,7 @@ export default function ResultsScreen({
           <div className={styles.viewToggle}>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "column" ? styles.viewToggleActive : ""}`}
-              onClick={() => onViewModeChange("column")}
+              onClick={() => handle.handleViewModeChange("column")}
               title={t("view_columns")}
               aria-pressed={viewMode === "column"}
             >
@@ -55,7 +59,7 @@ export default function ResultsScreen({
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "list" ? styles.viewToggleActive : ""}`}
-              onClick={() => onViewModeChange("list")}
+              onClick={() => handle.handleViewModeChange("list")}
               title={t("view_list")}
               aria-pressed={viewMode === "list"}
             >
@@ -64,7 +68,7 @@ export default function ResultsScreen({
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "treemap" ? styles.viewToggleActive : ""} ${!isPro ? styles.proLockedBtn : ""}`}
-              onClick={() => isPro ? onViewModeChange("treemap") : onUpgrade()}
+              onClick={() => isPro ? handle.handleViewModeChange("treemap") : modal.open("upgrade")}
               title={t("view_treemap")}
               aria-pressed={viewMode === "treemap"}
             >
@@ -74,7 +78,7 @@ export default function ResultsScreen({
             </button>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "sunburst" ? styles.viewToggleActive : ""} ${!isPro ? styles.proLockedBtn : ""}`}
-              onClick={() => isPro ? onViewModeChange("sunburst") : onUpgrade()}
+              onClick={() => isPro ? handle.handleViewModeChange("sunburst") : modal.open("upgrade")}
               title={t("view_sunburst")}
               aria-pressed={viewMode === "sunburst"}
             >
@@ -86,7 +90,7 @@ export default function ResultsScreen({
 
           <button
             className={styles.rescanBtn}
-            onClick={onRescan}
+            onClick={() => handle.startScanWithPath(scanPath)}
             title={t("rescan")}
           >
             <RefreshCw size={14} aria-hidden="true" />
@@ -95,7 +99,7 @@ export default function ResultsScreen({
 
           <button
             className={styles.newScanBtn}
-            onClick={onNewScan}
+            onClick={() => setScanState("welcome")}
             title={t("new_scan")}
           >
             <Plus size={14} aria-hidden="true" />
@@ -108,9 +112,9 @@ export default function ResultsScreen({
             <ColumnView
               path={navigationPath}
               checkedItems={checkedItems}
-              onSelect={onColumnSelect}
-              onCheckedChange={onCheckedChange}
-              onTriggerTrash={onTriggerTrash}
+              onSelect={handle.columnSelect}
+              onCheckedChange={setCheckedItems}
+              onTriggerTrash={handle.triggerTrash}
             />
           )}
           {viewMode === "list" && (
@@ -118,10 +122,10 @@ export default function ResultsScreen({
               currentNode={currentNode}
               navigationPath={navigationPath}
               checkedItems={checkedItems}
-              onSelect={onColumnSelect}
-              onCheckedChange={onCheckedChange}
-              onNavigateToDepth={onNavigateToDepth}
-              onTriggerTrash={onTriggerTrash}
+              onSelect={handle.columnSelect}
+              onCheckedChange={setCheckedItems}
+              onNavigateToDepth={handle.navigateToDepth}
+              onTriggerTrash={handle.triggerTrash}
             />
           )}
           {viewMode === "treemap" && (
@@ -129,10 +133,10 @@ export default function ResultsScreen({
               currentNode={currentNode}
               navigationPath={navigationPath}
               checkedItems={checkedItems}
-              onSelect={onColumnSelect}
-              onCheckedChange={onCheckedChange}
-              onNavigateToDepth={onNavigateToDepth}
-              onTriggerTrash={onTriggerTrash}
+              onSelect={handle.columnSelect}
+              onCheckedChange={setCheckedItems}
+              onNavigateToDepth={handle.navigateToDepth}
+              onTriggerTrash={handle.triggerTrash}
             />
           )}
           {viewMode === "sunburst" && (
@@ -141,10 +145,10 @@ export default function ResultsScreen({
               navigationPath={navigationPath}
               checkedItems={checkedItems}
               loadTrigger={loadTrigger}
-              onSelect={onColumnSelect}
-              onCheckedChange={onCheckedChange}
-              onNavigateToDepth={onNavigateToDepth}
-              onTriggerTrash={onTriggerTrash}
+              onSelect={handle.columnSelect}
+              onCheckedChange={setCheckedItems}
+              onNavigateToDepth={handle.navigateToDepth}
+              onTriggerTrash={handle.triggerTrash}
             />
           )}
         </div>
@@ -153,7 +157,7 @@ export default function ResultsScreen({
       <DetailsSidebar
         checkedItems={checkedItems}
         scanResult={scanResult}
-        onTriggerTrash={onTriggerTrash}
+        onTriggerTrash={handle.triggerTrash}
         hideDeleteBtn={viewMode !== "column" && viewMode !== "list"}
       />
     </div>
