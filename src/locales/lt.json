@@ -135,5 +135,9 @@
   "tools": "Įrankiai",
   "about_website_link": "Tinklalapis",
   "ok": "Gerai",
-  "close": "Uždaryti"
+  "close": "Uždaryti",
+  "err_permission_denied_title": "Reikalingas leidimas",
+  "err_permission_denied_desc": "SpectraSpace reikalingas leidimas rašyti į šį aplanką, kad būtų galima perkelti elementus į šiukšlinę. Ar norite pasirinkti aplanką, kad suteiktumėte macOS sandbox leidimą?",
+  "err_retry_failed_title": "Ištrinti nepavyko",
+  "err_retry_failed_desc": "macOS sandbox arba Sistemos vientisumo apsauga (SIP) vis dar neleidžia trinti failų šiame aplanke."
 }

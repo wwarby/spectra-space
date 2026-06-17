@@ -135,5 +135,9 @@
   "tools": "Alatan",
   "about_website_link": "Laman Web",
   "ok": "OK",
-  "close": "Tutup"
+  "close": "Tutup",
+  "err_permission_denied_title": "Keizinan Diperlukan",
+  "err_permission_denied_desc": "SpectraSpace memerlukan keizinan menulis untuk folder ini untuk memindahkan item ke dalam Tong Sampah. Adakah anda ingin memilih folder untuk memberikan keizinan sandbox macOS?",
+  "err_retry_failed_title": "Pemadaman Gagal",
+  "err_retry_failed_desc": "Sandbox macOS atau Perlindungan Integriti Sistem (SIP) masih menghalang pemadaman fail dalam folder ini."
 }

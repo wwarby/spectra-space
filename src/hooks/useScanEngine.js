@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { listen } from "@tauri-apps/api/event";
+import * as Sentry from "@sentry/react";
 import { t } from "../i18n";
 import { invoke } from "../utils";
 
@@ -49,6 +50,7 @@ export default function useScanEngine({
         setDiskStats(stats);
       } catch (e) {
         console.error("Failed to load initial disk stats", e);
+        Sentry.captureException(e);
       }
     }
     loadStats();
@@ -61,6 +63,7 @@ export default function useScanEngine({
       homePathRef.current = path;
     }).catch((err) => {
       console.error("Failed to get home dir on mount:", err);
+      Sentry.captureException(err);
     });
     if (typeof window !== "undefined") {
       window.__triggerBlockedModal = () => { if (modalRef.current) modalRef.current.open("blocked"); };
@@ -254,6 +257,7 @@ export default function useScanEngine({
         }
       } catch (err) {
         console.error("Error in scanHome:", err);
+        Sentry.captureException(err);
         setErrorMsg(t("err_resolve_home"));
       }
     },
@@ -303,6 +307,7 @@ export default function useScanEngine({
         await invoke("clear_scan_state");
       } catch (err) {
         console.error("Failed to clear scan state:", err);
+        Sentry.captureException(err);
       }
     },
 
@@ -319,6 +324,7 @@ export default function useScanEngine({
         await invoke("clear_scan_state");
       } catch (err) {
         console.error("Failed to clear scan state:", err);
+        Sentry.captureException(err);
       }
     },
 
@@ -349,6 +355,7 @@ export default function useScanEngine({
           }
         } catch (err) {
           console.error("Failed to select folder for duplicate finder:", err);
+          Sentry.captureException(err);
           setErrorMsg(t("err_open_picker"));
         }
       } else {

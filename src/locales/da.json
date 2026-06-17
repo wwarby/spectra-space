@@ -135,5 +135,9 @@
   "tools": "Værktøjer",
   "about_website_link": "Hjemmeside",
   "ok": "OK",
-  "close": "Luk"
+  "close": "Luk",
+  "err_permission_denied_title": "Tilladelse påkrævet",
+  "err_permission_denied_desc": "SpectraSpace skal have skrivetilladelse til denne mappe for at flytte elementer til papirkurven. Vil du vælge mappen for at give tilladelse til macOS sandbox?",
+  "err_retry_failed_title": "Sletning mislykkedes",
+  "err_retry_failed_desc": "macOS sandbox eller System Integrity Protection (SIP) forhindrer stadig sletning af filer i denne mappe."
 }

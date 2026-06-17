@@ -135,5 +135,9 @@
   "tools": "Verkfæri",
   "about_website_link": "Vefsíða",
   "ok": "Í lagi",
-  "close": "Loka"
+  "close": "Loka",
+  "err_permission_denied_title": "Heimildar krafist",
+  "err_permission_denied_desc": "SpectraSpace þarf skrifheimild fyrir þessa möppu til að flytja atriði í ruslið. Viltu velja möppuna til að veita macOS sandkassaheimild?",
+  "err_retry_failed_title": "Eyðing mistókst",
+  "err_retry_failed_desc": "macOS sandkassi eða kerfisheilleikavörn (SIP) kemur enn í veg fyrir að skrám sé eytt í þessari möppu."
 }

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import * as Sentry from "@sentry/react";
 import { invoke } from "../utils";
 
 export default function useKeyboardShortcuts({ appState }) {
@@ -30,6 +31,7 @@ export default function useKeyboardShortcuts({ appState }) {
             invoke("quicklook_preview", { path: targetItem.path }).catch(
               (err) => {
                 console.error("Failed to run QuickLook:", err);
+                Sentry.captureException(err);
               }
             );
           }

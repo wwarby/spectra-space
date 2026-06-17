@@ -135,5 +135,9 @@
   "tools": "Mga Tool",
   "about_website_link": "Website",
   "ok": "OK",
-  "close": "Isara"
+  "close": "Isara",
+  "err_permission_denied_title": "Kailangan ng Pahintulot",
+  "err_permission_denied_desc": "Kailangan ng SpectraSpace ng pahintulot sa pagsulat para sa folder na ito upang ilipat ang mga item sa Trash. Nais mo bang piliin the folder upang magbigay ng pahintulot sa sandbox ng macOS?",
+  "err_retry_failed_title": "Bigo ang Pagbura",
+  "err_retry_failed_desc": "Hinahadlangan pa rin ng sandbox ng macOS o Proteksyon sa Integridad ng System (SIP) ang pagbura ng mga file sa folder na ito."
 }

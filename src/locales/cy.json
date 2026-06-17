@@ -135,5 +135,9 @@
   "tools": "Tools",
   "about_website_link": "Gwefan",
   "ok": "Iawn",
-  "close": "Cau"
+  "close": "Cau",
+  "err_permission_denied_title": "Angen Caniatâd",
+  "err_permission_denied_desc": "Mae angen caniatâd ysgrifennu ar SpectraSpace ar gyfer y ffolder hon i symud eitemau i'r Sbwriel. Hoffech chi ddewis y ffolder i roi caniatâd sandbox macOS?",
+  "err_retry_failed_title": "Methwyd Dileu",
+  "err_retry_failed_desc": "Mae sandbox macOS neu System Integrity Protection (SIP) yn dal i atal dileu ffeiliau yn y ffolder hon."
 }

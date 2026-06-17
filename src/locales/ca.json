@@ -135,5 +135,9 @@
   "tools": "Eines",
   "about_website_link": "Lloc web",
   "ok": "D'acord",
-  "close": "Tanca"
+  "close": "Tanca",
+  "err_permission_denied_title": "Permís requerit",
+  "err_permission_denied_desc": "SpectraSpace necessita permís d'escriptura per a aquesta carpeta per a moure elements a la paperera. Voleu seleccionar la carpeta per a concedir el permís de sandbox de macOS?",
+  "err_retry_failed_title": "Error de supressió",
+  "err_retry_failed_desc": "El sandbox de macOS o la Protecció de la Integritat del Sistema (SIP) encara impedeix suprimir fitxers en aquesta carpeta."
 }

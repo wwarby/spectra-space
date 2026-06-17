@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import * as Sentry from "@sentry/react";
 import { invoke } from "../utils";
 import { t } from "../i18n";
 
@@ -67,6 +68,7 @@ export default function useDuplicateFinder({
     } catch (err) {
       clearInterval(interval);
       console.error("Failed to load duplicates:", err);
+      Sentry.captureException(err);
     } finally {
       setLoading(false);
     }
@@ -117,6 +119,7 @@ export default function useDuplicateFinder({
         }
       } catch (err) {
         console.error("Failed to select folder:", err);
+        Sentry.captureException(err);
       }
     },
 
@@ -206,6 +209,7 @@ export default function useDuplicateFinder({
         setTimeout(() => setSuccessMsg(""), 4000);
       } catch (err) {
         console.error("Duplicate cleanup failed:", err);
+        Sentry.captureException(err);
       }
     },
 

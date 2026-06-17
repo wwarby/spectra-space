@@ -135,5 +135,9 @@
   "tools": "Gereedschap",
   "about_website_link": "Website",
   "ok": "OK",
-  "close": "Sluiten"
+  "close": "Sluiten",
+  "err_permission_denied_title": "Machtiging vereist",
+  "err_permission_denied_desc": "SpectraSpace heeft schrijfmachtiging nodig voor deze map om items naar de prullenmand te verplaatsen. Wilt u de map selecteren om macOS-sandbox-machtiging te verlenen?",
+  "err_retry_failed_title": "Verwijderen mislukt",
+  "err_retry_failed_desc": "macOS-sandbox of System Integrity Protection (SIP) verhindert nog steeds het verwijderen van bestanden in deze map."
 }
