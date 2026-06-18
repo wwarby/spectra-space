@@ -136,8 +136,16 @@
   "about_website_link": "Verkkosivusto",
   "ok": "OK",
   "close": "Sulje",
-  "err_permission_denied_title": "Lupa vaaditaan",
-  "err_permission_denied_desc": "SpectraSpace tarvitsee kirjoitusoikeuden tähän kansioon siirtääkseen kohteita roskakoriin. Haluatko valita kansion myöntääksesi macOS-hiekkalaatikon luvan?",
-  "err_retry_failed_title": "Poisto epäonnistui",
-  "err_retry_failed_desc": "macOS-hiekkalaatikko tai Järjestelmän eheyden suojaus (SIP) estää edelleen tiedostojen poistamisen tästä kansiosta."
+  "reveal_in_finder_to_delete": "Näytä Finderissa poistamista varten",
+  "tooltip_undeletable_single": "{thisItem} ei voida siirtää suoraan roskakoriin macOS:n hiekkalaatikoituksen (sandbox) rajoitusten vuoksi.",
+  "this_file_tooltip": "Tätä tiedostoa",
+  "this_folder_tooltip": "Tätä kansiota",
+  "tooltip_undeletable_multiple": "Joitakin valituista tiedostoista ei voida siirtää suoraan roskakoriin macOS:n hiekkalaatikoituksen (sandbox) rajoitusten vuoksi.",
+  "why_sandbox_delete_title": "macOS-hiekkalaatikkorajoitus",
+  "why_sandbox_delete_desc": "Koska tämä sovellus käynnistetään macOS-hiekkalaatikossa (sandbox), turvarajoitukset estävät sitä muokkaamasta tai poistamasta järjestelmähakemistoissa (kuten /System, /Library, /usr tai /bin) olevia {filesOrFolders}. Poistaaksesi {thisItem} sinun on näytettävä se Finderissa ja poistettava se manuaalisesti.",
+  "why_sandbox_files": "tiedostoja",
+  "why_sandbox_folders": "kansioita",
+  "why_question": "Miksi?",
+  "this_file": "tämä tiedosto",
+  "this_folder": "tämä kansio"
 }

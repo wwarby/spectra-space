@@ -136,8 +136,16 @@
   "about_website_link": "Nettsted",
   "ok": "OK",
   "close": "Lukk",
-  "err_permission_denied_title": "Tillatelse påkrevd",
-  "err_permission_denied_desc": "SpectraSpace trenger skrivetillatelse for denne mappen for å flytte elementer til papirkurven. Vil du velge mappen for å gi macOS-sandbox-tillatelse?",
-  "err_retry_failed_title": "Sletting mislyktes",
-  "err_retry_failed_desc": "macOS-sandbox eller System Integrity Protection (SIP) forhindrer fortsatt sletting av filer i denne mappen."
+  "reveal_in_finder_to_delete": "Vis i Finder for å slette",
+  "tooltip_undeletable_single": "{thisItem} kan ikke flyttes direkte til papirkurven på grunn av macOS-sandkasserestriksjoner.",
+  "this_file_tooltip": "Denne filen",
+  "this_folder_tooltip": "Denne mappen",
+  "tooltip_undeletable_multiple": "Enkelte av de valgte filene kan ikke flyttes direkte til papirkurven på grunn av macOS-sandkasserestriksjoner.",
+  "why_sandbox_delete_title": "macOS-sandkasserestriksjon",
+  "why_sandbox_delete_desc": "Siden dette programmet kjøres i macOS-sandkassen, hindrer sikkerhetsrestriksjoner det i å endre eller slette {filesOrFolders} i systemkataloger (som /System, /Library, /usr eller /bin). For å fjerne {thisItem} må du vise den i Finder og slette den manuelt.",
+  "why_sandbox_files": "filer",
+  "why_sandbox_folders": "mapper",
+  "why_question": "Hvorfor?",
+  "this_file": "denne filen",
+  "this_folder": "denne mappen"
 }

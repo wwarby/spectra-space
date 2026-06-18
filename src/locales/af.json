@@ -136,8 +136,16 @@
   "about_website_link": "Webwerf",
   "ok": "OK",
   "close": "Sluit",
-  "err_permission_denied_title": "Toestemming vereis",
-  "err_permission_denied_desc": "SpectraSpace het skryftoestemming vir hierdie gids nodig om items na die asblik te skuif. Wil u die gids kies om macOS-sandbox-toestemming te verleen?",
-  "err_retry_failed_title": "Skrap misluk",
-  "err_retry_failed_desc": "macOS-sandbox of Stelselintegriteitsbeskerming (SIP) verhoed steeds dat lêers in hierdie gids geskrap word."
+  "reveal_in_finder_to_delete": "Wys in Finder om te skrap",
+  "tooltip_undeletable_single": "{thisItem} kan nie direk na die asblik geskuif word nie weens macOS-sandbakbeperkings.",
+  "this_file_tooltip": "Hierdie lêer",
+  "this_folder_tooltip": "Hierdie gids",
+  "tooltip_undeletable_multiple": "Sommige van die gekose lêers kan nie direk na die asblik geskuif word nie weens macOS-sandbakbeperkings.",
+  "why_sandbox_delete_title": "macOS-sandbakbeperking",
+  "why_sandbox_delete_desc": "Omdat hierdie toepassing binne die macOS-sandbak geloods word, verhoed sekuriteitsbeperkings dit om {filesOrFolders} in stelselgidsstrukture (soos /System, /Library, /usr of /bin) te wysig of te skrap. Om {thisItem} te verwyder, sal jy dit in Finder moet wys en dit handmatig skrap.",
+  "why_sandbox_files": "lêers",
+  "why_sandbox_folders": "vouers",
+  "why_question": "Hoekom?",
+  "this_file": "hierdie lêer",
+  "this_folder": "hierdie gids"
 }

@@ -136,8 +136,16 @@
   "about_website_link": "Webové stránky",
   "ok": "OK",
   "close": "Zavřít",
-  "err_permission_denied_title": "Vyžadováno oprávnění",
-  "err_permission_denied_desc": "SpectraSpace vyžaduje oprávnění k zápisu do této složky, aby bylo možné přesunout položky do koše. Chcete složku vybrat a udělit oprávnění pro macOS sandbox?",
-  "err_retry_failed_title": "Odstranění se nezdařilo",
-  "err_retry_failed_desc": "macOS sandbox nebo Ochrana integrity systému (SIP) stále brání mazání souborů v této složce."
+  "reveal_in_finder_to_delete": "Zobrazit ve Finderu pro smazání",
+  "tooltip_undeletable_single": "{thisItem} nelze přesunout přímo do koše kvůli omezením sandboxu macOS.",
+  "this_file_tooltip": "Tento soubor",
+  "this_folder_tooltip": "Tato složka",
+  "tooltip_undeletable_multiple": "Některé z vybraných souborů nelze přesunout přímo do koše kvůli omezením sandboxu macOS.",
+  "why_sandbox_delete_title": "Omezení sandboxu macOS",
+  "why_sandbox_delete_desc": "Vzhledem k tomu, že tato aplikace je spuštěna v rámci sandboxu macOS, bezpečnostní omezení jí brání v úpravách nebo mazání {filesOrFolders} umístěných v systémových adresářích (např. /System, /Library, /usr nebo /bin). Chcete-li odstranit {thisItem}, budete jej muset zobrazit ve Finderu a smazat ručně.",
+  "why_sandbox_files": "souborů",
+  "why_sandbox_folders": "složek",
+  "why_question": "Proč?",
+  "this_file": "tento soubor",
+  "this_folder": "tato složka"
 }

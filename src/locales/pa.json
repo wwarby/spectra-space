@@ -136,8 +136,16 @@
   "about_website_link": "ਵੈੱਬਸਾਈਟ",
   "ok": "ਠੀਕ ਹੈ",
   "close": "ਬੰਦ ਕਰੋ",
-  "err_permission_denied_title": "ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ",
-  "err_permission_denied_desc": "SpectraSpace ਨੂੰ ਫਾਈਲਾਂ ਨੂੰ ਟ੍ਰੈਸ਼ ਵਿੱਚ ਲਿਜਾਣ ਲਈ ਇਸ ਫੋਲਡਰ 'ਤੇ ਲਿਖਣ ਦੀ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਹੈ। ਕੀ ਤੁਸੀਂ macOS ਸੈਂਡਬੌਕਸ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਫੋਲਡਰ ਦੀ ਚੋਣ ਕਰਨਾ ਚਾਹੋਗੇ?",
-  "err_retry_failed_title": "ਮਿਟਾਉਣਾ ਅਸਫਲ ਰਿਹਾ",
-  "err_retry_failed_desc": "macOS ਸੈਂਡਬੌਕਸ ਜਾਂ ਸਿਸਟਮ ਇੰਟੈਗਰਿਟੀ ਪ੍ਰੋਟੈਕਸ਼ਨ (SIP) ਅਜੇ ਵੀ ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਫਾਈਲਾਂ ਨੂੰ ਮਿਟਾਉਣ ਤੋਂ ਰੋਕਦਾ ਹੈ।"
+  "reveal_in_finder_to_delete": "ਮਿਟਾਉਣ ਲਈ ਫਾਈਂਡਰ ਵਿੱਚ ਦਿਖਾਓ",
+  "tooltip_undeletable_single": "macOS ਸੈਂਡਬੌਕਸ ਪਾਬੰਦੀਆਂ ਦੇ ਕਾਰਨ {thisItem} ਸਿੱਧੇ ਰੱਦੀ (Trash) ਵਿੱਚ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕਦੀ।",
+  "this_file_tooltip": "ਇਹ ਫਾਈਲ",
+  "this_folder_tooltip": "ਇਹ ਫੋਲਡਰ",
+  "tooltip_undeletable_multiple": "macOS ਸੈਂਡਬੌਕਸ ਪਾਬੰਦੀਆਂ ਦੇ ਕਾਰਨ ਚੁਣੀਆਂ ਗਈਆਂ ਕੁਝ ਫਾਈਲਾਂ ਸਿੱਧੇ ਰੱਦੀ (Trash) ਵਿੱਚ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾ ਸਕਦੀਆਂ।",
+  "why_sandbox_delete_title": "macOS ਸੈਂਡਬੌਕਸ ਪਾਬੰਦੀ",
+  "why_sandbox_delete_desc": "ਕਿਉਂਕਿ ਇਹ ਐਪਲੀਕੇਸ਼ਨ macOS ਸੈਂਡਬੌਕਸ ਦੇ ਅੰਦਰ ਚੱਲ ਰਹੀ ਹੈ, ਸੁਰੱਖਿਆ ਪਾਬੰਦੀਆਂ ਇਸਨੂੰ ਸਿਸਟਮ ਡਾਇਰੈਕਟਰੀਆਂ (ਜਿਵੇਂ ਕਿ /System, /Library, /usr, ਜਾਂ /bin) ਵਿੱਚ ਸਥਿਤ {filesOrFolders} ਨੂੰ ਸੋਧਣ ਜਾਂ ਮਿਟਾਉਣ ਤੋਂ ਰੋਕਦੀਆਂ ਹਨ। {thisItem} ਨੂੰ ਹਟਾਉਣ ਲਈ, ਤੁਹਾਨੂੰ ਇਸਨੂੰ ਫਾਈਂਡਰ ਵਿੱਚ ਦਿਖਾਉਣਾ ਹੋਵੇਗਾ ਅਤੇ ਹੱਥੀਂ ਮਿਟਾਉਣਾ ਹੋਵੇਗਾ।",
+  "why_sandbox_files": "ਫਾਈਲਾਂ",
+  "why_sandbox_folders": "ਫੋਲਡਰਾਂ",
+  "why_question": "ਕਿਉਂ?",
+  "this_file": "ਇਹ ਫਾਈਲ",
+  "this_folder": "ਇਹ ਫੋਲਡਰ"
 }

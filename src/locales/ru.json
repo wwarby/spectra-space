@@ -136,8 +136,16 @@
   "about_website_link": "Веб-сайт",
   "ok": "ОК",
   "close": "Закрыть",
-  "err_permission_denied_title": "Требуется разрешение",
-  "err_permission_denied_desc": "SpectraSpace требуется разрешение на запись в эту папку, чтобы переместить объекты в Корзину. Хотите выбрать папку, чтобы предоставить разрешение песочницы macOS?",
-  "err_retry_failed_title": "Ошибка удаления",
-  "err_retry_failed_desc": "Песочница macOS или защита целостности системы (SIP) по-прежнему препятствуют удалению файлов в этой папке."
+  "reveal_in_finder_to_delete": "Показать в Finder для удаления",
+  "tooltip_undeletable_single": "{thisItem} нельзя переместить непосредственно в Корзину из-за ограничений песочницы (sandbox) macOS.",
+  "this_file_tooltip": "Этот файл",
+  "this_folder_tooltip": "Эта папка",
+  "tooltip_undeletable_multiple": "Некоторые из выбранных файлов нельзя переместить непосредственно в Корзину из-за ограничений песочницы (sandbox) macOS.",
+  "why_sandbox_delete_title": "Ограничение песочницы (Sandbox) macOS",
+  "why_sandbox_delete_desc": "Поскольку это приложение запущено внутри песочницы (sandbox) macOS, ограничения безопасности не позволяют ему изменять или удалять {filesOrFolders} в системных папках (таких как /System, /Library, /usr или /bin). Чтобы удалить {thisItem}, вам потребуется показать его в Finder и удалить вручную.",
+  "why_sandbox_files": "файлы",
+  "why_sandbox_folders": "папки",
+  "why_question": "Почему?",
+  "this_file": "этот файл",
+  "this_folder": "эта папка"
 }

@@ -136,8 +136,16 @@
   "about_website_link": "Веб-страница",
   "ok": "Во ред",
   "close": "Затвори",
-  "err_permission_denied_title": "Потребна е дозвола",
-  "err_permission_denied_desc": "На SpectraSpace му е потребна дозвола за пишување во оваа папка за да ги премести предметите во Корпата. Дали сакате да ја изберете папката за да ја доделите дозволата за macOS sandbox?",
-  "err_retry_failed_title": "Бришењето не успеа",
-  "err_retry_failed_desc": "macOS sandbox или Заштитата на интегритетот на системот (SIP) сè уште го спречува бришењето на датотеки во оваа папка."
+  "reveal_in_finder_to_delete": "Прикажи во Finder за бришење",
+  "tooltip_undeletable_single": "{thisItem} не може да се премести директно во Корпата поради ограничувањата на macOS sandbox.",
+  "this_file_tooltip": "Оваа датотека",
+  "this_folder_tooltip": "Оваа папка",
+  "tooltip_undeletable_multiple": "Некои од избраните датотеки не можат да се преместат директно во Корпата поради ограничувањата на macOS sandbox.",
+  "why_sandbox_delete_title": "macOS Sandbox ограничување",
+  "why_sandbox_delete_desc": "Бидејќи оваа апликација е активирана во рамките на macOS sandbox, безбедносните ограничувања спречуваат таа да ги менува или брише {filesOrFolders} лоцирани во системските директориуми (како што се /System, /Library, /usr или /bin). За да ја отстраните {thisItem}, ќе треба да ја прикажете во Finderи да ја избришете рачно.",
+  "why_sandbox_files": "датотеките",
+  "why_sandbox_folders": "папките",
+  "why_question": "Зошто?",
+  "this_file": "оваа датотека",
+  "this_folder": "оваа папка"
 }

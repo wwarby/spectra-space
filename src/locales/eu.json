@@ -136,8 +136,16 @@
   "about_website_link": "Webgunea",
   "ok": "Ados",
   "close": "Itxi",
-  "err_permission_denied_title": "Baimena behar da",
-  "err_permission_denied_desc": "SpectraSpacek idazteko baimena behar du karpeta honetan elementuak zakarrontzira mugitzeko. Karpeta hautatu nahi duzu macOS sandbox baimena emateko?",
-  "err_retry_failed_title": "Ezin izan da ezabatu",
-  "err_retry_failed_desc": "macOS sandboxak edo Sistemaren Osotasun Babesak (SIP) fitxategiak karpeta honetan ezabatzea eragozten dute oraindik."
+  "reveal_in_finder_to_delete": "Erakutsi Finder-en ezabatzeko",
+  "tooltip_undeletable_single": "{thisItem} ezin da zuzenean zakarrontzira eraman macOS-en sandbox murriztapenengatik.",
+  "this_file_tooltip": "Fitxategi hau",
+  "this_folder_tooltip": "Karpeta hau",
+  "tooltip_undeletable_multiple": "Hautatutako fitxategi batzuk ezin dira zuzenean zakarrontzira eraman macOS-en sandbox murriztapenengatik.",
+  "why_sandbox_delete_title": "macOS-en Sandbox Murriztapena",
+  "why_sandbox_delete_desc": "Aplikazio hau macOS-en sandbox barruan abiarazten denez, segurtasun murriztapenek eragotzi egiten dute sistema direktorioetan (adibidez, /System, /Library, /usr edo /bin) dauden {filesOrFolders} aldatzea edo ezabatzea. {thisItem} kentzeko, Finder-en erakutsi eta eskuz ezabatu beharko duzu.",
+  "why_sandbox_files": "fitxategiak",
+  "why_sandbox_folders": "karpetak",
+  "why_question": "Zergatik?",
+  "this_file": "fitxategi hau",
+  "this_folder": "karpeta hau"
 }

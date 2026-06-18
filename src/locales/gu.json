@@ -136,8 +136,16 @@
   "about_website_link": "વેબસાઇટ",
   "ok": "બરાબર",
   "close": "બંધ કરો",
-  "err_permission_denied_title": "પરવાનગી જરૂરી છે",
-  "err_permission_denied_desc": "SpectraSpace ને ફાઇલો ટ્રેશમાં khસેડવા માટે આ ફોલ્ડર પર લખવાની પરવાનગીની જરૂર છે. શું તમે macOS સેન્ડબોક્સ પરવાનગી આપવા માટે ફોલ્ડર પસંદ કરવા માંગો છો?",
-  "err_retry_failed_title": "કાઢી નાખવામાં નિષ્ફળ",
-  "err_retry_failed_desc": "macOS સેન્ડબોક્સ અથવા સિસ્ટમ ઇન્ટિગ્રિટી પ્રોટેક્શન (SIP) હજુ પણ આ ફોલ્ડરમાં ફાઇલો કાઢી નાખતા અટકાવે છે."
+  "reveal_in_finder_to_delete": "ડિલીટ કરવા માટે ફાઇન્ડરમાં દર્શાવો",
+  "tooltip_undeletable_single": "macOS સેન્ડબોક્સ પ્રતિબંધોને કારણે {thisItem}ને સીધી ટ્રેશમાં ખસેડી શકાતી નથી.",
+  "this_file_tooltip": "આ ફાઇલ",
+  "this_folder_tooltip": "આ ફોલ્ડર",
+  "tooltip_undeletable_multiple": "macOS સેન્ડબોક્સ પ્રતિબંધોને કારણે પસંદ કરેલી કેટલીक ફાઇલોને સીધી ટ્રેશમાં ખસેડી શકાતી નથી.",
+  "why_sandbox_delete_title": "macOS સેન્ડબોક્સ પ્રતિબંધ",
+  "why_sandbox_delete_desc": "આ એપ્લિકેશન macOS સેન્ડબોક્સની અંદર શરૂ કરવામાં આવી હોવાથી, સુરક્ષા પ્રતિબંધો તેને સિસ્ટમ ડિરેક્ટરીઓ (જેમ કે /System, /Library, /usr, અથવા /bin) માં સ્થિત {filesOrFolders}માં ફેરફાર કરવા અથવા ડિલીટ કરવાથી રોકે છે. {thisItem} ને દૂર કરવા માટે, તમારે તેને ફાઇન્ડરમાં દર્શાવવી પડશે અને તેને મેન્યુઅલી ડિલીટ કરવી પડશે.",
+  "why_sandbox_files": "ફાઇલો",
+  "why_sandbox_folders": "ફોલ્ડરો",
+  "why_question": "શા માટે?",
+  "this_file": "આ ફાઇલ",
+  "this_folder": "આ ફોલ્ડર"
 }

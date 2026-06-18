@@ -136,8 +136,16 @@
   "about_website_link": "Vefsíða",
   "ok": "Í lagi",
   "close": "Loka",
-  "err_permission_denied_title": "Heimildar krafist",
-  "err_permission_denied_desc": "SpectraSpace þarf skrifheimild fyrir þessa möppu til að flytja atriði í ruslið. Viltu velja möppuna til að veita macOS sandkassaheimild?",
-  "err_retry_failed_title": "Eyðing mistókst",
-  "err_retry_failed_desc": "macOS sandkassi eða kerfisheilleikavörn (SIP) kemur enn í veg fyrir að skrám sé eytt í þessari möppu."
+  "reveal_in_finder_to_delete": "Sýna í Finder til að eyða",
+  "tooltip_undeletable_single": "Ekki er hægt að flytja {thisItem} beint í ruslið vegna macOS sandbox takmarkana.",
+  "this_file_tooltip": "þessa skrá",
+  "this_folder_tooltip": "þessa möppu",
+  "tooltip_undeletable_multiple": "Ekki er hægt að flytja sumar af völdu skránum beint í ruslið vegna macOS sandbox takmarkana.",
+  "why_sandbox_delete_title": "macOS Sandbox takmörkun",
+  "why_sandbox_delete_desc": "Þar sem þetta forrit er keyrt innan macOS sandboxins, koma öryggistakmarkanir í veg fyrir að það geti breytt eða eytt {filesOrFolders} í kerfismöppum (svo sem /System, /Library, /usr eða /bin). Til að eyða {thisItem} verður þú að sýna hana í Finder og eyða henni handvirkt.",
+  "why_sandbox_files": "skrám",
+  "why_sandbox_folders": "möppum",
+  "why_question": "Af hverju?",
+  "this_file": "þessi skrá",
+  "this_folder": "þessi mappa"
 }

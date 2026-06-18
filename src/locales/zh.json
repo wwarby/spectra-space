@@ -136,8 +136,16 @@
   "about_website_link": "官方网站",
   "ok": "确定",
   "close": "关闭",
-  "err_permission_denied_title": "需要权限",
-  "err_permission_denied_desc": "SpectraSpace 需要该文件夹的写入权限才能将项目移至废纸篓。您是否要选择该文件夹以授予 macOS 沙盒权限？",
-  "err_retry_failed_title": "删除失败",
-  "err_retry_failed_desc": "macOS 沙盒或系统完整性保护 (SIP) 仍然阻止删除该文件夹中的文件。"
+  "reveal_in_finder_to_delete": "在 Finder 中显示以删除",
+  "tooltip_undeletable_single": "由于 macOS 沙盒限制，{thisItem}无法直接移动到废纸篓。",
+  "this_file_tooltip": "该文件",
+  "this_folder_tooltip": "该文件夹",
+  "tooltip_undeletable_multiple": "由于 macOS 沙盒限制，部分选中的文件无法直接移动到废纸篓。",
+  "why_sandbox_delete_title": "macOS 沙盒限制",
+  "why_sandbox_delete_desc": "由于此应用程序在 macOS 沙盒内运行，安全限制使其无法修改或删除位于系统目录（如 /System、/Library、/usr 或 /bin）中的{filesOrFolders}。要删除{thisItem}，您需要在 Finder 中显示它并手动删除。",
+  "why_sandbox_files": "文件",
+  "why_sandbox_folders": "文件夹",
+  "why_question": "为什么？",
+  "this_file": "此文件",
+  "this_folder": "此文件夹"
 }

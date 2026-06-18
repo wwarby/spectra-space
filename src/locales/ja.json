@@ -136,8 +136,16 @@
   "about_website_link": "ウェブサイト",
   "ok": "OK",
   "close": "閉じる",
-  "err_permission_denied_title": "権限が必要です",
-  "err_permission_denied_desc": "アイテムをゴミ箱に移動するには、このフォルダーへの書き込み権限が SpectraSpace に必要です。フォルダーを選択して macOS サンドボックス権限を付与しますか？",
-  "err_retry_failed_title": "削除に失敗しました",
-  "err_retry_failed_desc": "macOS サンドボックスまたはシステム整合性保護（SIP）により、依然としてこのフォルダー内のファイルの削除が妨げられています。"
+  "reveal_in_finder_to_delete": "Finderで表示して削除",
+  "tooltip_undeletable_single": "macOSのサンドボックス制限により、{thisItem}は直接ゴミ箱に移動できません。",
+  "this_file_tooltip": "このファイル",
+  "this_folder_tooltip": "このフォルダ",
+  "tooltip_undeletable_multiple": "選択されたファイルの一部は、macOSのサンドボックス制限により直接ゴミ箱に移動できません。",
+  "why_sandbox_delete_title": "macOS サンドボックスの制限",
+  "why_sandbox_delete_desc": "このアプリケーションはmacOSのサンドボックス内で実行されているため、セキュリティ制限によりシステムディレクトリ（/System、/Library、/usr、/binなど）内の{filesOrFolders}を変更または削除することはできません。{thisItem}を削除するには、Finderで表示して手動で削除する必要があります。",
+  "why_sandbox_files": "ファイル",
+  "why_sandbox_folders": "フォルダ",
+  "why_question": "なぜ？",
+  "this_file": "このファイル",
+  "this_folder": "このフォルダ"
 }

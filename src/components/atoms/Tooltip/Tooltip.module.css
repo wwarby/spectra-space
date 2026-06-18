@@ -1,0 +1,45 @@
+.tooltipContainer {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.tooltipBubble {
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translate(-50%, 4px);
+  width: max-content;
+  max-width: 280px;
+  background: rgb(18 18 38 / 95%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 10%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 50%), 0 0 12px rgb(99 102 241 / 15%);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 100;
+  text-align: center;
+}
+
+.tooltipBubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: rgb(18 18 38 / 95%) transparent transparent;
+}
+
+.tooltipContainer:hover .tooltipBubble {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}

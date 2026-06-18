@@ -136,8 +136,16 @@
   "about_website_link": "Trang web",
   "ok": "OK",
   "close": "Đóng",
-  "err_permission_denied_title": "Yêu cầu quyền truy cập",
-  "err_permission_denied_desc": "SpectraSpace cần quyền ghi cho thư mục này để di chuyển các mục vào Thùng rác. Bạn có muốn chọn thư mục để cấp quyền hộp cát macOS không?",
-  "err_retry_failed_title": "Xóa thất bại",
-  "err_retry_failed_desc": "Hộp cát macOS hoặc Bảo vệ tính toàn vẹn hệ thống (SIP) vẫn ngăn cản việc xóa các tệp trong thư mục này."
+  "reveal_in_finder_to_delete": "Hiện trong Finder để Xóa",
+  "tooltip_undeletable_single": "{thisItem} không thể di chuyển trực tiếp vào Thùng rác do giới hạn sandbox của macOS.",
+  "this_file_tooltip": "Tệp này",
+  "this_folder_tooltip": "Thư mục này",
+  "tooltip_undeletable_multiple": "Một số tệp đã chọn không thể di chuyển trực tiếp vào Thùng rác do giới hạn sandbox của macOS.",
+  "why_sandbox_delete_title": "Giới hạn Sandbox macOS",
+  "why_sandbox_delete_desc": "Vì ứng dụng này được khởi chạy bên trong sandbox của macOS, các giới hạn bảo mật ngăn ứng dụng sửa đổi hoặc xóa {filesOrFolders} nằm trong thư mục hệ thống (như /System, /Library, /usr, hoặc /bin). Để xóa {thisItem}, bạn sẽ cần hiện nó trong Finder và xóa thủ công.",
+  "why_sandbox_files": "các tệp",
+  "why_sandbox_folders": "các thư mục",
+  "why_question": "Tại sao?",
+  "this_file": "tệp này",
+  "this_folder": "thư mục này"
 }

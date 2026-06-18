@@ -136,8 +136,16 @@
   "about_website_link": "ওয়েবসাইট",
   "ok": "ঠিক আছে",
   "close": "বন্ধ করুন",
-  "err_permission_denied_title": "অনুমতি প্রয়োজন",
-  "err_permission_denied_desc": "SpectraSpace-এর এই ফোল্ডারে লেখার অনুমতি প্রয়োজন যাতে আইটেমগুলো ট্র্যাশে সরানো যায়। আপনি কি macOS স্যান্ডবক্স অনুমতি দিতে ফোল্ডারটি নির্বাচন করতে চান?",
-  "err_retry_failed_title": "মুছে ফেলা ব্যর্থ হয়েছে",
-  "err_retry_failed_desc": "macOS স্যান্ডবক্স বা সিস্টেম ইন্টিগ্রিটি প্রোটেকশন (SIP) এখনও এই ফোল্ডারের ফাইলগুলি মুছতে বাধা দিচ্ছে।"
+  "reveal_in_finder_to_delete": "মুছে ফেলার জন্য ফাইন্ডারে দেখান",
+  "tooltip_undeletable_single": "macOS স্যান্ডবক্স বিধিনিষেধের কারণে {thisItem} সরাসরি ট্র্যাশে সরানো যাবে না।",
+  "this_file_tooltip": "এই ফাইলটি",
+  "this_folder_tooltip": "এই ফোল্ডারটি",
+  "tooltip_undeletable_multiple": "macOS স্যান্ডবক্স বিধিনিষেধের কারণে নির্বাচিত কিছু ফাইল সরাসরি ট্র্যাশে সরানো যাবে না।",
+  "why_sandbox_delete_title": "macOS স্যান্ডবক্স বিধিনিষেধ",
+  "why_sandbox_delete_desc": "যেহেতু এই অ্যাপ্লিকেশনটি macOS স্যান্ডবক্সের ভিতরে চালু করা হয়েছে, তাই নিরাপত্তা সংক্রান্ত বিধিনিষেধ এটিকে সিস্টেম ডিরেক্টরিতে (যেমন /System, /Library, /usr, বা /bin) অবস্থিত {filesOrFolders} পরিবর্তন বা মুছে ফেলতে বাধা দেয়। {thisItem} অপসারণ করতে, আপনাকে এটি ফাইন্ডারে প্রদর্শন করতে হবে এবং ম্যানুয়ালি মুছে ফেলতে হবে।",
+  "why_sandbox_files": "ফাইলগুলি",
+  "why_sandbox_folders": "ফোল্ডারগুলি",
+  "why_question": "কেন?",
+  "this_file": "এই ফাইলটি",
+  "this_folder": "এই ফোল্ডারটি"
 }

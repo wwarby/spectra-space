@@ -6,13 +6,14 @@ The core objective of functional testing is to enable us to release application 
 
 ## Test Suite Architecture
 
-To keep the codebase modular and maintainable, the functional test suite is split into five logical parts executed sequentially by a master orchestrator:
+To keep the codebase modular and maintainable, the functional test suite is split into six logical parts executed sequentially by a master orchestrator:
 
 1. **Welcome Suite** ([tests_welcome.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_welcome.js)): Tests the Scan & Cancel flows, Free Mode view, and Pro Mode view on the welcome page.
 2. **About Suite** ([tests_about.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_about.js)): Tests the About Dialog's appearance, closing button, and correctness of the external Website and Privacy Policy links.
 3. **Column View Suite** ([tests_column_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view.js)): Tests the rich UI layouts, complex multi-selection modes, viewport clamping, localization toggles, and navigation flows using mock data in a sandboxed browser environment.
 4. **Column View with Real Filesystem Suite** ([tests_column_view_real_fs.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view_real_fs.js)): Validates E2E safety logic, deletion restrictions, and file operations (e.g., Open, Copy Path, Reveal in Finder) on real temporary files on the host disk, with a Finder-based AppleScript cleanup step.
 5. **List View Suite** ([tests_list_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_list_view.js)): Validates list view rendering, breadcrumb navigation, inline tree expansion/collapse, double-click actions, multi-selection calculations, and keyboard/tab navigation in list layout.
+6. **Sandbox Deletion Tooltip Suite** ([tests_sandbox_deletion.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_sandbox_deletion.js)): Validates the delete button states, button label changes, and custom tooltips inside the macOS sandbox.
 
 ---
 
@@ -314,3 +315,30 @@ These scenarios validate list view rendering, breadcrumb navigation, inline tree
 
 ### Cmd+A select all top-level items
 *   Presses Cmd+A (or Ctrl+A), asserts all top-level files and folders in the active directory are selected, and child nodes (depth > 0) are deselected.
+
+---
+
+## Sandbox Deletion Tooltip Tests
+
+### Select normal deletable file
+*   Selects a file outside system folders.
+*   Asserts delete button is active, is labeled "Move to Trash", and no custom tooltip is rendered.
+
+### Select single undeletable/sandboxed file
+*   Selects a file located in a system directory (e.g. `/System`).
+*   Asserts delete button label is "Reveal in Finder to Delete" and the button is active.
+*   Asserts the custom tooltip appears with the file-specific warning text.
+
+### Select single undeletable/sandboxed folder
+*   Selects a folder located in a system directory (e.g. `/Library`).
+*   Asserts delete button label is "Reveal in Finder to Delete" and the button is active.
+*   Asserts the custom tooltip appears with the folder-specific warning text.
+
+### Multi-selection containing an undeletable item
+*   Selects multiple items, including at least one sandboxed/undeletable path.
+*   Asserts the delete button is disabled.
+*   Asserts the custom tooltip appears with the multiple-item warning text.
+
+### Multi-selection of only deletable items
+*   Selects multiple deletable items.
+*   Asserts the delete button is active, is labeled "Move 2 Items to Trash" or standard text, and no custom tooltip is rendered.

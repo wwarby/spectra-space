@@ -136,8 +136,16 @@
   "about_website_link": "Websajt",
   "ok": "OK",
   "close": "Agħlaq",
-  "err_permission_denied_title": "Permess Meħtieġ",
-  "err_permission_denied_desc": "SpectraSpace jeħtieġ permess tal-kitba għal din il-fowlder biex imexxi l-oġġetti fit-Trash. Tixtieq tagħżel il-fowlder biex tagħti l-permess tas-sandbox tal-macOS?",
-  "err_retry_failed_title": "It-tħassir falla",
-  "err_retry_failed_desc": "Is-sandbox tal-macOS u l-Protezzjoni tal-Integrità tas-Sistema (SIP) għadhom jipprevjenu t-tħassir tal-fajls f'din il-fowlder."
+  "reveal_in_finder_to_delete": "Uri fil-Finder biex Tħassar",
+  "tooltip_undeletable_single": "{thisItem} ma jistax jiġi mċaqlaq fit-Trash direttament minħabba restrizzjonijiet tas-sandbox tal-macOS.",
+  "this_file_tooltip": "Dan il-fajl",
+  "this_folder_tooltip": "Din il-fowlder",
+  "tooltip_undeletable_multiple": "Uħud mill-fajls magħżula ma jistgħux jiġu mċaqilqa fit-Trash direttament minħabba restrizzjonijiet tas-sandbox tal-macOS.",
+  "why_sandbox_delete_title": "Restrizzjoni tas-Sandbox tal-macOS",
+  "why_sandbox_delete_desc": "Minħabba li din l-applikazzjoni hija mnedija fi ħdan is-sandbox tal-macOS, restrizzjonijiet tas-sigurtà jipprevjenuha milli timmodifika jew tħassar {filesOrFolders} li jinsabu f'direttorji tas-sistema (bħal /System, /Library, /usr, jew /bin). Biex tneħħi {thisItem}, ser ikollok bżonn turih fil-Finder u tħassru manwalment.",
+  "why_sandbox_files": "fajls",
+  "why_sandbox_folders": "fowlders",
+  "why_question": "Għaliex?",
+  "this_file": "dan il-fajl",
+  "this_folder": "din il-fowlder"
 }

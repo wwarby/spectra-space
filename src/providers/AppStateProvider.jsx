@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, createContext } from "react";
+import * as Sentry from "@sentry/react";
 import { getActiveLanguage, setLanguage } from "../i18n";
 import { invoke } from "../utils";
 import useNavigation from "../hooks/useNavigation";
@@ -44,6 +45,16 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
   const [skipSternWarning, setSkipSternWarning] = useState(
     () => localStorage.getItem("spectraspace_skip_stern_warning") === "true"
   );
+  const [isSandboxed, setIsSandboxed] = useState(false);
+
+  useEffect(() => {
+    invoke("check_app_sandboxed")
+      .then(setIsSandboxed)
+      .catch((err) => {
+        console.error("Failed to check if sandboxed:", err);
+        Sentry.captureException(err);
+      });
+  }, []);
 
   function setViewMode(mode) {
     setViewModeState(mode);
@@ -144,7 +155,6 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
     triggerTrash: trash.triggerTrash,
     confirmTrash: trash.confirmTrash,
     executeActualTrash: trash.executeActualTrash,
-    confirmPermissionRetry: trash.confirmPermissionRetry,
     trashPaths: trash.trashPaths,
     // Preferences
     changeLanguage: prefs.changeLanguage,
@@ -160,7 +170,7 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
     progress, scanResult, scanPath,
     navigationPath, loadTrigger,
     errorMsg, setErrorMsg,
-    activeLanguage, viewMode, skipSternWarning,
+    activeLanguage, viewMode, skipSternWarning, isSandboxed,
     // Refs (for menu/keyboard listeners)
     scanTriggerSourceRef, nudgeTriggerSourceRef,
     scanStateRef, scanResultRef, checkedItemsRef, viewPathsRef,

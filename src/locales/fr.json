@@ -136,8 +136,16 @@
   "about_website_link": "Site web",
   "ok": "OK",
   "close": "Fermer",
-  "err_permission_denied_title": "Autorisation requise",
-  "err_permission_denied_desc": "SpectraSpace a besoin de l'autorisation d'écriture pour ce dossier afin de déplacer les éléments vers la corbeille. Souhaitez-vous sélectionner le dossier pour accorder l'autorisation du bac à sable macOS ?",
-  "err_retry_failed_title": "Échec de la suppression",
-  "err_retry_failed_desc": "Le bac à sable macOS ou la protection de l'intégrité du système (SIP) empêche toujours la suppression de fichiers dans ce dossier."
+  "reveal_in_finder_to_delete": "Révéler dans le Finder pour supprimer",
+  "tooltip_undeletable_single": "{thisItem} ne peut pas être déplacé directement vers la corbeille en raison des restrictions du sandbox macOS.",
+  "this_file_tooltip": "Ce fichier",
+  "this_folder_tooltip": "Ce dossier",
+  "tooltip_undeletable_multiple": "Certains des fichiers sélectionnés ne peuvent pas être déplacés directement vers la corbeille en raison des restrictions du sandbox macOS.",
+  "why_sandbox_delete_title": "Restriction du Sandbox macOS",
+  "why_sandbox_delete_desc": "Étant donné que cette application est lancée dans le sandbox macOS, des restrictions de sécurité l'empêchent de modifier ou de supprimer {filesOrFolders} situés dans des répertoires système (tels que /System, /Library, /usr ou /bin). Pour supprimer {thisItem}, vous devez le révéler dans le Finder et le supprimer manuellement.",
+  "why_sandbox_files": "des fichiers",
+  "why_sandbox_folders": "des dossiers",
+  "why_question": "Pourquoi ?",
+  "this_file": "ce fichier",
+  "this_folder": "ce dossier"
 }

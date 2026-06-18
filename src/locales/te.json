@@ -136,8 +136,16 @@
   "about_website_link": "వెబ్‌సైట్",
   "ok": "సరే",
   "close": "మూసివేయి",
-  "err_permission_denied_title": "అనుమతి అవసరం",
-  "err_permission_denied_desc": "ఫైళ్ళను ట్రాష్‌కి తరలించడానికి SpectraSpace కి ఈ ఫోల్డర్‌లో రాయడానికి అనుమతి అవసరం. macOS స్యాండ్‌బాక్స్ అనుమతి ఇవ్వడానికి ఫోల్డర్‌ను ఎంచుకోవాలనుకుంటున్నారా?",
-  "err_retry_failed_title": "తొలగింపు విఫలమైంది",
-  "err_retry_failed_desc": "macOS స్యాండ్‌బాక్స్ లేదా సిస్టమ్ ఇంటిగ్రిటీ ప్రొటెక్షన్ (SIP) ఇంకా ఈ ఫోల్డర్‌లోని ఫైళ్లను తొలగించకుండా నిరోధిస్తుంది."
+  "reveal_in_finder_to_delete": "తొలగించడానికి ఫైండర్‌లో చూపించు",
+  "tooltip_undeletable_single": "macOS శాండ్‌బాక్స్ పరిమితుల వల్ల {thisItem} నేరుగా ట్రాష్‌కి తరలించడం సాధ్యం కాదు.",
+  "this_file_tooltip": "ఈ ఫైల్‌ను",
+  "this_folder_tooltip": "ఈ ఫోల్డర్‌ను",
+  "tooltip_undeletable_multiple": "macOS శాండ్‌బాక్స్ పరిమితుల వల్ల ఎంపిక చేసిన కొన్ని ఫైల్‌లను నేరుగా ట్రాష్‌కి తరలించడం సాధ్యం కాదు.",
+  "why_sandbox_delete_title": "macOS శాండ్‌బాక్స్ పరిమితి",
+  "why_sandbox_delete_desc": "ఈ అప్లికేషన్ macOS శాండ్‌బాక్స్ లోపల ప్రారంభించబడినందున, భద్రతా పరిమితుల కారణంగా ఇది సిస్టమ్ డైరెక్టరీలలో (/System, /Library, /usr లేదా /bin వంటివి) ఉన్న {filesOrFolders} సవరించడం లేదా తొలగించడాన్ని అనుమతించదు. {thisItem}ను తొలగించడానికి, మీరు దీన్ని ఫైండర్‌లో చూపించి, మాన్యువల్‌గా తొలగించాలి.",
+  "why_sandbox_files": "ఫైల్‌లను",
+  "why_sandbox_folders": "ఫోల్డర్లను",
+  "why_question": "ఎందుకు?",
+  "this_file": "ఈ ఫైల్",
+  "this_folder": "ఈ ఫోల్డర్"
 }

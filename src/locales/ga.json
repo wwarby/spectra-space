@@ -136,8 +136,16 @@
   "about_website_link": "Suíomh Gréasáin",
   "ok": "Ceart go leor",
   "close": "Dún",
-  "err_permission_denied_title": "Cead ag teastáil",
-  "err_permission_denied_desc": "Tá cead scríofa ag teastáil ó SpectraSpace don fhillteán seo chun míreanna a aistriú go dtí an Bruscar. Ar mhaith leat an fillteán a roghnú chun cead sandbox macOS a dheonú?",
-  "err_retry_failed_title": "Theip ar Scriosadh",
-  "err_retry_failed_desc": "Cuireann sandbox macOS nó Cosaint Sláine an Chórais (SIP) cosc ar scriosadh comhad san fhillteán seo i gcónaí."
+  "reveal_in_finder_to_delete": "Taispeáin sa Finder chun Scriosadh",
+  "tooltip_undeletable_single": "Ní féidir {thisItem} a bhogadh go dtí an Bruscar go díreach mar gheall ar shrianta sandbox macOS.",
+  "this_file_tooltip": "an comhad seo",
+  "this_folder_tooltip": "an fillteán seo",
+  "tooltip_undeletable_multiple": "Ní féidir roinnt de na comhaid roghnaithe a bhogadh go dtí an Bruscar go díreach mar gheall ar shrianta sandbox macOS.",
+  "why_sandbox_delete_title": "Srian Sandbox macOS",
+  "why_sandbox_delete_desc": "Toisc go seoltar an feidhmchlár seo laistigh de sandbox macOS, cuireann srianta slándála cosc air {filesOrFolders} a mhodhnú nó a scriosadh atá suite i gcomhadlanna córais (mar /System, /Library, /usr, nó /bin). Chun {thisItem} a bhaint, beidh ort é a thaispeáint sa Finder agus é a scriosadh de láimh.",
+  "why_sandbox_files": "comhaid",
+  "why_sandbox_folders": "fillteáin",
+  "why_question": "Cén fáth?",
+  "this_file": "an comhad seo",
+  "this_folder": "an fillteán seo"
 }

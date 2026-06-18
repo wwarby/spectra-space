@@ -136,8 +136,16 @@
   "about_website_link": "Веб-сајт",
   "ok": "У реду",
   "close": "Затвори",
-  "err_permission_denied_title": "Потребна је дозвола",
-  "err_permission_denied_desc": "SpectraSpace-у је потребна дозвола за писање у ову фасциклу да би преместио ставке у Смеће. Да ли желите да изаберете фасциклу да бисте доделили macOS sandbox дозволу?",
-  "err_retry_failed_title": "Брисање није успело",
-  "err_retry_failed_desc": "macOS sandbox или Заштита интегритета система (SIP) и даље спречавају брисање датотека у овој фасцикли."
+  "reveal_in_finder_to_delete": "Prikaži u Finder-u za brisanje",
+  "tooltip_undeletable_single": "{thisItem} se ne može premestiti direktno u Smeće zbog ograničenja macOS sandbox-a.",
+  "this_file_tooltip": "Ova datoteka",
+  "this_folder_tooltip": "Ova fascikla",
+  "tooltip_undeletable_multiple": "Neke od izabranih datoteka se ne mogu premestiti direktno u Smeće zbog ograničenja macOS sandbox-a.",
+  "why_sandbox_delete_title": "macOS Sandbox ograničenje",
+  "why_sandbox_delete_desc": "Pošto se ova aplikacija pokreće unutar macOS sandbox-a, bezbednosna ograničenja sprečavaju je da menja ili briše {filesOrFolders} koje se nalaze u sistemskim direktorijumima (kao što su /System, /Library, /usr ili /bin). Da biste uklonili {thisItem}, moraćete da ga prikažete u Finder-u i ručno ga obrišete.",
+  "why_sandbox_files": "datoteke",
+  "why_sandbox_folders": "fascikle",
+  "why_question": "Zašto?",
+  "this_file": "ova datoteka",
+  "this_folder": "ova fascikla"
 }

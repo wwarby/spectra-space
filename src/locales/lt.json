@@ -136,8 +136,16 @@
   "about_website_link": "Tinklalapis",
   "ok": "Gerai",
   "close": "Uždaryti",
-  "err_permission_denied_title": "Reikalingas leidimas",
-  "err_permission_denied_desc": "SpectraSpace reikalingas leidimas rašyti į šį aplanką, kad būtų galima perkelti elementus į šiukšlinę. Ar norite pasirinkti aplanką, kad suteiktumėte macOS sandbox leidimą?",
-  "err_retry_failed_title": "Ištrinti nepavyko",
-  "err_retry_failed_desc": "macOS sandbox arba Sistemos vientisumo apsauga (SIP) vis dar neleidžia trinti failų šiame aplanke."
+  "reveal_in_finder_to_delete": "Rodyti „Finder“ programoje trynimui",
+  "tooltip_undeletable_single": "{thisItem} negalima perkelti tiesiai į šiukšlinę dėl „macOS“ bandomosios aplinkos (sandbox) ribojimų.",
+  "this_file_tooltip": "Šio failo",
+  "this_folder_tooltip": "Šio aplanko",
+  "tooltip_undeletable_multiple": "Kai kurių pasirinktų failų negalima perkelti tiesiai į šiukšlinę dėl „macOS“ bandomosios aplinkos (sandbox) ribojimų.",
+  "why_sandbox_delete_title": "„macOS“ bandomosios aplinkos (sandbox) ribojimas",
+  "why_sandbox_delete_desc": "Kadangi ši programa paleidžiama „macOS“ bandomojoje aplinkoje (sandbox), saugumo apribojimai neleidžia jai keisti ar trinti {filesOrFolders}, esančių sisteminiuose kataloguose (pvz., /System, /Library, /usr arba /bin). Norėdami pašalinti {thisItem}, turėsite jį parodyti programoje „Finder“ ir ištrinti rankiniu būdu.",
+  "why_sandbox_files": "failų",
+  "why_sandbox_folders": "aplankų",
+  "why_question": "Kodėl?",
+  "this_file": "šis failas",
+  "this_folder": "šis aplankas"
 }

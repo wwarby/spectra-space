@@ -136,8 +136,16 @@
   "about_website_link": "Sitio web",
   "ok": "Aceptar",
   "close": "Cerrar",
-  "err_permission_denied_title": "Permiso requerido",
-  "err_permission_denied_desc": "SpectraSpace necesita permiso de escritura para esta carpeta para mover elementos a la papelera. ¿Desea seleccionar la carpeta para otorgar el permiso de sandbox de macOS?",
-  "err_retry_failed_title": "Error de eliminación",
-  "err_retry_failed_desc": "El sandbox de macOS o la Protección de integridad del sistema (SIP) aún impiden eliminar archivos en esta carpeta."
+  "reveal_in_finder_to_delete": "Mostrar en Finder para eliminar",
+  "tooltip_undeletable_single": "{thisItem} no se puede mover a la papelera directamente debido a las restricciones del sandbox de macOS.",
+  "this_file_tooltip": "Este archivo",
+  "this_folder_tooltip": "Esta carpeta",
+  "tooltip_undeletable_multiple": "Algunos de los archivos seleccionados no se pueden mover a la papelera directamente debido a las restricciones del sandbox de macOS.",
+  "why_sandbox_delete_title": "Restricción de sandbox de macOS",
+  "why_sandbox_delete_desc": "Debido a que esta aplicación se ejecuta dentro del sandbox de macOS, las restricciones de seguridad impiden que modifique o elimine {filesOrFolders} ubicados en directorios del sistema (como /System, /Library, /usr o /bin). Para eliminar {thisItem}, deberá mostrarlo en el Finder y eliminarlo manualmente.",
+  "why_sandbox_files": "archivos",
+  "why_sandbox_folders": "carpetas",
+  "why_question": "¿Por qué?",
+  "this_file": "este archivo",
+  "this_folder": "esta carpeta"
 }

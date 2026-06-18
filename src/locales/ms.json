@@ -136,8 +136,16 @@
   "about_website_link": "Laman Web",
   "ok": "OK",
   "close": "Tutup",
-  "err_permission_denied_title": "Keizinan Diperlukan",
-  "err_permission_denied_desc": "SpectraSpace memerlukan keizinan menulis untuk folder ini untuk memindahkan item ke dalam Tong Sampah. Adakah anda ingin memilih folder untuk memberikan keizinan sandbox macOS?",
-  "err_retry_failed_title": "Pemadaman Gagal",
-  "err_retry_failed_desc": "Sandbox macOS atau Perlindungan Integriti Sistem (SIP) masih menghalang pemadaman fail dalam folder ini."
+  "reveal_in_finder_to_delete": "Tunjukkan dalam Finder untuk Padam",
+  "tooltip_undeletable_single": "{thisItem} tidak boleh dipindahkan ke Tong Sampah secara langsung kerana sekatan sandbox macOS.",
+  "this_file_tooltip": "Fail ini",
+  "this_folder_tooltip": "Folder ini",
+  "tooltip_undeletable_multiple": "Beberapa fail yang dipilih tidak boleh dipindahkan ke Tong Sampah secara langsung kerana sekatan sandbox macOS.",
+  "why_sandbox_delete_title": "Sekatan Sandbox macOS",
+  "why_sandbox_delete_desc": "Kerana aplikasi ini dilancarkan di dalam sandbox macOS, sekatan keselamatan menghalangnya daripada mengubah suai atau memadam {filesOrFolders} yang terletak di dalam direktori sistem (seperti /System, /Library, /usr, atau /bin). Untuk membuang {thisItem}, anda perlu menunjukkannya di dalam Finder dan memadamkannya secara manual.",
+  "why_sandbox_files": "fail",
+  "why_sandbox_folders": "folder",
+  "why_question": "Mengapa?",
+  "this_file": "fail ini",
+  "this_folder": "folder ini"
 }

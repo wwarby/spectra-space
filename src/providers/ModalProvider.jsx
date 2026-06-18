@@ -7,8 +7,7 @@ import SternWarningModal from "../components/organisms/modals/SternWarningModal"
 import SandboxModal from "../components/organisms/modals/SandboxModal";
 import UpgradeModal from "../components/organisms/modals/UpgradeModal";
 import UpgradeSuccessModal from "../components/organisms/modals/UpgradeSuccessModal";
-import PermissionDeniedModal from "../components/organisms/modals/PermissionDeniedModal";
-import DeletionFailedModal from "../components/organisms/modals/DeletionFailedModal";
+
 
 export const ModalContext = createContext(null);
 
@@ -27,9 +26,6 @@ export default function ModalProvider({ children, appState, proStatus }) {
     upgrade: false,
     upgradeSuccess: false,
     blocked: false,
-    sternWarning: false,
-    permissionDenied: false,
-    retryFailed: false
   });
 
   function open(name) {
@@ -87,20 +83,6 @@ export default function ModalProvider({ children, appState, proStatus }) {
               close("sandbox");
               appState.handle.selectDirectory();
             }}
-          />
-
-          <PermissionDeniedModal
-            isOpen={modals.permissionDenied}
-            onClose={() => close("permissionDenied")}
-            onConfirm={() => {
-              close("permissionDenied");
-              appState.handle.confirmPermissionRetry();
-            }}
-          />
-
-          <DeletionFailedModal
-            isOpen={modals.retryFailed}
-            onClose={() => close("retryFailed")}
           />
         </>
       )}
