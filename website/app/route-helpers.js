@@ -99,13 +99,16 @@ export function getSchemaGraph({ lang, dict }) {
   const description = getSeoDescription(dict, 'hero_subtitle');
   const allLanguages = ['en', ...locales];
   
+  const siteUrl = lang === 'en' ? 'https://spectraspace.app/' : `https://spectraspace.app/${lang}/`;
+  const siteId = `${siteUrl}#website`;
+
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://spectraspace.app/#website",
-        "url": "https://spectraspace.app/",
+        "@id": siteId,
+        "url": siteUrl,
         "name": "SpectraSpace",
         "alternateName": ["Spectra Space"],
         "publisher": {

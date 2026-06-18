@@ -49,7 +49,9 @@ export function middleware(request) {
       (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
     );
 
-    if (!pathnameHasLocale) {
+    const isStaticFile = pathname.includes('.');
+
+    if (!pathnameHasLocale && !isStaticFile) {
       // 3. Negotiate root visits based on locale preference
       const locale = getLocale(request);
       if (locale !== 'en') {
