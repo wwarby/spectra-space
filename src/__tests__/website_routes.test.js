@@ -33,10 +33,10 @@ describe("Website SEO and Route Helpers", () => {
       });
       
       expect(meta.openGraph.title).toBe("Test Title");
-      expect(meta.openGraph.locale).toBe("fr");
-      expect(meta.openGraph.localeAlternate).toContain("en");
-      expect(meta.openGraph.localeAlternate).toContain("de");
-      expect(meta.openGraph.localeAlternate).not.toContain("fr");
+      expect(meta.openGraph.locale).toBe("fr_FR");
+      expect(meta.openGraph.alternateLocale).toContain("en_US");
+      expect(meta.openGraph.alternateLocale).toContain("de_DE");
+      expect(meta.openGraph.alternateLocale).not.toContain("fr_FR");
       expect(meta.openGraph.url).toBe("https://spectraspace.app/test");
       expect(meta.openGraph.images[0].url).toBe("https://spectraspace.app/icon.webp");
       expect(meta.twitter.card).toBe("summary_large_image");
