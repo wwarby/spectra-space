@@ -1,0 +1,26 @@
+name: Purge Vercel Cache on Deploy
+
+on:
+  deployment_status:
+
+jobs:
+  purge-cache:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Vercel CLI
+        run: npm install -g vercel
+
+      - name: Purge Vercel CDN Cache
+        run: vercel cache purge --type=cdn --yes
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Purge Vercel Data Cache
+        run: vercel cache purge --type=data --yes
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
