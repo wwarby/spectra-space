@@ -167,7 +167,7 @@ export default function FeaturesPage({ dict }) {
         <div className={styles['header-left']}>
           <div className={styles['logo-frame']}>
             <Image 
-              src="/logo_square_240.webp" 
+              src="/icon.webp" 
               alt={t('logo_alt')} 
               width={80} 
               height={80} 

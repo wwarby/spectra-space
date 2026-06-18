@@ -38,7 +38,7 @@ describe("Website SEO and Route Helpers", () => {
       expect(meta.openGraph.localeAlternate).toContain("de");
       expect(meta.openGraph.localeAlternate).not.toContain("fr");
       expect(meta.openGraph.url).toBe("https://spectraspace.app/test");
-      expect(meta.openGraph.images[0].url).toBe("https://spectraspace.app/logo_square_240.webp");
+      expect(meta.openGraph.images[0].url).toBe("https://spectraspace.app/icon.webp");
       expect(meta.twitter.card).toBe("summary_large_image");
       expect(meta.robots.index).toBe(true);
       expect(meta.robots.googleBot.index).toBe(true);

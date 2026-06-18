@@ -150,11 +150,12 @@ export function getSchemaGraph({ lang, dict }) {
         "inLanguage": allLanguages,
         "applicationSuite": "SpectraSpace",
         "screenshot": [
-          "https://spectraspace.app/gs_feature_01.webp",
-          "https://spectraspace.app/gs_feature_02.webp",
-          "https://spectraspace.app/gs_feature_03.webp",
-          "https://spectraspace.app/screenshot_01.webp",
-          "https://spectraspace.app/screenshot_02.webp"
+          "https://spectraspace.app/screenshots/homepage.png",
+          "https://spectraspace.app/screenshots/scan_results_column.png",
+          "https://spectraspace.app/screenshots/scan_results_list.png",
+          "https://spectraspace.app/screenshots/scan_results_treemap.png",
+          "https://spectraspace.app/screenshots/scan_results_sunburst.png",
+          "https://spectraspace.app/screenshots/duplicate_finder.png"
         ],
         "featureList": [
           `${dict.feat_1_title}: ${dict.feat_1_desc}`,
