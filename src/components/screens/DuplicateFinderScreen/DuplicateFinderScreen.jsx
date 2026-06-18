@@ -47,12 +47,14 @@ export default function DuplicateFinderScreen() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.headerSection}>
-        <div className={styles.headerToolbar}>
-          <div className={styles.pathSelector}>
-            <span className={styles.pathLabel}>{t("scanning_folder")}:</span>
-            <div className={styles.pathDisplay}>
-              <span className={styles.pathValue}>{scanPath}</span>
+      <div className={styles.header}>
+        <div className={styles.headerTop}>
+          <div className={styles.pathSelectorContainer}>
+            <span className={styles.pathLabel}>{t("in_folder")}:</span>
+            <div className={styles.pathSelector}>
+              <span className={styles.pathValue} title={scanPath}>
+                {scanPath || t("whole_scanned_area_default")}
+              </span>
               <button className={styles.selectFolderBtn} onClick={handle.selectFolder}>
                 <FolderOpen size={14} />
                 <span>{t("select_folder_btn")}</span>
