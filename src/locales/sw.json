@@ -136,8 +136,16 @@
   "about_website_link": "Tovuti",
   "ok": "Sawa",
   "close": "Funga",
-  "err_permission_denied_title": "Ruhusa Inahitajika",
-  "err_permission_denied_desc": "SpectraSpace inahitaji ruhusa ya kuandika kwa folda hii ili kuhamisha vitu kwenye Takataka. Je, ungependa kuchagua folda ili kutoa ruhusa ya sandbox ya macOS?",
-  "err_retry_failed_title": "Ufutaji Umeshindwa",
-  "err_retry_failed_desc": "Sandbox ya macOS au Ulinzi wa Uadilifu wa Mfumo (SIP) bado inazuia kufuta faili kwenye folda hii."
+  "reveal_in_finder_to_delete": "Onyesha kwenye Finder ili Ufute",
+  "tooltip_undeletable_single": "{thisItem} haiwezi kuhamishwa moja kwa moja hadi kwenye Takataka kwa sababu ya vizuizi vya sandbox ya macOS.",
+  "this_file_tooltip": "Faili hii",
+  "this_folder_tooltip": "Folda hii",
+  "tooltip_undeletable_multiple": "Baadhi ya faili zilizochaguliwa haziwezi kuhamishwa moja kwa moja hadi kwenye Takataka kwa sababu ya vizuizi vya sandbox ya macOS.",
+  "why_sandbox_delete_title": "Kizuizi cha Sandbox ya macOS",
+  "why_sandbox_delete_desc": "Kwa sababu programu hii inazinduliwa ndani ya sandbox ya macOS, vizuizi vya usalama vinaizuia kurekebisha au kufuta {filesOrFolders} zilizomo kwenye saraka za mfumo (kama vile /System, /Library, /usr, au /bin). Ili kuondoa {thisItem}, utalazimika kuionyesha kwenye Finder na kuifuta kwa mikono.",
+  "why_sandbox_files": "faili",
+  "why_sandbox_folders": "folda",
+  "why_question": "Kwa nini?",
+  "this_file": "faili hii",
+  "this_folder": "folda hii"
 }

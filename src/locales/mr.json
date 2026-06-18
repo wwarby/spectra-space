@@ -136,8 +136,16 @@
   "about_website_link": "वेबसाइट",
   "ok": "ठीक आहे",
   "close": "बंद करा",
-  "err_permission_denied_title": "परवानगी आवश्यक",
-  "err_permission_denied_desc": "SpectraSpace ला फाईल्स ट्रॅशमध्ये हलवण्यासाठी या फोल्डरवर लिहिण्याची परवानगी हवी आहे. आपण macOS सँडबॉक्स परवानगी देण्यासाठी फोल्डर निवडू इच्छिता?",
-  "err_retry_failed_title": "हटवणे अयशस्वी",
-  "err_retry_failed_desc": "macOS सँडबॉक्स किंवा सिस्टम इंटिग्रिटी प्रोटेक्शन (SIP) अजूनही या फोल्डरमधील फाईल्स हटवण्यापासून रोखते."
+  "reveal_in_finder_to_delete": "हटवण्यासाठी फाइंडरमध्ये दाखवा",
+  "tooltip_undeletable_single": "macOS सँडबॉक्स निर्बंधांमुळे {thisItem} थेट ट्रॅशमध्ये हलवली जाऊ शकत नाही.",
+  "this_file_tooltip": "ही फाईल",
+  "this_folder_tooltip": "हा फोल्डर",
+  "tooltip_undeletable_multiple": "macOS सँडबॉक्स निर्बंधांमुळे निवडलेल्या काही फाईल्स थेट ट्रॅशमध्ये हलवल्या जाऊ शकत नाहीत.",
+  "why_sandbox_delete_title": "macOS सँडबॉक्स निर्बंध",
+  "why_sandbox_delete_desc": "हा ॲप्लिकेशन macOS सँडबॉक्सच्या आत सुरू करण्यात आल्यामुळे, सुरक्षा निर्बंधांमुळे त्याला सिस्टम डिरेक्टरी (जसे की /System, /Library, /usr, किंवा /bin) मधील {filesOrFolders} सुधारण्यास किंवा हटवण्यास प्रतिबंध होतो. {thisItem} काढून टाकण्यासाठी, तुम्हाला ती फाइंडरमध्ये दाखवून मॅन्युअली हटवावी लागेल.",
+  "why_sandbox_files": "फाईल्स",
+  "why_sandbox_folders": "फोल्डर्स",
+  "why_question": "का?",
+  "this_file": "ही फाईल",
+  "this_folder": "हा फोल्डर"
 }

@@ -136,8 +136,16 @@
   "about_website_link": "Web-mjesto",
   "ok": "U redu",
   "close": "Zatvori",
-  "err_permission_denied_title": "Potrebna je dozvola",
-  "err_permission_denied_desc": "SpectraSpace treba dozvolu za pisanje u ovu mapu kako bi premjestio stavke u Smeće. Želite li odabrati mapu kako biste dodijelili macOS sandbox dozvolu?",
-  "err_retry_failed_title": "Brisanje nije uspjelo",
-  "err_retry_failed_desc": "macOS sandbox ili Zaštita integriteta sustava (SIP) i dalje sprječavaju brisanje datoteka u ovoj mapi."
+  "reveal_in_finder_to_delete": "Prikaži u Finderu za brisanje",
+  "tooltip_undeletable_single": "{thisItem} ne može premjestiti izravno u Smeće zbog ograničenja macOS sandboxa.",
+  "this_file_tooltip": "Ova se datoteka",
+  "this_folder_tooltip": "Ova se mapa",
+  "tooltip_undeletable_multiple": "Neke od odabranih datoteka ne mogu se premjestiti izravno u Smeće zbog ograničenja macOS sandboxa.",
+  "why_sandbox_delete_title": "macOS Sandbox ograničenje",
+  "why_sandbox_delete_desc": "Budući da je ova aplikacija pokrenuta unutar macOS sandboxa, sigurnosna ograničenja sprječavaju je u izmjeni ili brisanju {filesOrFolders} koje se nalaze u sustavnim direktorijima (kao što su /System, /Library, /usr ili /bin). Kako biste uklonili {thisItem}, morat ćete ga prikazati u Finderu i ručno ga izbrisati.",
+  "why_sandbox_files": "datoteka",
+  "why_sandbox_folders": "mapa",
+  "why_question": "Zašto?",
+  "this_file": "ova datoteka",
+  "this_folder": "ova mapa"
 }

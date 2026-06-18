@@ -136,8 +136,16 @@
   "about_website_link": "Webbplats",
   "ok": "OK",
   "close": "Stäng",
-  "err_permission_denied_title": "Tillstånd krävs",
-  "err_permission_denied_desc": "SpectraSpace behöver skrivtillstånd för den här mappen för att flytta objekt till papperskorgen. Vill du välja mappen för att ge macOS-sandbox-tillstånd?",
-  "err_retry_failed_title": "Borttagning misslyckades",
-  "err_retry_failed_desc": "macOS-sandbox eller System Integrity Protection (SIP) förhindrar fortfarande radering av filer i den här mappen."
+  "reveal_in_finder_to_delete": "Visa i Finder för att radera",
+  "tooltip_undeletable_single": "{thisItem} kan inte flyttas direkt till papperskorgen på grund av macOS sandbox-begränsningar.",
+  "this_file_tooltip": "Denna fil",
+  "this_folder_tooltip": "Denna mapp",
+  "tooltip_undeletable_multiple": "Vissa av de markerade filerna kan inte flyttas direkt till papperskorgen på grund av macOS sandbox-begränsningar.",
+  "why_sandbox_delete_title": "macOS Sandbox-begränsning",
+  "why_sandbox_delete_desc": "Eftersom detta program körs inom macOS sandbox förhindrar säkerhetsrestriktioner det från att ändra eller radera {filesOrFolders} i systemkataloger (som /System, /Library, /usr eller /bin). För att ta bort {thisItem} behöver du visa den i Finder och radera den manuellt.",
+  "why_sandbox_files": "filer",
+  "why_sandbox_folders": "mappar",
+  "why_question": "Varför?",
+  "this_file": "denna fil",
+  "this_folder": "denna mapp"
 }

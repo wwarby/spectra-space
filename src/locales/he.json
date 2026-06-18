@@ -136,8 +136,16 @@
   "about_website_link": "אתר אינטרנט",
   "ok": "אישור",
   "close": "סגור",
-  "err_permission_denied_title": "נדרשת הרשאה",
-  "err_permission_denied_desc": "SpectraSpace זקוקה להרשאת כתיבה עבור תיקייה זו כדי להעביר פריטים לאשפה. האם ברצונך לבחור את התיקייה כדי להעניק הרשאת ארגז חול של macOS?",
-  "err_retry_failed_title": "המחיקה נכשלה",
-  "err_retry_failed_desc": "ארגז החול של macOS או הגנת שלמות המערכת (SIP) עדיין מונעים מחיקת קבצים בתיקייה זו."
+  "reveal_in_finder_to_delete": "הצג ב-Finder כדי למחוק",
+  "tooltip_undeletable_single": "לא ניתן להעביר {thisItem} לאשפה באופן ישיר עקב מגבלות ה-sandbox של macOS.",
+  "this_file_tooltip": "קובץ זה",
+  "this_folder_tooltip": "תיקייה זו",
+  "tooltip_undeletable_multiple": "לא ניתן להעביר חלק מהקבצים שנבחרו לאשפה באופן ישיר עקב מגבלות ה-sandbox של macOS.",
+  "why_sandbox_delete_title": "מגבלת Sandbox של macOS",
+  "why_sandbox_delete_desc": "מכיוון שאפליקציה זו מופעלת בתוך ה-sandbox של macOS, מגבלות אבตחה מונעות ממנה לשנות או למחוק {filesOrFolders} הממוקמים בספריות מערכת (כגון /System, /Library, /usr או /bin). כדי להסיר את {thisItem}, יהיה עליך להציג אותו ב-Finder ולמחוק אותו ידנית.",
+  "why_sandbox_files": "קבצים",
+  "why_sandbox_folders": "תיקיות",
+  "why_question": "למה?",
+  "this_file": "קובץ זה",
+  "this_folder": "תיקייה זו"
 }

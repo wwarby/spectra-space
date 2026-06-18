@@ -136,8 +136,16 @@
   "about_website_link": "Website",
   "ok": "OK",
   "close": "Schließen",
-  "err_permission_denied_title": "Berechtigung erforderlich",
-  "err_permission_denied_desc": "SpectraSpace benötigt Schreibrechte für diesen Ordner, um Elemente in den Papierkorb zu verschieben. Möchten Sie den Ordner auswählen, um die macOS-Sandbox-Berechtigung zu erteilen?",
-  "err_retry_failed_title": "Löschen fehlgeschlagen",
-  "err_retry_failed_desc": "Die macOS-Sandbox oder der Systemintegritätsschutz (SIP) verhindert weiterhin das Löschen von Dateien in diesem Ordner."
+  "reveal_in_finder_to_delete": "Im Finder anzeigen zum Löschen",
+  "tooltip_undeletable_single": "{thisItem} kann aufgrund von macOS-Sandbox-Einschränkungen nicht direkt in den Papierkorb verschoben werden.",
+  "this_file_tooltip": "Diese Datei",
+  "this_folder_tooltip": "Dieser Ordner",
+  "tooltip_undeletable_multiple": "Einige der ausgewählten Dateien können aufgrund von macOS-Sandbox-Einschränkungen nicht direkt in den Papierkorb verschoben werden.",
+  "why_sandbox_delete_title": "macOS-Sandbox-Einschränkung",
+  "why_sandbox_delete_desc": "Da diese Anwendung innerhalb der macOS-Sandbox ausgeführt wird, verhindern Sicherheitsbeschränkungen das Ändern oder Löschen von {filesOrFolders} in Systemverzeichnissen (wie /System, /Library, /usr oder /bin). Um {thisItem} zu entfernen, müssen Sie es im Finder anzeigen und manuell löschen.",
+  "why_sandbox_files": "Dateien",
+  "why_sandbox_folders": "Ordnern",
+  "why_question": "Warum?",
+  "this_file": "diese Datei",
+  "this_folder": "dieser Ordner"
 }

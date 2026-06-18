@@ -136,8 +136,16 @@
   "about_website_link": "웹사이트",
   "ok": "확인",
   "close": "닫기",
-  "err_permission_denied_title": "권한 필요",
-  "err_permission_denied_desc": "항목을 휴지통으로 이동하려면 SpectraSpace에 이 폴더에 대한 쓰기 권한이 필요합니다. 폴더를 선택하여 macOS 샌드박스 권한을 부여하시겠습니까?",
-  "err_retry_failed_title": "삭제 실패",
-  "err_retry_failed_desc": "macOS 샌드박스 또는 시스템 무결성 보호(SIP)로 인해 여전히 이 폴더의 파일 삭제가 방지되고 있습니다."
+  "reveal_in_finder_to_delete": "Finder에서 열어 삭제",
+  "tooltip_undeletable_single": "macOS 샌드박스 제한으로 인해 {thisItem} 휴지통으로 직접 이동할 수 없습니다.",
+  "this_file_tooltip": "이 파일을",
+  "this_folder_tooltip": "이 폴더를",
+  "tooltip_undeletable_multiple": "선택한 파일 중 일부는 macOS 샌드박스 제한으로 인해 휴지통으로 직접 이동할 수 없습니다.",
+  "why_sandbox_delete_title": "macOS 샌드박스 제한",
+  "why_sandbox_delete_desc": "이 애플리케이션은 macOS 샌드박스 내부에서 실행되므로, 보안 제한으로 인해 시스템 디렉토리(/System, /Library, /usr, /bin 등)에 있는 {filesOrFolders} 수정하거나 삭제할 수 없습니다. {thisItem}을 제거하려면 Finder에서 열어 직접 수동으로 삭제해야 합니다.",
+  "why_sandbox_files": "파일을",
+  "why_sandbox_folders": "폴дер를",
+  "why_question": "왜?",
+  "this_file": "이 파일",
+  "this_folder": "이 폴더"
 }

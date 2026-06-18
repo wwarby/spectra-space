@@ -136,8 +136,16 @@
   "about_website_link": "الموقع الإلكتروني",
   "ok": "موافق",
   "close": "إغلاق",
-  "err_permission_denied_title": "الإذن مطلوب",
-  "err_permission_denied_desc": "يحتاج SpectraSpace إلى إذن كتابة لهذا المجلد لنقل العناصر إلى سلة المهملات. هل تريد تحديد المجلد لمنح إذن بيئة macOS التجريبية؟",
-  "err_retry_failed_title": "فشل الحذف",
-  "err_retry_failed_desc": "لا تزال بيئة macOS التجريبية أو حماية تكامل النظام (SIP) تمنع حذف الملفات في هذا المجلد."
+  "reveal_in_finder_to_delete": "إظهار في Finder للحذف",
+  "tooltip_undeletable_single": "لا يمكن نقل {thisItem} إلى سلة المهملات مباشرة بسبب قيود بيئة التشغيل الآمنة (sandbox) لنظام macOS.",
+  "this_file_tooltip": "هذا الملف",
+  "this_folder_tooltip": "هذا المجلد",
+  "tooltip_undeletable_multiple": "لا يمكن نقل بعض الملفات المحددة إلى سلة المهملات مباشرة بسبب قيود بيئة التشغيل الآمنة (sandbox) لنظام macOS.",
+  "why_sandbox_delete_title": "قيود بيئة التشغيل الآمنة (Sandbox) لنظام macOS",
+  "why_sandbox_delete_desc": "نظرًا لأن هذا التطبيق يتم تشغيله داخل بيئة التشغيل الآمنة (sandbox) لنظام macOS، فإن القيود الأمنية تمنعه من تعديل أو حذف {filesOrFolders} الموجودة في أدلة النظام (مثل /System أو /Library أو /usr أو /bin). لإزالة {thisItem}، ستحتاج إلى إظهاره في Finder وحذفه يدويًا.",
+  "why_sandbox_files": "الملفات",
+  "why_sandbox_folders": "المجلدات",
+  "why_question": "لماذا؟",
+  "this_file": "هذا الملف",
+  "this_folder": "هذا المجلد"
 }

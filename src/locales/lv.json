@@ -136,8 +136,16 @@
   "about_website_link": "Mājaslapa",
   "ok": "Labi",
   "close": "Aizvērt",
-  "err_permission_denied_title": "Nepieciešama atļauja",
-  "err_permission_denied_desc": "SpectraSpace ir nepieciešama rakstīšanas atļauja šai mapei, lai pārvietotu vienumus uz miskasti. Vai vēlaties izvēlēties mapi, lai piešķirtu macOS sandbox atļauju?",
-  "err_retry_failed_title": "Dzēšana neizdevās",
-  "err_retry_failed_desc": "macOS sandbox vai Sistēmas integritātes aizsardzība (SIP) joprojām neļauj dzēst failus šajā mapē."
+  "reveal_in_finder_to_delete": "Parādīt Finder, lai dzēstu",
+  "tooltip_undeletable_single": "{thisItem} nevar tieši pārvietot uz atkritni macOS smilškastes (sandbox) ierobežojumu dēļ.",
+  "this_file_tooltip": "Šo failu",
+  "this_folder_tooltip": "Šo mapi",
+  "tooltip_undeletable_multiple": "Dažus no atlasītajiem failiem nevar tieši pārvietot uz atkritni macOS smilškastes (sandbox) ierobežojumu dēļ.",
+  "why_sandbox_delete_title": "macOS smilškastes (sandbox) ierobežojums",
+  "why_sandbox_delete_desc": "Tā kā šī lietotne ir palaista macOS smilškastē (sandbox), drošības ierobežojumi neļauj tai mainīt vai dzēst {filesOrFolders}, kas atrodas sistēmas direktorijos (piemēram, /System, /Library, /usr vai /bin). Lai noņemtu {thisItem}, jums tas būs jāparāda Finder un jāizdzēš manuāli.",
+  "why_sandbox_files": "failus",
+  "why_sandbox_folders": "mapes",
+  "why_question": "Kāpēc?",
+  "this_file": "šis fails",
+  "this_folder": "šī mape"
 }

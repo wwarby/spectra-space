@@ -18,6 +18,9 @@ try {
   console.log("\n--- Part 5: List View Tests ---");
   execSync('node scripts/tests_list_view.js', { stdio: 'inherit' });
 
+  console.log("\n--- Part 6: Sandbox Deletion Tooltip Tests ---");
+  execSync('node scripts/tests_sandbox_deletion.js', { stdio: 'inherit' });
+
   console.log("\n==================================================");
   console.log("🎉 All functional test suites completed successfully!");
   console.log("==================================================");

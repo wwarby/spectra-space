@@ -136,8 +136,16 @@
   "about_website_link": "Sito web",
   "ok": "OK",
   "close": "Chiudi",
-  "err_permission_denied_title": "Autorizzazione richiesta",
-  "err_permission_denied_desc": "SpectraSpace richiede l'autorizzazione di scrittura per questa cartella per spostare gli elementi nel Cestino. Vuoi selezionare la cartella per concedere l'autorizzazione sandbox di macOS?",
-  "err_retry_failed_title": "Eliminazione fallita",
-  "err_retry_failed_desc": "La sandbox di macOS o la Protezione dell'integrità del sistema (SIP) impediscono ancora l'eliminazione dei file in questa cartella."
+  "reveal_in_finder_to_delete": "Mostra nel Finder per eliminare",
+  "tooltip_undeletable_single": "{thisItem} non può essere spostato direttamente nel Cestino a causa delle restrizioni della sandbox di macOS.",
+  "this_file_tooltip": "Questo file",
+  "this_folder_tooltip": "Questa cartella",
+  "tooltip_undeletable_multiple": "Alcuni dei file selezionati non possono essere spostati direttamente nel Cestino a causa delle restrizioni della sandbox di macOS.",
+  "why_sandbox_delete_title": "Restrizione Sandbox di macOS",
+  "why_sandbox_delete_desc": "Poiché questa applicazione è avviata all'interno della sandbox di macOS, le restrizioni di sicurezza le impediscono di modificare o eliminare {filesOrFolders} situati nelle directory di sistema (come /System, /Library, /usr o /bin). Per rimuovere {thisItem}, dovrai mostrarlo nel Finder ed eliminarlo manualmente.",
+  "why_sandbox_files": "file",
+  "why_sandbox_folders": "cartelle",
+  "why_question": "Perché?",
+  "this_file": "questo file",
+  "this_folder": "questa cartella"
 }

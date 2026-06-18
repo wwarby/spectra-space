@@ -136,8 +136,16 @@
   "about_website_link": "Websäit",
   "ok": "OK",
   "close": "Schléissen",
-  "err_permission_denied_title": "Erlaabnis erfuerdert",
-  "err_permission_denied_desc": "SpectraSpace brauch Schreiferlaabnes fir dësen Ordner fir Elementer an den Dreckskëscht ze réckelen. Wëllt Dir den Ordner auswielen fir d'macOS Sandbox Erlaabnis ze ginn?",
-  "err_retry_failed_title": "Läschen gescheitert",
-  "err_retry_failed_desc": "D'macOS Sandbox oder de Systemintegritéitsschutz (SIP) verhënnert ëmmer nach d'Läsche vu Dateien an dësem Ordner."
+  "reveal_in_finder_to_delete": "Am Finder weisen fir ze läschen",
+  "tooltip_undeletable_single": "{thisItem} kann wéinst macOS-Sandbox-Restriktiounen net direkt an d'Dreckskëscht réckelt ginn.",
+  "this_file_tooltip": "Dës Datei",
+  "this_folder_tooltip": "Dësen Ordner",
+  "tooltip_undeletable_multiple": "E puer vun de gewielten Dateie kënnen wéinst macOS-Sandbox-Restriktiounen net direkt an d'Dreckskëscht réckelt ginn.",
+  "why_sandbox_delete_title": "macOS-Sandbox-Restriktioun",
+  "why_sandbox_delete_desc": "Well dës Applikatioun an der macOS-Sandbox gestart gëtt, verhënneren d'Sécherheetsrestriktiounen datt se {filesOrFolders} ännert oder läscht, déi a Systemverzeechnisser (wéi /System, /Library, /usr oder /bin) leien. Fir {thisItem} ze läschen, musst Dir se am Finder weisen an manuell läschen.",
+  "why_sandbox_files": "Dateie",
+  "why_sandbox_folders": "Ordner",
+  "why_question": "Firwat?",
+  "this_file": "dës Datei",
+  "this_folder": "dësen Ordner"
 }

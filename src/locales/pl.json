@@ -136,8 +136,16 @@
   "about_website_link": "Witryna internetowa",
   "ok": "OK",
   "close": "Zamknij",
-  "err_permission_denied_title": "Wymagane uprawnienie",
-  "err_permission_denied_desc": "SpectraSpace wymaga uprawnienia do zapisu w tym folderze, aby przenieść elementy do kosza. Czy chcesz wybrać folder, aby nadać uprawnienie piaskownicy systemu macOS?",
-  "err_retry_failed_title": "Usuwanie nie powiodło się",
-  "err_retry_failed_desc": "Piaskownica systemu macOS lub Ochrona integralności systemu (SIP) nadal uniemożliwiają usuwanie plików w tym folderze."
+  "reveal_in_finder_to_delete": "Pokaż w Finderze, aby usunąć",
+  "tooltip_undeletable_single": "{thisItem} nie można przenieść bezpośrednio do Kosza z powodu ograniczeń piaskownicy (sandbox) systemu macOS.",
+  "this_file_tooltip": "Tego pliku",
+  "this_folder_tooltip": "Tego folderu",
+  "tooltip_undeletable_multiple": "Niektórych z wybranych plików nie można przenieść bezpośrednio do Kosza z powodu ograniczeń piaskownicy (sandbox) systemu macOS.",
+  "why_sandbox_delete_title": "Ograniczenie piaskownicy (sandbox) macOS",
+  "why_sandbox_delete_desc": "Ponieważ ta aplikacja jest uruchomiona w piaskownicy (sandbox) macOS, ograniczenia bezpieczeństwa uniemożliwiają jej modyfikowanie lub usuwanie {filesOrFolders} znajdujących się w katalogach systemowych (takich jak /System, /Library, /usr lub /bin). Aby usunąć {thisItem}, musisz pokazać go w Finderze i usunąć ręcznie.",
+  "why_sandbox_files": "plików",
+  "why_sandbox_folders": "folderów",
+  "why_question": "Dlaczego?",
+  "this_file": "ten plik",
+  "this_folder": "ten folder"
 }

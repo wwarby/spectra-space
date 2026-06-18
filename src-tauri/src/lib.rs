@@ -10,7 +10,7 @@ use tauri::{AppHandle, Manager, Emitter};
 use tauri::menu::{Menu, MenuItem, Submenu, PredefinedMenuItem, CheckMenuItem, CheckMenuItemBuilder};
 
 use storekit::{rust_storekit_callback, purchase_pro_appstore, restore_purchases_appstore};
-use telemetry::{get_sentry_environment, get_system_telemetry, open_url};
+use telemetry::{get_sentry_environment, get_system_telemetry, open_url, check_app_sandboxed};
 use menu::{AppMenuState, update_menu_state, update_pro_status, update_demo_data_status};
 
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -24,6 +24,8 @@ pub fn is_sandboxed() -> bool {
         std::env::var("APP_SANDBOX_CONTAINER_ID").is_ok()
     }
 }
+
+
 use scanner::{
     ScanResultState, start_scan, cancel_scan, trash_items, get_disk_space,
     quicklook_item, quicklook_preview, get_home_dir, get_directory_children,
@@ -55,6 +57,7 @@ pub fn run() {
         .manage(AppMenuState::new())
         .manage(ScanResultState::new())
         .invoke_handler(tauri::generate_handler![
+            check_app_sandboxed,
             select_directory,
             cancel_scan,
             trash_items,

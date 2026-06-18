@@ -136,8 +136,16 @@
   "about_website_link": "ویب سائٹ",
   "ok": "ٹھیک ہے",
   "close": "بند کریں",
-  "err_permission_denied_title": "اجازت درکار ہے",
-  "err_permission_denied_desc": "SpectraSpace کو فائلوں کو کوڑے دان میں منتقل کرنے کے لیے اس فولڈر پر لکھنے کی اجازت کی ضرورت ہے۔ کیا آپ macOS سینڈ باکس کی اجازت دینے کے لیے فولڈر منتخب کرنا چاہیں گے؟",
-  "err_retry_failed_title": "حذف کرنا ناکام رہا",
-  "err_retry_failed_desc": "macOS سینڈ باکس یا سسٹم انٹیگریٹی پروٹیکشن (SIP) اب بھی اس فولڈر میں موجود فائلوں کو حذف کرنے سے روکتا ہے۔"
+  "reveal_in_finder_to_delete": "حذف کرنے کے لیے Finder میں دکھائیں",
+  "tooltip_undeletable_single": "macOS سینڈ باکس की پابندیوں کی وجہ से {thisItem} براہ راست ردی کی ٹوکری (Trash) میں منتقل نہیں کیا جا सकता۔",
+  "this_file_tooltip": "اس فائل کو",
+  "this_folder_tooltip": "اس فولڈر کو",
+  "tooltip_undeletable_multiple": "macOS سینڈ باکس کی پابندیوں کی وجہ से منتخب کردہ کچھ فائلوں کو براہ راست ردی کی ٹوکری (Trash) میں منتقل نہیں کیا جا سکتا۔",
+  "why_sandbox_delete_title": "macOS سینڈ باکس کی پابندی",
+  "why_sandbox_delete_desc": "چونکہ یہ ایپلیکیشن macOS سینڈ باکس کے اندر چلائی گئی ہے، اس لیے سیکورٹی کی پابندیاں اسے سسٹم ڈائریکٹریز (جیسے /System, /Library, /usr، یا /bin) میں موجود {filesOrFolders} کو تبدیل یا حذف کرنے سے روکتی ہیں۔ {thisItem} کو ہٹانے کے لیے، آپ کو اسے Finder میں دکھانا ہوگا اور دستی طور پر حذف کرنا ہوگا۔",
+  "why_sandbox_files": "فائلوں",
+  "why_sandbox_folders": "فولڈرز",
+  "why_question": "کیوں؟",
+  "this_file": "یہ فائل",
+  "this_folder": "یہ فولڈر"
 }

@@ -136,8 +136,16 @@
   "about_website_link": "ୱେବସାଇଟ୍",
   "ok": "ଓକେ",
   "close": "ବନ୍ଦ କରନ୍ତୁ",
-  "err_permission_denied_title": "ଅନୁମତି ଆବଶ୍ୟକ",
-  "err_permission_denied_desc": "SpectraSpace କୁ ଫାଇଲଗୁଡ଼ିକୁ ଟ୍ରାସକୁ ସ୍ଥାନାନ୍ତର କରିବା ପାଇଁ ଏହି ଫୋଲ୍ଡରରେ ଲେଖିବାକୁ ଅନୁମତି ଆବଶ୍ୟକ। ଆପଣ macOS ସ୍ୟାଣ୍ଡବକ୍ସ ଅନುମତି ଦେବାକୁ ଫୋଲ୍ଡର ଚୟନ କରିବାକୁ ଚାହାଁନ୍ତି କି?",
-  "err_retry_failed_title": "ବିଲୋପ ବିଫଳ ହେଲା",
-  "err_retry_failed_desc": "macOS ସ୍ୟาଣ୍ଡବକ୍ସ କିମ୍ବା ସିଷ୍ଟମ ଇଣ୍ଟିଗ୍ରିଟି ପ୍ରୋଟେକ୍ସନ (SIP) ଏବେ ମଧ್ಯ ଏହି ଫୋଲ୍ଡରର ଫାଇଲଗուଡିକ ବିଲୋପ କରିବାରେ ବାଧା ସୃଷ୍ଟି କରուଛି।"
+  "reveal_in_finder_to_delete": "ଡିଲିଟ୍ କରିବା ପାଇଁ ଫାଇଣ୍ଡରରେ ଦେଖାନ୍ତୁ",
+  "tooltip_undeletable_single": "macOS ସ୍ୟାଣ୍ଡବକ୍ସ ପ୍ରତିବନ୍ଧକ ହେତୁ {thisItem} ସିଧାସଳଖ ଟ୍ରାସକୁ ସ୍ଥାନାନ୍ତର କରାଯାଇପାରିବ ନାହିଁ।",
+  "this_file_tooltip": "ଏହି ଫਾਈଲ୍",
+  "this_folder_tooltip": "ଏହି ଫୋଲ୍ଡର୍",
+  "tooltip_undeletable_multiple": "macOS ସ୍ୟାଣ୍ଡବକ୍ସ ପ୍ରତିବନ୍ଧକ ହେતու ମନୋനୀତ କିଛି ଫାଇଲ୍ ସିଧाସଳଖ ଟ୍ରାସକୁ ସ୍ଥାନାନ୍ତର କରାଯାଇପାରିବ ନାହିଁ।",
+  "why_sandbox_delete_title": "macOS ସ୍ୟାଣ୍ଡବକ୍ସ ପ୍ରତିବନ୍ଧକ",
+  "why_sandbox_delete_desc": "ଏହି ଆପ୍ଲିକେସନ୍ macOS ସ୍ୟାଣ୍ଡବକ୍ସ ଭିତରେ ଚାଲୁଥିବାରୁ, ସୁରକ୍ଷା ପ୍ରତିବନ୍ଧକ ହେତୁ ଏହା ସିଷ୍ଟମ୍ ଡିରେକ୍ଟୋରୀ (ଯେପରିକି /System, /Library, /usr, କିମ୍ବା /bin) ରେ ଥିବା {filesOrFolders} ସଂଶୋਧନ କିମ୍ବା ଡିଲିଟ୍ କରିପାରିବ ନାହିଁ। {thisItem} କୁ ହଟାଇବା ପାଇଁ, ଆପଣଙ୍କୁ ଏହାକୁ ଫାଇଣ୍ଡରରେ ଦେଖାଇ ମାନୁଆଲି ଡିଲିଟ୍ କରିବାକୁ ହେବ।",
+  "why_sandbox_files": "ଫାଇଲଗୁଡ଼ିକୁ",
+  "why_sandbox_folders": "ଫୋଲ୍ଡରଗୁଡ଼ିକୁ",
+  "why_question": "କାହିଁକି?",
+  "this_file": "ଏହି ଫାଇଲ୍",
+  "this_folder": "ଏହି ଫୋଲ୍ଡର୍"
 }

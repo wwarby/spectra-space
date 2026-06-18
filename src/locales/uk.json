@@ -136,8 +136,16 @@
   "about_website_link": "Веб-сайт",
   "ok": "ОК",
   "close": "Закрити",
-  "err_permission_denied_title": "Потрібен дозвіл",
-  "err_permission_denied_desc": "SpectraSpace потрібен дозвіл на запис у цю папку, щоб перемістити об'єкти в Смітник. Бажаєте вибрати папку, щоб надати дозвіл пісочниці macOS?",
-  "err_retry_failed_title": "Помилка видалення",
-  "err_retry_failed_desc": "Пісочниця macOS або Захист цілісності системи (SIP) усе ще перешкоджають видаленню файлів у цій папці."
+  "reveal_in_finder_to_delete": "Показати у Finder для видалення",
+  "tooltip_undeletable_single": "{thisItem} не можна перемістити безпосередньо до Смітника через обмеження пісочниці (sandbox) macOS.",
+  "this_file_tooltip": "Цей файл",
+  "this_folder_tooltip": "Ця папка",
+  "tooltip_undeletable_multiple": "Деякі з вибраних файлів не можна перемістити безпосередньо до Смітника через обмеження пісочниці (sandbox) macOS.",
+  "why_sandbox_delete_title": "Обмеження пісочниці (Sandbox) macOS",
+  "why_sandbox_delete_desc": "Оскільки цей додаток запущено всередині пісочниці (sandbox) macOS, обмеження безпеки не дозволяють йому змінювати або видаляти {filesOrFolders} в системних папках (таких як /System, /Library, /usr або /bin). Щоб видалити {thisItem}, вам потрібно буде показати його у Finder і видалити вручну.",
+  "why_sandbox_files": "файли",
+  "why_sandbox_folders": "папки",
+  "why_question": "Чому?",
+  "this_file": "цей файл",
+  "this_folder": "ця папка"
 }

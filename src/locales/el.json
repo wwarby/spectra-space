@@ -136,8 +136,16 @@
   "about_website_link": "Ιστότοπος",
   "ok": "ΟΚ",
   "close": "Κλείσιμο",
-  "err_permission_denied_title": "Απαιτείται άδεια",
-  "err_permission_denied_desc": "Το SpectraSpace χρειάζεται άδεια εγγραφής για αυτόν τον φάκελο για να μεταφέρει στοιχεία στα Απορρίμματα. Θέλετε να επιλέξετε τον φάκελο για να παραχωρήσετε άδεια sandbox του macOS;",
-  "err_retry_failed_title": "Αποτυχία διαγραφής",
-  "err_retry_failed_desc": "Το sandbox του macOS ή η Προστασία Ακεραιότητας Συστήματος (SIP) εξακολουθεί να εμποδίζει τη διαγραφή αρχείων σε αυτόν τον φάκελο."
+  "reveal_in_finder_to_delete": "Εμφάνιση στο Finder για διαγραφή",
+  "tooltip_undeletable_single": "{thisItem} δεν μπορεί να μεταφερθεί απευθείας στα Απορρίμματα λόγω περιορισμών του sandbox του macOS.",
+  "this_file_tooltip": "Αυτό το αρχείο",
+  "this_folder_tooltip": "Αυτός ο φάκελος",
+  "tooltip_undeletable_multiple": "Ορισμένα από τα επιλεγμένα αρχεία δεν μπορούν να μεταφερθούν απευθείας στα Απορρίμματα λόγω περιορισμών του sandbox του macOS.",
+  "why_sandbox_delete_title": "Περιορισμός Sandbox του macOS",
+  "why_sandbox_delete_desc": "Επειδή αυτή η εφαρμογή εκτελείται εντός του sandbox του macOS, οι περιορισμοί ασφαλείας εμποδίζουν την τροποποίηση ή τη διαγραφή {filesOrFolders} που βρίσκονται σε καταλόγους συστήματος (όπως /System, /Library, /usr ή /bin). Για να καταργήσετε {thisItem}, θα πρέπει να το εμφανίσετε στο Finder και να το διαγράψετε μη αυτόματα.",
+  "why_sandbox_files": "αρχείων",
+  "why_sandbox_folders": "φακέλων",
+  "why_question": "Γιατί;",
+  "this_file": "αυτό το αρχείο",
+  "this_folder": "αυτός ο φάκελος"
 }

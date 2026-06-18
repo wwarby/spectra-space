@@ -67,3 +67,9 @@ pub fn get_sentry_environment() -> String {
     
     "production".into()
 }
+
+#[tauri::command]
+pub fn check_app_sandboxed() -> bool {
+    crate::is_sandboxed()
+}
+
