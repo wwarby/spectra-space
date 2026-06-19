@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Selecció automàtica intel·ligent de còpies duplicades",
   "slide_duplicates_feat_3": "Moveu els fitxers seleccionats amb seguretat a la Paperera de macOS",
   "nav_features": "Característiques",
-  "features_seo_desc": "Exploreu els visualitzadors interactifs, el cercador de duplicats i les funcions clau de SpectraSpace. Escanegeu discs externs i allibereu espai al macOS.",
+  "features_seo_desc": "Exploreu els visualitzadors interactius, cercador de duplicats i funcions de SpectraSpace. Compareu l'edició sandbox gratuïta amb la versió Pro.",
   "features_page_title": "Característiques",
   "features_page_subtitle": "Exploreu el rendiment ultraràpid i les boniques visualitzacions de SpectraSpace.",
-  "table_feat_external": "Escanejar discs durs externs"
+  "table_feat_external": "Escanejar discs durs externs",
+  "slide_welcome_alt": "Pantalla de benvinguda de SpectraSpace que mostra l'escaneig del directori d'inici i le resum del tauler de control",
+  "slide_columns_alt": "Disposició de columnes de l'aplicació macOS SpectraSpace que mostra fitxers i directoris ordenats per mida amb categories codificades per colors",
+  "slide_list_alt": "Vista de llista en arbre de l'aplicació macOS SpectraSpace que mostra carpetes niades i mides de fitxers",
+  "slide_treemap_alt": "Mapa d'arbre jeràrquic de l'aplicació macOS SpectraSpace que mostra l'emmagatzematge en disc com a rectangles niats codificats per colors",
+  "slide_sunburst_alt": "Gràfic solar concèntric de l'aplicació macOS SpectraSpace que representa els sectors i mides del disc",
+  "slide_duplicates_alt": "Interfície del cercador de duplicats de l'aplicació macOS SpectraSpace que mostra grups duplicats con opcions per enviar a la paperera"
 }

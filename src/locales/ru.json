@@ -147,5 +147,11 @@
   "why_sandbox_folders": "папки",
   "why_question": "Почему?",
   "this_file": "этот файл",
-  "this_folder": "эта папка"
+  "this_folder": "эта папка",
+  "min_size": "Мин. размер",
+  "filtered_size": "Отфильтрованный размер",
+  "no_duplicates_above_min_size": "Дубликатов размером более {minSize} не найдено. Отфильтровано файлов: {count}.",
+  "clear_filter": "Показать все файлы",
+  "smaller_files_filtered": "Отфильтровано файлов меньшего размера: {count}",
+  "comparing_files": "Сравнение файлов..."
 }

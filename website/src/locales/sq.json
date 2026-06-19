@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Zgjedhje inteligjente automatike e kopjeve të kopjuara",
   "slide_duplicates_feat_3": "Zhvendosni skedarët e zgjedhur me siguri në Koshin e macOS",
   "nav_features": "Karakteristikat",
-  "features_seo_desc": "Eksploroni vizualizuesit interaktivë, gjetësin e dublikatave dhe karakteristikat kryesore të SpectraSpace. Skanoni disqet e jashtme për të liruar hapësirë.",
+  "features_seo_desc": "Eksploroni vizualizuesit interaktivë të ruajtjes, gjetësin e duplikateve dhe veçoritë e SpectraSpace. Krahasoni edicionin sandbox me pajtimin Pro.",
   "features_page_title": "Karakteristikat",
   "features_page_subtitle": "Eksploroni aftësitë super të shpejta dhe vizualizimet e bukura të SpectraSpace.",
-  "table_feat_external": "Skano Hard Disqet e Jashtëm"
+  "table_feat_external": "Skano Hard Disqet e Jashtëm",
+  "slide_welcome_alt": "Ekrani i mirëseardhjes i SpectraSpace që tregon skanimin e direktorisë kryesore dhe përmbledhjen e panelit",
+  "slide_columns_alt": "Pamja e kolonave e aplikacionit macOS SpectraSpace që shfaq skedarët och direktoritë e radhitura sipas madhësisë me kategori të koduara me ngjyra",
+  "slide_list_alt": "Pamja e listës së pemës e aplikacionit macOS SpectraSpace që tregon dosjet e ndërfutura dhe madhësitë e skedarëve",
+  "slide_treemap_alt": "Harta hierarkike e pemës e aplikacionit macOS SpectraSpace që tregon ruajtjen e diskut si drejtkëndësha të ndërfutur të koduar me ngjyra",
+  "slide_sunburst_alt": "Grafiku koncentrik sunburst i aplikacionit macOS SpectraSpace që përfaqëson sektorët dhe madhësitë e diskut",
+  "slide_duplicates_alt": "Ndërfaqja e gjetësit të duplikateve të aplikacionit macOS SpectraSpace që tregon grupet e duplikuara me opsione për t'i hedhur në kosh"
 }

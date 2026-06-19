@@ -147,5 +147,11 @@
   "why_sandbox_folders": "klasörleri",
   "why_question": "Neden?",
   "this_file": "bu dosya",
-  "this_folder": "bu klasör"
+  "this_folder": "bu klasör",
+  "min_size": "Min. Boyut",
+  "filtered_size": "Filtrelenmiş Boyut",
+  "no_duplicates_above_min_size": "{minSize} üzerinde yinelenen dosya bulunamadı. {count} dosya filtrelendi.",
+  "clear_filter": "Tüm Dosyaları Göster",
+  "smaller_files_filtered": "{count} küçük dosya filtrelendi",
+  "comparing_files": "Dosyalar karşılaştırılıyor..."
 }

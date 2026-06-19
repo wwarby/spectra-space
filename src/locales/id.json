@@ -147,5 +147,11 @@
   "why_sandbox_folders": "folder",
   "why_question": "Mengapa?",
   "this_file": "file ini",
-  "this_folder": "folder ini"
+  "this_folder": "folder ini",
+  "min_size": "Ukuran Minimum",
+  "filtered_size": "Ukuran Terfilter",
+  "no_duplicates_above_min_size": "Tidak ditemukan duplikat di atas {minSize}. {count} file terfilter.",
+  "clear_filter": "Tampilkan Semua File",
+  "smaller_files_filtered": "{count} file lebih kecil terfilter",
+  "comparing_files": "Membandingkan file..."
 }

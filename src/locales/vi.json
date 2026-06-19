@@ -147,5 +147,11 @@
   "why_sandbox_folders": "các thư mục",
   "why_question": "Tại sao?",
   "this_file": "tệp này",
-  "this_folder": "thư mục này"
+  "this_folder": "thư mục này",
+  "min_size": "Kích thước tối thiểu",
+  "filtered_size": "Kích thước đã lọc",
+  "no_duplicates_above_min_size": "Không tìm thấy trùng lặp nào trên {minSize}. Đã lọc {count} tệp.",
+  "clear_filter": "Hiển thị tất cả tệp",
+  "smaller_files_filtered": "Đã lọc {count} tệp nhỏ hơn",
+  "comparing_files": "Đang so sánh các tệp..."
 }

@@ -147,5 +147,11 @@
   "why_sandbox_folders": "des dossiers",
   "why_question": "Pourquoi ?",
   "this_file": "ce fichier",
-  "this_folder": "ce dossier"
+  "this_folder": "ce dossier",
+  "min_size": "Taille min.",
+  "filtered_size": "Taille filtrée",
+  "no_duplicates_above_min_size": "Aucun doublon trouvé au-dessus de {minSize}. {count} fichiers sont filtrés.",
+  "clear_filter": "Afficher tous les fichiers",
+  "smaller_files_filtered": "{count} petits fichiers filtrés",
+  "comparing_files": "Comparaison des fichiers..."
 }

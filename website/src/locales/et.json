@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Duplikaatkoopiate nutikas automaatne valik",
   "slide_duplicates_feat_3": "Teisaldage valitud failid turvaliselt macOS-i prügikasti",
   "nav_features": "Funktsioonid",
-  "features_seo_desc": "Avastage SpectraSpace'i interaktiivsed salvestusruumi visualiseerijad, duplikaatide otsija ja põhifunktsioonid. Skannige väliseid kõvakettaid macOS-is.",
+  "features_seo_desc": "Avastage SpectraSpace'i interaktiivseid salvestusruumi visualiseerijaid, duplikaatide otsijat ja funktsioone. Võrrelge tasuta sandboxi Pro-tellimusega.",
   "features_page_title": "Funktsioonid",
   "features_page_subtitle": "Avastage SpectraSpace'i välksireid võimalusi ja kauneid vizualiseeringuid.",
-  "table_feat_external": "Skanni väliseid kõvakettaid"
+  "table_feat_external": "Skanni väliseid kõvakettaid",
+  "slide_welcome_alt": "SpectraSpace'i tervituskuva, mis näitab kodukataloogi skannimist ja töölaua kokkuvõtet",
+  "slide_columns_alt": "SpectraSpace macOS-i rakenduse veeru paigutus, mis kuvab failid ja kataloogid suuruse järgi sorteerituna koos värvikoodiga kategooriatega",
+  "slide_list_alt": "SpectraSpace macOS-i rakenduse puuloendi vaade, mis näitab pesastatud kaustu ja failisuurusi",
+  "slide_treemap_alt": "Hierarhiline puukaart SpectraSpace macOS-i rakenduses, mis näitab kettaruumi pesastatud värvikoodiga ristkülikutena",
+  "slide_sunburst_alt": "Kontsentriline sunburst-diagramm SpectraSpace macOS-i rakenduses, mis tähistab kettasektoreid ja suurusi",
+  "slide_duplicates_alt": "Duplikaatide otsija liides SpectraSpace macOS-i rakenduses, mis näitab duplikaatgruppe koos prügikasti viskamise valikutega"
 }

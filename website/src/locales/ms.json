@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Pilihan pintar automatik salinan pendua",
   "slide_duplicates_feat_3": "Pindahkan fail terpilih dengan selamat ke Tong Sampah macOS",
   "nav_features": "Ciri-ciri",
-  "features_seo_desc": "Terokai visualisasi storan interaktif, pencari pendua, dan ciri teras SpectraSpace. Imbas pemacu keras luaran dan tebus semula ruang cakera berharga di macOS.",
+  "features_seo_desc": "Terokai visualisasi storan interaktif, pencari pendua dan ciri utama SpectraSpace. Bandingkan edisi sandbox percuma kami dengan langganan Pro.",
   "features_page_title": "Ciri-ciri",
   "features_page_subtitle": "Terokai keupayaan sepantas kilat dan visualisasi indah SpectraSpace.",
-  "table_feat_external": "Imbas Pemacu Keras Luaran"
+  "table_feat_external": "Imbas Pemacu Keras Luaran",
+  "slide_welcome_alt": "Skrin alu-aluan SpectraSpace menunjukkan imbasan direktori utama dan ringkasan papan pemuka",
+  "slide_columns_alt": "Susun atur lajur aplikasi macOS SpectraSpace memaparkan fail dan direktori diisih mengikut saiz dengan kategori berkod warna",
+  "slide_list_alt": "Paparan senarai pokok aplikasi macOS SpectraSpace menunjukkan folder bersarung and saiz fail",
+  "slide_treemap_alt": "Peta pokok hierarki aplikasi macOS SpectraSpace menunjukkan storan cakera sebagai segi empat tepat berkod warna bersarung",
+  "slide_sunburst_alt": "Carta sunburst sepusat aplikasi macOS SpectraSpace yang mewakili sektor dan saiz cakera",
+  "slide_duplicates_alt": "Antara muka pencari pendua aplikasi macOS SpectraSpace menunjukkan kumpulan pendua dengan pilihan untuk dibuang ke dalam tong sampah"
 }

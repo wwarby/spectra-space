@@ -61,7 +61,7 @@ export default function TelemetryCard({ t, onTelemetryReady }) {
   };
 
   return (
-    <div className={`${styles['telemetry-info-card']} ${styles['glass-panel']}`}>
+    <div className={`${styles['telemetry-info-card']} ${styles['glass-panel']}`} data-nosnippet>
       <div className={styles['card-header']}>
         <ShieldCheck size={24} color="#10b981" aria-hidden="true" />
         <h2>{t('telemetry_title')}</h2>

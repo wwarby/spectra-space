@@ -147,5 +147,11 @@
   "why_sandbox_folders": "priečinkov",
   "why_question": "Prečo?",
   "this_file": "tento súbor",
-  "this_folder": "tento priečinok"
+  "this_folder": "tento priečinok",
+  "min_size": "Min. veľkosť",
+  "filtered_size": "Filtrovaná veľkosť",
+  "no_duplicates_above_min_size": "Neboli nájdené žiadne duplicity nad {minSize}. {count} súborov je odfiltrovaných.",
+  "clear_filter": "Zobraziť všetky súbory",
+  "smaller_files_filtered": "{count} menších súborov odfiltrovaných",
+  "comparing_files": "Porovnávanie souborov..."
 }

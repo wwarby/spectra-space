@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "重複コピーのスマート自動選択",
   "slide_duplicates_feat_3": "選択したファイルをmacOSのゴミ箱へ安全に移動",
   "nav_features": "機能",
-  "features_seo_desc": "SpectraSpace のインタラクティブなストレージ可視化機能、重複ファイル検索、および主要機能をご紹介。外付けハードドライブやカスタムフォルダをスキャンし、重複ファイルを素早く検出・削除して、macOS デバイス上の貴重なディスク容量を解放しましょう。",
+  "features_seo_desc": "SpectraSpaceの対話的なディスクストレージ視覚化ツール、非常に便利な重複ファイル検索、その他の主要機能を紹介します。無料のサンドボックス版と、外部ドライブの高速スキャンが可能なProサブスクリプションを比較してください。",
   "features_page_title": "機能",
   "features_page_subtitle": "SpectraSpace の超高速な処理能力と美しいビジュアル表示を体験してください。",
-  "table_feat_external": "外付けハードドライブをスキャン"
+  "table_feat_external": "外付けハードドライブをスキャン",
+  "slide_welcome_alt": "ホームディレクトリのスキャンとダッシュボードの概要を表示する SpectraSpace のウェルカム画面",
+  "slide_columns_alt": "サイズ順にソートされ、色分けされたカテゴリを持つファイルとディレクトリを表示する SpectraSpace macOS アプリの列レイアウト",
+  "slide_list_alt": "ネストされたフォルダー and ファイルサイズを表示する SpectraSpace macOS アプリのツリーリストビュー",
+  "slide_treemap_alt": "ディスクストレージをネストされた色分けされた長方形として表示する SpectraSpace macOS アプリの階層型ツリーマップ",
+  "slide_sunburst_alt": "ディスクセクターとサイズを表す SpectraSpace macOS アプリの同心円サンバーストチャート",
+  "slide_duplicates_alt": "ゴミ箱に捨てるオプション付きで重複グループを表示する SpectraSpace macOS アプリの重複ファイル検索インターフェース"
 }

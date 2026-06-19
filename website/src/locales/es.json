@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Selección automática inteligente de copias duplicadas",
   "slide_duplicates_feat_3": "Mueva los archivos seleccionados de forma segura a la Papelera de macOS",
   "nav_features": "Características",
-  "features_seo_desc": "Explore los visualizadores interactivos, el buscador de duplicados y las funciones clave de SpectraSpace. Escanee discos externos y libere espacio en su macOS.",
+  "features_seo_desc": "Explore los visualizadores interactivos de almacenamiento, el buscador de duplicados y funciones de SpectraSpace. Compare la edición sandbox gratuita y Pro.",
   "features_page_title": "Características",
   "features_page_subtitle": "Explore el rendimiento ultrarrápido y las hermosas visualizaciones de SpectraSpace.",
-  "table_feat_external": "Escanear discos duros externos"
+  "table_feat_external": "Escanear discos duros externos",
+  "slide_welcome_alt": "Pantalla de bienvenida de SpectraSpace que muestra el escaneo del directorio personal y el resumen del panel",
+  "slide_columns_alt": "Diseño de columnas de la aplicación macOS SpectraSpace que muestra archivos y directorios ordenados por tamaño con categorías codificadas por colores",
+  "slide_list_alt": "Vista de lista en árvore de la aplicación macOS SpectraSpace que muestra carpetas anizadas y tamaños de archivos",
+  "slide_treemap_alt": "Mapa de árbol jerárquico de la aplicación macOS SpectraSpace que muestra el almacenamiento en disco como rectángulos aninados codificados por colores",
+  "slide_sunburst_alt": "Gráfico solar concéntrico de la aplicación macOS SpectraSpace que representa los sectores y tamaños del disco",
+  "slide_duplicates_alt": "Interfaz del buscador de duplicados de la aplicación macOS SpectraSpace que muestra grupos duplicados con opciones para enviar a la papelera"
 }

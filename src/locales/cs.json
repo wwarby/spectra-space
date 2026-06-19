@@ -147,5 +147,11 @@
   "why_sandbox_folders": "složek",
   "why_question": "Proč?",
   "this_file": "tento soubor",
-  "this_folder": "tato složka"
+  "this_folder": "tato složka",
+  "min_size": "Min. velikost",
+  "filtered_size": "Filtrovaná velikost",
+  "no_duplicates_above_min_size": "Nebyly nalezeny žádné duplicity nad {minSize}. {count} souborů je odfiltrováno.",
+  "clear_filter": "Zobrazit všechny soubory",
+  "smaller_files_filtered": "{count} menších souborů odfiltrováno",
+  "comparing_files": "Porovnávání souborů..."
 }

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import * as Sentry from "@sentry/react";
-import { invoke } from "../utils";
+import { invoke, isPathUndeletable } from "../utils";
 
 export default function useKeyboardShortcuts({ appState }) {
   const {
@@ -9,6 +9,7 @@ export default function useKeyboardShortcuts({ appState }) {
     navigationPath,
     scanResult,
     viewMode,
+    isSandboxed,
     handle,
   } = appState;
 
@@ -40,15 +41,43 @@ export default function useKeyboardShortcuts({ appState }) {
       }
 
       if (e.key === "Backspace" || e.key === "Delete") {
-        if (scanState === "results" && checkedItems.length > 0) {
-          const hasBlockedNode = checkedItems.some(
-            (x) =>
-              x.path === scanResult.path ||
-              x.path === "/[System Overhead]"
-          );
-          if (!hasBlockedNode) {
+        const state = scanState;
+        const items = checkedItems;
+
+        if ((state === "results" || state === "duplicate-finder") && items.length > 0) {
+          const isMulti = items.length > 1;
+          const hasUndeletable = items.some((x) => isPathUndeletable(x.path, isSandboxed));
+          const isSingleUndeletable = !isMulti && isPathUndeletable(items[0].path, isSandboxed);
+
+          if (isSingleUndeletable) {
             e.preventDefault();
-            handle.triggerTrash(checkedItems);
+            invoke("quicklook_item", { paths: [items[0].path] }).catch((err) => {
+              console.error("Failed to reveal item in Finder:", err);
+              Sentry.captureException(err);
+            });
+            return;
+          }
+
+          if (hasUndeletable) {
+            e.preventDefault();
+            return;
+          }
+
+          if (state === "results") {
+            const hasBlockedNode = items.some(
+              (x) =>
+                x.path === scanResult.path ||
+                x.path === "/[System Overhead]"
+            );
+            if (!hasBlockedNode) {
+              e.preventDefault();
+              handle.triggerTrash(items);
+            }
+          } else if (state === "duplicate-finder") {
+            e.preventDefault();
+            if (window.__triggerDuplicateClean) {
+              window.__triggerDuplicateClean();
+            }
           }
         }
         return;

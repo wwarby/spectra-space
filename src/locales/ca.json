@@ -147,5 +147,11 @@
   "why_sandbox_folders": "carpetes",
   "why_question": "Per què?",
   "this_file": "aquest fitxer",
-  "this_folder": "aquesta carpeta"
+  "this_folder": "aquesta carpeta",
+  "min_size": "Mida mínima",
+  "filtered_size": "Mida filtrada",
+  "no_duplicates_above_min_size": "No s'han trobat duplicats per sobre de {minSize}. S'han filtrat {count} fitxers.",
+  "clear_filter": "Mostra tots els fitxers",
+  "smaller_files_filtered": "{count} fitxers més petits filtrats",
+  "comparing_files": "Comparant fitxers..."
 }

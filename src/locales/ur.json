@@ -147,5 +147,11 @@
   "why_sandbox_folders": "فولڈرز",
   "why_question": "کیوں؟",
   "this_file": "یہ فائل",
-  "this_folder": "یہ فولڈر"
+  "this_folder": "یہ فولڈر",
+  "min_size": "کم از کم سائز",
+  "filtered_size": "فلٹر شدہ سائز",
+  "no_duplicates_above_min_size": "{minSize} سے زیادہ کوئی ڈپلیکیٹ نہیں ملا۔ {count} فائلیں فلٹر ہو چکی ہیں۔",
+  "clear_filter": "تمام فائلیں دکھائیں",
+  "smaller_files_filtered": "{count} چھوٹی فائلیں فلٹر ہو چکی ہیں",
+  "comparing_files": "فائلوں کا موازنہ کیا جا رہا ہے..."
 }

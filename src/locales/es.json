@@ -147,5 +147,11 @@
   "why_sandbox_folders": "carpetas",
   "why_question": "¿Por qué?",
   "this_file": "este archivo",
-  "this_folder": "esta carpeta"
+  "this_folder": "esta carpeta",
+  "min_size": "Tamaño mín.",
+  "filtered_size": "Tamaño filtrado",
+  "no_duplicates_above_min_size": "No se encontraron duplicados de más de {minSize}. {count} archivos están filtrados.",
+  "clear_filter": "Mostrar todos los archivos",
+  "smaller_files_filtered": "{count} archivos más pequeños filtrados",
+  "comparing_files": "Comparando archivos..."
 }

@@ -1,6 +1,6 @@
 import LicensePage from '../../components/pages/LicensePage/LicensePage';
 import PageLayout from '../../components/organisms/PageLayout/PageLayout';
-import { makeGenerateMetadata, getPageProps } from '../../route-helpers';
+import { makeGenerateMetadata, getPageProps, getBreadcrumbSchema } from '../../route-helpers';
 
 export const generateMetadata = makeGenerateMetadata({
   path: 'license',
@@ -11,8 +11,14 @@ export const generateMetadata = makeGenerateMetadata({
 
 export default function License() {
   const { lang, dict } = getPageProps();
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'license', pageName: dict.nav_license || 'License' });
+
   return (
     <PageLayout lang={lang} dict={dict}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <LicensePage dict={dict} />
     </PageLayout>
   );

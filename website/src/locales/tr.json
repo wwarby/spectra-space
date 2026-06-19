@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Kopya dosyaların akıllı otomatik seçimi",
   "slide_duplicates_feat_3": "Seçilen dosyaları güvenle macOS Çöp Sepeti'ne taşıyın",
   "nav_features": "Özellikler",
-  "features_seo_desc": "SpectraSpace'in etkileşimli depolama görselleştiricilerini, kopya bulucusunu ve temel özelliklerini keşfedin. Harici sürücüleri tarayın ve macOS'te yer açın.",
+  "features_seo_desc": "SpectraSpace'in etkileşimli depolama görselleştiricilerini, kopya bulucusunu og temel özelliklerini keşfedin. Ücretsiz sandbox sürümü ile Pro'yu karşılaştırın.",
   "features_page_title": "Özellikler",
   "features_page_subtitle": "SpectraSpace'in ışık hızındaki yeteneklerini og güzel görselleştirmelerini keşfedin.",
-  "table_feat_external": "Harici Sabit Diskleri Tara"
+  "table_feat_external": "Harici Sabit Diskleri Tara",
+  "slide_welcome_alt": "Ev dizini taramasını ve gösterge paneli özetini gösteren SpectraSpace karşılama ekranı",
+  "slide_columns_alt": "Dosyaları ve dizinleri boyuta göre sıralanmış ve renk kodlu kategorilerle gösteren SpectraSpace macOS uygulaması sütun düzeni",
+  "slide_list_alt": "İç ie geçmiş klasörleri ve dosya boyutlarını gösteren SpectraSpace macOS uygulaması ağaç listesi görünümü",
+  "slide_treemap_alt": "Disk depolama alanını iç içe geçmiş renk kodlu dikdörtgenler olarak gösteren SpectraSpace macOS uygulaması hiyerarşik treemap görünümü",
+  "slide_sunburst_alt": "Disk sektörlerini ve boyutlarını temsil eden SpectraSpace macOS uygulaması eş merkezli sunburst grafiği",
+  "slide_duplicates_alt": "Çöp kutusuna atma seçenekleriyle kopya gruplarını gösteren SpectraSpace macOS uygulaması kopya bulucu arayüzü"
 }

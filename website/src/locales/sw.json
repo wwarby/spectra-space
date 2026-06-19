@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Uteuzi wa kiotomatiki wa akili wa nakala za faili",
   "slide_duplicates_feat_3": "Hamisha faili zilizochaguliwa kwa usalama kwenye Jalala la macOS",
   "nav_features": "Vipengele",
-  "features_seo_desc": "Chunguza vionyeshi vya uhifadhi, kitafuta nakala, na vipengele vikuu vya SpectraSpace. Changanua hifadhi za nje na urejeshe nafasi ya diski kwenye macOS.",
+  "features_seo_desc": "Gundua zana shirikishi za kuona uhifadhi, kitafuta faili nakala, na sifa za SpectraSpace. Linganisha toleo la sandbox lisilolipishwa na usajili wa Pro.",
   "features_page_title": "Vipengele",
   "features_page_subtitle": "Chunguza uwezo wa haraka wa umeme na taswira nzuri za SpectraSpace.",
-  "table_feat_external": "Changanua Hifadhi Ngumu za Nje"
+  "table_feat_external": "Changanua Hifadhi Ngumu za Nje",
+  "slide_welcome_alt": "Skrini ya kukaribisha ya SpectraSpace inayoonyesha skanisho ya saraka ya nyumbani na muhtasari wa dashibodi",
+  "slide_columns_alt": "Mpangilio wa nguzo wa programu ya macOS ya SpectraSpace inayoonyesha faili na saraka zilizopangwa kwa saizi na kategoria zenye alama za rangi",
+  "slide_list_alt": "Muonekano wa orodha ya mti wa programu ya macOS ya SpectraSpace inayoonyesha folda zilizowekwa ndani na saizi za faili",
+  "slide_treemap_alt": "Ramani ya mti ya kihierarkia ya programu ya macOS ya SpectraSpace inayoonyesha uhifadhi wa diski kama mistatili iliyowekwa ndani yenye alama za rangi",
+  "slide_sunburst_alt": "Chati ya sunburst iliyo na kitovu kimoja ya programu ya macOS ya SpectraSpace inayowakilisha sekta na saizi za diski",
+  "slide_duplicates_alt": "Kiolesura cha kitafuta faili nakala cha SpectraSpace kwenye macOS kinachoonyesha vikundi vya nakala na chaguo za kutupa kwenye takataka"
 }

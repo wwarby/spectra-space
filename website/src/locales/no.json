@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Smart automatisk valg av duplikatkopier",
   "slide_duplicates_feat_3": "Flyt valgte filer sikkert til macOS-papirkurven",
   "nav_features": "Funksjoner",
-  "features_seo_desc": "Utforsk interaktive lagringsvisualiseringer, dubletsøkere og kjernefunksjoner i SpectraSpace. Skann eksterne harddisker og frigjør verdifull plass på macOS.",
+  "features_seo_desc": "Utforsk interaktive lagringsvisualiseringer, duplikatsøker og nøkkelfunksjoner i SpectraSpace. Sammenlign vår gratis sandbox-versjon med Pro-abonnementet.",
   "features_page_title": "Funksjoner",
   "features_page_subtitle": "Utforsk den lynraske ytelsen og de vakre visualiseringene i SpectraSpace.",
-  "table_feat_external": "Skann eksterne harddisker"
+  "table_feat_external": "Skann eksterne harddisker",
+  "slide_welcome_alt": "SpectraSpace velkomstskerm som viser skanning av hjemmekatalogen og instrumentpanelsammendrag",
+  "slide_columns_alt": "Kolonneoppsett for SpectraSpace macOS-app som visar filer og mapper sortert etter størrelse med fargekodede kategorier",
+  "slide_list_alt": "Trelistevisning for SpectraSpace macOS-app som viser nestede mapper og filstørrelser",
+  "slide_treemap_alt": "Hierarkisk treemap for SpectraSpace macOS-app som visar disklagring som nestede fargekodede rektangler",
+  "slide_sunburst_alt": "Konsentrisk sunburst-diagram for SpectraSpace macOS-app som representerar disksektorer og størrelser",
+  "slide_duplicates_alt": "Duplikatsøkergrensesnitt for SpectraSpace macOS-app som viser duplikatgrupper med alternativer for å slette"
 }

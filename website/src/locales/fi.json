@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Kaksoiskappaleiden älykäs automaattinen valinta",
   "slide_duplicates_feat_3": "Siirrä valitut tiedostot turvallisesti macOS:n roskakoriin",
   "nav_features": "Ominaisuudet",
-  "features_seo_desc": "Tutustu SpectraSpacen interaktiivisiin visualisointeihin, kaksoiskappaleiden etsintään ja ydintoimintoihin. Skannaa ulkoiset levyt ja vapauta tilaa macOS:ssä.",
+  "features_seo_desc": "Tutustu SpectraSpacen tallennustilan visualisointeihin, kaksoiskappaleiden etsijään ja ominaisuuksiin. Vertaa ilmaista sandboxia Pro-tilaukseen.",
   "features_page_title": "Ominaisuudet",
   "features_page_subtitle": "Tutustu SpectraSpacen salamannopeisiin ominaisuuksiin ja upeisiin visualisointeihin.",
-  "table_feat_external": "Skannaa ulkoiset kiintolevyt"
+  "table_feat_external": "Skannaa ulkoiset kiintolevyt",
+  "slide_welcome_alt": "SpectraSpace-aloitusnäyttö, joka näyttää kotihakemiston skannauksen ja kojelaudan yhteenvedon",
+  "slide_columns_alt": "SpectraSpace macOS-sovelluksen sarakenäkymä, joka näyttää tiedostot ja hakemistot koon mukaan lajiteltuina värikoodatuilla luokilla",
+  "slide_list_alt": "SpectraSpace macOS-sovelluksen puulistanäkymä, joka näyttää sisäkkäiset kansiot ja tiedostokoot",
+  "slide_treemap_alt": "Hierarkkinen puukartta SpectraSpace macOS-sovelluksessa, joka näyttää levytilan sisäkkäisinä värikoodattuina suorakulmioina",
+  "slide_sunburst_alt": "Samankeskinen sunburst-kaavio SpectraSpace macOS-sovelluksessa, joka edustaa levysektoreita ja -kokoja",
+  "slide_duplicates_alt": "Kaksoiskappaleiden etsijän käyttöliittymä SpectraSpace macOS-sovelluksessa, joka näyttää kaksoiskappaleryhmät ja poistovaihtoehdot"
 }

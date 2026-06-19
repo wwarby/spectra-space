@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "تحديد تلقائي ذكي للنسخ المكررة",
   "slide_duplicates_feat_3": "نقل الملفات المحددة بأمان إلى سلة المهملات لنظام macOS",
   "nav_features": "الميزات",
-  "features_seo_desc": "استكشف أدوات تصور التخزين التفاعلية، والباحث عن الملفات المكررة، والميزات الأساسية لـ SpectraSpace. افحص الأقراص الخارجية ووفر مساحة تخزين على macOS.",
+  "features_seo_desc": "استكشف أدوات تصور التخزين التفاعلية، ومكتشف الملفات المكررة، والميزات الرئيسية لـ SpectraSpace. قارن بين إصدار sandbox المجاني واشتراك Pro الاحترافي.",
   "features_page_title": "الميزات",
   "features_page_subtitle": "استكشف القدرات فائقة السرعة والتصورات الجميلة لبرنامج SpectraSpace.",
-  "table_feat_external": "فحص محركات الأقراص الصلبة الخارجية"
+  "table_feat_external": "فحص محركات الأقراص الصلبة الخارجية",
+  "slide_welcome_alt": "شاشة ترحيب SpectraSpace التي توضح فحص الدليل الرئيسي وملخص لوحة المعلومات",
+  "slide_columns_alt": "مخطط الأعمدة لتطبيق macOS SpectraSpace الذي يعرض الملفات والأدلة مرتبة حسب الحجم مع فئات ترميز لوني",
+  "slide_list_alt": "عرض قائمة الشجرة لتطبيق macOS SpectraSpace الذي يوضح المجلدات المتداخلة وأحجام الملفات",
+  "slide_treemap_alt": "مخطط هيكلي شجري لتطبيق macOS SpectraSpace يعرض مساحة تخزين القرص كأشكال مستطيلة متداخلة مرمزة بالألوان",
+  "slide_sunburst_alt": "مخطط sunburst متحد المركز لتطبيق macOS SpectraSpace يمثل قطاعات القرص وأحجامها",
+  "slide_duplicates_alt": "واجهة مكتشف الملفات المكررة لتطبيق macOS SpectraSpace تعرض المجموعات المكررة مع خيارات للنقل إلى سلة المهملات"
 }

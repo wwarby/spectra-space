@@ -43,3 +43,18 @@
   pointer-events: auto;
   transform: translate(-50%, 0);
 }
+
+.tooltipContentWithIcon {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+}
+
+.tooltipContentWithIcon svg {
+  color: var(--text-secondary);
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}

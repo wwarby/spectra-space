@@ -147,5 +147,11 @@
   "why_sandbox_folders": "โฟลเดอร์",
   "why_question": "ทำไม?",
   "this_file": "ไฟล์นี้",
-  "this_folder": "โฟลเดอร์นี้"
+  "this_folder": "โฟลเดอร์นี้",
+  "min_size": "ขนาดขั้นต่ำ",
+  "filtered_size": "ขนาดที่กรองออก",
+  "no_duplicates_above_min_size": "ไม่พบไฟล์ซ้ำที่ขนาดเกิน {minSize} มีไฟล์ถูกกรองออก {count} ไฟล์",
+  "clear_filter": "แสดงไฟล์ทั้งหมด",
+  "smaller_files_filtered": "กรองไฟล์ที่มีขนาดเล็กกว่าออก {count} ไฟล์",
+  "comparing_files": "กำลังเปรียบเทียบไฟล์..."
 }

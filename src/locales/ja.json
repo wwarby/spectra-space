@@ -147,5 +147,11 @@
   "why_sandbox_folders": "フォルダ",
   "why_question": "なぜ？",
   "this_file": "このファイル",
-  "this_folder": "このフォルダ"
+  "this_folder": "このフォルダ",
+  "min_size": "最小サイズ",
+  "filtered_size": "フィルターされたサイズ",
+  "no_duplicates_above_min_size": "{minSize} 以上の重複ファイルは見つかりませんでした。{count} 個のファイルが非表示になっています。",
+  "clear_filter": "すべてのファイルを表示",
+  "smaller_files_filtered": "{count} 個の小さいファイルを非表示",
+  "comparing_files": "ファイルを比較中..."
 }

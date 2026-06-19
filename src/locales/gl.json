@@ -147,5 +147,11 @@
   "why_sandbox_folders": "cartafoles",
   "why_question": "Por que?",
   "this_file": "este ficheiro",
-  "this_folder": "esta carpeta"
+  "this_folder": "esta carpeta",
+  "min_size": "Tamaño mínimo",
+  "filtered_size": "Tamaño filtrado",
+  "no_duplicates_above_min_size": "Non se atoparon duplicados por riba de {minSize}. Filtráronse {count} ficheiros.",
+  "clear_filter": "Mostrar todos os ficheiros",
+  "smaller_files_filtered": "Filtráronse {count} ficheiros máis pequenos",
+  "comparing_files": "Comparando ficheiros..."
 }

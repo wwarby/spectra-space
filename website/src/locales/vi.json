@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Tự động chọn thông minh các bản sao trùng lặp",
   "slide_duplicates_feat_3": "Di chuyển các tập tin đã chọn vào Thùng rác macOS an toàn",
   "nav_features": "Tính năng",
-  "features_seo_desc": "Khám phá các trình trực quan hóa bộ nhớ, tìm file trùng lặp và tính năng cốt lõi của SpectraSpace. Quét ổ cứng ngoài để giải phóng không gian đĩa trên macOS.",
+  "features_seo_desc": "Khám phá các trình trực quan hóa bộ nhớ tương tác, tìm tệp trùng lặp và các tính năng của SpectraSpace. So sánh bản sandbox miễn phí với gói đăng ký Pro.",
   "features_page_title": "Tính năng",
   "features_page_subtitle": "Khám phá các khả năng cực nhanh và hình ảnh trực quan tuyệt đẹp của SpectraSpace.",
-  "table_feat_external": "Quét ổ cứng ngoài"
+  "table_feat_external": "Quét ổ cứng ngoài",
+  "slide_welcome_alt": "Màn hình chào mừng của SpectraSpace hiển thị quét thư mục chính và tóm tắt bảng điều khiển",
+  "slide_columns_alt": "Bố cục cột của ứng dụng SpectraSpace macOS hiển thị các tệp và thư mục được sắp xếp theo kích thước với các danh mục được mã hóa màu",
+  "slide_list_alt": "Chế độ xem danh sách cây của ứng dụng SpectraSpace macOS hiển thị các thư mục lồng nhau và kích thước tệp",
+  "slide_treemap_alt": "Bản đồ cây phân cấp của ứng dụng SpectraSpace macOS hiển thị lưu trữ đĩa dưới dạng các hình chữ nhật lồng nhau được mã hóa màu",
+  "slide_sunburst_alt": "Biểu đồ hướng tâm đồng tâm của ứng dụng SpectraSpace macOS biểu thị các phân vùng đĩa và kích thước",
+  "slide_duplicates_alt": "Giao diện tìm tệp trùng lặp của ứng dụng SpectraSpace macOS hiển thị các nhóm trùng lặp với các tùy chọn chuyển vào thùng rác"
 }

@@ -77,9 +77,9 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
       type: 'website',
       images: [
         {
-          url: 'https://spectraspace.app/icon.webp',
-          width: 240,
-          height: 240,
+          url: 'https://spectraspace.app/screenshots/homepage.png',
+          width: 1200,
+          height: 800,
           alt: resolvedDict.about_description || 'SpectraSpace Disk Space Visualizer',
         }
       ],
@@ -88,7 +88,7 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://spectraspace.app/icon.webp'],
+      images: ['https://spectraspace.app/screenshots/homepage.png'],
     },
     robots: {
       index: true,
@@ -100,6 +100,15 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
         'max-image-preview': 'large',
         'max-snippet': -1,
       },
+    },
+    icons: {
+      icon: [
+        { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
+        { url: '/icon-96.png', sizes: '96x96', type: 'image/png' },
+        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      ],
+      shortcut: '/favicon.ico',
+      apple: '/apple-touch-icon.png',
     }
   };
 }

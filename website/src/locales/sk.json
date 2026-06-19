@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Inteligentný automatický výber duplicitných kopií",
   "slide_duplicates_feat_3": "Bezpečné presunutie vybraných súborov do macOS Koša",
   "nav_features": "Funkcie",
-  "features_seo_desc": "Preskúmajte interaktívne vizualizácie úložiska, vyhľadávač duplicít a kľúčové funkcie SpectraSpace. Skenujte externé disky a uvoľnite cenné miesto na macOS.",
+  "features_seo_desc": "Preskúmajte interaktívne vizualizácie úložiska, vyhľadávač duplicít a kľúčové funkcie SpectraSpace. Porovnajte bezplatnú edíciu sandbox s predplatným Pro.",
   "features_page_title": "Funkcie",
   "features_page_subtitle": "Preskúmajte bleskurýchle možnosti a krásne vizualizácie SpectraSpace.",
-  "table_feat_external": "Skenovať externé pevné disky"
+  "table_feat_external": "Skenovať externé pevné disky",
+  "slide_welcome_alt": "Uvítacia obrazovka SpectraSpace zobrazujúca skenovanie domovského adresára a prehľad na paneli",
+  "slide_columns_alt": "Stĺpcové rozloženie aplikácie SpectraSpace macOS zobrazujúce súbory a adresáre zoradené podľa veľkosti s farebne odlíšenými kategóriami",
+  "slide_list_alt": "Stromové zobrazenie zoznamu aplikácie SpectraSpace macOS zobrazujúce vnorené priečinky a velikosti souborů",
+  "slide_treemap_alt": "Hierarchická stromová mapa aplikácie SpectraSpace macOS zobrazujúca úložisko na disku ako vnorené farebne odlíšené obdĺžniky",
+  "slide_sunburst_alt": "Koncentrický prstencový graf aplikácie SpectraSpace macOS predstavujúci sektory a veľkosti disku",
+  "slide_duplicates_alt": "Rozhranie vyhľadávača duplicít aplikácie SpectraSpace macOS zobrazujúce skupiny duplicít s možnosťou presunutia do koša"
 }

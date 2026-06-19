@@ -147,5 +147,11 @@
   "why_sandbox_folders": "المجلدات",
   "why_question": "لماذا؟",
   "this_file": "هذا الملف",
-  "this_folder": "هذا المجلد"
+  "this_folder": "هذا المجلد",
+  "min_size": "الحد الأدنى للحجم",
+  "filtered_size": "الحجم المصفى",
+  "no_duplicates_above_min_size": "لم يتم العثور على ملفات مكررة أكبر من {minSize}. تم تصفية {count} ملفات.",
+  "clear_filter": "عرض جميع الملفات",
+  "smaller_files_filtered": "تم تصفية {count} ملفات أصغر حجمًا",
+  "comparing_files": "مقارنة الملفات..."
 }

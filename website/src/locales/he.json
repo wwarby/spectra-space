@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "בחירה אוטומטית חכمة של עותקים כפולים",
   "slide_duplicates_feat_3": "העבר קבצים שנבחרו בבטחה לפח האשפה של macOS",
   "nav_features": "תכונות",
-  "features_seo_desc": "גلو את הדמיות האחסון האינטראקטיביות, איתור הכפילויות והתכונות המובילות של SpectraSpace. סרקו כוננים חיצוניים ופנו שטח אחסון יקר ערך במחשב ה-macOS.",
+  "features_seo_desc": "חקור את כלי הוויזואליזציה האינטראקטיביים לאחסון, מאתר הכפילויות והתכונות של SpectraSpace. השווה בין מהדורת ה-sandbox החינמית למנוי ה-Pro.",
   "features_page_title": "תכונות",
   "features_page_subtitle": "גلو את היכולות המהירות במיוחד והוויזואליזציות המדהימות של SpectraSpace.",
-  "table_feat_external": "סሪקת כוננים קשיחים חיצוניים"
+  "table_feat_external": "סሪקת כוננים קשיחים חיצוניים",
+  "slide_welcome_alt": "מסך הפתיחה של SpectraSpace המציਗ סריקת ספריית בית וסיכום לוח בקרה",
+  "slide_columns_alt": "תצוגת עמודות של אפליקציית macOS SpectraSpace המציגה קבצים ותיקיות ממוינים לפי גودל עם קטגورיות מקודדות בצבעים",
+  "slide_list_alt": "תצוגת רשימת עץ של אפליקציית macOS SpectraSpace המציגה תיקיות מקוננות וגדلي קבצים",
+  "slide_treemap_alt": "מפת עץ היררכית של אפליקציית macOS SpectraSpace המציגה את אחסון הדיסק כמלבנים מקוננים מקודדים בצבע",
+  "slide_sunburst_alt": "תרשים התפרצות שמש קונצנטרי של אפליקציית macOS SpectraSpace המייצג גזרות וגדלים בדיסק",
+  "slide_duplicates_alt": "ממשק מאתר הכפילויות של אפליקציית macOS SpectraSpace המציਗ קבוצות כפולות ਨਾਲ אפשרויות להעברה לאשפה"
 }

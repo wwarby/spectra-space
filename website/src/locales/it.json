@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Selezione automatica intelligente delle copie duplicate",
   "slide_duplicates_feat_3": "Sposta i file selezionati in sicurezza nel Cestino di macOS",
   "nav_features": "Funzionalità",
-  "features_seo_desc": "Esplora i visualizzatori interattivi, il cercatore di duplicati e le funzioni principali di SpectraSpace. Scansiona dischi esterni e libera spazio su macOS.",
+  "features_seo_desc": "Esplora i visualizzatori interattivi, il cercatore di duplicati e le funzioni di SpectraSpace. Confronta l'edizione sandbox e l'abbonamento Pro.",
   "features_page_title": "Funzionalità",
   "features_page_subtitle": "Esplora le prestazioni fulminee e le splendide visualizzazioni di SpectraSpace.",
-  "table_feat_external": "Scansiona dischi rigidi esterni"
+  "table_feat_external": "Scansiona dischi rigidi esterni",
+  "slide_welcome_alt": "Schermata di benvenuto di SpectraSpace che mostra la scansione della directory home e il riepilogo della dashboard",
+  "slide_columns_alt": "Layout a colonne dell'app macOS SpectraSpace che mostra file e directory ordinati per dimensione con categorie codificate a colori",
+  "slide_list_alt": "Vista ad albero dell'app macOS SpectraSpace che mostra cartelle nidificate e dimensioni dei file",
+  "slide_treemap_alt": "Treemap gerarchica dell'app macOS SpectraSpace che mostra lo spazio su disco come rettangoli nidificati codificati a colori",
+  "slide_sunburst_alt": "Grafico sunburst concentrico dell'app macOS SpectraSpace che rappresenta i settori e le dimensioni del disco",
+  "slide_duplicates_alt": "Interfaccia del cercatore di duplicati dell'app macOS SpectraSpace che mostra gruppi di duplicati con opzioni per spostarli nel cestino"
 }

@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Pemilihan otomatis cerdas untuk salinan duplikat",
   "slide_duplicates_feat_3": "Pindahkan file yang dipilih dengan aman ke Tong Sampah macOS",
   "nav_features": "Fitur",
-  "features_seo_desc": "Jelajahi visualisasi penyimpanan interaktif, pencari duplikat, dan fitur utama SpectraSpace. Pindai hard drive eksternal dan kosongkan ruang disk di macOS.",
+  "features_seo_desc": "Jelajahi visualisasi penyimpanan interaktif, pencari duplikat, dan fitur utama SpectraSpace. Bandingkan edisi sandbox gratis kami dengan langganan Pro.",
   "features_page_title": "Fitur",
   "features_page_subtitle": "Jelajahi kemampuan secepat kilat and visualisasi indah dari SpectraSpace.",
-  "table_feat_external": "Pindai Hard Drive Eksternal"
+  "table_feat_external": "Pindai Hard Drive Eksternal",
+  "slide_welcome_alt": "Layar selamat datang SpectraSpace menampilkan pemindaian direktori beranda dan ringkasan dasbor",
+  "slide_columns_alt": "Tata letak kolom aplikasi macOS SpectraSpace menampilkan file dan direktori yang diurutkan berdasarkan ukuran dengan kategori berkode warna",
+  "slide_list_alt": "Tampilan daftar pohon aplikasi macOS SpectraSpace menunjukkan folder bersardar dan ukuran file",
+  "slide_treemap_alt": "Peta pohon hierarkis aplikasi macOS SpectraSpace menampilkan penyimpanan disk sebagai persegi panjang bersardar berkode warna",
+  "slide_sunburst_alt": "Bagan sunburst konsentris aplikasi macOS SpectraSpace yang mewakili sektor og ukuran disk",
+  "slide_duplicates_alt": "Antarmuka pencari duplikat aplikasi macOS SpectraSpace menampilkan grup duplikat dengan opsi untuk membuang ke tempat sampah"
 }

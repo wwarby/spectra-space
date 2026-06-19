@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Għażla awtomatika intelliġenti ta' kopji duplikati",
   "slide_duplicates_feat_3": "Mexxi l-fajls magħżula b'mod sigur fit-Trash tal-macOS",
   "nav_features": "Karatteristiċi",
-  "features_seo_desc": "Esplora l-viżwalizzaturi interattivi tal-ħażna, il-finder ta' duplikati, u l-karatteristiċi ta' SpectraSpace. Skennja drives esterni biex tillibera spazju.",
+  "features_seo_desc": "Esplora l-viżwalizzaturi tal-ħażna interattivi, id-detector tad-duplikati, u l-karatteristiċi ta' SpectraSpace. Qabbel is-sandbox u l-abbonament Pro.",
   "features_page_title": "Karatteristiċi",
   "features_page_subtitle": "Esplora l-kapaċitajiet veloċi u l-viżwalizzazzjonijiet sbieħ ta' SpectraSpace.",
-  "table_feat_external": "Skennja Hard Drives Esterni"
+  "table_feat_external": "Skennja Hard Drives Esterni",
+  "slide_welcome_alt": "L-iskrin ta' merħba ta' SpectraSpace li juri l-iskannjar tad-direttorju tad-dar u s-sommarju tad-daxxbord",
+  "slide_columns_alt": "It-tqassim tal-kolonna tal-app SpectraSpace macOS li juri fajls u direttorji magħżula skont id-daqs b'kategoriji kodifikati bil-kulur",
+  "slide_list_alt": "Il-veduta tal-lista tas-siġra tal-app SpectraSpace macOS li turi fowlders imbejta u daqsijiet tal-fajls",
+  "slide_treemap_alt": "It-treemap ġerarkika tal-app SpectraSpace macOS li turi l-ħażna tad-diska bħala rettangoli mbejta kodifikati bil-kulur",
+  "slide_sunburst_alt": "Iċ-ċart sunburst konċentriku tal-app SpectraSpace macOS li tirrappreżenta s-setturi u d-daqsijiet tad-diska",
+  "slide_duplicates_alt": "L-interface tad-detector tad-duplikati tal-app SpectraSpace macOS li turi gruppi duplikati b'għażliet għall-iskart"
 }

@@ -147,5 +147,11 @@
   "why_sandbox_folders": "ఫోల్డర్లను",
   "why_question": "ఎందుకు?",
   "this_file": "ఈ ఫైల్",
-  "this_folder": "ఈ ఫోల్డర్"
+  "this_folder": "ఈ ఫోల్డర్",
+  "min_size": "కనీస పరిమాణం",
+  "filtered_size": "ఫిల్టర్ చేయబడిన పరిమాణం",
+  "no_duplicates_above_min_size": "{minSize} కంటే ఎక్కువ నకలు ఫైల్‌లు కనుగొనబడలేదు. {count} ఫైల్‌లు ఫిల్టర్ చేయబడ్డాయి.",
+  "clear_filter": "అన్ని ఫైల్‌లను చూపించు",
+  "smaller_files_filtered": "{count} చిన్న ఫైల్‌లు ఫిల్టర్ చేయబడ్డాయి",
+  "comparing_files": "ఫైల్‌లను పోల్చుతోంది..."
 }

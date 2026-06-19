@@ -197,6 +197,17 @@ export function isBlockedPath(path, homePath) {
   return false;
 }
 
+export function isPathUndeletable(path, isSandboxed) {
+  if (!isSandboxed || !path) return false;
+  const lower = path.toLowerCase();
+  return lower.startsWith("/system") ||
+         lower.startsWith("/library") ||
+         lower.startsWith("/usr") ||
+         lower.startsWith("/opt/homebrew") ||
+         lower.startsWith("/bin") ||
+         lower.startsWith("/sbin");
+}
+
 export function shouldShowSternWarning(path, homePath) {
   if (!path) return false;
   const cleanPath = path.replace(/\/$/, "").toLowerCase();

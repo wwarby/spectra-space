@@ -147,5 +147,11 @@
   "why_sandbox_folders": "φακέλων",
   "why_question": "Γιατί;",
   "this_file": "αυτό το αρχείο",
-  "this_folder": "αυτός ο φάκελος"
+  "this_folder": "αυτός ο φάκελος",
+  "min_size": "Ελάχιστο μέγεθος",
+  "filtered_size": "Φιλτραρισμένο μέγεθος",
+  "no_duplicates_above_min_size": "Δεν βρέθηκαν διπλότυπα πάνω από {minSize}. Έχουν φιλτραριστεί {count} αρχεία.",
+  "clear_filter": "Εμφάνιση όλων των αρχείων",
+  "smaller_files_filtered": "Φιλτραρίστηκαν {count} μικρότερα αρχεία",
+  "comparing_files": "Σύγκριση αρχείων..."
 }

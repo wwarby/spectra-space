@@ -14,6 +14,7 @@
 }
 
 .contextMenuItem {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -25,24 +26,47 @@
   transition: all 0.15s ease;
 }
 
-.contextMenuItem:hover {
-  background: rgb(99 102 241 / 25%);
-  color: #fff;
-}
-
-.contextMenuItem.disabledMenuItem {
-  opacity: 0.35;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
 .contextMenuItem .menuItemIcon {
   color: var(--text-secondary);
   transition: color 0.15s ease;
 }
 
+.contextMenuItem.disabledMenuItem {
+  cursor: not-allowed;
+}
+
+.contextMenuItem.disabledMenuItem > span {
+  opacity: 0.35;
+}
+
+.contextMenuItem.disabledMenuItem > .menuItemIcon {
+  opacity: 0.35;
+}
+
+.contextMenuItem:hover {
+  background: rgb(99 102 241 / 25%);
+  color: #fff;
+}
+
 .contextMenuItem:hover .menuItemIcon {
   color: #fff;
+}
+
+.contextMenuItem.deleteOption {
+  color: #f87171;
+}
+
+.contextMenuItem.deleteOption .menuItemIcon {
+  color: #ef4444;
+}
+
+.contextMenuItem.deleteOption:hover {
+  background: rgb(239 68 68 / 20%);
+  color: #fca5a5;
+}
+
+.contextMenuItem.deleteOption:hover .menuItemIcon {
+  color: #fca5a5;
 }
 
 .contextMenuDivider {
@@ -51,21 +75,78 @@
   margin: 4px 0;
 }
 
-.contextMenuItem.deleteOption {
+.contextMenuItem.disabledMenuItem:hover {
+  background: none;
+  color: var(--text-primary);
+}
+
+.contextMenuItem.disabledMenuItem:hover .menuItemIcon {
+  color: var(--text-secondary);
+}
+
+.contextMenuItem.disabledMenuItem:hover.deleteOption {
   color: #f87171;
 }
 
-.contextMenuItem.deleteOption:hover {
-  background: rgb(239 68 68 / 20%);
-  color: #fca5a5;
-}
-
-.contextMenuItem.deleteOption .menuItemIcon {
+.contextMenuItem.disabledMenuItem:hover.deleteOption .menuItemIcon {
   color: #ef4444;
 }
 
-.contextMenuItem.deleteOption:hover .menuItemIcon {
-  color: #fca5a5;
+/* Tooltip styles inside Context Menu Item */
+.menuItemTooltip {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 250px;
+  background: rgb(18 18 38 / 95%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 10%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 50%), 0 0 12px rgb(99 102 241 / 15%);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 10000;
+  text-align: left;
+}
+
+.tooltipRight {
+  left: calc(100% + 8px);
+}
+
+.tooltipRight::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent rgb(18 18 38 / 95%) transparent transparent;
+}
+
+.tooltipLeft {
+  right: calc(100% + 8px);
+}
+
+.tooltipLeft::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent rgb(18 18 38 / 95%);
+}
+
+.contextMenuItem:hover .menuItemTooltip {
+  opacity: 1;
 }
 
 @keyframes scale-up {

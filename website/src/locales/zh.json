@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "智能自动选择重复副本",
   "slide_duplicates_feat_3": "安全地将选定文件移至 macOS 废纸篓",
   "nav_features": "功能",
-  "features_seo_desc": "探索 SpectraSpace 的交互式存储空间可视化工具、重复文件查找器 and 核心功能。用户可以轻松扫描外部硬盘与本地驱动器，查找并清理重复文件及无用的大文件，从而迅速释放 macOS 系统中宝贵的磁盘空间并优化系统性能。",
+  "features_seo_desc": "探索 SpectraSpace 强大的交互式磁盘空间可视化工具、重复文件查找器以及其它丰富而实用的核心功能。您可以完全免费地在安全沙盒模式下扫描个人主目录，也可以选择购买 Pro 订阅版本以解锁自定义文件夹与外部硬盘的极速扫描体验。",
   "features_page_title": "功能",
   "features_page_subtitle": "探索 SpectraSpace 闪电般快速的性能与精美的可视化界面。",
-  "table_feat_external": "扫描外部硬盘"
+  "table_feat_external": "扫描外部硬盘",
+  "slide_welcome_alt": "SpectraSpace 欢迎界面，显示主目录扫描和仪表板摘要",
+  "slide_columns_alt": "SpectraSpace macOS 应用列布局，显示按大小排序的文件和目录，并带有颜色编码类别",
+  "slide_list_alt": "SpectraSpace macOS 应用树状列表视图，显示嵌套文件夹 and 文件大小",
+  "slide_treemap_alt": "SpectraSpace macOS 应用分层矩形树图，将磁盘存储显示为嵌套的颜色编码矩形",
+  "slide_sunburst_alt": "SpectraSpace macOS 应用同心旭日图，表示磁盘扇区和大小",
+  "slide_duplicates_alt": "SpectraSpace macOS 应用重复文件查找器界面，显示重复组并提供移至废纸篓的选项"
 }

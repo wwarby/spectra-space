@@ -1,6 +1,6 @@
 import PrivacyPage from '../../components/pages/PrivacyPage/PrivacyPage';
 import PageLayout from '../../components/organisms/PageLayout/PageLayout';
-import { makeGenerateMetadata, getPageProps } from '../../route-helpers';
+import { makeGenerateMetadata, getPageProps, getBreadcrumbSchema } from '../../route-helpers';
 
 export const generateMetadata = makeGenerateMetadata({
   path: 'privacy',
@@ -11,8 +11,14 @@ export const generateMetadata = makeGenerateMetadata({
 
 export default function Privacy() {
   const { lang, dict } = getPageProps();
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'privacy', pageName: dict.privacy_title || 'Privacy Policy' });
+
   return (
     <PageLayout lang={lang} dict={dict}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <PrivacyPage dict={dict} />
     </PageLayout>
   );

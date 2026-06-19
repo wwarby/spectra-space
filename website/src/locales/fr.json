@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Sélection automatique intelligente des copies de doublons",
   "slide_duplicates_feat_3": "Déplacer les fichiers sélectionnés en toute sécurité vers la Corbeille macOS",
   "nav_features": "Fonctionnalités",
-  "features_seo_desc": "Découvrez les outils interactifs de visualisation, le détecteur de doublons et les fonctions clés de SpectraSpace. Analysez les disques externes sur macOS.",
+  "features_seo_desc": "Découvrez les visualisations de stockage, le chercheur de doublons et les fonctions de SpectraSpace. Comparez la version sandbox gratuite et l'abonnement Pro.",
   "features_page_title": "Fonctionnalités",
   "features_page_subtitle": "Découvrez les performances fulgurantes et les magnifiques visualisations de SpectraSpace.",
-  "table_feat_external": "Analyser les disques durs externes"
+  "table_feat_external": "Analyser les disques durs externes",
+  "slide_welcome_alt": "Écran d'accueil de SpectraSpace montrant le scan du dossier personnel et le résumé du tableau de bord",
+  "slide_columns_alt": "Disposition en colonnes de l'application macOS SpectraSpace affichant les fichiers et dossiers triés par taille avec des catégories colorées",
+  "slide_list_alt": "Vue en liste arborescente de l'application macOS SpectraSpace montrant les dossiers imbriqués et la taille des fichiers",
+  "slide_treemap_alt": "Treemap hiérarchique de l'application macOS SpectraSpace montrant le stockage sous forme de rectangles imbriqués et colorés",
+  "slide_sunburst_alt": "Graphique sunburst concentrique de l'application macOS SpectraSpace représentant les secteurs de disque et les tailles",
+  "slide_duplicates_alt": "Interface du chercheur de doublons de l'application macOS SpectraSpace montrant les groupes de doublons avec options de suppression"
 }
