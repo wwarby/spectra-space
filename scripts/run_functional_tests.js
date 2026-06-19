@@ -21,6 +21,9 @@ try {
   console.log("\n--- Part 6: Sandbox Deletion Tooltip Tests ---");
   execSync('node scripts/tests_sandbox_deletion.js', { stdio: 'inherit' });
 
+  console.log("\n--- Part 7: Duplicate Finder Slider Tests ---");
+  execSync('node scripts/tests_duplicate_slider.js', { stdio: 'inherit' });
+
   console.log("\n==================================================");
   console.log("🎉 All functional test suites completed successfully!");
   console.log("==================================================");

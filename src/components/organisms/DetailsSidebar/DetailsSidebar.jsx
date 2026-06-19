@@ -1,23 +1,13 @@
 import React from "react";
 import { Folder, File, Trash2, HardDrive, Info } from "lucide-react";
 import { t } from "../../../i18n";
-import { formatBytes, formatDate, deduplicateCheckedItems, invoke } from "../../../utils";
+import { formatBytes, formatDate, deduplicateCheckedItems, invoke, isPathUndeletable } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
 import DistributionChart from "../../molecules/DistributionChart/DistributionChart";
 import Tooltip from "../../atoms/Tooltip/Tooltip";
 import styles from "./DetailsSidebar.module.css";
+import tooltipStyles from "../../atoms/Tooltip/Tooltip.module.css";
 
-
-function isPathUndeletable(path, isSandboxed) {
-  if (!isSandboxed || !path) return false;
-  const lower = path.toLowerCase();
-  return lower.startsWith("/system") ||
-         lower.startsWith("/library") ||
-         lower.startsWith("/usr") ||
-         lower.startsWith("/opt/homebrew") ||
-         lower.startsWith("/bin") ||
-         lower.startsWith("/sbin");
-}
 
 export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTrash, hideDeleteBtn }) {
   const { isSandboxed } = useAppStateContext();
@@ -177,8 +167,8 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
           {isSingleUndeletable ? (
             <Tooltip
               content={
-                <div className={styles.tooltipContentWithIcon}>
-                  <Info size={14} aria-hidden="true" />
+                <div className={tooltipStyles.tooltipContentWithIcon}>
+                  <Info size={18} aria-hidden="true" />
                   <span>{t("tooltip_undeletable_single", { thisItem })}</span>
                 </div>
               }
@@ -195,8 +185,8 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
             <Tooltip
               content={
                 hasUndeletable ? (
-                  <div className={styles.tooltipContentWithIcon}>
-                    <Info size={14} aria-hidden="true" />
+                  <div className={tooltipStyles.tooltipContentWithIcon}>
+                    <Info size={18} aria-hidden="true" />
                     <span>{t("tooltip_undeletable_multiple")}</span>
                   </div>
                 ) : null

@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Slim outomatiese seleksie van duplikaatkopieë",
   "slide_duplicates_feat_3": "Skuif geselekteerde lêers veilig na die macOS-gemorsblik",
   "nav_features": "Kenmerke",
-  "features_seo_desc": "Verken die interaktiewe stoorvisualiseerders, duplikaatsoeker en kenmerke van SpectraSpace. Skandeer eksterne hardeskywe en maak skyfspasie oop op macOS.",
+  "features_seo_desc": "Verken interaktiewe stoorvisualiseerders, duplikaatsoeker en sleutelkenmerke van SpectraSpace. Vergelyk ons gratis sandbox-weergawe met die Pro-intekening.",
   "features_page_title": "Kenmerke",
   "features_page_subtitle": "Verken die blitsvinnige vermoëns en pragtige visualisasies van SpectraSpace.",
-  "table_feat_external": "Skandeer Eksterne Hardeskywe"
+  "table_feat_external": "Skandeer Eksterne Hardeskywe",
+  "slide_welcome_alt": "SpectraSpace-verwelkomingskerm wat tuisgids-skandering en paneelbordopsomming wys",
+  "slide_columns_alt": "SpectraSpace macOS-toepassing-kolomuitleg wat lêers en gidse wys wat volgens grootze gesorteer is met kleurgekodeerde kategorieë",
+  "slide_list_alt": "SpectraSpace macOS-toepassing-boomlysaansig wat geneste vouers en lêergroottes wys",
+  "slide_treemap_alt": "Hierargiese boomkaart van SpectraSpace macOS-toepassing wat skyfspasie as geneste kleurgekodeerde reghoeke wys",
+  "slide_sunburst_alt": "Konsentriese sonbarsdiagram van SpectraSpace macOS-toepassing wat skyfsektore en -groottes verteenwoordig",
+  "slide_duplicates_alt": "SpectraSpace macOS-toepassing-duplikaatsoeker-koppelvlak wat duplikaatgroepe wys met opsies om na die asblik te skuif"
 }

@@ -48,7 +48,7 @@ export default function HomePage({ lang, dict }) {
           </div>
         </div>
 
-        <div className={styles['hero-visual']}>
+        <div className={styles['hero-visual']} data-nosnippet>
           <div className={styles['visual-dashboard']}>
             <div className={styles['dashboard-header']}>
               <span className={`${styles.dot} ${styles['dot-r']}`}></span>

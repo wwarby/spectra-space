@@ -147,5 +147,11 @@
   "why_sandbox_folders": "foldera",
   "why_question": "Pse?",
   "this_file": "ky skedar",
-  "this_folder": "kjo dosje"
+  "this_folder": "kjo dosje",
+  "min_size": "Madhësia minimale",
+  "filtered_size": "Madhësia e filtruar",
+  "no_duplicates_above_min_size": "Nuk u gjetën dokumente të dyfishta mbi {minSize}. Janë filtruar {count} skedarë.",
+  "clear_filter": "Shfaq të gjithë skedarët",
+  "smaller_files_filtered": "Janë filtruar {count} skedarë më të vegjëli",
+  "comparing_files": "Duke krahasuar skedarët..."
 }

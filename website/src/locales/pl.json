@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Inteligentne automatyczne zaznaczanie duplikatów",
   "slide_duplicates_feat_3": "Bezpieczne przenoszenie wybranych plików do Kosza macOS",
   "nav_features": "Funkcje",
-  "features_seo_desc": "Odkryj interaktywne wizualizacje dysku, wyszukiwarkę duplikatów i kluczowe funkcje SpectraSpace. Skanuj dyski zewnętrzne i odzyskaj wolne miejsce na macOS.",
+  "features_seo_desc": "Poznaj interaktywne wizualizacje pamięci, wyszukiwarkę duplikatów i kluczowe funkcje SpectraSpace. Porównaj darmową edycję sandbox z subskrypcją Pro.",
   "features_page_title": "Funkcje",
   "features_page_subtitle": "Odkryj błyskawiczne możliwości i piękne wizualizacje SpectraSpace.",
-  "table_feat_external": "Skanuj zewnętrzne dyski twarde"
+  "table_feat_external": "Skanuj zewnętrzne dyski twarde",
+  "slide_welcome_alt": "Ekran powitalny SpectraSpace pokazujący skanowanie katalogu domowego i podsumowanie panelu",
+  "slide_columns_alt": "Układ kolumnowy aplikacji macOS SpectraSpace wyświetlający pliki i katalogi posortowane według rozmiaru z kategoriami kodowanymi kolorami",
+  "slide_list_alt": "Widok listy drzewiastej aplikacji macOS SpectraSpace pokazujący zagnieżdżone foldery i rozmiary plików",
+  "slide_treemap_alt": "Hierarchiczna mapa drzewa aplikacji macOS SpectraSpace pokazująca pamięć dyskową jako zagnieżdżone, kodowane kolorami prostokąty",
+  "slide_sunburst_alt": "Koncentryczny wykres sunburst aplikacji macOS SpectraSpace reprezentujący sektory i rozmiary dysków",
+  "slide_duplicates_alt": "Interfejs wyszukiwarki duplikatów aplikacji macOS SpectraSpace pokazujący grupy duplikatów z opcjami usuwania do kosza"
 }

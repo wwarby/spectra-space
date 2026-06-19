@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Intelligent Auto-Auswahl vun Duplikaten",
   "slide_duplicates_feat_3": "Ausgewielten Dateien sicher an de macOS-Dreckskëscht verréckelen",
   "nav_features": "Features",
-  "features_seo_desc": "Entdeckt déi interaktiv Späicher-Visualiséierungen, den Duplikat-Finder an d'Haaptfeatures vu SpectraSpace. Scannt extern Festplacken an optiméiert macOS.",
+  "features_seo_desc": "Entdeckt interaktiv Späicher-Visualiséierer, Duplikatfinder a Schlësselfunktioune vu SpectraSpace. Vergläicht eis gratis Sandbox-Editioun mat Pro.",
   "features_page_title": "Features",
   "features_page_subtitle": "Entdeckt déi blitzschnell Fäegkeeten an déi schéi Visualiséierunge vu SpectraSpace.",
-  "table_feat_external": "Extern Festplacke scannen"
+  "table_feat_external": "Extern Festplacke scannen",
+  "slide_welcome_alt": "SpectraSpace Wëllkomm-Bildschierm deen de Scane vum Heemverzeechnes an den Dashboard-Resumé weist",
+  "slide_columns_alt": "Spalten-Layout vun der SpectraSpace macOS-App déi Dateie wéisst an Ordner no Gréisst sortéiert mat faarfkodéierte Kategorien",
+  "slide_list_alt": "Baumlëscht-Ansicht vun der SpectraSpace macOS-App déi verschachtelt Ordner an Dateigréisste wéisst",
+  "slide_treemap_alt": "Hierarchesch Treemap vun der SpectraSpace macOS-App déi d'Diskspeicherung als verschachtelt faarfkodéiert Rechtecker wéisst",
+  "slide_sunburst_alt": "Koncentrescht Sunburst-Diagramm vun der SpectraSpace macOS-App dat Disk-Sektoren a Gréisste representéiert",
+  "slide_duplicates_alt": "Duplikatfinder-Interface vun der SpectraSpace macOS-App déi Duplikatgruppe wéisst mat Optioune fir an den Dreckskëscht ze réckelen"
 }

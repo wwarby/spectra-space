@@ -147,5 +147,11 @@
   "why_sandbox_folders": "கோப்புறைகளை",
   "why_question": "ஏன்?",
   "this_file": "இந்தக் கோப்பு",
-  "this_folder": "இந்தக் கோப்புறை"
+  "this_folder": "இந்தக் கோப்புறை",
+  "min_size": "குறைந்தபட்ச அளவு",
+  "filtered_size": "வடிகட்டப்பட்ட அளவு",
+  "no_duplicates_above_min_size": "{minSize} அளவுக்கு மேல் நகல் கோப்புகள் இல்லை. {count} கோப்புகள் வடிகட்டப்பட்டுள்ளன.",
+  "clear_filter": "அனைத்து கோப்புகளையும் காட்டு",
+  "smaller_files_filtered": "{count} சிறிய கோப்புகள் வடிகட்டப்பட்டுள்ளன",
+  "comparing_files": "கோப்புகளை ஒப்பிடுகிறது..."
 }

@@ -18,16 +18,28 @@ export default async function sitemap() {
 
   const routes = ['', ...subpages];
   const sitemapEntries = [];
+  const screenshots = [
+    `${baseUrl}/screenshots/homepage.png`,
+    `${baseUrl}/screenshots/scan_results_column.png`,
+    `${baseUrl}/screenshots/scan_results_list.png`,
+    `${baseUrl}/screenshots/scan_results_treemap.png`,
+    `${baseUrl}/screenshots/scan_results_sunburst.png`,
+    `${baseUrl}/screenshots/duplicate_finder.png`
+  ];
 
   // 1. Root-level English routes
   for (const route of routes) {
     const routePath = route ? `/${route}` : '';
-    sitemapEntries.push({
+    const entry = {
       url: `${baseUrl}${routePath}`,
       lastModified: new Date().toISOString(),
       changeFrequency: 'weekly',
       priority: route === '' ? 1.0 : 0.8,
-    });
+    };
+    if (route === '' || route === 'features') {
+      entry.images = screenshots;
+    }
+    sitemapEntries.push(entry);
   }
 
   // 2. Locale-prefixed routes for all 60 languages
@@ -37,12 +49,16 @@ export default async function sitemap() {
 
     for (const route of routes) {
       const routePath = route ? `/${route}` : '';
-      sitemapEntries.push({
+      const entry = {
         url: `${baseUrl}/${locale}${routePath}`,
         lastModified: new Date().toISOString(),
         changeFrequency: 'weekly',
         priority: route === '' ? 0.9 : 0.7,
-      });
+      };
+      if (route === '' || route === 'features') {
+        entry.images = screenshots;
+      }
+      sitemapEntries.push(entry);
     }
   }
 

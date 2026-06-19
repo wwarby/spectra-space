@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Protingas automatinis dublikatų kopijų pasirinkimas",
   "slide_duplicates_feat_3": "Saugiai perkelkite pasirinktus failus į macOS šiukšliadėžę",
   "nav_features": "Funkcijos",
-  "features_seo_desc": "Naršykite interaktyvias saugyklos vizualizacijas, dublikatų ieškiklį ir pagrindines SpectraSpace funkcijas. Skenuokite išorinius diskus ir atlaisvinkite vietos.",
+  "features_seo_desc": "Ištirkite interaktyvias „SpectraSpace“ saugyklos vizualizacijas, dublikatų ieškiklį ir funkcijas. Palyginkite nemokamą „sandbox“ versiją su „Pro“ prenumerata.",
   "features_page_title": "Funkcijos",
   "features_page_subtitle": "Naršykite žaibiškas SpectraSpace galimybes ir gražias vizualizacijas.",
-  "table_feat_external": "Skenuoti išorinius kietuosius diskus"
+  "table_feat_external": "Skenuoti išorinius kietuosius diskus",
+  "slide_welcome_alt": "„SpectraSpace“ pasveikinimo ekranas, rodantis namų katalogo nuskaitymą ir prietaisų skydelio suvestinę",
+  "slide_columns_alt": "„SpectraSpace“ macOS programėlės stulpelių išdėstymas, rodantis failus ir katalogus, surūšiuotus pagal dydį su spalvomis pažymėtomis kategorijomis",
+  "slide_list_alt": "„SpectraSpace“ macOS programėlės medžio sąrašo rodinys, rodantis įdėtuosius aplankus ir failų dydžius",
+  "slide_treemap_alt": "„SpectraSpace“ macOS programėlės hierarchinis medžio žemėlapis, rodantis disko saugyklą kaip įdėtuosius spalvomis pažymėtus stačiakampius",
+  "slide_sunburst_alt": "„SpectraSpace“ macOS programėlės koncentrinė „sunburst“ diagrama, vaizduojanti disko sektorius ir dydžius",
+  "slide_duplicates_alt": "„SpectraSpace“ macOS programėlės dublikatų ieškiklio sąsaja, rodanti dublikatų grupes su galimybe jas išmesti į šiukšliadėžę"
 }

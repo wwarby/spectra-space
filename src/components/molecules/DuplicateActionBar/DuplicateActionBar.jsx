@@ -7,6 +7,8 @@ import styles from "../../screens/DuplicateFinderScreen/DuplicateFinderScreen.mo
 export default function DuplicateActionBar({
   selectedCount,
   totalSelectedSize,
+  totalFilteredSize,
+  filteredFilesCount,
   totalMatches,
   onClean
 }) {
@@ -33,6 +35,18 @@ export default function DuplicateActionBar({
               {formatBytes(totalSelectedSize)}
             </strong>
           </div>
+          {totalFilteredSize > 0 && (
+            <div className={styles.statCard}>
+              <span className={styles.statLabel}>
+                {filteredFilesCount > 0
+                  ? t("smaller_files_filtered", { count: filteredFilesCount })
+                  : t("filtered_size")}
+              </span>
+              <strong className={styles.statValue}>
+                {formatBytes(totalFilteredSize)}
+              </strong>
+            </div>
+          )}
         </div>
       </div>
       <button

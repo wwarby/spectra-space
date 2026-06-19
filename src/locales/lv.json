@@ -147,5 +147,11 @@
   "why_sandbox_folders": "mapes",
   "why_question": "Kāpēc?",
   "this_file": "šis fails",
-  "this_folder": "šī mape"
+  "this_folder": "šī mape",
+  "min_size": "Minimālais izmērs",
+  "filtered_size": "Filtrētais izmērs",
+  "no_duplicates_above_min_size": "Nav atrasti dublikāti virs {minSize}. Ir atlasīti {count} faili.",
+  "clear_filter": "Rādīt visus failus",
+  "smaller_files_filtered": "Atlasīti {count} mazāki faili",
+  "comparing_files": "Failu salīdzināšana..."
 }

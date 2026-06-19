@@ -6,7 +6,10 @@ export default function DuplicateGroupList({
   groups,
   selectedPaths,
   onToggleFile,
-  onToggleGroup
+  onToggleGroup,
+  expandedPaths,
+  onToggleExpandPath,
+  onContextMenu
 }) {
   const [scrollTop, setScrollTop] = useState(0);
   const [containerHeight, setContainerHeight] = useState(600);
@@ -33,7 +36,15 @@ export default function DuplicateGroupList({
   };
 
   // Compute group layout
-  const groupHeights = groups.map(group => 56 + group.files.length * 52 + 2);
+  const groupHeights = groups.map(group => {
+    let extraHeight = 0;
+    group.files.forEach(file => {
+      if (expandedPaths && expandedPaths.has(file.path)) {
+        extraHeight += 32;
+      }
+    });
+    return 56 + group.files.length * 52 + extraHeight + 2;
+  });
   const groupOffsets = [];
   let currentOffset = 0;
   for (let i = 0; i < groups.length; i++) {
@@ -89,6 +100,9 @@ export default function DuplicateGroupList({
         selectedPaths={selectedPaths}
         onToggleFile={onToggleFile}
         onToggleGroup={onToggleGroup}
+        expandedPaths={expandedPaths}
+        onToggleExpandPath={onToggleExpandPath}
+        onContextMenu={onContextMenu}
         style={{
           position: "absolute",
           top,

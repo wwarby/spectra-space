@@ -147,5 +147,11 @@
   "why_sandbox_folders": "fillteáin",
   "why_question": "Cén fáth?",
   "this_file": "an comhad seo",
-  "this_folder": "an fillteán seo"
+  "this_folder": "an fillteán seo",
+  "min_size": "Íosmhéid",
+  "filtered_size": "Méid Scagtha",
+  "no_duplicates_above_min_size": "Ní bheas aon mhacasamhlacha os cionn {minSize}. Scagadh {count} comhad.",
+  "clear_filter": "Taispeáin Gach Comhad",
+  "smaller_files_filtered": "Scagadh {count} comhad níos lú",
+  "comparing_files": "Comhad á gcur i gcomparáid..."
 }

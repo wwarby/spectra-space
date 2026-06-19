@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Dewis awtomatig craff o gopïau dyblyg",
   "slide_duplicates_feat_3": "Symud ffeiliau a ddewiswyd yn ddiogel i'r Sbwriel macOS",
   "nav_features": "Nodweddion",
-  "features_seo_desc": "Archwiliwch ddelweddwyr storio rhyngweithiol, darganfyddwr dyblygion a nodweddion SpectraSpace. Sganiwch yrwyr allanol i adennill gofod gwerthfawr ar macOS.",
+  "features_seo_desc": "Archwiliwch y gweledyddion storio rhyngweithiol, canfyddwr dyblygion, a nodweddion SpectraSpace. Cymharwch y rhifyn sandbox rhad ac am ddim â Pro.",
   "features_page_title": "Nodweddion",
   "features_page_subtitle": "Archwiliwch alluoedd cyflym mellt a delweddau hardd SpectraSpace.",
-  "table_feat_external": "Sganio Gyriannau Caled Allanol"
+  "table_feat_external": "Sganio Gyriannau Caled Allanol",
+  "slide_welcome_alt": "Sgrin groeso SpectraSpace yn dangos sgan cyfeiriadur cartref a chrynodeb o'r dangosfwrdd",
+  "slide_columns_alt": "Cynllun colofn ap macOS SpectraSpace yn dangos ffeiliau a chyfeiriaduron wedi'u didoli yn ôl maint gyda chategorïau wedi'u codio â lliw",
+  "slide_list_alt": "Golwg rhestr coeden ap macOS SpectraSpace yn dangos ffolderi nythog a meintiau ffeiliau",
+  "slide_treemap_alt": "Treemap hierarchaidd ap macOS SpectraSpace yn dangos storfa ddisg fetryalau nythog wedi'u codio â lliw",
+  "slide_sunburst_alt": "Siart sunburst consentrig ap macOS SpectraSpace yn cynrychioli sectorau a meintiau disg",
+  "slide_duplicates_alt": "Rhyngwyneb canfyddwr dyblygion ap macOS SpectraSpace yn dangos grwpiau dyblyg gydag opsiynau i symud i'r sbwriel"
 }

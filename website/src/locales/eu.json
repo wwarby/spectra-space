@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Bikoiztutako kopien hautapen automatiko adimenduna",
   "slide_duplicates_feat_3": "Mugitu hautatutako fitxategiak segurtasunez macOSeko Zakarrontzira",
   "nav_features": "Ezaugarriak",
-  "features_seo_desc": "Arakatu SpectraSpace-ren biltegiratze bisualizatzaile interaktiboak, bikoiztutako fitxategien bilatzailea eta ezaugarriak. Eskaneatu kanpoko diskoak macOSen.",
+  "features_seo_desc": "Arakatu SpectraSpaceren biltegiratze-bistaratzaile interaktiboak, bikoiztutako fitxategien bilatzailea eta ezaugarriak. Konparatu sandbox eta Pro.",
   "features_page_title": "Ezaugarriak",
   "features_page_subtitle": "Arakatu SpectraSpace-ren gaitasun azkarrak eta ikuspegi grafiko ederrak.",
-  "table_feat_external": "Eskaneatu kanpoko disko gogorrak"
+  "table_feat_external": "Eskaneatu kanpoko disko gogorrak",
+  "slide_welcome_alt": "SpectraSpace ongietorri-pantaila, etxeko direktorioaren eskaneatzea eta aginte-paneleko laburpena erakusten dituena",
+  "slide_columns_alt": "SpectraSpace macOS aplikazioaren zutabe-diseinua, tamainaren arabera ordenatutako fitxategiak eta direktorioak kolore-kodeen bidez erakusten dituena",
+  "slide_list_alt": "SpectraSpace macOS aplikazioaren zuhaitz-zerrenda ikuspegia, habiaratutako karpetak eta fitxategien tamainak erakusten dituena",
+  "slide_treemap_alt": "SpectraSpace macOS aplikazioaren zuhaitz-mapa hierarkikoa, diskoaren biltegiratzea kolorez kodetutako eta habiaratutako laukizuzen gisa erakusten duena",
+  "slide_sunburst_alt": "SpectraSpace macOS aplikazioaren sunburst diagrama zentrokidea, disko-sektoreak eta tamainak irudikatzen dituena",
+  "slide_duplicates_alt": "SpectraSpace macOS aplikazioaren bikoiztutako fitxategien bilatzailearen interfazea, bikoiztutako taldeak eta zakarrontzira botatzeko aukerak erakusten dituena"
 }

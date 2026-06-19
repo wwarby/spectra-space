@@ -1,7 +1,22 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import * as Sentry from "@sentry/react";
 import { invoke } from "../utils";
 import { t } from "../i18n";
+
+export const SIZE_STEPS = [
+  { label: "0 B", value: 0 },
+  { label: "1 MB", value: 1000 * 1000 },
+  { label: "10 MB", value: 10 * 1000 * 1000 },
+  { label: "25 MB", value: 25 * 1000 * 1000 },
+  { label: "50 MB", value: 50 * 1000 * 1000 },
+  { label: "100 MB", value: 100 * 1000 * 1000 },
+  { label: "250 MB", value: 250 * 1000 * 1000 },
+  { label: "500 MB", value: 500 * 1000 * 1000 },
+  { label: "1 GB", value: 1000 * 1000 * 1000 },
+  { label: "2.5 GB", value: 2.5 * 1000 * 1000 * 1000 },
+  { label: "5 GB", value: 5 * 1000 * 1000 * 1000 },
+  { label: "10 GB", value: 10 * 1000 * 1000 * 1000 }
+];
 
 /**
  * Hook managing duplicate finder scanning, selection, and cleaning logic.
@@ -18,7 +33,22 @@ export default function useDuplicateFinder({
   useDemoData
 }) {
   const [scanPath, setScanPath] = useState(initialScanPath || "");
-  const [groups, setGroups] = useState([]);
+  const [rawGroups, setRawGroups] = useState([]);
+  const [minSizeStepIdx, setMinSizeStepIdxState] = useState(() => {
+    const saved = localStorage.getItem("spectra-space-dup-min-size-idx");
+    if (saved !== null) {
+      const parsed = parseInt(saved, 10);
+      if (!isNaN(parsed) && parsed >= 0 && parsed < SIZE_STEPS.length) {
+        return parsed;
+      }
+    }
+    return 2; // Default to 10MB (index 2)
+  });
+
+  const setMinSizeStepIdx = (idx) => {
+    setMinSizeStepIdxState(idx);
+    localStorage.setItem("spectra-space-dup-min-size-idx", idx.toString());
+  };
   const [totalMatches, setTotalMatches] = useState(0);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
@@ -26,6 +56,19 @@ export default function useDuplicateFinder({
   const [successMsg, setSuccessMsg] = useState("");
   const [warningMsg, setWarningMsg] = useState("");
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+
+  // Auto-select all but the first file in each group
+  const autoSelect = useCallback((groupList) => {
+    setSelectedPaths(prev => {
+      const initialSelected = new Set(prev);
+      groupList.forEach(group => {
+        group.files.slice(1).forEach(file => {
+          initialSelected.add(file.path);
+        });
+      });
+      return initialSelected;
+    });
+  }, []);
 
   const loadDuplicates = useCallback(async (path = scanPath) => {
     setLoading(true);
@@ -48,7 +91,7 @@ export default function useDuplicateFinder({
 
       const mockGroups = getDemoDuplicates();
       setTotalMatches(mockGroups.length);
-      setGroups(mockGroups);
+      setRawGroups(mockGroups);
       autoSelect(mockGroups);
       setLoading(false);
       return;
@@ -60,10 +103,10 @@ export default function useDuplicateFinder({
       setProgress(100);
       await new Promise((resolve) => setTimeout(resolve, 250));
 
-      const rawGroups = result || [];
-      setTotalMatches(rawGroups.length);
-      const limited = rawGroups.slice(0, 200);
-      setGroups(limited);
+      const rawGroupsResult = result || [];
+      setTotalMatches(rawGroupsResult.length);
+      const limited = rawGroupsResult.slice(0, 200);
+      setRawGroups(limited);
       autoSelect(limited);
     } catch (err) {
       clearInterval(interval);
@@ -72,23 +115,14 @@ export default function useDuplicateFinder({
     } finally {
       setLoading(false);
     }
-  }, [scanPath, useDemoData, getDemoDuplicates]);
+  }, [scanPath, useDemoData, getDemoDuplicates, autoSelect]);
 
-  // Auto-select all but the first file in each group
-  function autoSelect(groupList) {
-    const initialSelected = new Set();
-    groupList.forEach(group => {
-      group.files.slice(1).forEach(file => {
-        initialSelected.add(file.path);
-      });
-    });
-    setSelectedPaths(initialSelected);
-  }
+
 
   // Restore cached results or load fresh
   useEffect(() => {
     if (duplicateResults && duplicateResults.path === scanPath) {
-      setGroups(duplicateResults.groups);
+      setRawGroups(duplicateResults.groups);
       setTotalMatches(duplicateResults.totalMatches);
       setSelectedPaths(duplicateResults.selectedPaths);
       setLoading(false);
@@ -100,15 +134,50 @@ export default function useDuplicateFinder({
 
   // Persist results for navigation back
   useEffect(() => {
-    if (!loading && groups.length > 0 && onSaveDuplicateResults) {
+    if (!loading && rawGroups.length > 0 && onSaveDuplicateResults) {
       onSaveDuplicateResults({
         path: scanPath,
-        groups,
+        groups: rawGroups,
         totalMatches,
         selectedPaths
       });
     }
-  }, [loading, scanPath, groups, totalMatches, selectedPaths, onSaveDuplicateResults]);
+  }, [loading, scanPath, rawGroups, totalMatches, selectedPaths, onSaveDuplicateResults]);
+
+  const deletePaths = async (pathsToClean) => {
+    if (useDemoData) {
+      setRawGroups((prevGroups) => {
+        const updated = prevGroups.map(group => {
+          const remainingFiles = group.files.filter(f => !pathsToClean.includes(f.path));
+          return { ...group, files: remainingFiles };
+        }).filter(group => group.files.length > 1);
+
+        setTotalMatches(updated.length);
+        return updated;
+      });
+
+      setSelectedPaths((prev) => {
+        const next = new Set(prev);
+        pathsToClean.forEach(p => next.delete(p));
+        return next;
+      });
+      return;
+    }
+
+    try {
+      await onTrashPaths(pathsToClean);
+      setSelectedPaths((prev) => {
+        const next = new Set(prev);
+        pathsToClean.forEach(p => next.delete(p));
+        return next;
+      });
+      await loadDuplicates();
+    } catch (err) {
+      console.error("Duplicate cleanup failed:", err);
+      Sentry.captureException(err);
+      throw err;
+    }
+  };
 
   const handle = {
     selectFolder: async () => {
@@ -150,21 +219,36 @@ export default function useDuplicateFinder({
 
     autoSelect: () => {
       setWarningMsg("");
-      autoSelect(groups);
+      const minSize = SIZE_STEPS[minSizeStepIdx].value;
+      const filtered = rawGroups.filter((g) => g.size >= minSize);
+      autoSelect(filtered);
     },
 
     unselectAll: () => {
-      setSelectedPaths(new Set());
       setWarningMsg("");
+      const minSize = SIZE_STEPS[minSizeStepIdx].value;
+      const filtered = rawGroups.filter((g) => g.size >= minSize);
+      const next = new Set(selectedPaths);
+      filtered.forEach(g => {
+        g.files.forEach(f => {
+          next.delete(f.path);
+        });
+      });
+      setSelectedPaths(next);
     },
 
     requestClean: () => {
-      if (selectedPaths.size === 0) return;
+      const minSize = SIZE_STEPS[minSizeStepIdx].value;
+      const filtered = rawGroups.filter((g) => g.size >= minSize);
+      const visiblePaths = Array.from(selectedPaths).filter(path =>
+        filtered.some(g => g.files.some(f => f.path === path))
+      );
+      if (visiblePaths.length === 0) return;
       setWarningMsg("");
 
       // Safety: prevent deleting ALL copies in any group
       let deletesAllInGroup = false;
-      for (const group of groups) {
+      for (const group of filtered) {
         const allSelected = group.files.every(f => selectedPaths.has(f.path));
         if (allSelected) {
           deletesAllInGroup = true;
@@ -182,34 +266,17 @@ export default function useDuplicateFinder({
 
     executeClean: async () => {
       setShowConfirmModal(false);
-      const pathsToClean = Array.from(selectedPaths);
-
-      if (useDemoData) {
-        setGroups((prevGroups) => {
-          const updated = prevGroups.map(group => {
-            const remainingFiles = group.files.filter(f => !selectedPaths.has(f.path));
-            return { ...group, files: remainingFiles };
-          }).filter(group => group.files.length > 1);
-
-          setTotalMatches(updated.length);
-          return updated;
-        });
-
-        setSuccessMsg(t("duplicates_reclaimed_msg"));
-        setSelectedPaths(new Set());
-        setTimeout(() => setSuccessMsg(""), 4000);
-        return;
-      }
-
+      const minSize = SIZE_STEPS[minSizeStepIdx].value;
+      const filtered = rawGroups.filter((g) => g.size >= minSize);
+      const visiblePaths = Array.from(selectedPaths).filter(path =>
+        filtered.some(g => g.files.some(f => f.path === path))
+      );
       try {
-        await onTrashPaths(pathsToClean);
+        await deletePaths(visiblePaths);
         setSuccessMsg(t("duplicates_reclaimed_msg"));
-        setSelectedPaths(new Set());
-        await loadDuplicates();
         setTimeout(() => setSuccessMsg(""), 4000);
-      } catch (err) {
-        console.error("Duplicate cleanup failed:", err);
-        Sentry.captureException(err);
+      } catch {
+        // Error already handled and logged in deletePaths
       }
     },
 
@@ -217,6 +284,23 @@ export default function useDuplicateFinder({
   };
 
   // Compute derived values
+  const minSize = SIZE_STEPS[minSizeStepIdx].value;
+  const groups = useMemo(() => {
+    return rawGroups.filter((g) => g.size >= minSize);
+  }, [rawGroups, minSize]);
+
+  const selectedCount = Array.from(selectedPaths).filter(path =>
+    groups.some(g => g.files.some(f => f.path === path))
+  ).length;
+
+  const totalFilteredSize = rawGroups
+    .filter(g => g.size < minSize)
+    .reduce((acc, g) => acc + (g.size * g.files.length), 0);
+
+  const filteredFilesCount = rawGroups
+    .filter(g => g.size < minSize)
+    .reduce((acc, g) => acc + g.files.length, 0);
+
   const totalSelectedSize = groups.reduce((acc, group) => {
     const selectedCountInGroup = group.files.filter(f => selectedPaths.has(f.path)).length;
     return acc + (selectedCountInGroup * group.size);
@@ -233,12 +317,19 @@ export default function useDuplicateFinder({
     loading,
     progress,
     selectedPaths,
+    setSelectedPaths,
     successMsg,
     warningMsg,
     showConfirmModal,
     setShowConfirmModal,
     totalSelectedSize,
     totalWastedSpace,
-    handle
+    handle,
+    deletePaths,
+    minSizeStepIdx,
+    setMinSizeStepIdx,
+    selectedCount,
+    totalFilteredSize,
+    filteredFilesCount
   };
 }

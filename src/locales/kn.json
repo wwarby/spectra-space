@@ -147,5 +147,11 @@
   "why_sandbox_folders": "ಫೋಲ್ಡರ್‌ಗಳನ್ನು",
   "why_question": "ಏಕೆ?",
   "this_file": "ಈ ಫೈಲ್",
-  "this_folder": "ಈ ಫೋಲ್ಡರ್"
+  "this_folder": "ಈ ಫೋಲ್ಡರ್",
+  "min_size": "ಕನಿಷ್ಠ ಗಾತ್ರ",
+  "filtered_size": "ಹಿಂದಿನ ಗಾತ್ರ",
+  "no_duplicates_above_min_size": "{minSize} ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ನಕಲಿ ಫೈಲ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ. {count} ಫೈಲ್‌ಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಲಾಗಿದೆ.",
+  "clear_filter": "ಎಲ್ಲಾ ಫೈಲ್‌ಗಳನ್ನು ತೋರಿಸಿ",
+  "smaller_files_filtered": "{count} ಸಣ್ಣ ಫೈಲ್‌ಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಲಾಗಿದೆ",
+  "comparing_files": "ಫೈಲ್‌ಗಳನ್ನು ಹೋಲಿಸಲಾಗುತ್ತಿದೆ..."
 }

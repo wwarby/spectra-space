@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Snjallt sjálfvirkt val á afritum",
   "slide_duplicates_feat_3": "Færðu valdar skrár örugglega í macOS ruslið",
   "nav_features": "Eiginleikar",
-  "features_seo_desc": "Kannaðu gagnvirka geymslumyndgerð, tvítekningarleit og kjarnaeiginleika SpectraSpace. Skannaðu ytri harða diska og endurheimtu dýrmætt pláss á macOS.",
+  "features_seo_desc": "Kannaðu gagnvirka geymslumyndara, afritaleitara og helstu eiginleika SpectraSpace. Berðu saman ókeypis sandbox útgáfu okkar við Pro áskriftina.",
   "features_page_title": "Eiginleikar",
   "features_page_subtitle": "Kannaðu leifturhraða getu og fallegar myndrænar framsetningar SpectraSpace.",
-  "table_feat_external": "Skanna ytri harða diska"
+  "table_feat_external": "Skanna ytri harða diska",
+  "slide_welcome_alt": "SpectraSpace velkommaskjár sem sýnir skönnun á heimasvæði og samantekt á stjórnborði",
+  "slide_columns_alt": "Dálkauppröðun SpectraSpace macOS appsins sem sýnir skrár og möppur flokkaðar eftir stærð med litakóðuðum flokkum",
+  "slide_list_alt": "Trélistasýn SpectraSpace macOS appsins sem sýnir innfelldar möppur og skráarstærðir",
+  "slide_treemap_alt": "Hierarkískt trékort SpectraSpace macOS appsins sem sýnir diskpláss sem innfellda litakóðaða rétthyrninga",
+  "slide_sunburst_alt": "Sammiðja sunburst-mynd SpectraSpace macOS appsins sem sýnir diskgeira og stærðir",
+  "slide_duplicates_alt": "Afritaleitarviðmót SpectraSpace macOS appsins sem sýnir afritahópa með möguleika á að henda in ruslið"
 }

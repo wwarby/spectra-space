@@ -147,5 +147,11 @@
   "why_sandbox_folders": "mapa",
   "why_question": "Zašto?",
   "this_file": "ova datoteka",
-  "this_folder": "ova mapa"
+  "this_folder": "ova mapa",
+  "min_size": "Minimalna veličina",
+  "filtered_size": "Filtrirana veličina",
+  "no_duplicates_above_min_size": "Nisu pronađeni duplikati iznad {minSize}. Filtrirano je {count} datoteka.",
+  "clear_filter": "Prikaži sve datoteke",
+  "smaller_files_filtered": "{count} manjih datoteka filtrirano",
+  "comparing_files": "Usporedba datoteka..."
 }

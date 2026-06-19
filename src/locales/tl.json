@@ -147,5 +147,11 @@
   "why_sandbox_folders": "mga folder",
   "why_question": "Bakit?",
   "this_file": "file na ito",
-  "this_folder": "folder na ito"
+  "this_folder": "folder na ito",
+  "min_size": "Minimum na Laki",
+  "filtered_size": "Na-filter na Laki",
+  "no_duplicates_above_min_size": "Walang nahanap na mga duplicate sa itaas ng {minSize}. Na-filter ang {count} na file.",
+  "clear_filter": "Ipakita ang Lahat ng File",
+  "smaller_files_filtered": "{count} mas maliliit na file ang na-filter",
+  "comparing_files": "Inihahambing ang mga file..."
 }

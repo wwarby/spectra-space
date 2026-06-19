@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Smart automatiskt val av dubblettkopior",
   "slide_duplicates_feat_3": "Flytta valda filer säkert till macOS papperskorg",
   "nav_features": "Funktioner",
-  "features_seo_desc": "Utforska interaktiva lagringsvisualiseringer, dublettletare och nyckelfunktioner i SpectraSpace. Skanna externa diskar och frigör värdefullt utrymme på macOS.",
+  "features_seo_desc": "Utforska interaktiva lagringsvisualiseringar, duplikatsökare och nyckelfunktioner i SpectraSpace. Jämför vår gratis sandbox-utgåva med Pro-prenumerationen.",
   "features_page_title": "Funktioner",
   "features_page_subtitle": "Utforska den blixtsnabba prestandan och de vackra visualiseringarna i SpectraSpace.",
-  "table_feat_external": "Skanna externa hårddiskar"
+  "table_feat_external": "Skanna externa hårddiskar",
+  "slide_welcome_alt": "SpectraSpace välkomstskärm som visar skanning av hemkatalogen och instrumentspanelsöversikt",
+  "slide_columns_alt": "Kolumnlayout för SpectraSpace macOS-app som visar filer och kataloger sorterade efter storlek med färgkodade kategorier",
+  "slide_list_alt": "Trädlistevy för SpectraSpace macOS-app som visar nästlade mappar och filstorlekar",
+  "slide_treemap_alt": "Hierarkisk treemap för SpectraSpace macOS-app som visar hårddisklagring som nästlade färgkodade rektanglar",
+  "slide_sunburst_alt": "Koncentriskt sunburst-diagram for SpectraSpace macOS-app som representerar disksektorer och storlekar",
+  "slide_duplicates_alt": "Duplikatsökargränssnitt för SpectraSpace macOS-app som visar duplikatgrupper med alternativ for att kasta"
 }

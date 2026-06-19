@@ -147,5 +147,11 @@
   "why_sandbox_folders": "文件夹",
   "why_question": "为什么？",
   "this_file": "此文件",
-  "this_folder": "此文件夹"
+  "this_folder": "此文件夹",
+  "min_size": "最小大小",
+  "filtered_size": "过滤大小",
+  "no_duplicates_above_min_size": "未发现大于 {minSize} 的重复文件。{count} 个文件被过滤。",
+  "clear_filter": "显示所有文件",
+  "smaller_files_filtered": "{count} 个较小文件已过滤",
+  "comparing_files": "正在比较文件..."
 }

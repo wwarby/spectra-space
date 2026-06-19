@@ -147,5 +147,11 @@
   "why_sandbox_folders": "mappen",
   "why_question": "Waarom?",
   "this_file": "dit bestand",
-  "this_folder": "deze map"
+  "this_folder": "deze map",
+  "min_size": "Min. grootte",
+  "filtered_size": "Gefilterde grootte",
+  "no_duplicates_above_min_size": "Geen duplicaten gevonden groter dan {minSize}. {count} bestanden zijn gefilterd.",
+  "clear_filter": "Toon alle bestanden",
+  "smaller_files_filtered": "{count} kleinere bestanden gefilterd",
+  "comparing_files": "Bestanden vergelijken..."
 }

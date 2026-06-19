@@ -147,5 +147,11 @@
   "why_sandbox_folders": "vouers",
   "why_question": "Hoekom?",
   "this_file": "hierdie lêer",
-  "this_folder": "hierdie gids"
+  "this_folder": "hierdie gids",
+  "min_size": "Minimum grootte",
+  "filtered_size": "Gefiltreerde grootte",
+  "no_duplicates_above_min_size": "Geen duplikate bo {minSize} gevind nie. {count} lêers is uitgefiltreer.",
+  "clear_filter": "Wys Alle Lêers",
+  "smaller_files_filtered": "{count} kleiner lêers is uitgefiltreer",
+  "comparing_files": "Lêers word vergelyk..."
 }

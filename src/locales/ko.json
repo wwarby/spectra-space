@@ -147,5 +147,11 @@
   "why_sandbox_folders": "폴дер를",
   "why_question": "왜?",
   "this_file": "이 파일",
-  "this_folder": "이 폴더"
+  "this_folder": "이 폴더",
+  "min_size": "최소 크기",
+  "filtered_size": "필터링된 크기",
+  "no_duplicates_above_min_size": "{minSize} 이상의 중복 파일이 없습니다. {count}개의 파일이 필터링되었습니다.",
+  "clear_filter": "모든 파일 표시",
+  "smaller_files_filtered": "{count}개의 작은 파일 필터링됨",
+  "comparing_files": "파일 비교 중..."
 }

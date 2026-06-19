@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Dublikātu kopiju vieda automātiska atlase",
   "slide_duplicates_feat_3": "Droši pārvietojiet atlasītos failus uz macOS miskasti",
   "nav_features": "Funkcijas",
-  "features_seo_desc": "Izpētiet SpectraSpace interaktīvās krātuves vizualizācijas, dublikātu meklētāju un pamatfunkcijas. Skenējiet ārējos diskus un atbrīvojiet vietu macOS.",
+  "features_seo_desc": "Izpētiet SpectraSpace interaktīvos krātuves vizualizatorus, dublikātu meklētāju un galvenās funkcijas. Salīdziniet bezmaksas sandbox versiju ar Pro abonementu.",
   "features_page_title": "Funkcijas",
   "features_page_subtitle": "Izpētiet SpectraSpace zibenīgās iespējas un skaistās vizualizācijas.",
-  "table_feat_external": "Skenēt ārējos cietos diskus"
+  "table_feat_external": "Skenēt ārējos cietos diskus",
+  "slide_welcome_alt": "SpectraSpace sākuma ekrāns, kurā parādīta mājas direktorija skenēšana un paneļa kopsavilkums",
+  "slide_columns_alt": "SpectraSpace macOS lietotnes kolonnu izkārtojums, kurā faili un direktoriji ir sakārtoti pēc lieluma ar krāsu kodētām kategorijām",
+  "slide_list_alt": "SpectraSpace macOS lietotnes koka saraksta skats, kurā parādītas ligzdotas mapes un failu izmēri",
+  "slide_treemap_alt": "Hierarhiska koka karte SpectraSpace macOS lietotnē, kurā diska krātuve parādīta kā ligzdoti krāsu kodēti taisnstūri",
+  "slide_sunburst_alt": "Koncentriska sunburst diagramma SpectraSpace macOS lietotnē, kas attēlo diska sektorus un izmērus",
+  "slide_duplicates_alt": "Dublikātu meklētāja saskarne SpectraSpace macOS lietotnē, kurā parādītas dublikātu grupas ar iespējām tās izmest miskastē"
 }

@@ -147,5 +147,11 @@
   "why_sandbox_folders": "mapper",
   "why_question": "Hvorfor?",
   "this_file": "denne fil",
-  "this_folder": "denne mappe"
+  "this_folder": "denne mappe",
+  "min_size": "Min. størrelse",
+  "filtered_size": "Filtreret størrelse",
+  "no_duplicates_above_min_size": "Ingen dubletter fundet over {minSize}. {count} filer er filtreret fra.",
+  "clear_filter": "Vis alle filer",
+  "smaller_files_filtered": "{count} mindre filer filtreret fra",
+  "comparing_files": "Sammenligner filer..."
 }

@@ -147,5 +147,11 @@
   "why_sandbox_folders": "ഫോൾഡറുകൾ",
   "why_question": "എന്തുകൊണ്ട്?",
   "this_file": "ഈ ഫയൽ",
-  "this_folder": "ഈ ഫോൾഡർ"
+  "this_folder": "ഈ ഫോൾഡർ",
+  "min_size": "കുറഞ്ഞ വലുപ്പം",
+  "filtered_size": "ഫിൽട്ടർ ചെയ്ത വലുപ്പം",
+  "no_duplicates_above_min_size": "{minSize} ന് മുകളിൽ ഇരട്ടിപ്പുകൾ ഒന്നും കണ്ടെത്തിയില്ല. {count} ഫയലുകൾ ഫിൽട്ടർ ചെയ്തു.",
+  "clear_filter": "എല്ലാ ഫയലുകളും കാണിക്കുക",
+  "smaller_files_filtered": "{count} ചെറിയ ഫയലുകൾ ഫിൽട്ടർ ചെയ്തു",
+  "comparing_files": "ഫയലുകൾ താരതമ്യം ചെയ്യുന്നു..."
 }

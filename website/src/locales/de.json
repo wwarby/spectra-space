@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Intelligente Auto-Auswahl von Duplikaten",
   "slide_duplicates_feat_3": "Ausgewählte Dateien sicher in den macOS-Papierkorb verschieben",
   "nav_features": "Funktionen",
-  "features_seo_desc": "Entdecken Sie interaktive Speicher-Visualisierungen, den Duplikat-Finder und Kernfunktionen von SpectraSpace. Scannen Sie externe Festplatten unter macOS.",
+  "features_seo_desc": "Entdecken Sie interaktive Speicher-Visualisierer, Duplikatfinder und Funktionen von SpectraSpace. Vergleichen Sie die freie Sandbox mit der Pro-Version.",
   "features_page_title": "Funktionen",
   "features_page_subtitle": "Entdecken Sie die blitzschnelle Leistung und die wunderschönen Visualisierungen von SpectraSpace.",
-  "table_feat_external": "Externe Festplatten scannen"
+  "table_feat_external": "Externe Festplatten scannen",
+  "slide_welcome_alt": "SpectraSpace Willkommensbildschirm mit Benutzerverzeichnis-Scan und Dashboard-Übersicht",
+  "slide_columns_alt": "Spaltenlayout der SpectraSpace macOS-App mit nach Größe sortierten Dateien und Ordnern sowie farbcodierten Kategorien",
+  "slide_list_alt": "Baumlistenansicht der SpectraSpace macOS-App mit verschachtelten Ordnern und Dateigrößen",
+  "slide_treemap_alt": "Hierarchisches Kacheldiagramm der SpectraSpace macOS-App, das den Festplattenspeicher als verschachtelte, farbcodierte Rechtecke anzeigt",
+  "slide_sunburst_alt": "Koncentrisches Sonnendiagramm der SpectraSpace macOS-App zur Darstellung von Festplattenektoren und -größen",
+  "slide_duplicates_alt": "Duplikatfinder-Benutzeroberfläche der SpectraSpace macOS-App mit Anzeige von Duplikatgruppen und Optionen zum Löschen"
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { FolderOpen, Send, CheckCircle, AlertCircle, X, LifeBuoy } from 'lucide-react';
 import TelemetryCard from '../../molecules/TelemetryCard/TelemetryCard';
 import Button from '../../atoms/Button/Button';
@@ -17,6 +17,12 @@ export default function SupportPage({ dict }) {
   const [attachments, setAttachments] = useState([]); // Array of { name, data (base64) }
   const [isDragging, setIsDragging] = useState(false);
   const [telemetry, setTelemetry] = useState(null);
+  const [honeypot, setHoneypot] = useState('');
+  const mountTimeRef = useRef(0);
+
+  useEffect(() => {
+    mountTimeRef.current = Date.now();
+  }, []);
 
   const handleFiles = (files) => {
     const allowedTypes = ['image/', 'video/', 'text/', 'application/json'];
@@ -68,6 +74,28 @@ export default function SupportPage({ dict }) {
     },
     async submit(e) {
       e.preventDefault();
+      if (honeypot) {
+        setFormStatus('success');
+        setFormName('');
+        setFormEmail('');
+        setFormSubject('');
+        setFormMessage('');
+        setAttachments([]);
+        setHoneypot('');
+        return;
+      }
+
+      // Check submission speed: reject if submitted in less than 2 seconds (typical of spam bots)
+      const timeElapsed = Date.now() - mountTimeRef.current;
+      if (timeElapsed < 2000) {
+        setFormStatus('success');
+        setFormName('');
+        setFormEmail('');
+        setFormSubject('');
+        setFormMessage('');
+        setAttachments([]);
+        return;
+      }
       setFormStatus('loading');
 
       try {
@@ -159,7 +187,7 @@ export default function SupportPage({ dict }) {
       </div>
 
       <div className={styles['support-grid']}>
-        <div className={`${styles['support-card']} ${styles['glass-panel']}`}>
+        <div className={`${styles['support-card']} ${styles['glass-panel']}`} data-nosnippet>
           {formStatus === 'success' ? (
             <div className={`${styles['status-container']} ${styles['success-msg']}`}>
               <CheckCircle className={styles['status-icon']} size={48} aria-hidden="true" />
@@ -176,6 +204,19 @@ export default function SupportPage({ dict }) {
             </div>
           ) : (
             <form onSubmit={handle.submit} className={styles['support-form']}>
+              {/* Honeypot field for spam prevention */}
+              <div className={styles['hidden-honeypot']} aria-hidden="true">
+                <label htmlFor="website_url">Website URL</label>
+                <input 
+                  type="text" 
+                  id="website_url" 
+                  tabIndex="-1" 
+                  value={honeypot} 
+                  onChange={(e) => setHoneypot(e.target.value)} 
+                  autoComplete="off" 
+                />
+              </div>
+
               <div className={styles['form-group']}>
                 <label htmlFor="name">{t('form_name')}</label>
                 <input 

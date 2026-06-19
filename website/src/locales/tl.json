@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Matalinong awtomatikong pagpili ng mga duplicate na kopya",
   "slide_duplicates_feat_3": "Ilipat ang mga napiling file nang ligtas sa macOS Trash",
   "nav_features": "Mga Tampok",
-  "features_seo_desc": "Tuklasin ang interactive storage visualizer, duplicate finder, at pangunahing tampok ng SpectraSpace. I-scan ang mga external drive para magbakante ng espasyo.",
+  "features_seo_desc": "Galugarin ang mga interactive storage visualizer, duplicate finder, at key features ng SpectraSpace. Ibahagi ang libreng sandbox edition sa Pro.",
   "features_page_title": "Mga Tampok",
   "features_page_subtitle": "Galugarin ang napakabilis na kakayahan at magagandang visualization ng SpectraSpace.",
-  "table_feat_external": "I-scan ang mga Panlabas na Hard Drive"
+  "table_feat_external": "I-scan ang mga Panlabas na Hard Drive",
+  "slide_welcome_alt": "SpectraSpace welcome screen na nagpapakita ng scan ng home directory at buod ng dashboard",
+  "slide_columns_alt": "Layout ng kolum ng SpectraSpace macOS app na nagpapakita ng mga file at directory na inayos ayon sa laki na may mga kategoryang may kulay",
+  "slide_list_alt": "Tree list view ng SpectraSpace macOS app na nagpapakita ng mga nested folder at laki ng file",
+  "slide_treemap_alt": "Hierarchical treemap ng SpectraSpace macOS app na nagpapakita ng disk storage bilang mga nested na parihabang may kulay",
+  "slide_sunburst_alt": "Concentric sunburst chart ng SpectraSpace macOS app na kumakatawan sa mga sector at laki ng disk",
+  "slide_duplicates_alt": "Interface ng duplicate finder ng SpectraSpace macOS app na nagpapakita ng mga duplicate na grupo na may mga opsyong itapon"
 }

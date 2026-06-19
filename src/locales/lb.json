@@ -147,5 +147,11 @@
   "why_sandbox_folders": "Ordner",
   "why_question": "Firwat?",
   "this_file": "dës Datei",
-  "this_folder": "dësen Ordner"
+  "this_folder": "dësen Ordner",
+  "min_size": "Mindestgréisst",
+  "filtered_size": "Gefiltert Gréisst",
+  "no_duplicates_above_min_size": "Keng Duplikater iwwer {minSize} fonnt. {count} Dateie sinn erausgefiltert.",
+  "clear_filter": "All Dateien uweisen",
+  "smaller_files_filtered": "{count} méi kleng Dateie gefiltert",
+  "comparing_files": "Dateie ginn verglach..."
 }

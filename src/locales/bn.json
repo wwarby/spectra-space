@@ -147,5 +147,11 @@
   "why_sandbox_folders": "ফোল্ডারগুলি",
   "why_question": "কেন?",
   "this_file": "এই ফাইলটি",
-  "this_folder": "এই ফোল্ডারটি"
+  "this_folder": "এই ফোল্ডারটি",
+  "min_size": "নূন্যতম আকার",
+  "filtered_size": "ফিল্টার করা আকার",
+  "no_duplicates_above_min_size": "{minSize} এর উপরে কোনো ডুপ্লিকেট পাওয়া যায়নি। {count}টি ফাইল ফিল্টার করা হয়েছে।",
+  "clear_filter": "সব ফাইল দেখান",
+  "smaller_files_filtered": "{count}টি ছোট ফাইল ফিল্টার করা হয়েছে",
+  "comparing_files": "ফাইলের তুলনা করা হচ্ছে..."
 }

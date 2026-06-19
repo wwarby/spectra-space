@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Pametna samodejna izbira podvojenih kopij",
   "slide_duplicates_feat_3": "Varno premaknite izbrane datoteke v macOS Smetnjak",
   "nav_features": "Funkcije",
-  "features_seo_desc": "Raziščite interaktivne vizualizacije shrambe, iskalnik duplikatov in glavne funkcije SpectraSpace. Skenirajte zunanje diske og sprostite prostor na macOS.",
+  "features_seo_desc": "Raziščite interaktivne vizualizatorje shrambe, iskalnik dvojnikov in ključne funkcije SpectraSpace. Primerjajte brezplačni sandbox s Pro naročnino.",
   "features_page_title": "Funkcije",
   "features_page_subtitle": "Raziščite bliskovito hitre zmogljivosti in lepe vizualizacije SpectraSpace.",
-  "table_feat_external": "Optično branje zunanjih trdih diskov"
+  "table_feat_external": "Optično branje zunanjih trdih diskov",
+  "slide_welcome_alt": "Pozdravni zaslon SpectraSpace, ki prikazuje skeniranje domačega imenika in povzetek nadzorne ploče",
+  "slide_columns_alt": "Stolpčna postavitev aplikacije SpectraSpace macOS, ki prikazuje datoteke in imenike, razvrščene po velikosti z barvno kodiranimi kategorijami",
+  "slide_list_alt": "Drevesni pogled seznama aplikacije SpectraSpace macOS, ki prikazuje vgnjezdene mape in velikosti datotek",
+  "slide_treemap_alt": "Hierarhični drevesni zemljevid aplikacije SpectraSpace macOS, ki prikazuje shrambo na disku ako vgnjezdene barvno kodirane pravokutnike",
+  "slide_sunburst_alt": "Koncentrični prstanasti grafikon aplikacije SpectraSpace macOS, ki predstavlja sektorje in velikosti diska",
+  "slide_duplicates_alt": "Vmesnik iskalnika dvojnikov aplikacije SpectraSpace macOS, ki prikazuje skupine dvojnikov z možnostjo selitve v smeti"
 }

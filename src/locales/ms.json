@@ -147,5 +147,11 @@
   "why_sandbox_folders": "folder",
   "why_question": "Mengapa?",
   "this_file": "fail ini",
-  "this_folder": "folder ini"
+  "this_folder": "folder ini",
+  "min_size": "Saiz Minimum",
+  "filtered_size": "Saiz Ditapis",
+  "no_duplicates_above_min_size": "Tiada duplikasi ditemui di atas {minSize}. {count} fail ditapis keluar.",
+  "clear_filter": "Tunjukkan Semua Fail",
+  "smaller_files_filtered": "{count} fail lebih kecil ditapis",
+  "comparing_files": "Membandingkan fail..."
 }

@@ -75,7 +75,7 @@ export default function Header({ lang, t }) {
 
   return (
     <header className={styles['site-header']}>
-      <div className={styles['nav-container']}>
+      <div className={styles['nav-container']} data-nosnippet>
         <Link href={getLocalizedLink('home')} className={styles['logo-section']}>
           <Logo />
           <span className={styles['logo-text']}>SpectraSpace</span>

@@ -85,7 +85,7 @@
   "form_success_title": "Submission Successful!",
   "form_success_btn": "Submit Another Request",
   "nav_features": "Features",
-  "features_seo_desc": "Explore the interactive storage visualizers, duplicate finder, and core features of SpectraSpace.",
+  "features_seo_desc": "Explore the interactive storage visualizers, duplicate finder, and key features of SpectraSpace. Compare our free sandbox edition with the Pro subscription.",
   "features_page_title": "Features",
   "features_page_subtitle": "Explore the lightning-fast capabilities and beautiful visualizations of SpectraSpace.",
   "nav_get_started": "Get Started",
@@ -237,5 +237,11 @@
   "slide_duplicates_desc": "Locate duplicate files taking up precious space. Safely search and display exact byte-level matches—even if filenames are different—auto-select unwanted copies, and move them directly to the Trash.",
   "slide_duplicates_feat_1": "Matches byte-for-byte, even if renamed",
   "slide_duplicates_feat_2": "Smart auto-selection of duplicate copies",
-  "slide_duplicates_feat_3": "Move selected files safely to macOS Trash"
+  "slide_duplicates_feat_3": "Move selected files safely to macOS Trash",
+  "slide_welcome_alt": "SpectraSpace welcome screen showing home directory scan and dashboard summary",
+  "slide_columns_alt": "SpectraSpace macOS app column layout displaying files and directories sorted by size with color-coded categories",
+  "slide_list_alt": "SpectraSpace macOS app tree list view showing nested folders and file sizes",
+  "slide_treemap_alt": "SpectraSpace macOS app hierarchical treemap showing disk storage as nested color-coded rectangles",
+  "slide_sunburst_alt": "SpectraSpace macOS app concentric sunburst chart representing disk sectors and sizes",
+  "slide_duplicates_alt": "SpectraSpace macOS app duplicate finder interface showing duplicate groups with options to trash"
 }

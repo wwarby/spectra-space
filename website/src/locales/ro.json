@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Selecție automată inteligentă a copiilor duplicate",
   "slide_duplicates_feat_3": "Mutați fișierele selectate în siguranță în Coșul de gunoi macOS",
   "nav_features": "Caracteristici",
-  "features_seo_desc": "Explorați vizualizările interactive de stocare, detectorul de duplicate și funcțiile SpectraSpace. Scanați unități externe și eliberați spațiu pe macOS.",
+  "features_seo_desc": "Explorați vizualizările interactive de stocare, detectorul de duplicate și funcțiile SpectraSpace. Comparați ediția sandbox gratuită cu abonamentul Pro.",
   "features_page_title": "Caracteristici",
   "features_page_subtitle": "Explorați capacitățile ultra-rapide și vizualizările superbe ale SpectraSpace.",
-  "table_feat_external": "Scanează hard diskuri externe"
+  "table_feat_external": "Scanează hard diskuri externe",
+  "slide_welcome_alt": "Ecranul de întâmpinare SpectraSpace care arată scanarea directorului principal și rezumatul tabloului de bord",
+  "slide_columns_alt": "Aspectul coloanelor aplicației macOS SpectraSpace care afișează fișierele și directoarele sortate după dimensiune cu categorii codificate prin culori",
+  "slide_list_alt": "Vizualizarea listă arbore a aplicației macOS SpectraSpace care arată dosarele imbricate și dimensiunile fișierelor",
+  "slide_treemap_alt": "Hartă arborescentă ierarhică a aplicației macOS SpectraSpace care arată stocarea pe disc sub formă de dreptunghiuri imbricate codificate în culori",
+  "slide_sunburst_alt": "Diagramă sunburst concentrică a aplicației macOS SpectraSpace reprezentând sectoarele și dimensiunile discului",
+  "slide_duplicates_alt": "Interfața detectorului de duplicate a aplicației macOS SpectraSpace care arată grupul de duplicate cu opțiuni de trimitere la gunoi"
 }

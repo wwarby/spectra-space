@@ -147,5 +147,11 @@
   "why_sandbox_folders": "karpetak",
   "why_question": "Zergatik?",
   "this_file": "fitxategi hau",
-  "this_folder": "karpeta hau"
+  "this_folder": "karpeta hau",
+  "min_size": "Gutxieneko tamaina",
+  "filtered_size": "Iragazitako tamaina",
+  "no_duplicates_above_min_size": "Ez da bikoizturik aurkitu {minSize} baino handiagorik. {count} fitxategi iragazi dira.",
+  "clear_filter": "Erakutsi fitxategi guztiak",
+  "smaller_files_filtered": "{count} fitxategi txikiago iragazi dira",
+  "comparing_files": "Fitxategiak alderatzen..."
 }

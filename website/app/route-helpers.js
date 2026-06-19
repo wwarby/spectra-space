@@ -71,7 +71,7 @@ export function makeLayoutMetadata() {
       languages[loc] = `https://spectraspace.app/${loc}`;
     });
 
-    const title = `SpectraSpace | ${dict.hero_title.split('.')[0]}`;
+    const title = `${dict.hero_title.split('.')[0]} | SpectraSpace`;
     const canonicalUrl = lang === 'en' ? 'https://spectraspace.app' : `https://spectraspace.app/${lang}`;
     const description = getSeoDescription(dict, 'hero_subtitle');
 
@@ -96,10 +96,7 @@ export function makeLayoutMetadata() {
 }
 
 export function getSchemaGraph({ lang, dict }) {
-  const description = getSeoDescription(dict, 'hero_subtitle');
-  const allLanguages = ['en', ...locales];
-  
-  const siteUrl = lang === 'en' ? 'https://spectraspace.app/' : `https://spectraspace.app/${lang}/`;
+  const siteUrl = lang === 'en' ? 'https://spectraspace.app' : `https://spectraspace.app/${lang}`;
   const siteId = `${siteUrl}#website`;
 
   return {
@@ -110,7 +107,7 @@ export function getSchemaGraph({ lang, dict }) {
         "@id": siteId,
         "url": siteUrl,
         "name": "SpectraSpace",
-        "alternateName": ["Spectra Space"],
+        "alternateName": ["Spectra Space", "spectraspace.app"],
         "publisher": {
           "@id": "https://spectraspace.app/#organization"
         },
@@ -120,7 +117,7 @@ export function getSchemaGraph({ lang, dict }) {
         "@type": "Organization",
         "@id": "https://spectraspace.app/#organization",
         "name": "SpectraSpace",
-        "url": "https://spectraspace.app/",
+        "url": "https://spectraspace.app",
         "logo": {
           "@type": "ImageObject",
           "url": "https://spectraspace.app/icon-512.png",
@@ -137,73 +134,169 @@ export function getSchemaGraph({ lang, dict }) {
         "sameAs": [
           "https://apps.apple.com/app/id6779937344"
         ]
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://spectraspace.app/#software",
-        "name": "SpectraSpace",
-        "operatingSystem": "macOS 12.0 or later",
-        "applicationCategory": "UtilitiesApplication",
-        "downloadUrl": "https://apps.apple.com/app/id6779937344",
-        "softwareVersion": rootPkg.version,
-        "description": description,
-        "inLanguage": allLanguages,
-        "applicationSuite": "SpectraSpace",
-        "screenshot": [
-          "https://spectraspace.app/screenshots/homepage.png",
-          "https://spectraspace.app/screenshots/scan_results_column.png",
-          "https://spectraspace.app/screenshots/scan_results_list.png",
-          "https://spectraspace.app/screenshots/scan_results_treemap.png",
-          "https://spectraspace.app/screenshots/scan_results_sunburst.png",
-          "https://spectraspace.app/screenshots/duplicate_finder.png"
-        ],
-        "featureList": [
-          `${dict.feat_1_title}: ${dict.feat_1_desc}`,
-          `${dict.feat_2_title}: ${dict.feat_2_desc}`,
-          `${dict.feat_3_title}: ${dict.feat_3_desc}`,
-          `${dict.feat_4_title}: ${dict.feat_4_desc}`
-        ],
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "USD",
-          "lowPrice": "0.00",
-          "highPrice": "4.99",
-          "offerCount": "2",
-          "offers": [
-            {
-              "@type": "Offer",
-              "price": "0.00",
-              "priceCurrency": "USD",
-              "name": dict.table_price_free || "Free Edition",
-              "category": "Free",
-              "description": dict.license_sec_2_body ? dict.license_sec_2_body.split('.')[0] : "Scan Home Directory under Sandbox model",
-              "url": "https://apps.apple.com/app/id6779937344"
-            },
-            {
-              "@type": "Offer",
-              "price": "4.99",
-              "priceCurrency": "USD",
-              "name": dict.table_header_pro || "Pro Subscription",
-              "category": "Paid",
-              "description": dict.license_sec_2_body ? dict.license_sec_2_body.split('.')[1]?.trim() || "Unlock custom folders and entire disks scanning" : "Unlock custom folders and entire disks scanning",
-              "url": "https://apps.apple.com/app/id6779937344",
-              "priceSpecification": {
-                "@type": "UnitPriceSpecification",
-                "price": "4.99",
-                "priceCurrency": "USD",
-                "referenceQuantity": {
-                  "@type": "QuantitativeValue",
-                  "value": "1",
-                  "unitCode": "ANN"
-                }
-              }
-            }
-          ]
-        },
-        "publisher": {
-          "@id": "https://spectraspace.app/#organization"
-        }
       }
     ]
+  };
+}
+
+export function getSoftwareApplicationSchema({ lang, dict }) {
+  const description = getSeoDescription(dict, 'hero_subtitle');
+  const allLanguages = ['en', ...locales];
+  
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://spectraspace.app/#software",
+    "name": "SpectraSpace",
+    "operatingSystem": "macOS 12.0 or later",
+    "applicationCategory": "UtilitiesApplication",
+    "downloadUrl": "https://apps.apple.com/app/id6779937344",
+    "softwareVersion": rootPkg.version,
+    "description": description,
+    "inLanguage": allLanguages,
+    "applicationSuite": "SpectraSpace",
+    "screenshot": [
+      {
+        "@type": "ImageObject",
+        "url": "https://spectraspace.app/screenshots/homepage.png",
+        "width": 1200,
+        "height": 800,
+        "caption": dict.slide_welcome_alt || "SpectraSpace welcome screen showing home directory scan and dashboard summary"
+      },
+      {
+        "@type": "ImageObject",
+        "url": "https://spectraspace.app/screenshots/scan_results_column.png",
+        "width": 1200,
+        "height": 800,
+        "caption": dict.slide_columns_alt || "SpectraSpace macOS app column layout displaying files and directories sorted by size"
+      },
+      {
+        "@type": "ImageObject",
+        "url": "https://spectraspace.app/screenshots/scan_results_list.png",
+        "width": 1200,
+        "height": 800,
+        "caption": dict.slide_list_alt || "SpectraSpace macOS app tree list view showing nested folders and file sizes"
+      },
+      {
+        "@type": "ImageObject",
+        "url": "https://spectraspace.app/screenshots/scan_results_treemap.png",
+        "width": 1200,
+        "height": 800,
+        "caption": dict.slide_treemap_alt || "SpectraSpace macOS app hierarchical treemap showing disk storage as nested rectangles"
+      },
+      {
+        "@type": "ImageObject",
+        "url": "https://spectraspace.app/screenshots/scan_results_sunburst.png",
+        "width": 1200,
+        "height": 800,
+        "caption": dict.slide_sunburst_alt || "SpectraSpace macOS app concentric sunburst chart representing disk sectors and sizes"
+      },
+      {
+        "@type": "ImageObject",
+        "url": "https://spectraspace.app/screenshots/duplicate_finder.png",
+        "width": 1200,
+        "height": 800,
+        "caption": dict.slide_duplicates_alt || "SpectraSpace macOS app duplicate finder interface showing duplicate groups"
+      }
+    ],
+    "featureList": [
+      `${dict.feat_1_title}: ${dict.feat_1_desc}`,
+      `${dict.feat_2_title}: ${dict.feat_2_desc}`,
+      `${dict.feat_3_title}: ${dict.feat_3_desc}`,
+      `${dict.feat_4_title}: ${dict.feat_4_desc}`
+    ],
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "USD",
+      "lowPrice": "0.00",
+      "highPrice": "4.99",
+      "offerCount": "2",
+      "offers": [
+        {
+          "@type": "Offer",
+          "price": "0.00",
+          "priceCurrency": "USD",
+          "name": dict.table_price_free || "Free Edition",
+          "category": "Free",
+          "description": dict.license_sec_2_body ? dict.license_sec_2_body.split('.')[0] : "Scan Home Directory under Sandbox model",
+          "url": "https://apps.apple.com/app/id6779937344"
+        },
+        {
+          "@type": "Offer",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "name": dict.table_header_pro || "Pro Subscription",
+          "category": "Paid",
+          "description": dict.license_sec_2_body ? dict.license_sec_2_body.split('.')[1]?.trim() || "Unlock custom folders and entire disks scanning" : "Unlock custom folders and entire disks scanning",
+          "url": "https://apps.apple.com/app/id6779937344",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": "1",
+              "unitCode": "ANN"
+            }
+          }
+        }
+      ]
+    },
+    "publisher": {
+      "@id": "https://spectraspace.app/#organization"
+    }
+  };
+}
+
+export function getBreadcrumbSchema({ lang, path, pageName }) {
+  const base = "https://spectraspace.app";
+  const homeUrl = lang === 'en' ? `${base}` : `${base}/${lang}`;
+  const targetUrl = lang === 'en' ? `${base}/${path}` : `${base}/${lang}/${path}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${targetUrl}#breadcrumb`,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": homeUrl
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": pageName,
+        "item": targetUrl
+      }
+    ]
+  };
+}
+
+export function getFAQSchema({ dict, lang }) {
+  const faqUrl = lang === 'en' ? "https://spectraspace.app/faq" : `https://spectraspace.app/${lang}/faq`;
+  const questions = [];
+  
+  for (let i = 1; i <= 10; i++) {
+    const q = dict[`faq_q_${i}`];
+    const a = dict[`faq_a_${i}`];
+    if (q && a) {
+      questions.push({
+        "@type": "Question",
+        "name": q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": a
+        }
+      });
+    }
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${faqUrl}#faq`,
+    "mainEntity": questions
   };
 }

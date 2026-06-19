@@ -147,5 +147,11 @@
   "why_sandbox_folders": "möppum",
   "why_question": "Af hverju?",
   "this_file": "þessi skrá",
-  "this_folder": "þessi mappa"
+  "this_folder": "þessi mappa",
+  "min_size": "Lágmarksstærð",
+  "filtered_size": "Síuð stærð",
+  "no_duplicates_above_min_size": "Engin tvírit fundust yfir {minSize}. {count} skrár hafa verið síaðar út.",
+  "clear_filter": "Sýna allar skrár",
+  "smaller_files_filtered": "{count} smærri skrár síaðar út",
+  "comparing_files": "Ber saman skrár..."
 }

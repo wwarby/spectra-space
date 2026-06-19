@@ -147,5 +147,11 @@
   "why_sandbox_folders": "תיקיות",
   "why_question": "למה?",
   "this_file": "קובץ זה",
-  "this_folder": "תיקייה זו"
+  "this_folder": "תיקייה זו",
+  "min_size": "גודל מיניමلی",
+  "filtered_size": "גודל מסונן",
+  "no_duplicates_above_min_size": "לא נמצאו קבצים כפולים מעל {minSize}. מסוננים {count} קבצים.",
+  "clear_filter": "הצג את כל הקבצים",
+  "smaller_files_filtered": "סוננו {count} קבצים קטנים יותר",
+  "comparing_files": "משווה קבצים..."
 }

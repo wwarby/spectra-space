@@ -147,5 +147,11 @@
   "why_sandbox_folders": "kaustade",
   "why_question": "Miks?",
   "this_file": "see fail",
-  "this_folder": "see kaust"
+  "this_folder": "see kaust",
+  "min_size": "Minimaalne suurus",
+  "filtered_size": "Filtreeritud suurus",
+  "no_duplicates_above_min_size": "Ei leitud duplikaate üle {minSize}. {count} faili on filtreeritud.",
+  "clear_filter": "Kuva kaikki failid",
+  "smaller_files_filtered": "Filtreeritud {count} väiksemat faili",
+  "comparing_files": "Failide võrdlemine..."
 }

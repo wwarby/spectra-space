@@ -147,5 +147,11 @@
   "why_sandbox_folders": "fascikle",
   "why_question": "Zašto?",
   "this_file": "ova datoteka",
-  "this_folder": "ova fascikla"
+  "this_folder": "ova fascikla",
+  "min_size": "Minimalna veličina",
+  "filtered_size": "Filtrirana veličina",
+  "no_duplicates_above_min_size": "Nije pronađeno duplih datoteka iznad {minSize}. Filtrirano je {count} datoteka.",
+  "clear_filter": "Prikaži sve datoteke",
+  "smaller_files_filtered": "Filtrirano je {count} manjih datoteka",
+  "comparing_files": "Poređenje datoteka..."
 }

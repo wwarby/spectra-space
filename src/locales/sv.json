@@ -147,5 +147,11 @@
   "why_sandbox_folders": "mappar",
   "why_question": "Varför?",
   "this_file": "denna fil",
-  "this_folder": "denna mapp"
+  "this_folder": "denna mapp",
+  "min_size": "Min. storlek",
+  "filtered_size": "Filtrerad storlek",
+  "no_duplicates_above_min_size": "Inga dubbletter hittades över {minSize}. {count} filer har filtrerats bort.",
+  "clear_filter": "Visa alla filer",
+  "smaller_files_filtered": "{count} mindre filer har filtrerats bort",
+  "comparing_files": "Jämför filer..."
 }

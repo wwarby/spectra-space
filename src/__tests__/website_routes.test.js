@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { makeGenerateMetadata, getPageProps, getSchemaGraph } from "../../website/app/route-helpers";
+import { makeGenerateMetadata, getPageProps, getSchemaGraph, getSoftwareApplicationSchema } from "../../website/app/route-helpers";
 import { getSeoDescription, getBaseMetadata } from "../../website/app/seo-helper";
 import { translations } from "../../website/src/i18n";
 import rootPkg from "../../package.json";
@@ -38,7 +38,7 @@ describe("Website SEO and Route Helpers", () => {
       expect(meta.openGraph.alternateLocale).toContain("de_DE");
       expect(meta.openGraph.alternateLocale).not.toContain("fr_FR");
       expect(meta.openGraph.url).toBe("https://spectraspace.app/test");
-      expect(meta.openGraph.images[0].url).toBe("https://spectraspace.app/icon.webp");
+      expect(meta.openGraph.images[0].url).toBe("https://spectraspace.app/screenshots/homepage.png");
       expect(meta.twitter.card).toBe("summary_large_image");
       expect(meta.robots.index).toBe(true);
       expect(meta.robots.googleBot.index).toBe(true);
@@ -94,25 +94,26 @@ describe("Website SEO and Route Helpers", () => {
     });
   });
 
-  describe("getSchemaGraph", () => {
+  describe("getSchemaGraph and getSoftwareApplicationSchema", () => {
     it("generates schema structures correctly for en", () => {
       const schema = getSchemaGraph({ lang: "en", dict: translations.en });
       
       expect(schema["@context"]).toBe("https://schema.org");
       const website = schema["@graph"].find(item => item["@type"] === "WebSite");
       const organization = schema["@graph"].find(item => item["@type"] === "Organization");
-      const software = schema["@graph"].find(item => item["@type"] === "SoftwareApplication");
       
       expect(website.name).toBe("SpectraSpace");
       expect(organization.contactPoint.email).toBe("support@spectraspace.app");
+
+      const software = getSoftwareApplicationSchema({ lang: "en", dict: translations.en });
+      expect(software["@context"]).toBe("https://schema.org");
+      expect(software["@type"]).toBe("SoftwareApplication");
       expect(software.softwareVersion).toBe(rootPkg.version);
       expect(software.offers.offers.length).toBe(2);
     });
 
     it("generates schema structures correctly for localized language", () => {
-      const schema = getSchemaGraph({ lang: "fr", dict: translations.fr });
-      const software = schema["@graph"].find(item => item["@type"] === "SoftwareApplication");
-      
+      const software = getSoftwareApplicationSchema({ lang: "fr", dict: translations.fr });
       expect(software.inLanguage).toContain("fr");
     });
   });

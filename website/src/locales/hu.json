@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Duplikált másolatok intelligens automatikus kijelölése",
   "slide_duplicates_feat_3": "Kijelölt fájlok biztonságos áthelyezése a macOS Kukába",
   "nav_features": "Funkciók",
-  "features_seo_desc": "Fedezze fel a SpectraSpace interaktív tároló-vizualizációit, duplikátumkeresőjét & fő funkcióit. Szkenneljen külső merevlemezeket a szabad helyért macOS-en.",
+  "features_seo_desc": "Fedezze fel a SpectraSpace interaktív tárhely-vizualizációit, duplikátumkeresőjét és funkcióit. Hasonlítsa össze az ingyenes sandbox kiadást a Pro verzióval.",
   "features_page_title": "Funkciók",
   "features_page_subtitle": "Fedezze fel a SpectraSpace villámgyors képességeit এবং gyönyörű vizualizációit.",
-  "table_feat_external": "Külső merevlemezek szkennelése"
+  "table_feat_external": "Külső merevlemezek szkennelése",
+  "slide_welcome_alt": "SpectraSpace üdvözlőképernyő a saját mappa szkennelésével és a műszerfal összefoglalójával",
+  "slide_columns_alt": "SpectraSpace macOS alkalmazás oszlopelrendezése, amely méret szerint rendezett fájlokat és könyvtárakat jelenít meg színkódolt kategóriákkal",
+  "slide_list_alt": "SpectraSpace macOS alkalmazás falista nézete, amely a beágyazott mappákat és fájlméreteket mutatja",
+  "slide_treemap_alt": "Hierarchikus fatérkép a SpectraSpace macOS alkalmazásban, amely a lemeztárhelyet beágyazott, színkódolt téglalapokként jeleníti meg",
+  "slide_sunburst_alt": "Koncentrikus napkitörés diagram a SpectraSpace macOS alkalmazásban, amely a lemezszektorokat och méreteket ábrázolja",
+  "slide_duplicates_alt": "Duplikátumkereső felület a SpectraSpace macOS alkalmazásban, amely a duplikált csoportokat mutatja a lomtárba helyezési možnostiokkal"
 }

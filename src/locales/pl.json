@@ -147,5 +147,11 @@
   "why_sandbox_folders": "folderów",
   "why_question": "Dlaczego?",
   "this_file": "ten plik",
-  "this_folder": "ten folder"
+  "this_folder": "ten folder",
+  "min_size": "Minimalny rozmiar",
+  "filtered_size": "Przefiltrowany rozmiar",
+  "no_duplicates_above_min_size": "Nie znaleziono duplikatów powyżej {minSize}. {count} plików zostało przefiltrowanych.",
+  "clear_filter": "Pokaż wszystkie pliki",
+  "smaller_files_filtered": "Przefiltrowano {count} mniejszych plików",
+  "comparing_files": "Porównywanie plików..."
 }

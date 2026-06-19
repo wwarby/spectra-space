@@ -87,6 +87,9 @@ export default function useDemoData() {
    * Get demo duplicate groups with resolved timestamps.
    */
   function getDemoDuplicates() {
+    if (typeof window !== "undefined" && window.__demoDuplicates) {
+      return window.__demoDuplicates;
+    }
     return loadDemoDuplicates();
   }
 

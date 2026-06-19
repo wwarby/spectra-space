@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Slimme automatische selectie van duplicaten",
   "slide_duplicates_feat_3": "Geselecteerde bestanden veilig verplaatsen naar macOS-prullenmand",
   "nav_features": "Functies",
-  "features_seo_desc": "Ontdek de interactieve opslagvisualisaties, de duplicaatzoeker en de belangrijkste functies van SpectraSpace. Scan externe harde schijven og bespaar ruimte.",
+  "features_seo_desc": "Ontdek interactieve opslagvisualisaties, de duplicate finder en de belangrijkste functies van SpectraSpace. Vergelijk onze gratis sandbox met de Pro-versie.",
   "features_page_title": "Functies",
   "features_page_subtitle": "Ontdek de bliksemsnelle prestaties en prachtige visualisaties van SpectraSpace.",
-  "table_feat_external": "Externe harde schijven scannen"
+  "table_feat_external": "Externe harde schijven scannen",
+  "slide_welcome_alt": "SpectraSpace welkomstscherm met scan van thuismap en dashboardoverzicht",
+  "slide_columns_alt": "Kolomindeling van de SpectraSpace macOS-app met bestanden en mappen gesorteerd op grootte met kleurgecodeerde categorieën",
+  "slide_list_alt": "Boomstructuurlijst van de SpectraSpace macOS-app met geneste mappen en bestandsgrootten",
+  "slide_treemap_alt": "Hiërarchische treemap van de SpectraSpace macOS-app die schijfopslag toont als geneste kleurgecodeerde rechthoeken",
+  "slide_sunburst_alt": "Concentrische sunburst-diagram van de SpectraSpace macOS-app die schijfsectoren en -grootten weergeeft",
+  "slide_duplicates_alt": "Duplicate finder-interface van de SpectraSpace macOS-app met dubbele groepen en opties om naar de prullenbak te verplaatsen"
 }

@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Seleção automática inteligente de cópias duplicadas",
   "slide_duplicates_feat_3": "Mova ficheiros selecionados com segurança para o Lixo do macOS",
   "nav_features": "Funcionalidades",
-  "features_seo_desc": "Explore os visualizadores interativos, o localizador de duplicados e os recursos essenciais do SpectraSpace. Escaneie discos externos e libere espaço no macOS.",
+  "features_seo_desc": "Explore os visualizadores interativos, localizador de duplicados e recursos do SpectraSpace. Compare a edição sandbox gratuita com a versão Pro.",
   "features_page_title": "Funcionalidades",
   "features_page_subtitle": "Explore o desempenho ultrarrápido e as belas visualizações do SpectraSpace.",
-  "table_feat_external": "Escanear discos rígidos externos"
+  "table_feat_external": "Escanear discos rígidos externos",
+  "slide_welcome_alt": "Tela de boas-vindas do SpectraSpace mostrando a verificação do diretório inicial e o resumo do painel",
+  "slide_columns_alt": "Layout de colunas do app macOS SpectraSpace exibindo arquivos e diretórios ordenados por tamanho com categorias codificadas por cores",
+  "slide_list_alt": "Visualização em lista de árvore do app macOS SpectraSpace mostrando pastas aninhadas e tamanhos de arquivos",
+  "slide_treemap_alt": "Treemap hierárquico do app macOS SpectraSpace mostrando o armazenamento em disco como retângulos aninhados codificados por cores",
+  "slide_sunburst_alt": "Gráfico sunburst concêntrico do app macOS SpectraSpace representando setores e tamanhos de disco",
+  "slide_duplicates_alt": "Interface do localizador de duplicados do app macOS SpectraSpace showing grupos de duplicados com opções para enviar ao lixo"
 }

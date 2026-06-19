@@ -147,5 +147,11 @@
   "why_sandbox_folders": "ffolderi",
   "why_question": "Pam?",
   "this_file": "y ffeil hon",
-  "this_folder": "y ffolder hon"
+  "this_folder": "y ffolder hon",
+  "min_size": "Maint Lleiaf",
+  "filtered_size": "Maint wedi'i Hidlo",
+  "no_duplicates_above_min_size": "Heb ddod o hyd i ddyblygiadau dros {minSize}. Mae {count} ffeil wedi'u hidlo.",
+  "clear_filter": "Dangos Pob Ffeil",
+  "smaller_files_filtered": "Mae {count} ffeil lai wedi'u hidlo",
+  "comparing_files": "Cymharu ffeiliau..."
 }

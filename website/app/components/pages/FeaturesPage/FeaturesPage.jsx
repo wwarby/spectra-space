@@ -214,7 +214,7 @@ export default function FeaturesPage({ dict }) {
                 >
                   <Image
                     src={slide.image}
-                    alt={slide.title}
+                    alt={t(`slide_${slide.id}_alt`) || slide.title}
                     fill
                     sizes="(max-width: 900px) 100vw, 750px"
                     className={styles['carousel-image']}

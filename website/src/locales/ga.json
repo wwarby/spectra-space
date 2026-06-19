@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Roghnú uathoibríoch cliste de chóipeanna dúblacha",
   "slide_duplicates_feat_3": "Bog comhaid roghnaithe go sábháilte chuig Bruscar macOS",
   "nav_features": "Gnéithe",
-  "features_seo_desc": "Iniúchadh a dhéanamh ar shamhaltáin stórála idirghníomhacha, aimsitheoir dúblach agus gnéithe SpectraSpace. Scan tiomántáin sheachtracha chun spás a shaoradh.",
+  "features_seo_desc": "Déan iniúchadh ar shamhlacha stórála idirghníomhacha, aimsitheoir dúblach, agus príomhghnéithe SpectraSpace. Déan comparáid idir sandbox agus síntiús Pro.",
   "features_page_title": "Gnéithe",
   "features_page_subtitle": "Déan iniúchadh ar chumas tintreach agus ar shamhlacha áille de SpectraSpace.",
-  "table_feat_external": "Scan Tiomántáin Chrua Seachtracha"
+  "table_feat_external": "Scan Tiomántáin Chrua Seachtracha",
+  "slide_welcome_alt": "Scáileán fáilte SpectraSpace a thaispeánann scanadh eolaire baile agus achoimre deais",
+  "slide_columns_alt": "Leagan amach colún an aip SpectraSpace macOS a thaispeánann comhaid agus eolairí sórtáilte de réir méide le catagóirí dathchódaithe",
+  "slide_list_alt": "Amharc liosta crann an aip SpectraSpace macOS a thaispeánann fillteáin neadaithe air agus méideanna comhad",
+  "slide_treemap_alt": "Treemap ordlathach an aip SpectraSpace macOS a thaispeánann stóráil diosca mar dhronuilleoga neadaithe dathchódaithe",
+  "slide_sunburst_alt": "Cairt sunburst comhchruinnithe an aip SpectraSpace macOS a thaispeánann earnálacha diosca agus méideanna",
+  "slide_duplicates_alt": "Comhéadan aimsitheoir dúblach an aip SpectraSpace macOS a thaispeánann grúpaí dúblacha le roghanna chun iad a chur sa bhruscar"
 }

@@ -147,5 +147,11 @@
   "why_sandbox_folders": "папките",
   "why_question": "Зошто?",
   "this_file": "оваа датотека",
-  "this_folder": "оваа папка"
+  "this_folder": "оваа папка",
+  "min_size": "Минимална големина",
+  "filtered_size": "Филтрирана големина",
+  "no_duplicates_above_min_size": "Не се пронајдени дупликати над {minSize}. Филтрирани се {count} датотеки.",
+  "clear_filter": "Прикажи ги сите датотеки",
+  "smaller_files_filtered": "Филтрирани се {count} помали датотеки",
+  "comparing_files": "Споредување датотеки..."
 }

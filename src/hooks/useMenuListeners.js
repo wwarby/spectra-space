@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { listen } from "@tauri-apps/api/event";
 import * as Sentry from "@sentry/react";
-import { invoke } from "../utils";
+import { invoke, isPathUndeletable } from "../utils";
 
 /**
  * Sets up listeners for Tauri native menu events and wires them to the
@@ -30,15 +30,38 @@ export default function useMenuListeners({ appState, proStatus, modal, demoData 
           appState.handle.selectAllInActiveColumn();
         }],
         ["menu-move-to-trash", () => {
-          if (
-            appState.scanStateRef.current === "results" &&
-            appState.checkedItemsRef.current.length > 0
-          ) {
-            const hasRootNode = appState.checkedItemsRef.current.some(
-              (x) => x.path === appState.scanResultRef.current.path
-            );
-            if (!hasRootNode) {
-              appState.handle.triggerTrash(appState.checkedItemsRef.current);
+          const state = appState.scanStateRef.current;
+          const items = appState.checkedItemsRef.current || [];
+          const isSandboxed = appState.isSandboxed;
+
+          if ((state === "results" || state === "duplicate-finder") && items.length > 0) {
+            const isMulti = items.length > 1;
+            const hasUndeletable = items.some((x) => isPathUndeletable(x.path, isSandboxed));
+            const isSingleUndeletable = !isMulti && isPathUndeletable(items[0].path, isSandboxed);
+
+            if (isSingleUndeletable) {
+              invoke("quicklook_item", { paths: [items[0].path] }).catch((err) => {
+                console.error("Failed to reveal item in Finder:", err);
+                Sentry.captureException(err);
+              });
+              return;
+            }
+
+            if (hasUndeletable) {
+              return;
+            }
+
+            if (state === "results") {
+              const hasRootNode = items.some(
+                (x) => appState.scanResultRef.current && x.path === appState.scanResultRef.current.path
+              );
+              if (!hasRootNode) {
+                appState.handle.triggerTrash(items);
+              }
+            } else if (state === "duplicate-finder") {
+              if (window.__triggerDuplicateClean) {
+                window.__triggerDuplicateClean();
+              }
             }
           }
         }],

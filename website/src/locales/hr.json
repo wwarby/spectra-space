@@ -234,8 +234,14 @@
   "slide_duplicates_feat_2": "Pametan automatski odabir dupliciranih kopija",
   "slide_duplicates_feat_3": "Sigurno premjestite odabrane datoteke u macOS Smeće",
   "nav_features": "Značajke",
-  "features_seo_desc": "Istražite interaktivne vizualizacije pohrane, pronalazač duplikata i ključne funkcije SpectraSpacea. Skenirajte vanjske diskove i oslobodite prostor na macOS-u.",
+  "features_seo_desc": "Istražite interaktivne vizualizacije pohrane, pronalazač duplikata i ključne značajke SpectraSpacea. Usporedite besplatno sandbox izdanje s Pro pretplatom.",
   "features_page_title": "Značajke",
   "features_page_subtitle": "Istražite munjevito brze mogućnosti i prekrasne vizualizacije SpectraSpacea.",
-  "table_feat_external": "Skeniraj vanjske čvrste diskove"
+  "table_feat_external": "Skeniraj vanjske čvrste diskove",
+  "slide_welcome_alt": "SpectraSpace zaslon dobrodošlice koji prikazuje skeniranje početnog direktorija i sažetak nadzorne ploče",
+  "slide_columns_alt": "Izgled stupaca SpectraSpace macOS aplikacije koji prikazuje datoteke i direktorije razvrstane po veličini s kategorijama označenim bojama",
+  "slide_list_alt": "Prikaz stabla popisa SpectraSpace macOS aplikacije koji prikazuje ugniježđene mape i veličine datoteka",
+  "slide_treemap_alt": "Hijerarhijska stablasta mapa SpectraSpace macOS aplikacije koja prikazuje pohranu na disku kao ugniježđene pravokutnike označene bojama",
+  "slide_sunburst_alt": "Koncentrični grafikon sunburst SpectraSpace macOS aplikacije koji predstavlja sektore i veličine diska",
+  "slide_duplicates_alt": "Sučelje pronalazača duplikata SpectraSpace macOS aplikacije koje prikazuje grupe duplikata s opcijama za smeće"
 }
