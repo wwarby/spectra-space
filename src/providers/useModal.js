@@ -1,5 +1,5 @@
 import { use } from "react";
-import { ModalContext } from "./ModalProvider";
+import { ModalContext } from "./ModalContext";
 
 export default function useModal() {
   const ctx = use(ModalContext);

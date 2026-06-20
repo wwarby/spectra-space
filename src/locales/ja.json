@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "{minSize} 以上の重複ファイルは見つかりませんでした。{count} 個のファイルが非表示になっています。",
   "clear_filter": "すべてのファイルを表示",
   "smaller_files_filtered": "{count} 個の小さいファイルを非表示",
-  "comparing_files": "ファイルを比較中..."
+  "comparing_files": "ファイルを比較中...",
+  "cloud_storage_warning": "クラウドに保存されている場所（{provider}）のスキャンは、ファイルがクラウド上にあるため、時間がかかる場合があります。"
 }

@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Keine Duplikate über {minSize} gefunden. {count} Dateien sind herausgefiltert.",
   "clear_filter": "Alle Dateien anzeigen",
   "smaller_files_filtered": "{count} kleinere Dateien gefiltert",
-  "comparing_files": "Dateien werden verglichen..."
+  "comparing_files": "Dateien werden verglichen...",
+  "cloud_storage_warning": "Das Scannen eines Cloud-Speicherorts ({provider}) kann länger dauern, da die Dateien in der Cloud gespeichert sind."
 }

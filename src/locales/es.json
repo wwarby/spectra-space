@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "No se encontraron duplicados de más de {minSize}. {count} archivos están filtrados.",
   "clear_filter": "Mostrar todos los archivos",
   "smaller_files_filtered": "{count} archivos más pequeños filtrados",
-  "comparing_files": "Comparando archivos..."
+  "comparing_files": "Comparando archivos...",
+  "cloud_storage_warning": "Escanear una ubicación alojada en la nube ({provider}) puede tardar más porque los archivos están almacenados en la nube."
 }

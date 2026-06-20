@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Yli {minSize} kokoisia kaksoiskappaleita ei löytynyt. {count} tiedostoa on suodatettu pois.",
   "clear_filter": "Näytä kaikki tiedostot",
   "smaller_files_filtered": "{count} pienempää tiedostoa suodatettu pois",
-  "comparing_files": "Verkataan tiedostoja..."
+  "comparing_files": "Verkataan tiedostoja...",
+  "cloud_storage_warning": "Pilvipalvelussa sijaitsevan sijainnin ({provider}) tarkistaminen voi kestää kauemmin, koska tiedostot on tallennettu pilveen."
 }

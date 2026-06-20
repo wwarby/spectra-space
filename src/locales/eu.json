@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Ez da bikoizturik aurkitu {minSize} baino handiagorik. {count} fitxategi iragazi dira.",
   "clear_filter": "Erakutsi fitxategi guztiak",
   "smaller_files_filtered": "{count} fitxategi txikiago iragazi dira",
-  "comparing_files": "Fitxategiak alderatzen..."
+  "comparing_files": "Fitxategiak alderatzen...",
+  "cloud_storage_warning": "Hodeian ostatatutako kokapen bat ({provider}) eskaneatzeak denbora gehiago har dezake, fitxategiak hodeian gordeta daudelako."
 }

@@ -1,4 +1,4 @@
-import React, { useState, createContext } from "react";
+import React, { useState } from "react";
 
 import AboutModal from "../components/organisms/modals/AboutModal";
 import ConfirmTrashModal from "../components/organisms/modals/ConfirmTrashModal";
@@ -7,9 +7,7 @@ import SternWarningModal from "../components/organisms/modals/SternWarningModal"
 import SandboxModal from "../components/organisms/modals/SandboxModal";
 import UpgradeModal from "../components/organisms/modals/UpgradeModal";
 import UpgradeSuccessModal from "../components/organisms/modals/UpgradeSuccessModal";
-
-
-export const ModalContext = createContext(null);
+import { ModalContext } from "./ModalContext";
 
 /**
  * Centralises all modal open/close states.

@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Nessun duplicato trovato sopra {minSize}. {count} file sono filtrati.",
   "clear_filter": "Mostra tutti i file",
   "smaller_files_filtered": "{count} file più piccoli filtrati",
-  "comparing_files": "Confronto dei file in corso..."
+  "comparing_files": "Confronto dei file in corso...",
+  "cloud_storage_warning": "La scansione di una posizione ospitata sul cloud ({provider}) potrebbe richiedere più tempo perché i file sono archiviati sul cloud."
 }

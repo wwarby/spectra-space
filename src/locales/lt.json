@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Nerasta dublikatų virš {minSize}. Filtruota failų: {count}.",
   "clear_filter": "Rodyti visus failus",
   "smaller_files_filtered": "Filtruota mažesnių failų: {count}",
-  "comparing_files": "Failų palyginimas..."
+  "comparing_files": "Failų palyginimas...",
+  "cloud_storage_warning": "Debesies saugyklos vietos ({provider}) nuskaitymas gali užtrukti ilgiau, nes failai saugomi debesyje."
 }

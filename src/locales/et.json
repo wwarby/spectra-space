@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Ei leitud duplikaate üle {minSize}. {count} faili on filtreeritud.",
   "clear_filter": "Kuva kaikki failid",
   "smaller_files_filtered": "Filtreeritud {count} väiksemat faili",
-  "comparing_files": "Failide võrdlemine..."
+  "comparing_files": "Failide võrdlemine...",
+  "cloud_storage_warning": "Pilves majutatava asukoha ({provider}) skannimine võib võtta kauem aega, kuna failid on salvestatud pilve."
 }

@@ -1,5 +1,5 @@
 import { use } from "react";
-import { AppStateContext } from "./AppStateProvider";
+import { AppStateContext } from "./AppStateContext";
 
 export default function useAppStateContext() {
   const ctx = use(AppStateContext);

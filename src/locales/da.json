@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Ingen dubletter fundet over {minSize}. {count} filer er filtreret fra.",
   "clear_filter": "Vis alle filer",
   "smaller_files_filtered": "{count} mindre filer filtreret fra",
-  "comparing_files": "Sammenligner filer..."
+  "comparing_files": "Sammenligner filer...",
+  "cloud_storage_warning": "Scanning af en cloud-hosted placering ({provider}) kan tage længere tid, fordi filer er gemt i skyen."
 }

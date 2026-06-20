@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, createContext } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import * as Sentry from "@sentry/react";
 import { getActiveLanguage, setLanguage } from "../i18n";
 import { invoke } from "../utils";
@@ -6,8 +6,7 @@ import useNavigation from "../hooks/useNavigation";
 import useScanEngine from "../hooks/useScanEngine";
 import useTrashActions from "../hooks/useTrashActions";
 import usePreferences from "../hooks/usePreferences";
-
-export const AppStateContext = createContext(null);
+import { AppStateContext } from "./AppStateContext";
 
 export default function AppStateProvider({ children, proStatus, telemetry, demoData }) {
   // Modal ref — populated after ModalProvider mounts (circular dependency resolution)
@@ -68,6 +67,7 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
   const checkedItemsRef = useRef(checkedItems);
   const scanResultRef = useRef(scanResult);
   const scanStateRef = useRef(scanState);
+  const isSandboxedRef = useRef(isSandboxed);
   const pendingLoadsRef = useRef(new Map());
   const scanTriggerSourceRef = useRef("button");
   const scanTypeRef = useRef("home");
@@ -78,6 +78,7 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
   useEffect(() => { navigationPathRef.current = navigationPath; }, [navigationPath]);
   useEffect(() => { scanResultRef.current = scanResult; }, [scanResult]);
   useEffect(() => { scanStateRef.current = scanState; }, [scanState]);
+  useEffect(() => { isSandboxedRef.current = isSandboxed; }, [isSandboxed]);
   useEffect(() => {
     checkedItemsRef.current = checkedItems;
     const hasSelection = checkedItems.length > 0 && checkedItems.some(x => scanResult && x.path !== scanResult.path);
@@ -114,6 +115,7 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
     scanTypeRef, scanTriggerSourceRef, nudgeTriggerSourceRef,
     targetCleanupModeRef, homePathRef, modalRef, viewPathsRef,
     scanStateRef, scanResultRef,
+    isSandboxedRef,
     proStatus, telemetry, demoData,
     nav
   });
@@ -171,9 +173,11 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
     navigationPath, loadTrigger,
     errorMsg, setErrorMsg,
     activeLanguage, viewMode, skipSternWarning, isSandboxed,
+    demoData,
     // Refs (for menu/keyboard listeners)
     scanTriggerSourceRef, nudgeTriggerSourceRef,
     scanStateRef, scanResultRef, checkedItemsRef, viewPathsRef,
+    isSandboxedRef,
     // Actions
     handle,
     // Bridge helpers

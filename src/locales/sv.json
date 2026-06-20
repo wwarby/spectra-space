@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Inga dubbletter hittades över {minSize}. {count} filer har filtrerats bort.",
   "clear_filter": "Visa alla filer",
   "smaller_files_filtered": "{count} mindre filer har filtrerats bort",
-  "comparing_files": "Jämför filer..."
+  "comparing_files": "Jämför filer...",
+  "cloud_storage_warning": "Skanning av en molnbaserad plats ({provider}) kan ta längre tid eftersom filer lagras i molnet."
 }

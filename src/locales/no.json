@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Ingen duplikater funnet over {minSize}. {count} filer er filtrert bort.",
   "clear_filter": "Vis alle filer",
   "smaller_files_filtered": "{count} mindre filer filtrert bort",
-  "comparing_files": "Sammenligner filer..."
+  "comparing_files": "Sammenligner filer...",
+  "cloud_storage_warning": "Skanning av en skybasert plassering ({provider}) kan ta lengre tid fordi filene er lagret i skyen."
 }

@@ -35,3 +35,4 @@ compact_str = "0.8"
 [[bin]]
 name = "SpectraSpace"
 path = "src/main.rs"
+

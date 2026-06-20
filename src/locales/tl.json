@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Walang nahanap na mga duplicate sa itaas ng {minSize}. Na-filter ang {count} na file.",
   "clear_filter": "Ipakita ang Lahat ng File",
   "smaller_files_filtered": "{count} mas maliliit na file ang na-filter",
-  "comparing_files": "Inihahambing ang mga file..."
+  "comparing_files": "Inihahambing ang mga file...",
+  "cloud_storage_warning": "Maaaring mas matagal ang pag-scan sa lokasyong naka-host sa cloud ({provider}) dahil nakaimbak ang mga file sa cloud."
 }

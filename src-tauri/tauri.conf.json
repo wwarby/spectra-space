@@ -25,7 +25,10 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["app"],
+    "targets": [
+      "app",
+      "dmg"
+    ],
     "category": "Utilities",
     "macOS": {
       "entitlements": "Entitlements.plist",
@@ -34,7 +37,22 @@
         "embedded.provisionprofile": "../credentials/SpectraSpace_App_Store.provisionprofile"
       },
       "signingIdentity": "3rd Party Mac Developer Application: William Warby (57KPKGV2SY)",
-      "infoPlist": "Info.plist"
+      "infoPlist": "Info.plist",
+      "dmg": {
+        "background": "icons/dmg-background.tiff",
+        "windowSize": {
+          "width": 660,
+          "height": 400
+        },
+        "appPosition": {
+          "x": 180,
+          "y": 200
+        },
+        "applicationFolderPosition": {
+          "x": 480,
+          "y": 200
+        }
+      }
     },
     "icon": [
       "icons/32x32.png",

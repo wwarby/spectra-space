@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Nav atrasti dublikāti virs {minSize}. Ir atlasīti {count} faili.",
   "clear_filter": "Rādīt visus failus",
   "smaller_files_filtered": "Atlasīti {count} mazāki faili",
-  "comparing_files": "Failu salīdzināšana..."
+  "comparing_files": "Failu salīdzināšana...",
+  "cloud_storage_warning": "Mākoņa atrašanās vietas ({provider}) skenēšana var aizņemt vairāk laika, jo faili tiek glabāti mākonī."
 }

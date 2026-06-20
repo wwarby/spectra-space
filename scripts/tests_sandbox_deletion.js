@@ -41,6 +41,12 @@ const cmdModifier = process.platform === 'darwin' ? 'Meta' : 'Control';
         name: "Logs",
         is_dir: true,
         size: 1500
+      },
+      {
+        path: "/Users/mock-user/Library/CloudStorage/GoogleDrive-mock-user@gmail.com/My Drive/cloud_file.txt",
+        name: "cloud_file.txt",
+        is_dir: false,
+        size: 3000
       }
     ]
   };
@@ -53,6 +59,7 @@ const cmdModifier = process.platform === 'darwin' ? 'Meta' : 'Control';
     window.__mockInvokes['get_disk_space'] = () => Promise.resolve({ available: 200000000000, total: 500000000000 });
     window.__mockInvokes['check_app_sandboxed'] = () => Promise.resolve(true); // Force sandboxed mode!
     window.__mockInvokes['start_scan'] = () => Promise.resolve({ tree, blocked_time_ms: 0 });
+    window.__mockInvokes['quicklook_item'] = () => Promise.resolve(); // Mock Reveal in Finder
     window.__mockInvokes['get_directory_children'] = (args) => {
       const findNode = (node, targetPath) => {
         if (node.path === targetPath) return node;
@@ -194,12 +201,103 @@ const cmdModifier = process.platform === 'darwin' ? 'Meta' : 'Control';
     assert.strictEqual(await tooltip.count(), 0, "Tooltip should not exist for multi-selection of only deletable items");
     logStep("Case 5: Multi-selection of only deletable items behaves normally (active, no tooltip).");
 
+    // ----------------------------------------------------
+    // Case 6: Select sandboxed cloud-synced file
+    // ----------------------------------------------------
+    console.log("Selecting cloud_file.txt...");
+    const cloudFileItem = page.locator('div[class*="finderColumn"] >> nth=0 >> li[class*="columnItem"]:has-text("cloud_file.txt")');
+    await cloudFileItem.click();
+    await page.waitForTimeout(500);
+
+    // Verify Button Text changes to "Reveal in Finder to Delete" and is ACTIVE
+    const revealCloudBtnText = await trashBtn.textContent();
+    console.log("Trash button text (single cloud file):", revealCloudBtnText.trim());
+    assert.ok(revealCloudBtnText.includes("Reveal in Finder to Delete"), "Button text should be Reveal in Finder to Delete");
+    assert.ok(!await trashBtn.isDisabled(), "Button should be active (to trigger Reveal in Finder)");
+
+    // Tooltip should be present
+    const cloudTooltipText = await tooltip.textContent();
+    console.log("Tooltip text (single cloud file):", cloudTooltipText.trim());
+    assert.ok(cloudTooltipText.includes("This file cannot be moved to Trash directly due to macOS sandbox restrictions."), "Tooltip should mention sandbox restrictions");
+    logStep("Case 6: Single cloud file selection changes name to Reveal in Finder and shows tooltip.");
+ 
+    // ----------------------------------------------------
+    // Case 7: Keyboard delete on sandboxed cloud-synced file triggers Reveal in Finder
+    // ----------------------------------------------------
+    console.log("Testing keyboard Delete key on cloud_file.txt...");
+    await page.evaluate(() => { window.__invokes = []; });
+    await page.keyboard.press('Delete');
+    await page.waitForTimeout(200);
+    let invokes = await page.evaluate(() => window.__invokes || []);
+    console.log("Invokes after pressing Delete key:", invokes);
+    assert.ok(invokes.some(inv => inv.cmd === 'quicklook_item' && inv.args.paths && inv.args.paths.includes("/Users/mock-user/Library/CloudStorage/GoogleDrive-mock-user@gmail.com/My Drive/cloud_file.txt")), "Delete key should trigger quicklook_item (Reveal in Finder)");
+ 
+    console.log("Testing keyboard Backspace key on cloud_file.txt...");
+    await page.evaluate(() => { window.__invokes = []; });
+    await page.keyboard.press('Backspace');
+    await page.waitForTimeout(200);
+    invokes = await page.evaluate(() => window.__invokes || []);
+    console.log("Invokes after pressing Backspace key:", invokes);
+    assert.ok(invokes.some(inv => inv.cmd === 'quicklook_item'), "Backspace key should trigger quicklook_item");
+    logStep("Case 7: Keyboard Delete and Backspace keys on sandboxed cloud file trigger Reveal in Finder fallback.");
+ 
+    // ----------------------------------------------------
+    // Case 8: Keyboard delete on undeletable multi-selection does nothing
+    // ----------------------------------------------------
+    console.log("Multi-selecting cloud_file.txt and deletable_file.txt...");
+    await cloudFileItem.click();
+    await page.waitForTimeout(200);
+    await deletableFileItem.click({ modifiers: [cmdModifier] });
+    await page.waitForTimeout(200);
+     
+    console.log("Testing keyboard Delete key on undeletable multi-selection...");
+    await page.evaluate(() => { window.__invokes = []; });
+    await page.keyboard.press('Delete');
+    await page.waitForTimeout(200);
+    invokes = await page.evaluate(() => window.__invokes || []);
+    console.log("Invokes after pressing Delete on undeletable multi-selection:", invokes);
+    assert.strictEqual(invokes.filter(inv => inv.cmd === 'quicklook_item' || inv.cmd === 'trash_items').length, 0, "Delete key should do nothing when multi-selection contains an undeletable item");
+    logStep("Case 8: Keyboard delete key on undeletable multi-selection does nothing.");
+ 
+    // ----------------------------------------------------
+    // Case 9: Menu 'menu-move-to-trash' event on sandboxed cloud-synced file triggers Reveal in Finder
+    // ----------------------------------------------------
+    console.log("Selecting cloud_file.txt (single selection)...");
+    await cloudFileItem.click();
+    await page.waitForTimeout(200);
+ 
+    console.log("Triggering menu-move-to-trash on cloud_file.txt...");
+    await page.evaluate(() => { window.__invokes = []; });
+    await page.evaluate(() => { window.__triggerMenuEvent('menu-move-to-trash'); });
+    await page.waitForTimeout(200);
+    invokes = await page.evaluate(() => window.__invokes || []);
+    console.log("Invokes after menu-move-to-trash on cloud file:", invokes);
+    assert.ok(invokes.some(inv => inv.cmd === 'quicklook_item'), "Menu event should trigger quicklook_item");
+    logStep("Case 9: Native menu 'Move to Trash' on sandboxed cloud file triggers Reveal in Finder fallback.");
+ 
+    // ----------------------------------------------------
+    // Case 10: Menu 'menu-move-to-trash' event on undeletable multi-selection does nothing
+    // ----------------------------------------------------
+    console.log("Multi-selecting cloud_file.txt and deletable_file.txt...");
+    await cloudFileItem.click();
+    await page.waitForTimeout(200);
+    await deletableFileItem.click({ modifiers: [cmdModifier] });
+    await page.waitForTimeout(200);
+ 
+    console.log("Triggering menu-move-to-trash on undeletable multi-selection...");
+    await page.evaluate(() => { window.__invokes = []; });
+    await page.evaluate(() => { window.__triggerMenuEvent('menu-move-to-trash'); });
+    await page.waitForTimeout(200);
+    invokes = await page.evaluate(() => window.__invokes || []);
+    console.log("Invokes after menu-move-to-trash on undeletable multi-selection:", invokes);
+    assert.strictEqual(invokes.filter(inv => inv.cmd === 'quicklook_item' || inv.cmd === 'trash_items').length, 0, "Menu event should do nothing when multi-selection contains an undeletable item");
+    logStep("Case 10: Native menu 'Move to Trash' on undeletable multi-selection does nothing.");
+
     await browser.close();
     console.log("\n==================================================");
     console.log("🎉 All Sandbox Deletion Tooltip functional tests passed successfully!");
     console.log("==================================================");
     process.exit(0);
-
   } catch (err) {
     logError("Sandbox Deletion Tooltip tests encountered a failure", err);
     await browser.close();

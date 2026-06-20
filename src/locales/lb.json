@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Keng Duplikater iwwer {minSize} fonnt. {count} Dateie sinn erausgefiltert.",
   "clear_filter": "All Dateien uweisen",
   "smaller_files_filtered": "{count} méi kleng Dateie gefiltert",
-  "comparing_files": "Dateie ginn verglach..."
+  "comparing_files": "Dateie ginn verglach...",
+  "cloud_storage_warning": "D'Sanne vun enger Plaz am Cloud ({provider}) kann méi laang daueren, well d'Dateien am Cloud gespäichert sinn."
 }

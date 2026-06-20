@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "{minSize} ରୁ ଅଧಿಕ କୌଣସି ନକଲ ମିଳିଲାନି | {count} ଫାଇଲ୍ ଫିଲ୍ଟର୍ ହୋଇଛି |",
   "clear_filter": "ସମସ୍ତ ଫାଇଲ୍ ଦେଖାନ୍ତୁ",
   "smaller_files_filtered": "{count}ଟି ଛୋଟ ଫାଇଲ୍ ଫିଲ୍ଟର୍ ହୋଇଛି",
-  "comparing_files": "ଫାଇଲ୍ ତୁଳନା କରାଯାଉଛି..."
+  "comparing_files": "ଫାଇଲ୍ ତୁଳନା କରାଯାଉଛି...",
+  "cloud_storage_warning": "କ୍ଲାଉଡ୍-ହୋଷ୍ଟେଡ୍ ସ୍ଥାନ ({provider}) ସ୍କାନ୍ କରିବାକୁ ଅଧିକ ସମୟ ଲାଗିପାରେ କାରଣ ଫାଇଲଗուଡ଼ିକ କ୍ଲାଉଡରେ ଗଚ୍षित ଅଛି।"
 }

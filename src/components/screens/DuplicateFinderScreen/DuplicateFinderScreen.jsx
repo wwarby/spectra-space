@@ -3,7 +3,6 @@ import { RefreshCw, Check, Info, FolderOpen, Plus, Sparkles, Square, Trash2 } fr
 import { t } from "../../../i18n";
 import { formatBytes, invoke } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
-import useDemoData from "../../../hooks/useDemoData";
 import useDuplicateFinder, { SIZE_STEPS } from "../../../hooks/useDuplicateFinder";
 import DuplicateGroupList from "../../organisms/DuplicateGroupList/DuplicateGroupList";
 import DuplicateActionBar from "../../molecules/DuplicateActionBar/DuplicateActionBar";
@@ -21,9 +20,11 @@ export default function DuplicateFinderScreen() {
     setDuplicateResults,
     setScanState,
     setCheckedItems,
-    handle: appHandle
+    handle: appHandle,
+    demoData
   } = useAppStateContext();
-  const { useDemoData: isDemoMode, getDemoDuplicates } = useDemoData();
+  const isDemoMode = demoData.useDemoData;
+  const getDemoDuplicates = demoData.getDemoDuplicates;
 
   const {
     scanPath,

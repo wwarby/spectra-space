@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Ní bheas aon mhacasamhlacha os cionn {minSize}. Scagadh {count} comhad.",
   "clear_filter": "Taispeáin Gach Comhad",
   "smaller_files_filtered": "Scagadh {count} comhad níos lú",
-  "comparing_files": "Comhad á gcur i gcomparáid..."
+  "comparing_files": "Comhad á gcur i gcomparáid...",
+  "cloud_storage_warning": "D'fhéadfadh go dtógfadh sé níos faide láthair atá óstáilte sa scamall ({provider}) a scanadh toisc go bhfuil na comhaid stóráilte sa scamall."
 }

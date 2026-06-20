@@ -1,5 +1,23 @@
-import { describe, it, expect } from "vitest";
-import { formatBytes, removePathAndRecalculate, prepareTree, isBlockedPath, shouldShowSternWarning } from "../utils";
+import { describe, it, expect, vi } from "vitest";
+import {
+  formatBytes,
+  removePathAndRecalculate,
+  prepareTree,
+  isBlockedPath,
+  shouldShowSternWarning,
+  isPathUndeletable,
+  formatDate,
+  formatDateShort,
+  calculateMultiSelection,
+  deduplicateCheckedItems,
+  invoke
+} from "../utils";
+
+// Mock @tauri-apps/api/core
+vi.mock("@tauri-apps/api/core", () => ({
+  invoke: vi.fn().mockImplementation((cmd, _args) => Promise.resolve(`mocked-${cmd}`))
+}));
+
 
 describe("formatBytes", () => {
   it("formats 0 bytes correctly", () => {
@@ -36,22 +54,66 @@ describe("formatBytes", () => {
 });
 
 describe("removePathAndRecalculate", () => {
-  it("removes a target node and updates parent sizes", () => {
+  it("removes a target node, updates parent sizes, sorts remaining children, and sums types", () => {
+    const tree = {
+      name: "root",
+      path: "/root",
+      is_dir: true,
+      size: 170,
+      children: [
+        { name: "file1", path: "/root/file1", is_dir: false, size: 40, file_type: "Image" },
+        { name: "file2", path: "/root/file2", is_dir: false, size: 60, file_type: "Code" },
+        { name: "file3", path: "/root/file3", is_dir: false, size: 50, file_type: "CustomType" },
+        {
+          name: "subdir",
+          path: "/root/subdir",
+          is_dir: true,
+          size: 20,
+          type_sizes: { Code: 10, CustomType: 10 },
+          children: []
+        }
+      ]
+    };
+
+    const result = removePathAndRecalculate(tree, "/root/file1");
+    expect(result.size).toBe(130);
+    expect(result.children.length).toBe(3);
+    // Should sort remaining by size: file2 (60), file3 (50), subdir (20)
+    expect(result.children[0].name).toBe("file2");
+    expect(result.children[1].name).toBe("file3");
+    expect(result.children[2].name).toBe("subdir");
+    
+    expect(result.type_sizes.Code).toBe(70); // file2 (60) + subdir (10)
+    expect(result.type_sizes.Other).toBe(60); // file3 (50) + subdir CustomType (10)
+  });
+
+  it("handles recursive child updates when a grandchild is removed", () => {
     const tree = {
       name: "root",
       path: "/root",
       is_dir: true,
       size: 100,
       children: [
-        { name: "file1", path: "/root/file1", is_dir: false, size: 40 },
-        { name: "file2", path: "/root/file2", is_dir: false, size: 60 }
+        {
+          name: "subdir",
+          path: "/root/subdir",
+          is_dir: true,
+          size: 60,
+          children: [
+            { name: "subfile1", path: "/root/subdir/subfile1", is_dir: false, size: 20 },
+            { name: "subfile2", path: "/root/subdir/subfile2", is_dir: false, size: 40 }
+          ]
+        },
+        { name: "file2", path: "/root/file2", is_dir: false, size: 40 }
       ]
     };
 
-    const result = removePathAndRecalculate(tree, "/root/file1");
-    expect(result.size).toBe(60);
-    expect(result.children.length).toBe(1);
-    expect(result.children[0].name).toBe("file2");
+    const result = removePathAndRecalculate(tree, "/root/subdir/subfile1");
+    expect(result.size).toBe(80);
+    const updatedSubdir = result.children.find(c => c.name === "subdir");
+    expect(updatedSubdir.size).toBe(40);
+    expect(updatedSubdir.children).toHaveLength(1);
+    expect(updatedSubdir.children[0].name).toBe("subfile2");
   });
 
   it("returns null if the target path is the root itself", () => {
@@ -68,25 +130,34 @@ describe("prepareTree", () => {
       is_dir: true,
       size: 0,
       children: [
-        { name: "file1", path: "/root/file1", is_dir: false, size: 20 },
-        { name: "file2", path: "/root/file2", is_dir: false, size: 50 },
+        { name: "file1", path: "/root/file1", is_dir: false, size: 20, file_type: "Image" },
+        { name: "file2", path: "/root/file2", is_dir: false, size: 50, file_type: "CustomType" },
         {
           name: "subdir",
           path: "/root/subdir",
           is_dir: true,
           size: 0,
           children: [
-            { name: "subfile", path: "/root/subdir/subfile", is_dir: false, size: 30 }
+            { name: "subfile", path: "/root/subdir/subfile", is_dir: false, size: 30, file_type: "Audio" }
           ]
+        },
+        {
+          name: "subdir_custom",
+          path: "/root/subdir_custom",
+          is_dir: true,
+          size: 10,
+          type_sizes: { CustomType: 10 }
         }
       ]
     };
 
     const result = prepareTree(tree);
-    expect(result.size).toBe(100);
+    expect(result.size).toBe(110);
     expect(result.children[0].name).toBe("file2"); // size 50 (largest)
     expect(result.children[1].name).toBe("subdir"); // size 30
-    expect(result.children[2].name).toBe("file1"); // size 20 (smallest)
+    expect(result.children[2].name).toBe("file1"); // size 20
+    expect(result.children[3].name).toBe("subdir_custom"); // size 10 (smallest)
+    expect(result.type_sizes.Other).toBe(60); // file2 CustomType (50) + subdir_custom CustomType (10)
   });
 });
 
@@ -111,6 +182,7 @@ describe("isBlockedPath", () => {
     expect(isBlockedPath("/System/Library", homePath)).toBe(true);
     expect(isBlockedPath("/system/library/", homePath)).toBe(true);
     expect(isBlockedPath("/Users/Shared", homePath)).toBe(true);
+    expect(isBlockedPath("/users/shared/some_nested_file", homePath)).toBe(true);
   });
 
   it("blocks user's own home directory path", () => {
@@ -155,4 +227,147 @@ describe("shouldShowSternWarning", () => {
     expect(shouldShowSternWarning("/Users/otheruser/Library", homePath)).toBe(false);
     expect(shouldShowSternWarning("/some/random/path", homePath)).toBe(false);
   });
+
+  it("does not trigger warning for cloud-synced folders inside user library", () => {
+    expect(shouldShowSternWarning("/Users/wwarby/Library/CloudStorage/GoogleDrive-user@gmail.com", homePath)).toBe(false);
+    expect(shouldShowSternWarning("/Users/wwarby/Library/Mobile Documents/com~apple~CloudDocs", homePath)).toBe(false);
+  });
 });
+
+describe("isPathUndeletable", () => {
+  it("returns true for system paths under sandbox", () => {
+    expect(isPathUndeletable("/System/Library/Fonts", true)).toBe(true);
+    expect(isPathUndeletable("/library", true)).toBe(true);
+  });
+
+  it("returns true for cloud storage paths under sandbox", () => {
+    expect(isPathUndeletable("/Users/wwarby/Library/CloudStorage/GoogleDrive-user@gmail.com", true)).toBe(true);
+    expect(isPathUndeletable("/Users/wwarby/Library/Mobile Documents/com~apple~CloudDocs", true)).toBe(true);
+  });
+
+  it("returns false if not sandboxed", () => {
+    expect(isPathUndeletable("/System/Library/Fonts", false)).toBe(false);
+    expect(isPathUndeletable("/Users/wwarby/Library/CloudStorage/GoogleDrive-user@gmail.com", false)).toBe(false);
+  });
+
+  it("returns false for regular user paths even under sandbox", () => {
+    expect(isPathUndeletable("/Users/wwarby/Documents/file.txt", true)).toBe(false);
+  });
+});
+
+describe("formatDate and formatDateShort", () => {
+  it("formatDate formats timestamps to localized strings or returns null", () => {
+    const timestamp = 1718882400000; // June 20, 2024
+    const formatted = formatDate(timestamp);
+    expect(formatted).toBeTypeOf("string");
+    expect(formatted).toContain("2024");
+    
+    expect(formatDate(0)).toBeNull();
+    expect(formatDate(null)).toBeNull();
+    expect(formatDate("invalid-date")).toBeNull();
+  });
+
+  it("formatDateShort formats timestamps or returns empty string", () => {
+    const timestampSec = 1718882400; // June 20, 2024 in seconds
+    const formatted = formatDateShort(timestampSec);
+    expect(formatted).toBeTypeOf("string");
+    expect(formatted).toContain("2024");
+
+    expect(formatDateShort(0)).toBe("");
+    expect(formatDateShort(null)).toBe("");
+    expect(formatDateShort(undefined)).toBe("");
+  });
+});
+
+describe("calculateMultiSelection", () => {
+  const allItems = [
+    { path: "/a" },
+    { path: "/b" },
+    { path: "/c" },
+    { path: "/d" }
+  ];
+
+  it("returns a single item list if no modifier key is pressed", () => {
+    const result = calculateMultiSelection(allItems[1], 1, {}, [], allItems);
+    expect(result).toEqual([allItems[1]]);
+  });
+
+  it("toggles item inclusion if metaKey or ctrlKey is pressed", () => {
+    // Add item if not exists
+    let checked = [allItems[0]];
+    let result = calculateMultiSelection(allItems[1], 1, { metaKey: true }, checked, allItems);
+    expect(result).toEqual([allItems[0], allItems[1]]);
+
+    // Remove item if already exists
+    checked = [allItems[0], allItems[1]];
+    result = calculateMultiSelection(allItems[1], 1, { ctrlKey: true }, checked, allItems);
+    expect(result).toEqual([allItems[0]]);
+  });
+
+  it("performs a range selection if shiftKey is pressed and checkedItems exists", () => {
+    const checked = [allItems[1]];
+    const result = calculateMultiSelection(allItems[3], 3, { shiftKey: true }, checked, allItems);
+    expect(result).toEqual([allItems[1], allItems[2], allItems[3]]);
+  });
+
+  it("defaults range start to index 0 if checked item is not found in allItems list", () => {
+    const checked = [{ path: "/not-found" }];
+    const result = calculateMultiSelection(allItems[2], 2, { shiftKey: true }, checked, allItems);
+    expect(result).toEqual([allItems[0], allItems[1], allItems[2]]);
+  });
+});
+
+describe("deduplicateCheckedItems", () => {
+  it("filters out sub-paths of already selected parent directories", () => {
+    const checked = [
+      { path: "/root/dir1/file1" },
+      { path: "/root/dir1" },
+      { path: "/root/dir2" },
+      { path: "/root/dir1/sub1/file2" }
+    ];
+
+    const result = deduplicateCheckedItems(checked);
+    expect(result).toHaveLength(2);
+    expect(result).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ path: "/root/dir1" }),
+        expect.objectContaining({ path: "/root/dir2" })
+      ])
+    );
+  });
+
+  it("returns empty array for empty inputs", () => {
+    expect(deduplicateCheckedItems([])).toEqual([]);
+    expect(deduplicateCheckedItems(null)).toEqual([]);
+  });
+});
+
+describe("invoke helper wrapper", () => {
+  it("records invokes and returns mocked values if window.__mockInvokes is defined", async () => {
+    const mockWindow = {
+      __invokes: [],
+      __mockInvokes: {
+        "test-cmd": (args) => `response-${args.value}`
+      }
+    };
+    vi.stubGlobal("window", mockWindow);
+
+    const result = await invoke("test-cmd", { value: "hello" });
+    expect(result).toBe("response-hello");
+    expect(mockWindow.__invokes).toHaveLength(1);
+    expect(mockWindow.__invokes[0]).toEqual({ cmd: "test-cmd", args: { value: "hello" } });
+
+    vi.unstubAllGlobals();
+  });
+
+  it("falls back to tauriInvoke if window is defined but no mock is present", async () => {
+    const mockWindow = {};
+    vi.stubGlobal("window", mockWindow);
+
+    const result = await invoke("test-cmd-unmocked", { value: "hello" });
+    expect(result).toBe("mocked-test-cmd-unmocked");
+
+    vi.unstubAllGlobals();
+  });
+});
+

@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "No s'han trobat duplicats per sobre de {minSize}. S'han filtrat {count} fitxers.",
   "clear_filter": "Mostra tots els fitxers",
   "smaller_files_filtered": "{count} fitxers més petits filtrats",
-  "comparing_files": "Comparant fitxers..."
+  "comparing_files": "Comparant fitxers...",
+  "cloud_storage_warning": "L'escaneig d'una ubicació allotjada al núvol ({provider}) pot trigar més perquè els fitxers estan emmagatzemats al núvol."
 }

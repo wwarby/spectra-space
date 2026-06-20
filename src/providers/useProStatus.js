@@ -1,5 +1,5 @@
 import { use } from "react";
-import { ProStatusContext } from "./ProStatusProvider";
+import { ProStatusContext } from "./ProStatusContext";
 
 export default function useProStatus() {
   const ctx = use(ProStatusContext);

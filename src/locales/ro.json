@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Nu s-au găsit duplicate peste {minSize}. Sunt filtrate {count} fișiere.",
   "clear_filter": "Afișează toate fișierele",
   "smaller_files_filtered": "{count} fișiere mai mici filtrate",
-  "comparing_files": "Se compară fișierele..."
+  "comparing_files": "Se compară fișierele...",
+  "cloud_storage_warning": "Scanarea unei locații găzduite în cloud ({provider}) poate dura mai mult, deoarece fișierele sunt stocate în cloud."
 }

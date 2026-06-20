@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "{minSize} 이상의 중복 파일이 없습니다. {count}개의 파일이 필터링되었습니다.",
   "clear_filter": "모든 파일 표시",
   "smaller_files_filtered": "{count}개의 작은 파일 필터링됨",
-  "comparing_files": "파일 비교 중..."
+  "comparing_files": "파일 비교 중...",
+  "cloud_storage_warning": "클라우드 호스팅 위치({provider})는 파일이 클라우드에 저장되어 있어 스캔하는 데 시간이 오래 걸릴 수 있습니다."
 }

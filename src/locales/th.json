@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "ไม่พบไฟล์ซ้ำที่ขนาดเกิน {minSize} มีไฟล์ถูกกรองออก {count} ไฟล์",
   "clear_filter": "แสดงไฟล์ทั้งหมด",
   "smaller_files_filtered": "กรองไฟล์ที่มีขนาดเล็กกว่าออก {count} ไฟล์",
-  "comparing_files": "กำลังเปรียบเทียบไฟล์..."
+  "comparing_files": "กำลังเปรียบเทียบไฟล์...",
+  "cloud_storage_warning": "การสแกนตำแหน่งที่โฮสต์บนคลาวด์ ({provider}) อาจใช้เวลานานกว่าเนื่องจากไฟล์ถูกเก็บไว้ในคลาวด์"
 }

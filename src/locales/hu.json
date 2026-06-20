@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Nem található duplikátum {minSize} felett. {count} fájl kiszűrve.",
   "clear_filter": "Összes fájl megjelenítése",
   "smaller_files_filtered": "{count} kisebb fájl kiszűrve",
-  "comparing_files": "Fájlok összehasonlítása..."
+  "comparing_files": "Fájlok összehasonlítása...",
+  "cloud_storage_warning": "A felhőben tárolt hely ({provider}) vizsgálata hosszabb ideig tarthat, mivel a fájlok a felhőben vannak tárolva."
 }

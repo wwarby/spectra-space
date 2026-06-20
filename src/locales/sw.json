@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Hakuna faili pacha zilizopatikana juu ya {minSize}. Faili {count} zimechujwa.",
   "clear_filter": "Onyesha Faili Zote",
   "smaller_files_filtered": "Faili {count} ndogo zimechujwa",
-  "comparing_files": "Kulinganisha faili..."
+  "comparing_files": "Kulinganisha faili...",
+  "cloud_storage_warning": "Kukagua eneo linalopangishwa kwenye wingu ({provider}) kunaweza kuchukua muda mrefuru kwa sababu faili zimehifadhiwa kwenye wingu."
 }

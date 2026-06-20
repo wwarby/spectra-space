@@ -32,7 +32,7 @@ export default function useMenuListeners({ appState, proStatus, modal, demoData 
         ["menu-move-to-trash", () => {
           const state = appState.scanStateRef.current;
           const items = appState.checkedItemsRef.current || [];
-          const isSandboxed = appState.isSandboxed;
+          const isSandboxed = appState.isSandboxedRef?.current;
 
           if ((state === "results" || state === "duplicate-finder") && items.length > 0) {
             const isMulti = items.length > 1;

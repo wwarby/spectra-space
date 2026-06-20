@@ -17,7 +17,7 @@ export default function useScanEngine({
   // Refs
   scanTypeRef, scanTriggerSourceRef, nudgeTriggerSourceRef,
   targetCleanupModeRef, homePathRef, modalRef, viewPathsRef,
-  scanStateRef, scanResultRef,
+  scanStateRef, scanResultRef, isSandboxedRef,
   // External providers
   proStatus, telemetry, demoData,
   // From useNavigation
@@ -290,7 +290,11 @@ export default function useScanEngine({
         return;
       }
       scanTypeRef.current = "disk";
-      if (modalRef.current) modalRef.current.open("sandbox");
+      if (isSandboxedRef && isSandboxedRef.current) {
+        if (modalRef.current) modalRef.current.open("sandbox");
+      } else {
+        actions.startScanWithPath("/");
+      }
     },
 
     cancelScan: async () => {
@@ -333,6 +337,9 @@ export default function useScanEngine({
         let isDev = false;
         try {
           isDev = !!(import.meta.env && import.meta.env.DEV);
+          if (typeof window !== "undefined" && window.__mockIsDev !== undefined) {
+            isDev = window.__mockIsDev;
+          }
         } catch {
           isDev = false;
         }
