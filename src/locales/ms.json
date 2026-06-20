@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Tiada duplikasi ditemui di atas {minSize}. {count} fail ditapis keluar.",
   "clear_filter": "Tunjukkan Semua Fail",
   "smaller_files_filtered": "{count} fail lebih kecil ditapis",
-  "comparing_files": "Membandingkan fail..."
+  "comparing_files": "Membandingkan fail...",
+  "cloud_storage_warning": "Mengimbas lokasi yang dihoskan di awan ({provider}) mungkin mengambil masa lebih lama kerana fail disimpan di awan."
 }

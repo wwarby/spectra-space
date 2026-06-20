@@ -84,6 +84,62 @@ import assert from 'assert';
     logStep("Welcome Screen in Free Mode validated successfully.");
 
     // ----------------------------------------------------
+    // Scenario: Click Gated Buttons in Free Mode & Verify Paywall
+    // ----------------------------------------------------
+    console.log("Testing clicks on gated buttons in Free Mode...");
+
+    // Setup window overrides and clear invokes list
+    await page.evaluate(() => {
+      window.__mockIsDev = false;
+      window.__invokes = []; // Reset tracked invokes
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['select_directory'] = () => Promise.resolve('/Mock/Selected/Path');
+    });
+
+    const upgradeModal = page.locator('div[role="dialog"] h2:has-text("Upgrade to Pro")');
+    const cancelModalBtn = page.locator('div[role="dialog"] button:has-text("Cancel")');
+
+    // 1. Click "Select a Folder & Scan"
+    console.log("Clicking 'Select a Folder & Scan' button...");
+    await selectFolderBtn.click();
+    await upgradeModal.waitFor({ state: 'visible', timeout: 5000 });
+    logStep("Upgrade modal is displayed when clicking gated Select Folder button.");
+
+    // Close the upgrade modal
+    await cancelModalBtn.click();
+    await upgradeModal.waitFor({ state: 'hidden', timeout: 5000 });
+    logStep("Upgrade modal closed successfully.");
+
+    // 2. Click "Scan Whole Hard Drive"
+    console.log("Clicking 'Scan Whole Hard Drive' button...");
+    await scanWholeDiskBtn.click();
+    await upgradeModal.waitFor({ state: 'visible', timeout: 5000 });
+    logStep("Upgrade modal is displayed when clicking gated Scan Whole Hard Drive button.");
+
+    // Close the upgrade modal
+    await cancelModalBtn.click();
+    await upgradeModal.waitFor({ state: 'hidden', timeout: 5000 });
+    logStep("Upgrade modal closed successfully.");
+
+    // 3. Click "Duplicate Finder"
+    console.log("Clicking 'Duplicate Finder' button...");
+    await duplicateFinderBtn.click();
+    await upgradeModal.waitFor({ state: 'visible', timeout: 5000 });
+    logStep("Upgrade modal is displayed when clicking gated Duplicate Finder button.");
+
+    // Close the upgrade modal
+    await cancelModalBtn.click();
+    await upgradeModal.waitFor({ state: 'hidden', timeout: 5000 });
+    logStep("Upgrade modal closed successfully.");
+
+    // Verify no restricted actions (like select_directory) were invoked
+    const selectDirInvoked = await page.evaluate(() => {
+      return (window.__invokes || []).some(inv => inv.cmd === 'select_directory');
+    });
+    assert.ok(!selectDirInvoked, "select_directory should NOT have been invoked for gated features");
+    logStep("Confirmed no restricted directory picker commands were invoked.");
+
+    // ----------------------------------------------------
     // Scenario: Welcome Screen in Pro Mode
     // ----------------------------------------------------
     console.log("Switching to Pro Mode...");

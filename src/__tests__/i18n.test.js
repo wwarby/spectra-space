@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { t, setLanguage, getActiveLanguage, getSupportedLanguages } from "../i18n";
 
 describe("i18n translation system", () => {
@@ -43,5 +43,24 @@ describe("i18n translation system", () => {
     setLanguage("de");
     setLanguage("xyz"); // unsupported
     expect(getActiveLanguage()).toBe("de");
+  });
+
+  it("initializes systemLang from navigator.language if supported", async () => {
+    vi.stubGlobal("navigator", { language: "zh-CN" });
+    
+    // Use dynamic import with query parameter to force module re-evaluation
+    const mod = await import("../i18n?test-init-zh");
+    expect(mod.getActiveLanguage()).toBe("zh");
+    
+    vi.unstubAllGlobals();
+  });
+
+  it("initializes systemLang to en if navigator.language is unsupported", async () => {
+    vi.stubGlobal("navigator", { language: "xyz-XYZ" });
+    
+    const mod = await import("../i18n?test-init-unsupported");
+    expect(mod.getActiveLanguage()).toBe("en");
+    
+    vi.unstubAllGlobals();
   });
 });

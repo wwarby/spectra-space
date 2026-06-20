@@ -2,8 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { t, getActiveLanguage } from "../i18n";
 import { invoke } from "../utils";
-
-export const ProStatusContext = React.createContext(null);
+import { ProStatusContext } from "./ProStatusContext";
 
 function ProStatusProvider({ children }) {
   const [isPro, setIsPro] = useState(
@@ -18,6 +17,19 @@ function ProStatusProvider({ children }) {
     screen_size: `${window.screen.width}x${window.screen.height}`,
     language: getActiveLanguage() || navigator.language || "en"
   });
+
+  // Force Pro if running outside of the macOS App Store sandbox
+  useEffect(() => {
+    invoke("check_app_sandboxed")
+      .then((sandboxed) => {
+        if (!sandboxed) {
+          setIsPro(true);
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to check sandbox status in Pro provider:", err);
+      });
+  }, []);
 
   // Keep isProRef in sync and persist to localStorage + Tauri backend
   useEffect(() => {

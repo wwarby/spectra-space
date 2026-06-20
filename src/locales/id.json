@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Tidak ditemukan duplikat di atas {minSize}. {count} file terfilter.",
   "clear_filter": "Tampilkan Semua File",
   "smaller_files_filtered": "{count} file lebih kecil terfilter",
-  "comparing_files": "Membandingkan file..."
+  "comparing_files": "Membandingkan file...",
+  "cloud_storage_warning": "Memindai lokasi yang dihosting di cloud ({provider}) mungkin memerlukan waktu lebih lama karena file disimpan di cloud."
 }

@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Không tìm thấy trùng lặp nào trên {minSize}. Đã lọc {count} tệp.",
   "clear_filter": "Hiển thị tất cả tệp",
   "smaller_files_filtered": "Đã lọc {count} tệp nhỏ hơn",
-  "comparing_files": "Đang so sánh các tệp..."
+  "comparing_files": "Đang so sánh các tệp...",
+  "cloud_storage_warning": "Quét vị trí lưu trữ trên đám mây ({provider}) có thể mất nhiều thời gian hơn vì các tệp được lưu trữ trên đám mây."
 }

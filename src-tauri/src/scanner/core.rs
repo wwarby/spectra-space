@@ -232,7 +232,7 @@ pub fn scan_path<R: tauri::Runtime>(
         if files % 100 == 0 {
             let now = std::time::Instant::now();
             if let Ok(mut emit_lock) = last_emit.try_lock() {
-                if now.duration_since(*emit_lock).as_millis() > 1000 {
+                if now.checked_duration_since(*emit_lock).map_or(false, |d| d.as_millis() > 1000) {
                     *emit_lock = now;
                     let _ = app_handle.emit("scan-progress", ScanProgress {
                         current_path: path.to_string_lossy().into_owned(),

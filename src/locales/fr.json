@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Aucun doublon trouvé au-dessus de {minSize}. {count} fichiers sont filtrés.",
   "clear_filter": "Afficher tous les fichiers",
   "smaller_files_filtered": "{count} petits fichiers filtrés",
-  "comparing_files": "Comparaison des fichiers..."
+  "comparing_files": "Comparaison des fichiers...",
+  "cloud_storage_warning": "L'analyse d'un emplacement hébergé dans le cloud ({provider}) peut prendre plus de temps car les fichiers sont stockés dans le cloud."
 }

@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "{minSize} üzerinde yinelenen dosya bulunamadı. {count} dosya filtrelendi.",
   "clear_filter": "Tüm Dosyaları Göster",
   "smaller_files_filtered": "{count} küçük dosya filtrelendi",
-  "comparing_files": "Dosyalar karşılaştırılıyor..."
+  "comparing_files": "Dosyalar karşılaştırılıyor...",
+  "cloud_storage_warning": "Bulut tabanlı bir konumun ({provider}) taranması, dosyalar bulutta depolandığından daha uzun sürebilir."
 }

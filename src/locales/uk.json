@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Дублікатів розміром більше {minSize} не знайдено. Відфільтровано файлів: {count}.",
   "clear_filter": "Показати всі файли",
   "smaller_files_filtered": "Відфільтровано менших файлів: {count}",
-  "comparing_files": "Порівняння файлів..."
+  "comparing_files": "Порівняння файлів...",
+  "cloud_storage_warning": "Сканування хмарного сховища ({provider}) може зайняти більше часу, оскільки файли зберігаються в хмарі."
 }

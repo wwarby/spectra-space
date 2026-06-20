@@ -133,7 +133,9 @@ export function prepareTree(node) {
 export function formatDate(timestamp) {
   if (!timestamp) return null;
   try {
-    return new Date(timestamp).toLocaleString(undefined, {
+    const date = new Date(timestamp);
+    if (isNaN(date.getTime())) return null;
+    return date.toLocaleString(undefined, {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -200,18 +202,34 @@ export function isBlockedPath(path, homePath) {
 export function isPathUndeletable(path, isSandboxed) {
   if (!isSandboxed || !path) return false;
   const lower = path.toLowerCase();
-  return lower.startsWith("/system") ||
-         lower.startsWith("/library") ||
-         lower.startsWith("/usr") ||
-         lower.startsWith("/opt/homebrew") ||
-         lower.startsWith("/bin") ||
-         lower.startsWith("/sbin");
+  
+  // Core system directories
+  if (lower.startsWith("/system") ||
+      lower.startsWith("/library") ||
+      lower.startsWith("/usr") ||
+      lower.startsWith("/opt/homebrew") ||
+      lower.startsWith("/bin") ||
+      lower.startsWith("/sbin")) {
+    return true;
+  }
+
+  // Cloud-synced folders (which macOS sandbox prevents trashing directly)
+  if (lower.includes("/library/cloudstorage") || lower.includes("/library/mobile documents")) {
+    return true;
+  }
+
+  return false;
 }
 
 export function shouldShowSternWarning(path, homePath) {
   if (!path) return false;
   const cleanPath = path.replace(/\/$/, "").toLowerCase();
   const cleanHome = homePath ? homePath.replace(/\/$/, "").toLowerCase() : "";
+
+  // Cloud-synced folders inside the user Library should not trigger the stern system warning modal
+  if (cleanPath.includes("/library/cloudstorage") || cleanPath.includes("/library/mobile documents")) {
+    return false;
+  }
 
   const isInside = (parent, child) => {
     return child.startsWith(parent + "/");

@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "未发现大于 {minSize} 的重复文件。{count} 个文件被过滤。",
   "clear_filter": "显示所有文件",
   "smaller_files_filtered": "{count} 个较小文件已过滤",
-  "comparing_files": "正在比较文件..."
+  "comparing_files": "正在比较文件...",
+  "cloud_storage_warning": "扫描云端托管位置（{provider}）可能需要更长时间，因为文件存储在云端。"
 }

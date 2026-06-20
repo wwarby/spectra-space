@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "لم يتم العثور على ملفات مكررة أكبر من {minSize}. تم تصفية {count} ملفات.",
   "clear_filter": "عرض جميع الملفات",
   "smaller_files_filtered": "تم تصفية {count} ملفات أصغر حجمًا",
-  "comparing_files": "مقارنة الملفات..."
+  "comparing_files": "مقارنة الملفات...",
+  "cloud_storage_warning": "قد يستغرق فحص موقع مستضاف على السحابة ({provider}) وقتًا أطول لأن الملفات مخزنة في السحابة."
 }

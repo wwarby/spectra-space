@@ -1,9 +1,50 @@
 import React from "react";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, AlertTriangle } from "lucide-react";
 import { t } from "../../../i18n";
 import { formatBytes } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
 import styles from "./ScanningScreen.module.css";
+
+const getCloudProviderName = (path) => {
+  if (!path) return null;
+  const pathLower = path.toLowerCase();
+  
+  // File Provider root matches
+  const isCloudStorage = pathLower.includes("/library/cloudstorage/");
+  
+  if (isCloudStorage) {
+    if (pathLower.includes("/google")) return "Google Drive";
+    if (pathLower.includes("/dropbox")) return "Dropbox";
+    if (pathLower.includes("/onedrive")) return "OneDrive";
+    if (pathLower.includes("/box")) return "Box";
+    return "Cloud Storage";
+  }
+
+  // iCloud matches
+  if (
+    pathLower.includes("/library/mobile documents") ||
+    pathLower.includes("/icloud/") ||
+    pathLower.endsWith("/icloud")
+  ) {
+    return "iCloud";
+  }
+
+  // Legacy home-directory mount point matches (e.g. /Users/name/Dropbox)
+  if (pathLower.includes("/google drive/") || pathLower.endsWith("/google drive") || pathLower.includes("googledrive")) {
+    return "Google Drive";
+  }
+  if (pathLower.includes("/dropbox/") || pathLower.endsWith("/dropbox")) {
+    return "Dropbox";
+  }
+  if (pathLower.includes("/onedrive/") || pathLower.endsWith("/onedrive")) {
+    return "OneDrive";
+  }
+  if (pathLower.includes("/box/") || pathLower.endsWith("/box")) {
+    return "Box";
+  }
+  
+  return null;
+};
 
 export default function ScanningScreen() {
   const { progress, scanPath, handle } = useAppStateContext();
@@ -11,6 +52,8 @@ export default function ScanningScreen() {
   const progressPercent = progress.top_level_total > 0 
     ? (progress.top_level_done / progress.top_level_total) * 100 
     : 0;
+
+  const cloudProvider = getCloudProviderName(scanPath);
 
   return (
     <div className={styles.scanningScreen}>
@@ -24,6 +67,15 @@ export default function ScanningScreen() {
           <div className={styles.scanTarget}>
             <span className={styles.scanTargetLabel}>{t("scanned_folder")}</span>
             <span className={styles.scanTargetPath} title={scanPath}>{scanPath}</span>
+          </div>
+        )}
+
+        {cloudProvider && (
+          <div className={styles.cloudWarning} role="alert">
+            <AlertTriangle size={16} className={styles.cloudWarningIcon} aria-hidden="true" />
+            <span>
+              {t("cloud_storage_warning", { provider: cloudProvider })}
+            </span>
           </div>
         )}
         

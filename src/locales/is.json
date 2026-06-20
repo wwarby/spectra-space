@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Engin tvírit fundust yfir {minSize}. {count} skrár hafa verið síaðar út.",
   "clear_filter": "Sýna allar skrár",
   "smaller_files_filtered": "{count} smærri skrár síaðar út",
-  "comparing_files": "Ber saman skrár..."
+  "comparing_files": "Ber saman skrár...",
+  "cloud_storage_warning": "Skönnun á skýjahýstri staðsetningu ({provider}) getur tekið lengri tíma vegna þess að skrár eru vistaðar í skýinu."
 }

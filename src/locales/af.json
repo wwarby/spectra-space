@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Geen duplikate bo {minSize} gevind nie. {count} lêers is uitgefiltreer.",
   "clear_filter": "Wys Alle Lêers",
   "smaller_files_filtered": "{count} kleiner lêers is uitgefiltreer",
-  "comparing_files": "Lêers word vergelyk..."
+  "comparing_files": "Lêers word vergelyk...",
+  "cloud_storage_warning": "Die skandering van 'n wolk-gasheerligging ({provider}) kan langer neem omdat lêers in die wolk gestoor word."
 }

@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Nie znaleziono duplikatów powyżej {minSize}. {count} plików zostało przefiltrowanych.",
   "clear_filter": "Pokaż wszystkie pliki",
   "smaller_files_filtered": "Przefiltrowano {count} mniejszych plików",
-  "comparing_files": "Porównywanie plików..."
+  "comparing_files": "Porównywanie plików...",
+  "cloud_storage_warning": "Skanowanie lokalizacji w chmurze ({provider}) może potrwać dłużej, ponieważ pliki są przechowywane w chmurze."
 }

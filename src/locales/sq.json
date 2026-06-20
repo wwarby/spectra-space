@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Nuk u gjetën dokumente të dyfishta mbi {minSize}. Janë filtruar {count} skedarë.",
   "clear_filter": "Shfaq të gjithë skedarët",
   "smaller_files_filtered": "Janë filtruar {count} skedarë më të vegjëli",
-  "comparing_files": "Duke krahasuar skedarët..."
+  "comparing_files": "Duke krahasuar skedarët...",
+  "cloud_storage_warning": "Skanimi i një lokacioni të hostuar në cloud ({provider}) mund të zgjasë më shumë sepse skedarët ruhen në cloud."
 }

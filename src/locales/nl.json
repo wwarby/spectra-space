@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Geen duplicaten gevonden groter dan {minSize}. {count} bestanden zijn gefilterd.",
   "clear_filter": "Toon alle bestanden",
   "smaller_files_filtered": "{count} kleinere bestanden gefilterd",
-  "comparing_files": "Bestanden vergelijken..."
+  "comparing_files": "Bestanden vergelijken...",
+  "cloud_storage_warning": "Het scannen van een in de cloud gehoste locatie ({provider}) kan langer duren omdat bestanden in de cloud zijn opgeslagen."
 }

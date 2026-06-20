@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Ma nstabu l-ebda kopji duplikati fuq {minSize}. {count} fajl ġew iffiltrati.",
   "clear_filter": "Uri l-Fajls Kollha",
   "smaller_files_filtered": "{count} fajl iżgħar iffiltrati",
-  "comparing_files": "Tqabbil tal-fajls..."
+  "comparing_files": "Tqabbil tal-fajls...",
+  "cloud_storage_warning": "L-iskanjar ta' lokazzjoni ospitata fil-cloud ({provider}) jista' jieħu aktar żmien minħabba li l-fajls huma maħżuna fil-cloud."
 }

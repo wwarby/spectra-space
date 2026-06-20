@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "{minSize} سے زیادہ کوئی ڈپلیکیٹ نہیں ملا۔ {count} فائلیں فلٹر ہو چکی ہیں۔",
   "clear_filter": "تمام فائلیں دکھائیں",
   "smaller_files_filtered": "{count} چھوٹی فائلیں فلٹر ہو چکی ہیں",
-  "comparing_files": "فائلوں کا موازنہ کیا جا رہا ہے..."
+  "comparing_files": "فائلوں کا موازنہ کیا جا رہا ہے...",
+  "cloud_storage_warning": "کلاؤڈ ہوسٹڈ مقام ({provider}) کو اسکین کرنے میں زیادہ وقت لگ سکتا ہے کیونکہ فائلیں کلاؤڈ میں محفوظ ہیں۔"
 }

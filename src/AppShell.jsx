@@ -19,7 +19,7 @@ function AppInner() {
   const appState = useAppStateContext();
   const proStatus = useProStatus();
   const modal = useModal();
-  const demoData = useDemoData();
+  const { demoData } = appState;
 
   useMenuListeners({ appState, proStatus, modal, demoData });
   useKeyboardShortcuts({ appState });

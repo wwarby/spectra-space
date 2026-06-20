@@ -8,7 +8,7 @@ The core objective of functional testing is to enable us to release application 
 
 To keep the codebase modular and maintainable, the functional test suite is split into six logical parts executed sequentially by a master orchestrator:
 
-1. **Welcome Suite** ([tests_welcome.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_welcome.js)): Tests the Scan & Cancel flows, Free Mode view, and Pro Mode view on the welcome page.
+1. **Welcome Suite** ([tests_welcome.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_welcome.js)): Tests the Scan & Cancel flows, Free Mode view, click paywall gates, and Pro Mode view on the welcome page.
 2. **About Suite** ([tests_about.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_about.js)): Tests the About Dialog's appearance, closing button, and correctness of the external Website and Privacy Policy links.
 3. **Column View Suite** ([tests_column_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view.js)): Tests the rich UI layouts, complex multi-selection modes, viewport clamping, localization toggles, and navigation flows using mock data in a sandboxed browser environment.
 4. **Column View with Real Filesystem Suite** ([tests_column_view_real_fs.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view_real_fs.js)): Validates E2E safety logic, deletion restrictions, and file operations (e.g., Open, Copy Path, Reveal in Finder) on real temporary files on the host disk, with a Finder-based AppleScript cleanup step.
@@ -28,6 +28,14 @@ To keep the codebase modular and maintainable, the functional test suite is spli
 *   Launches app in Free Mode.
 *   Asserts that the "Upgrade to Pro" nudge banner is visible.
 *   Verifies that gated options (Select Folder, Scan Disk, Duplicate Finder) show the Pro badge.
+
+### Click Gated Buttons in Free Mode & Verify Paywall
+*   Launches app in Free Mode.
+*   Overrides developer bypass mode (`window.__mockIsDev = false`).
+*   Clicks "Select a Folder & Scan", verifies the "Upgrade to Pro" paywall modal is displayed, and closes the modal.
+*   Clicks "Scan Whole Hard Drive", verifies the "Upgrade to Pro" paywall modal is displayed, and closes the modal.
+*   Clicks "Duplicate Finder", verifies the "Upgrade to Pro" paywall modal is displayed, and closes the modal.
+*   Asserts that no backend directory selection commands (`select_directory`) were executed.
 
 ### Welcome Screen in Pro Mode
 *   Launches app in Pro Mode.

@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Ni najdenih dvojnikov nad {minSize}. Filtriranih je {count} datotek.",
   "clear_filter": "Prikaži vse datoteke",
   "smaller_files_filtered": "Filtriranih {count} manjših datotek",
-  "comparing_files": "Primerjanje datotek..."
+  "comparing_files": "Primerjanje datotek...",
+  "cloud_storage_warning": "Skeniranje lokacije v oblaku ({provider}) lahko traja dlje, ker so datoteke shranjene v oblaku."
 }

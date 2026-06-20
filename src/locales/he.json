@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "לא נמצאו קבצים כפולים מעל {minSize}. מסוננים {count} קבצים.",
   "clear_filter": "הצג את כל הקבצים",
   "smaller_files_filtered": "סוננו {count} קבצים קטנים יותר",
-  "comparing_files": "משווה קבצים..."
+  "comparing_files": "משווה קבצים...",
+  "cloud_storage_warning": "סריקת מיקום המאוחסן בענן ({provider}) עשויה לקחת זמן רב יותר מכיוון שהקבצים מאוחסנים בענן."
 }

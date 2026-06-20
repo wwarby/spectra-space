@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Nije pronađeno duplih datoteka iznad {minSize}. Filtrirano je {count} datoteka.",
   "clear_filter": "Prikaži sve datoteke",
   "smaller_files_filtered": "Filtrirano je {count} manjih datoteka",
-  "comparing_files": "Poređenje datoteka..."
+  "comparing_files": "Poređenje datoteka...",
+  "cloud_storage_warning": "Скенирање локације у облаку ({provider}) може потрајати तिथे јер су датотеке ускладиштене у облаку."
 }

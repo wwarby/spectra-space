@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "{minSize} এর উপরে কোনো ডুপ্লিকেট পাওয়া যায়নি। {count}টি ফাইল ফিল্টার করা হয়েছে।",
   "clear_filter": "সব ফাইল দেখান",
   "smaller_files_filtered": "{count}টি ছোট ফাইল ফিল্টার করা হয়েছে",
-  "comparing_files": "ফাইলের তুলনা করা হচ্ছে..."
+  "comparing_files": "ফাইলের তুলনা করা হচ্ছে...",
+  "cloud_storage_warning": "ক্লাউড-হোস্টেড অবস্থান ({provider}) স্ক্যান করতে বেশি সময় লাগতে পারে কারণ ফাইলগুলি ক্লাউডে সংরক্ষিত রয়েছে।"
 }

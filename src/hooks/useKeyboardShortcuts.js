@@ -148,5 +148,5 @@ export default function useKeyboardShortcuts({ appState }) {
       window.removeEventListener("keydown", handleKeyDown);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scanState, checkedItems, navigationPath, scanResult, viewMode]);
+  }, [scanState, checkedItems, navigationPath, scanResult, viewMode, isSandboxed]);
 }

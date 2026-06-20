@@ -153,5 +153,6 @@
   "no_duplicates_above_min_size": "Neboli nájdené žiadne duplicity nad {minSize}. {count} súborov je odfiltrovaných.",
   "clear_filter": "Zobraziť všetky súbory",
   "smaller_files_filtered": "{count} menších súborov odfiltrovaných",
-  "comparing_files": "Porovnávanie souborov..."
+  "comparing_files": "Porovnávanie souborov...",
+  "cloud_storage_warning": "Skenovanie cloudového úložiska ({provider}) môže trvať dlhšie, pretože súbory sú uložené v cloude."
 }
