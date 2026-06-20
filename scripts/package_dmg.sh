@@ -51,9 +51,10 @@ if [ -z "$DMG_PATH" ] || [ ! -f "$DMG_PATH" ]; then
 fi
 echo "Found DMG at: $DMG_PATH"
 
-echo "=== Renaming DMG to SpectraSpacePro_0.1.44.dmg ==="
+VERSION=$(node -p "require('./package.json').version")
+echo "=== Renaming DMG to SpectraSpacePro_$VERSION.dmg ==="
 DMG_DIR=$(dirname "$DMG_PATH")
-NEW_DMG_PATH="$DMG_DIR/SpectraSpacePro_0.1.44.dmg"
+NEW_DMG_PATH="$DMG_DIR/SpectraSpacePro_$VERSION.dmg"
 mv "$DMG_PATH" "$NEW_DMG_PATH"
 DMG_PATH="$NEW_DMG_PATH"
 echo "Renamed DMG is at: $DMG_PATH"
