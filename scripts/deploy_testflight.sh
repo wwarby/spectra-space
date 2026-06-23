@@ -20,6 +20,7 @@ export MACOSX_DEPLOYMENT_TARGET="12.0"
 export APPLE_SIGNING_IDENTITY="$SIGNING_IDENTITY"
 export APPLE_PROVISIONING_PROFILE="$PROVISIONING_PROFILE_PATH"
 export TAURI_SIGNING_IDENTITY="$SIGNING_IDENTITY"
+export CI=true
 
 echo "=== 3. Cleaning and Installing Dependencies ==="
 npm install
@@ -30,11 +31,6 @@ trap 'node scripts/restore_version_suffix.cjs' EXIT
 OVERRIDE_CONFIG='{
   "bundle": {
     "createUpdaterArtifacts": false
-  },
-  "plugins": {
-    "updater": {
-      "active": false
-    }
   }
 }'
 npx tauri build --config "$OVERRIDE_CONFIG"
