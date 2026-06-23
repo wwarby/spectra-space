@@ -154,7 +154,7 @@ export default function PricingPage({ lang = 'en', dict }) {
           <h3 className={styles['card-title']}>{t('pricing_card_direct_pro_title')}</h3>
           <p className={styles['card-body']}>{t('pricing_card_direct_pro_body')}</p>
           <div className={styles['card-cta']}>
-            <Button href={STORE_URL} variant="primary" size="md" target="_blank" rel="noopener noreferrer">
+            <Button href={STORE_URL} variant="primary" size="md" target="_blank" rel="noopener noreferrer nofollow">
               {t('btn_buy_direct').replace('{price}', price)}
             </Button>
           </div>
@@ -237,7 +237,7 @@ export default function PricingPage({ lang = 'en', dict }) {
           <h4>{t('pricing_choose_direct_title')}</h4>
           <p>{t('pricing_choose_direct_body')}</p>
           <div className={styles['choose-cta']}>
-            <Button href={STORE_URL} variant="primary" size="md" target="_blank" rel="noopener noreferrer">
+            <Button href={STORE_URL} variant="primary" size="md" target="_blank" rel="noopener noreferrer nofollow">
               {t('btn_buy_direct').replace('{price}', price)}
             </Button>
           </div>

@@ -81,12 +81,7 @@ export default function ClaimPage({ dict }) {
   }, [searchParams, verifyTransaction]);
 
   return (
-    <InfoPageLayout
-      visual={<Key style={{ color: 'var(--accent-purple || #a855f7)' }} size={48} aria-hidden="true" />}
-      title={t('claim_title')}
-      subtitle={t('claim_subtitle')}
-    >
-      <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px 0' }}>
+    <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px 0' }}>
         
         {!hasCode ? (
           /* Case 1: No claim code found in the URL */
@@ -329,7 +324,6 @@ export default function ClaimPage({ dict }) {
             </div>
           </div>
         )}
-      </div>
-    </InfoPageLayout>
+    </div>
   );
 }

@@ -233,6 +233,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
               href={STORE_URL} 
               variant="primary" 
               size="md"
+              rel="noopener noreferrer nofollow"
             >
               <HardDrive size={18} aria-hidden="true" />
               {t('btn_get_pro').replace('{price}', price)}
@@ -371,7 +372,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
           <p>{t('features_pro_upsell_body')}</p>
         </div>
         <div className={styles['upsell-actions']}>
-          <Button href={STORE_URL} variant="primary" size="md">
+          <Button href={STORE_URL} variant="primary" size="md" rel="noopener noreferrer nofollow">
             {t('features_pro_upsell_cta_direct').replace('{price}', price)}
           </Button>
           <MacAppStoreButton lang={lang} height={44} dict={dict} />
@@ -425,12 +426,12 @@ export default function FeaturesPage({ lang = 'en', dict }) {
                 </a>
               </td>
               <td className={styles['text-center']}>
-                <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className={styles['price-free-link']}>
+                <a href={STORE_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles['price-free-link']}>
                   {t('table_price_free')}
                 </a>
               </td>
               <td className={`${styles['text-center']} ${styles['cell-featured-col']}`}>
-                <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className={styles['price-pro-link']}>
+                <a href={STORE_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles['price-pro-link']}>
                   {price}
                 </a>
               </td>
@@ -447,6 +448,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
             href={STORE_URL} 
             variant="primary" 
             size="lg"
+            rel="noopener noreferrer nofollow"
             style={{ height: '52px' }}
           >
             {t('btn_buy_direct').replace('{price}', price)}
