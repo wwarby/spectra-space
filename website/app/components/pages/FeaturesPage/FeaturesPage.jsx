@@ -141,7 +141,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
 
   const tableGroups = [
     {
-      label: 'Core Features',
+      label: t('table_group_core'),
       rows: [
         { name: t('table_feat_visual'),          cols: [true, true, true, true] },
         { name: t('table_feat_bulk'),             cols: [true, true, true, true] },
@@ -151,7 +151,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
       ]
     },
     {
-      label: 'Pro Features',
+      label: t('table_group_pro'),
       rows: [
         { name: t('table_feat_visualizers'),      cols: [false, true, false, true] },
         { name: t('table_feat_duplicate'),        cols: [false, true, false, true] },
@@ -159,7 +159,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
       ]
     },
     {
-      label: 'Scan Locations',
+      label: t('table_group_locations'),
       rows: [
         { name: t('table_feat_sandbox'),          cols: [true, true, true, true] },
         { name: t('table_feat_specific'),         cols: [false, true, false, true] },
@@ -168,7 +168,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
       ]
     },
     {
-      label: 'Direct Edition Advantages',
+      label: t('table_group_advantages'),
       rows: [
         { name: t('table_feat_no_sandbox'),       cols: [false, false, true, true] },
         { name: t('table_feat_no_prompts'),       cols: [false, false, true, true] },
@@ -178,7 +178,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
       ]
     },
     {
-      label: 'Upgrades',
+      label: t('table_group_upgrades'),
       rows: [
         { name: t('table_feat_lifetime_upgrades'), cols: [true, true, true, true] },
       ]
@@ -257,14 +257,14 @@ export default function FeaturesPage({ lang = 'en', dict }) {
               <button 
                 onClick={handle.prevSlide} 
                 className={`${styles['arrow-btn']} ${styles.left}`}
-                aria-label="Previous slide"
+                aria-label={t('aria_prev_slide')}
               >
                 <ChevronLeft size={24} />
               </button>
               <button 
                 onClick={handle.nextSlide} 
                 className={`${styles['arrow-btn']} ${styles.right}`}
-                aria-label="Next slide"
+                aria-label={t('aria_next_slide')}
               >
                 <ChevronRight size={24} />
               </button>
@@ -275,7 +275,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
               <button 
                 onClick={handle.togglePlay} 
                 className={styles['play-pause-btn']}
-                aria-label={isPlaying ? "Pause autoplay" : "Play autoplay"}
+                aria-label={isPlaying ? t('aria_pause_autoplay') : t('aria_play_autoplay')}
               >
                 {isPlaying ? <Pause size={16} /> : <Play size={16} />}
               </button>
@@ -286,7 +286,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
                     key={slide.id}
                     onClick={() => handle.goToSlide(idx)}
                     className={`${styles['dot-indicator']} ${idx === activeIndex ? styles.active : ''}`}
-                    aria-label={`Go to slide ${idx + 1}`}
+                    aria-label={t('aria_go_to_slide').replace('{number}', String(idx + 1))}
                   >
                     {idx === activeIndex && isPlaying && (
                       <span className={styles['dot-progress-bar']} />

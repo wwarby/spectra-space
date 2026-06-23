@@ -15,7 +15,7 @@ export default function PricingPage({ lang = 'en', dict }) {
   // Values: true = ✔, false = —, string = custom label
   const tableGroups = [
     {
-      label: 'Core Features',
+      label: t('table_group_core'),
       rows: [
         { name: t('table_feat_visual'),          cols: [true, true, true, true] },
         { name: t('table_feat_bulk'),             cols: [true, true, true, true] },
@@ -25,7 +25,7 @@ export default function PricingPage({ lang = 'en', dict }) {
       ]
     },
     {
-      label: 'Pro Features',
+      label: t('table_group_pro'),
       rows: [
         { name: t('table_feat_visualizers'),      cols: [false, true, false, true] },
         { name: t('table_feat_duplicate'),        cols: [false, true, false, true] },
@@ -33,7 +33,7 @@ export default function PricingPage({ lang = 'en', dict }) {
       ]
     },
     {
-      label: 'Scan Locations',
+      label: t('table_group_locations'),
       rows: [
         { name: t('table_feat_sandbox'),          cols: [true, true, true, true] },
         { name: t('table_feat_specific'),         cols: [false, true, false, true] },
@@ -42,7 +42,7 @@ export default function PricingPage({ lang = 'en', dict }) {
       ]
     },
     {
-      label: 'Direct Edition Advantages',
+      label: t('table_group_advantages'),
       rows: [
         { name: t('table_feat_no_sandbox'),       cols: [false, false, true, true] },
         { name: t('table_feat_no_prompts'),       cols: [false, false, true, true] },
@@ -52,7 +52,7 @@ export default function PricingPage({ lang = 'en', dict }) {
       ]
     },
     {
-      label: 'Upgrades',
+      label: t('table_group_upgrades'),
       rows: [
         { name: t('table_feat_lifetime_upgrades'), cols: [true, true, true, true] },
       ]
@@ -97,7 +97,7 @@ export default function PricingPage({ lang = 'en', dict }) {
         {/* Card 2: App Store Pro */}
         <div className={styles['edition-card']}>
           <div className={styles['card-badge-row']}>
-            <span className={styles['price-badge']}>{price} {t('terms_sec_2_title') ? '' : 'one-time'}</span>
+            <span className={styles['price-badge']}>{price} {t('terms_sec_2_title') ? '' : t('pricing_one_time')}</span>
             <span className={styles['iap-badge']}>{t('table_cell_unlock_in_app')}</span>
           </div>
           <h3 className={styles['card-title']}>{t('pricing_card_as_pro_title')}</h3>

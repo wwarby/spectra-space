@@ -25,14 +25,14 @@ export default function ThankYouPage({ dict }) {
             variant="primary" 
             size="lg"
           >
-            {t('btn_download_free') || "Download Free"}
+            {t('btn_download_free')}
           </Button>
           <Button 
             href="/" 
             variant="secondary" 
             size="lg"
           >
-            {t('btn_back_home') || "Back to Home"}
+            {t('btn_back_home')}
           </Button>
         </div>
       </div>

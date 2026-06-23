@@ -48,13 +48,13 @@ export default function ClaimPage({ dict }) {
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setErrorMsg(data.error || 'Failed to claim license key.');
+        setErrorMsg(data.error || t('claim_error_failed'));
       } else {
         setSuccessData(data.licenseKey);
       }
     } catch (err) {
       console.error(err);
-      setErrorMsg('An unexpected network error occurred.');
+      setErrorMsg(t('claim_error_network'));
     } finally {
       setSubmitting(false);
     }
@@ -153,7 +153,7 @@ export default function ClaimPage({ dict }) {
               variant="primary" 
               size="md"
             >
-              {t('btn_download_free') || "Download DMG"}
+              {t('btn_download_free')}
             </Button>
           </div>
         ) : (

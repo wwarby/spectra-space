@@ -30,10 +30,10 @@ export default function EditionsPage({ lang = 'en', dict }) {
           flexDirection: 'column'
         }}>
           <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '8px', color: 'var(--text-primary)' }}>
-            App Store Edition
+            {t('editions_card_store_title')}
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '20px', flex: 1 }}>
-            The standard edition distributed securely through Apple&apos;s Mac App Store.
+            {t('editions_card_store_desc')}
           </p>
           <ul style={{
             listStyle: 'none',
@@ -45,11 +45,11 @@ export default function EditionsPage({ lang = 'en', dict }) {
             flexDirection: 'column',
             gap: '10px'
           }}>
-            <li>✅ Runs in Apple&apos;s secure sandbox</li>
-            <li>⚠️ Requires manual permission for each folder scan</li>
-            <li>⚠️ Restricted access to external drives</li>
-            <li>⚠️ Cannot delete system-protected files</li>
-            <li>✅ Automatic background updates</li>
+            <li>✅ {t('editions_card_store_feat_1')}</li>
+            <li>⚠️ {t('editions_card_store_feat_2')}</li>
+            <li>⚠️ {t('editions_card_store_feat_3')}</li>
+            <li>⚠️ {t('editions_card_store_feat_4')}</li>
+            <li>✅ {t('editions_card_store_feat_5')}</li>
           </ul>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <MacAppStoreButton lang={lang} height={40} dict={dict} />
@@ -68,7 +68,7 @@ export default function EditionsPage({ lang = 'en', dict }) {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
             <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--text-primary)', margin: 0 }}>
-              Direct Edition
+              {t('editions_card_direct_title')}
             </h3>
             <span style={{
               background: 'var(--accent-purple)',
@@ -78,11 +78,11 @@ export default function EditionsPage({ lang = 'en', dict }) {
               padding: '2px 8px',
               borderRadius: '10px'
             }}>
-              Recommended
+              {t('editions_card_direct_recommended')}
             </span>
           </div>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '20px', flex: 1 }}>
-            Runs without sandboxing restrictions for full disk traversal and external drive scanning.
+            {t('editions_card_direct_desc')}
           </p>
           <ul style={{
             listStyle: 'none',
@@ -94,11 +94,11 @@ export default function EditionsPage({ lang = 'en', dict }) {
             flexDirection: 'column',
             gap: '10px'
           }}>
-            <li>🚀 Unrestricted, zero-prompt file access</li>
-            <li>✅ Seamless external drive traversal</li>
-            <li>✅ Full Disk scanning with FDA permission</li>
-            <li>✅ Delete files anywhere you have OS rights</li>
-            <li>✅ Secure license key activation</li>
+            <li>🚀 {t('editions_card_direct_feat_1')}</li>
+            <li>✅ {t('editions_card_direct_feat_2')}</li>
+            <li>✅ {t('editions_card_direct_feat_3')}</li>
+            <li>✅ {t('editions_card_direct_feat_4')}</li>
+            <li>✅ {t('editions_card_direct_feat_5')}</li>
           </ul>
           <Button href="https://store.spectraspace.app" variant="primary" size="md">
             {t('btn_buy_direct').replace('{price}', t('pro_price_localized'))}
