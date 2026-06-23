@@ -288,7 +288,7 @@
   "changelog_title": "Versijų istorija",
   "changelog_subtitle": "„SpectraSpace“ išleidimo pastabos ir atnaujinimai.",
   "changelog_badge": "Beta atnaujinimas",
-  "changelog_version_title": "v2026.6.2-beta — Beta atnaujinimas",
+  "changelog_version_title": "v2026.6.3-beta — Beta atnaujinimas",
   "changelog_version_date": "2026 m. birželio 23 d.",
   "changelog_version_desc": "Patobulinome nustatymų sąsają ir licencijavimo procesą, kad perjungimas tarp „App Store“ ir tiesioginių leidimų būtų sklandesnis, įdiegėme dinamišką lokalizuotą kainodarą bei pridėjome visapusišką stabilumo testavimą.",
   "changelog_version_bullet_1": "Patobulintas nustatymų skydelio išdėstymas su geresniais UX perėjimais ir kūrėjams naudingomis nuorodomis.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Patobulintas nustatymų skydelio išdėstymas su geresniais UX perėjimais ir kūrėjams naudingomis nuorodomis.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Supaprastintas tiesioginio licencijos rakto gavimo procesas su aiškiomis instrukcijomis ir „Cloudflare R2“ integracija.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Įdiegta dinamiška, vieta pagrįsta kainodara svetainėje tiesiai iš „Lemon Squeezy“ atsiskaitymo peržiūrų.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Įdiegtas griežtas stabilumo tikrinimas ir išsamūs funkciniai testai, siekiant išvengti UI problemų ir atminties nutekėjimo."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Įdiegtas griežtas stabilumo tikrinimas ir išsamūs funkciniai testai, siekiant išvengti UI problemų ir atminties nutekėjimo.",
+  "changelog_badge_v2026_6_2_beta": "Beta atnaujinimas",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Beta atnaujinimas",
+  "changelog_version_date_v2026_6_2_beta": "2026 m. birželio 23 d.",
+  "changelog_version_desc_v2026_6_2_beta": "Patobulinome nustatymų sąsają ir licencijavimo procesą, kad perjungimas tarp „App Store“ ir tiesioginių leidimų būtų sklandesnis, įdiegėme dinamišką lokalizuotą kainodarą bei pridėjome visapusišką stabilumo testavimą.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Patobulintas nustatymų skydelio išdėstymas su geresniais UX perėjimais ir kūrėjams naudingomis nuorodomis.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Supaprastintas tiesioginio licencijos rakto gavimo procesas su aiškiomis instrukcijomis ir „Cloudflare R2“ integracija.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Įdiegta dinamiška, vieta pagrįsta kainodara svetainėje tiesiai iš „Lemon Squeezy“ atsiskaitymo peržiūrų.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Įdiegtas griežtas stabilumo tikrinimas ir išsamūs funkciniai testai, siekiant išvengti UI problemų ir atminties nutekėjimo."
 }

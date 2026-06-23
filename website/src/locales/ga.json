@@ -288,7 +288,7 @@
   "changelog_title": "Stair na Leaganacha",
   "changelog_subtitle": "Nótaí scaoilte agus nuashonruithe do SpectraSpace.",
   "changelog_badge": "Nuashonrú Beta",
-  "changelog_version_title": "v2026.6.2-beta — Nuashonrú Beta",
+  "changelog_version_title": "v2026.6.3-beta — Nuashonrú Beta",
   "changelog_version_date": "23 Meitheamh 2026",
   "changelog_version_desc": "Rinneamar comhéadan na Socruithe agus an taithí ceadúnaithe a scagadh chun an t-aistriú idir eagráin an App Store agus Direct a dhéanamh níos réidhe, thugamar isteach praghsáil dhinimiciúil áitiúil, agus chuireamar tástáil chobhsaíochta chuimsitheach leis.",
   "changelog_version_bullet_1": "Leagan amach an phainéil Socruithe feabhsaithe le haistrithe UX níos fearr agus naisc atá cairdiúil do fhorbróirí.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Leagan amach an phainéil Socruithe feabhsaithe le haistrithe UX níos fearr agus naisc atá cairdiúil do fhorbróirí.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Próiseas éilimh eochair ceadúnais dhírigh a shruthlíniú le treoracha soiléire, cabhracha agus comhtháthú Cloudflare R2.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Thugamar isteach praghsáil dhinimiciúil bunaithe ar shuíomh ar an suíomh Gréasáin go díreach ó réamhamhairc Seiceáil Lemon Squeezy.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Bailíochtaithe cobhsaíochta dian agus tástálacha feidhmiúla uileghabhálacha curtha i bhfeidhm chun saincheisteanna UI agus sceitheadh cuimhne a chosc."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Bailíochtaithe cobhsaíochta dian agus tástálacha feidhmiúla uileghabhálacha curtha i bhfeidhm chun saincheisteanna UI agus sceitheadh cuimhne a chosc.",
+  "changelog_badge_v2026_6_2_beta": "Nuashonrú Beta",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Nuashonrú Beta",
+  "changelog_version_date_v2026_6_2_beta": "23 Meitheamh 2026",
+  "changelog_version_desc_v2026_6_2_beta": "Rinneamar comhéadan na Socruithe agus an taithí ceadúnaithe a scagadh chun an t-aistriú idir eagráin an App Store agus Direct a dhéanamh níos réidhe, thugamar isteach praghsáil dhinimiciúil áitiúil, agus chuireamar tástáil chobhsaíochta chuimsitheach leis.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Leagan amach an phainéil Socruithe feabhsaithe le haistrithe UX níos fearr agus naisc atá cairdiúil do fhorbróirí.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Próiseas éilimh eochair ceadúnais dhírigh a shruthlíniú le treoracha soiléire, cabhracha agus comhtháthú Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Thugamar isteach praghsáil dhinimiciúil bunaithe ar shuíomh ar an suíomh Gréasáin go díreach ó réamhamhairc Seiceáil Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Bailíochtaithe cobhsaíochta dian agus tástálacha feidhmiúla uileghabhálacha curtha i bhfeidhm chun saincheisteanna UI agus sceitheadh cuimhne a chosc."
 }

@@ -288,7 +288,7 @@
   "changelog_title": "Útgáfusaga",
   "changelog_subtitle": "Útgáfuskýringar og uppfærslur fyrir SpectraSpace.",
   "changelog_badge": "Beta uppfærsla",
-  "changelog_version_title": "v2026.6.2-beta — Beta uppfærsla",
+  "changelog_version_title": "v2026.6.3-beta — Beta uppfærsla",
   "changelog_version_date": "23. júní 2026",
   "changelog_version_desc": "Við höfum betrumbætt stillingarviðmótið og leyfisupplifunina til að gera skiptingu á milli App Store og beinna útgáfu mýkri, kynnt kraftmikla staðbundna verðlagningu og bætt við alhliða stöðugleikaprófunum.",
   "changelog_version_bullet_1": "Bætt útlit stillingaspjaldsins med betri UX-yfirfærslum og þróunarvænum tenglum.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Bætt útlit stillingaspjaldsins med betri UX-yfirfærslum og þróunarvænum tenglum.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Einfaldað ferli við að krefjast beins leyfislykils með skýrum leiðbeiningum og Cloudflare R2 samþættingu.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Kynnt kraftmikil staðbundin verðlagning á vefsíðunni beint úr Lemon Squeezy greiðsluforskráningum.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Innleiddar strangar stöðugleikaprófanir og ítarlegar virkniprófanir til að koma í veg fyrir UI vandamál og minnisleka."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Innleiddar strangar stöðugleikaprófanir og ítarlegar virkniprófanir til að koma í veg fyrir UI vandamál og minnisleka.",
+  "changelog_badge_v2026_6_2_beta": "Beta uppfærsla",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Beta uppfærsla",
+  "changelog_version_date_v2026_6_2_beta": "23. júní 2026",
+  "changelog_version_desc_v2026_6_2_beta": "Við höfum betrumbætt stillingarviðmótið og leyfisupplifunina til að gera skiptingu á milli App Store og beinna útgáfu mýkri, kynnt kraftmikla staðbundna verðlagningu og bætt við alhliða stöðugleikaprófunum.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Bætt útlit stillingaspjaldsins med betri UX-yfirfærslum og þróunarvænum tenglum.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Einfaldað ferli við að krefjast beins leyfislykils með skýrum leiðbeiningum og Cloudflare R2 samþættingu.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Kynnt kraftmikil staðbundin verðlagning á vefsíðunni beint úr Lemon Squeezy greiðsluforskráningum.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Innleiddar strangar stöðugleikaprófanir og ítarlegar virkniprófanir til að koma í veg fyrir UI vandamál og minnisleka."
 }

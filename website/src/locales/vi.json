@@ -288,7 +288,7 @@
   "changelog_title": "Lịch sử phiên bản",
   "changelog_subtitle": "Ghi chú phát hành và cập nhật của SpectraSpace.",
   "changelog_badge": "Cập nhật Beta",
-  "changelog_version_title": "v2026.6.2-beta — Cập nhật Beta",
+  "changelog_version_title": "v2026.6.3-beta — Cập nhật Beta",
   "changelog_version_date": "23 tháng 6, 2026",
   "changelog_version_desc": "Chúng tôi đã tinh chỉnh giao diện Cài đặt và trải nghiệm cấp phép để giúp chuyển đổi giữa phiên bản App Store và Trực tiếp mượt mà hơn, giới thiệu giá nội địa hóa năng động và thêm thử nghiệm độ ổn định toàn diện.",
   "changelog_version_bullet_1": "Cải thiện bố cục bảng Cài đặt với các hiệu ứng chuyển tiếp UX tốt hơn và liên kết thân thiện với nhà phát triển.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Cải thiện bố cục bảng Cài đặt với các hiệu ứng chuyển tiếp UX tốt hơn và liên kết thân thiện với nhà phát triển.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Hợp lý hóa quy trình yêu cầu khóa cấp phép trực tiếp với các hướng dẫn rõ ràng, hữu ích và tích hợp Cloudflare R2.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Giới thiệu giá dựa trên vị trí động trên trang web trực tiếp từ bản xem trước thanh toán của Lemon Squeezy.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Triển khai các xác thực tính ổn định nghiêm ngặt và thử nghiệm chức năng toàn diện để ngăn chặn các sự cố giao diện người dùng và rò rỉ bộ nhớ."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Triển khai các xác thực tính ổn định nghiêm ngặt và thử nghiệm chức năng toàn diện để ngăn chặn các sự cố giao diện người dùng và rò rỉ bộ nhớ.",
+  "changelog_badge_v2026_6_2_beta": "Cập nhật Beta",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Cập nhật Beta",
+  "changelog_version_date_v2026_6_2_beta": "23 tháng 6, 2026",
+  "changelog_version_desc_v2026_6_2_beta": "Chúng tôi đã tinh chỉnh giao diện Cài đặt và trải nghiệm cấp phép để giúp chuyển đổi giữa phiên bản App Store và Trực tiếp mượt mà hơn, giới thiệu giá nội địa hóa năng động và thêm thử nghiệm độ ổn định toàn diện.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Cải thiện bố cục bảng Cài đặt với các hiệu ứng chuyển tiếp UX tốt hơn và liên kết thân thiện với nhà phát triển.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Hợp lý hóa quy trình yêu cầu khóa cấp phép trực tiếp với các hướng dẫn rõ ràng, hữu ích và tích hợp Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Giới thiệu giá dựa trên vị trí động trên trang web trực tiếp từ bản xem trước thanh toán của Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Triển khai các xác thực tính ổn định nghiêm ngặt và thử nghiệm chức năng toàn diện để ngăn chặn các sự cố giao diện người dùng và rò rỉ bộ nhớ."
 }

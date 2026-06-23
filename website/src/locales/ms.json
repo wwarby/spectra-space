@@ -288,7 +288,7 @@
   "changelog_title": "Sejarah Versi",
   "changelog_subtitle": "Nota keluaran and kemas kini SpectraSpace.",
   "changelog_badge": "Kemas Kini Beta",
-  "changelog_version_title": "v2026.6.2-beta — Kemas Kini Beta",
+  "changelog_version_title": "v2026.6.3-beta — Kemas Kini Beta",
   "changelog_version_date": "23 Jun 2026",
   "changelog_version_desc": "Kami telah memperhalus antara muka Tetapan dan pengalaman pelesenan untuk menjadikan peralihan antara edisi App Store dan Langsung lebih lancar, memperkenalkan harga dinamik berdasarkan lokasi, dan menambah ujian kestabilan komprehensif.",
   "changelog_version_bullet_1": "Reka letak panel Tetapan yang dipertingkatkan dengan peralihan UX yang lebih baik dan pautan mesra pembangun.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Reka letak panel Tetapan yang dipertingkatkan dengan peralihan UX yang lebih baik dan pautan mesra pembangun.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Mempermudah proses tuntutan kunci lesen langsung dengan arahan yang jelas dan membantu serta integrasi Cloudflare R2.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Memperkenalkan harga berasaskan lokasi dinamik di tapak web secara langsung daripada pratonton daftar keluar Lemon Squeezy.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Melaksanakan pengesahan kestabilan yang ketat dan ujian fungsi yang menyeluruh untuk mengelakkan isu UI dan kebocoran memori."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Melaksanakan pengesahan kestabilan yang ketat dan ujian fungsi yang menyeluruh untuk mengelakkan isu UI dan kebocoran memori.",
+  "changelog_badge_v2026_6_2_beta": "Kemas Kini Beta",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Kemas Kini Beta",
+  "changelog_version_date_v2026_6_2_beta": "23 Jun 2026",
+  "changelog_version_desc_v2026_6_2_beta": "Kami telah memperhalus antara muka Tetapan dan pengalaman pelesenan untuk menjadikan peralihan antara edisi App Store dan Langsung lebih lancar, memperkenalkan harga dinamik berdasarkan lokasi, dan menambah ujian kestabilan komprehensif.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Reka letak panel Tetapan yang dipertingkatkan dengan peralihan UX yang lebih baik dan pautan mesra pembangun.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Mempermudah proses tuntutan kunci lesen langsung dengan arahan yang jelas dan membantu serta integrasi Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Memperkenalkan harga berasaskan lokasi dinamik di tapak web secara langsung daripada pratonton daftar keluar Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Melaksanakan pengesahan kestabilan yang ketat dan ujian fungsi yang menyeluruh untuk mengelakkan isu UI dan kebocoran memori."
 }
