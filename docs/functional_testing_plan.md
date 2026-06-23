@@ -6,7 +6,7 @@ The core objective of functional testing is to enable us to release application 
 
 ## Test Suite Architecture
 
-To keep the codebase modular and maintainable, the functional test suite is split into eight logical parts executed sequentially by a master orchestrator:
+To keep the codebase modular and maintainable, the functional test suite is split into nine logical parts executed sequentially by a master orchestrator:
 
 1. **Welcome Suite** ([tests_welcome.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_welcome.js)): Tests the Scan & Cancel flows, Free Mode view, click paywall gates, and Pro Mode view on the welcome page.
 2. **About Suite** ([tests_about.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_about.js)): Tests the About Dialog's appearance, closing button, and correctness of the external Website and Privacy Policy links.
@@ -16,6 +16,7 @@ To keep the codebase modular and maintainable, the functional test suite is spli
 6. **Sandbox Deletion Tooltip Suite** ([tests_sandbox_deletion.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_sandbox_deletion.js)): Validates the delete button states, button label changes, and custom tooltips inside the macOS sandbox.
 7. **Duplicate Finder Slider Suite** ([tests_duplicate_slider.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_duplicate_slider.js)): Validates duplicate file size filtering, checked item persistence across filter adjustments, and search screen empty state resets.
 8. **Auto-Update Suite** ([tests_autoupdate.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_autoupdate.js)): Tests background/manual update checking, local and remote update manifest parsing, stream-based download progress tracking over HTTP, version comparisons, and the application relaunch hook.
+9. **Settings Suite** ([tests_settings.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_settings.js)): Validates Settings Modal navigation, tab visibility configurations, and App Store vs. Direct edition license activations/restores.
 
 ---
 
@@ -392,3 +393,58 @@ These scenarios validate list view rendering, breadcrumb navigation, inline tree
 *   Downloads the gzip-compressed update tarball chunk-by-chunk from the local Vite server.
 *   Tracks stream progress in real-time, verifying that the progress percentage ticks up.
 *   Asserts that once the download completes, the `relaunch_app` command is successfully triggered.
+
+---
+
+## Settings Tests
+
+These tests validate Settings Modal view conditions, tab lists, update mechanisms, toggles, purchase/licensing behaviors, and dismissal interactions.
+
+### Settings Modal in Sandboxed (App Store) Mode - Upsell State
+*   Mock `check_app_sandboxed` to return `true` and Pro status to be inactive.
+*   Triggers "Settings" menu event to open the modal.
+*   Asserts that the Settings dialog is visible.
+*   Verifies that only the "License" tab is present in the sidebar (the "Updates" tab is completely hidden).
+*   Verifies that the "Buy Pro" button displays the default fallback price layout (`Buy Pro — $9.99`).
+*   Simulates the `"pro-price-loaded"` event with `"9,99 €"` payload and asserts the button label dynamically updates to `"Buy Pro — 9,99 €"`.
+*   Clicks "Buy Pro" and verifies that the Tauri command `purchase_pro_appstore` is invoked.
+*   Clicks "Restore Purchases" and verifies that the Tauri command `restore_purchases_appstore` is invoked.
+*   Closes the dialog via the close (X) button.
+
+### Settings Modal in Sandboxed (App Store) Mode - Pro Active State (Claim Migration)
+*   Mock `check_app_sandboxed` to return `true` and Pro status to be active with a mock transaction ID.
+*   Opens the Settings modal and verifies that the "Pro — Active" badge is displayed for the App Store edition.
+*   Asserts that a claim button is shown to request a direct download license key.
+*   Asserts that clicking "Claim Direct Download License Key" invokes the Tauri `open_url` command pointing to the `/claim?txn=...` page.
+*   Closes the dialog.
+
+### Settings Modal in Unsandboxed (Direct) Mode - Upsell & Activation
+*   Mock `check_app_sandboxed` to return `false` and Pro status to be inactive.
+*   Triggers "Settings" menu event to open the modal.
+*   Asserts that the Settings dialog is visible.
+*   Verifies that both the "License" and "Updates" tabs are visible in the sidebar.
+*   Verifies that the License Key Input and "Activate License" button are present.
+*   Asserts that the "Activate License" button is disabled if the entered key is shorter than 25 raw characters.
+*   Enters an invalid 25-character license key, clicks "Activate License", and asserts that the validation failure error message appears.
+*   Enters a valid 25-character license key, clicks "Activate License" (mocking `enter_license_key` response as active), and asserts that the activated license layout renders showing the masked license key and the "Deactivate License" button.
+*   Clicks "Deactivate License" and verifies it invokes `remove_license_key` and resets the UI state back to deactivated.
+*   Closes the dialog.
+
+### Settings Modal in Unsandboxed (Direct) Mode - Updates Tab
+*   Mock `check_app_sandboxed` to return `false`.
+*   Opens Settings modal and navigates to the "Updates" tab.
+*   Asserts that the "Current Version" displays the correct version string (e.g. `"0.1.45"`).
+*   **Auto-Update Toggle**: Clicks the Auto-Update toggle, asserts that the `settings.autoUpdate` localStorage entry is set to `"false"`. Clicks it again, asserts it is set to `"true"`.
+*   **Include Beta Toggle**: Clicks the Include Beta toggle, asserts that the `settings.includeBeta` localStorage entry is set to `"true"`. Clicks it again, asserts it is set to `"false"`.
+*   **Check for Updates (Up-to-Date)**: Mocks the updater check Tauri command to return `null` (no update). Clicks "Check for Updates", asserts that the button text changes to "Checking..." and then the "SpectraSpace is up to date" message appears.
+*   **Check for Updates (Error)**: Mocks the updater check Tauri command to throw/reject. Clicks "Check for Updates" and asserts that the error message "An error occurred while checking for updates." is displayed.
+*   **Check for Updates (Update Available)**: Mocks the updater check Tauri command to return a mock update manifest. Clicks "Check for Updates" and asserts that the Settings Modal closes and the Software Update modal opens.
+*   **View Release Notes**: Clicks "View Release Notes" and asserts it opens the `/changelog` path using the Tauri `open_url` command.
+
+### Settings Modal Dismissal Interactions
+*   Opens the Settings modal.
+*   Presses the `Escape` key and verifies that the modal closes.
+*   Re-opens the Settings modal.
+*   Clicks the backdrop overlay and verifies that the modal closes.
+
+

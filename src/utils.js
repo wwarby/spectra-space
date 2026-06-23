@@ -3,10 +3,16 @@ import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { listen as tauriListen } from "@tauri-apps/api/event";
 
 export async function listen(event, handler) {
-  if (typeof window !== "undefined" && (!window.__TAURI_INTERNALS__ || !window.__TAURI_INTERNALS__.transformCallback)) {
+  if (typeof window !== "undefined" && (!window.__TAURI_INTERNALS__ || !window.__TAURI_INTERNALS__.transformCallback || window.__mockEventListeners)) {
     console.log(`[Mock Event Listen] Registered listener for: ${event}`);
+    if (!window.__mockEventListeners) window.__mockEventListeners = {};
+    if (!window.__mockEventListeners[event]) window.__mockEventListeners[event] = [];
+    window.__mockEventListeners[event].push(handler);
     return () => {
       console.log(`[Mock Event Unlisten] Unsubscribed from: ${event}`);
+      if (window.__mockEventListeners[event]) {
+        window.__mockEventListeners[event] = window.__mockEventListeners[event].filter(h => h !== handler);
+      }
     };
   }
   return tauriListen(event, handler);
