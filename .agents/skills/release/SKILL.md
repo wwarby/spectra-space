@@ -87,3 +87,20 @@ Run the apply script to bump configuration files, update the website's `Changelo
      - Both targets: `./scripts/release.sh` (add `--beta` if beta)
      - Direct only: `./scripts/release.sh --direct` (add `--beta` if beta)
      - App Store only: `./scripts/release.sh --appstore` (add `--beta` if beta)
+
+## Troubleshooting & Common Pitfalls
+
+### 1. Tauri Signing Private Key Password
+The private key for signing updater packages is encrypted with an empty password (`""`). To prevent build scripts from hanging waiting for interactive user input in non-interactive terminals, always export the password variable in scripts before invoking signing/packaging steps:
+```bash
+export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
+```
+
+### 2. Node.js Script File Extensions (ES Modules)
+Because the root `package.json` declares `"type": "module"`, any Node.js helper scripts written under the `scripts/` directory that use CommonJS `require()` syntax must use the `.cjs` extension (not `.js`) to avoid runtime syntax/module errors.
+
+### 3. Duplicate Beta Suffixes on Cloudflare R2
+When a beta release is prepared, the version in `package.json` is set to include the `-beta` suffix (e.g. `2026.6.1-beta`). When uploading files to R2 via `upload_r2.js` with the `--beta` flag, check if the version string already contains `-beta` before appending the suffix, to avoid creating path/folder names containing `-beta-beta`.
+```javascript
+const suffix = (isBeta && !version.endsWith("-beta")) ? "-beta" : "";
+```

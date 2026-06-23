@@ -69,7 +69,7 @@ const isBeta = process.argv.includes("--beta");
 
 async function main() {
   try {
-    const suffix = isBeta ? "-beta" : "";
+    const suffix = (isBeta && !version.endsWith("-beta")) ? "-beta" : "";
 
     // 1. Generate DMG SHA-256 checksum file
     console.log("Generating SHA-256 checksum for DMG...");
