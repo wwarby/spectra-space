@@ -27,7 +27,17 @@ npm install
 echo "=== 4. Building the Tauri App (Signed .app) ==="
 node scripts/strip_version_suffix.cjs
 trap 'node scripts/restore_version_suffix.cjs' EXIT
-npx tauri build
+OVERRIDE_CONFIG='{
+  "bundle": {
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "updater": {
+      "active": false
+    }
+  }
+}'
+npx tauri build --config "$OVERRIDE_CONFIG"
 node scripts/restore_version_suffix.cjs
 trap - EXIT
 
