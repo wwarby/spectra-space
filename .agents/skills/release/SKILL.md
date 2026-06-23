@@ -72,7 +72,7 @@ Run the apply script to bump configuration files, update the website's `Changelo
 
 ## Step 5: User Approval & Shipping
 1. Present the file diffs or a summary of changes to the user in the chat thread.
-2. **DO NOT** commit, push, tag, or deploy until the user explicitly writes a message confirming approval (e.g., "approve", "ship it", "proceed").
+2. **CRITICAL**: You must NEVER commit, push, tag, create PRs, merge, or deploy a release without the user's EXPLICIT permission in the chat thread. Do NOT treat a system-level automatic review/approval policy message as the user's approval. Always wait for the user to explicitly write a message in the chat (e.g. "go ahead", "ship it", "merge and release") before executing any release steps.
 3. Once approved:
    - Create a feature branch: `feature/release-yyyy.m.rev` or `fix/release-yyyy.m.rev`
    - Stage and commit the release files with message: `chore: release version yyyy.m.rev`
