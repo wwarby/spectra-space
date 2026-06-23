@@ -25,10 +25,10 @@ echo "=== 3. Cleaning and Installing Dependencies ==="
 npm install
 
 echo "=== 4. Building the Tauri App (Signed .app) ==="
-node scripts/strip_version_suffix.js
-trap 'node scripts/restore_version_suffix.js' EXIT
+node scripts/strip_version_suffix.cjs
+trap 'node scripts/restore_version_suffix.cjs' EXIT
 npx tauri build
-node scripts/restore_version_suffix.js
+node scripts/restore_version_suffix.cjs
 trap - EXIT
 
 echo "=== 5. Packaging into Signed .pkg (App Store format) ==="
