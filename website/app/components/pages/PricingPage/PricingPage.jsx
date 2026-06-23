@@ -1,4 +1,6 @@
-import React from 'react';
+"use client";
+
+import React, { useState, useEffect } from 'react';
 import { Check, Minus, ArrowRight, Shield, Zap, Key } from 'lucide-react';
 import InfoPageLayout from '../../organisms/InfoPageLayout/InfoPageLayout';
 import Button from '../../atoms/Button/Button';
@@ -8,7 +10,24 @@ import styles from './PricingPage.module.css';
 
 export default function PricingPage({ lang = 'en', dict }) {
   const t = (key) => dict?.[key] || key;
-  const price = t('pro_price_localized');
+  const [price, setPrice] = useState(dict?.['pro_price_localized'] || '$9.99');
+
+  useEffect(() => {
+    const cached = sessionStorage.getItem('ss_price_cache');
+    if (cached) {
+      setPrice(cached);
+      return;
+    }
+    fetch(`/api/detect-price?lang=${lang}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.price) {
+          setPrice(data.price);
+          sessionStorage.setItem('ss_price_cache', data.price);
+        }
+      })
+      .catch(() => {});
+  }, [lang]);
 
   // ── Feature comparison table data ────────────────────────────────────
   // Columns: [asFree, asPro, directFree, directPro]
