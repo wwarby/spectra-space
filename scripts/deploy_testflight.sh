@@ -25,7 +25,11 @@ echo "=== 3. Cleaning and Installing Dependencies ==="
 npm install
 
 echo "=== 4. Building the Tauri App (Signed .app) ==="
+node scripts/strip_version_suffix.js
+trap 'node scripts/restore_version_suffix.js' EXIT
 npx tauri build
+node scripts/restore_version_suffix.js
+trap - EXIT
 
 echo "=== 5. Packaging into Signed .pkg (App Store format) ==="
 INSTALLER_SIGNING_IDENTITY="3rd Party Mac Developer Installer: William Warby (57KPKGV2SY)"
