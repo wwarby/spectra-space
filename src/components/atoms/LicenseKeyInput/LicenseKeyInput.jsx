@@ -1,5 +1,6 @@
 import React, { useRef, useCallback } from "react";
 import s from "./LicenseKeyInput.module.css";
+import { t } from "../../../i18n";
 
 // License key format: XXXXX-XXXXX-XXXXX-XXXXX-XXXXX
 // 5 groups of 5 uppercase alphanumeric chars, separated by dashes.
@@ -157,7 +158,7 @@ export default function LicenseKeyInput({
       autoComplete="off"
       autoCapitalize="characters"
       maxLength={MAX_RAW + (NUM_GROUPS - 1)} // 29
-      aria-label="License key"
+      aria-label={t("aria_license_key")}
     />
   );
 }

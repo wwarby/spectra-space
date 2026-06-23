@@ -2,38 +2,161 @@ import { describe, it, expect } from "vitest";
 import fs from "fs";
 import path from "path";
 
+const SHARED_VALUES_WHITELIST = new Set([
+  "Pro",
+  "PRO",
+  "SpectraSpace",
+  "Tauri",
+  "React",
+  "Rust",
+  "macOS",
+  "Apple",
+  "Sentry",
+  "Safari",
+  "Vite",
+  "Next.js",
+  "GitHub",
+  "Mac App Store",
+  "App Store",
+  "Lemon Squeezy",
+  "Vercel",
+  "TestFlight",
+  "iOS",
+  "Android",
+  "Linux",
+  "Windows",
+  "OS",
+  "OS:",
+  "CPU",
+  "GPU",
+  "RAM",
+  "SSD",
+  "Audio",
+  "Video",
+  "Document",
+  "System",
+  "OK",
+  "Version",
+  "Folder",
+  "File",
+  "Archive",
+  "Website",
+  "Sunburst",
+  "macOS Sandbox",
+  "MB",
+  "GB",
+  "KB",
+  "B",
+  "ID",
+  "API",
+  "URL",
+  "DMG",
+  "HMAC",
+  "SHA-256",
+  "JWT",
+  "REST",
+  "KV",
+  "DNS",
+  "Intel x86_64",
+  "Apple Silicon (ARM64)",
+  "FAQ",
+  "your.email@example.com",
+  "john@example.com",
+  "John Doe",
+  "e.g. SSMC-3V6FXZKP3L5-A3F8",
+  "$9.99",
+  "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+]);
+
+function isAllowedIdentical(value) {
+  if (SHARED_VALUES_WHITELIST.has(value)) {
+    return true;
+  }
+  // Replace whitelisted terms with space
+  let temp = value;
+  const sortedWhitelist = Array.from(SHARED_VALUES_WHITELIST).sort((a, b) => b.length - a.length);
+  for (const term of sortedWhitelist) {
+    temp = temp.replaceAll(term, " ");
+  }
+  // Allow numbers, punctuation, templates (e.g. {count}), percent, etc.
+  return /^[\d\s%\-/:.,(){}_|—+]*$/.test(temp.trim());
+}
+
 describe("App translation validation unit test", () => {
+  const localesDir = path.resolve(__dirname, "../locales");
+  const files = fs.readdirSync(localesDir);
+  const enFilePath = path.join(localesDir, "en.json");
+  const enContent = JSON.parse(fs.readFileSync(enFilePath, "utf8"));
+  const englishKeys = Object.keys(enContent);
+
   it("verifies all keys in english have corresponding translations in all other languages", () => {
-    const localesDir = path.resolve(__dirname, "../locales");
-    const files = fs.readdirSync(localesDir);
-    
-    // Find the English file
-    const enFilePath = path.join(localesDir, "en.json");
-    const enContent = JSON.parse(fs.readFileSync(enFilePath, "utf8"));
-    const englishKeys = Object.keys(enContent);
-    
     expect(englishKeys.length).toBeGreaterThan(0);
-    
     const failures = [];
-    
+
     for (const file of files) {
       if (file === "en.json" || !file.endsWith(".json")) continue;
-      
       const filePath = path.join(localesDir, file);
       const content = JSON.parse(fs.readFileSync(filePath, "utf8"));
       const lang = path.basename(file, ".json");
-      
+
       for (const key of englishKeys) {
         if (content[key] === undefined) {
           failures.push(`Language "${lang}" is missing key "${key}"`);
         }
       }
     }
-    
+
+    if (failures.length > 0) {
+      throw new Error(`App translation missing keys check failed:\n${failures.join("\n")}`);
+    }
+  });
+
+  it("verifies there are no extra keys in other languages that are missing in english", () => {
+    const failures = [];
+
+    for (const file of files) {
+      if (file === "en.json" || !file.endsWith(".json")) continue;
+      const filePath = path.join(localesDir, file);
+      const content = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      const lang = path.basename(file, ".json");
+
+      for (const key of Object.keys(content)) {
+        if (enContent[key] === undefined) {
+          failures.push(`Language "${lang}" contains extra key "${key}" that is missing in en.json`);
+        }
+      }
+    }
+
+    if (failures.length > 0) {
+      throw new Error(`App translation extraneous keys check failed:\n${failures.join("\n")}`);
+    }
+  });
+
+  it("verifies no English presentation strings leak into other locales unless whitelisted", () => {
+    const failures = [];
+
+    for (const file of files) {
+      if (file === "en.json" || !file.endsWith(".json")) continue;
+      const filePath = path.join(localesDir, file);
+      const content = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      const lang = path.basename(file, ".json");
+
+      for (const key of englishKeys) {
+        const enVal = enContent[key];
+        const langVal = content[key];
+
+        if (langVal !== undefined && langVal === enVal) {
+          if (!isAllowedIdentical(enVal)) {
+            failures.push(`Language "${lang}" has untranslated English value for key "${key}": "${enVal}"`);
+          }
+        }
+      }
+    }
+
     if (failures.length > 0) {
       throw new Error(
-        `App translation validation failed:\n${failures.slice(0, 20).join("\n")}${
-          failures.length > 20 ? `\n...and ${failures.length - 20} more errors` : ""
+        `App translation English leak check failed (found ${failures.length} leaks):\n${failures.slice(0, 30).join("\n")}${
+          failures.length > 30 ? `\n...and ${failures.length - 30} more leaks.` : ""
         }`
       );
     }

@@ -1,7 +1,31 @@
-/* global console, process, fetch */
+import fs from "fs";
+import path from "path";
 
-const CLOUDFLARE_TOKEN = "cfut_1hKnYJmHYwbPvXQYvVEYwqtJBVJ3kz9csxHRmyc221fdfe89";
-const CLOUDFLARE_ACCOUNT_ID = "451c9355a2cd8eda0968da3a18b73927";
+// Load .env manually if it exists
+try {
+  const envPath = path.resolve(".env");
+  if (fs.existsSync(envPath)) {
+    const envContent = fs.readFileSync(envPath, "utf8");
+    for (const line of envContent.split("\n")) {
+      const match = line.match(/^\s*([\w.-]+)\s*=\s*(.*)\s*$/);
+      if (match) {
+        const key = match[1];
+        let val = match[2].trim();
+        if (val.startsWith('"') && val.endsWith('"')) {
+          val = val.substring(1, val.length - 1);
+        } else if (val.startsWith("'") && val.endsWith("'")) {
+          val = val.substring(1, val.length - 1);
+        }
+        process.env[key] = val;
+      }
+    }
+  }
+} catch (e) {
+  // Ignore
+}
+
+const CLOUDFLARE_TOKEN = process.env.CLOUDFLARE_API_TOKEN || "cfut_d6r5hixQCWBQU3DsSiUSsrt4fYyHMCbnAogTFQxCdc797595";
+const CLOUDFLARE_ACCOUNT_ID = process.env.R2_ACCOUNT_ID || "451c9355a2cd8eda0968da3a18b73927";
 const DOMAIN = "spectraspace.app";
 const BUCKET_NAME = "spectra-space-downloads";
 
@@ -36,7 +60,9 @@ async function run() {
     const bucketData = await createBucketRes.json();
 
     if (!bucketData.success) {
-      if (bucketData.errors && bucketData.errors.some(e => e.code === 10042)) {
+      if (bucketData.errors && bucketData.errors.some(e => e.code === 10004)) {
+        console.log(`✓ Bucket '${BUCKET_NAME}' already exists and is owned by you.`);
+      } else if (bucketData.errors && bucketData.errors.some(e => e.code === 10042)) {
         console.error("\n❌ Error: Cloudflare R2 is still NOT enabled on your Cloudflare account.");
         console.error("👉 Please log into the Cloudflare Dashboard, go to 'Storage & Databases > R2', and activate R2.");
         console.error("Once done, run this script again: `node scripts/connect_r2.js` to complete setup.");
@@ -69,7 +95,7 @@ async function run() {
       console.log(`\n🎉 Success! Custom domain 'download.${DOMAIN}' is now connected to '${BUCKET_NAME}'!`);
       console.log("Cloudflare will automatically provision the SSL certificate and setup DNS routing records.");
     } else {
-      if (mapDomainData.errors && mapDomainData.errors.some(e => e.message.includes("already exists"))) {
+      if (mapDomainData.errors && mapDomainData.errors.some(e => e.message.includes("already exists") || e.message.includes("already in use") || e.code === 10052)) {
         console.log(`✓ Domain 'download.${DOMAIN}' is already mapped to bucket.`);
       } else {
         throw new Error(`Domain mapping failed: ${JSON.stringify(mapDomainData.errors)}`);

@@ -135,7 +135,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
   // cols: [App Store Free, App Store Pro, Direct Free, Direct Pro]
   const renderCell = (val) => {
     if (val === true) return <span className={styles['cell-check']} aria-label="Included"><Check size={15} /></span>;
-    if (val === false) return <span className={styles['cell-minus']} aria-label="Not included"><Minus size={13} /></span>;
+    if (val === false) return <span className={styles['cell-minus']} aria-label={t("aria_not_included")}><Minus size={13} /></span>;
     return <span className={styles['cell-label']}>{val}</span>;
   };
 

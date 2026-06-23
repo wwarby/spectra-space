@@ -77,55 +77,61 @@ fn get_machine_id() -> String {
     hash.iter().map(|b| format!("{:02x}", b)).collect()
 }
 
+fn is_migration_key(key: &str) -> bool {
+    let clean = key.replace("-", "").to_uppercase();
+    clean.len() == 25 && clean.starts_with("SPECT")
+}
+
 fn validate_hmac_license(key: &str) -> Option<LicenseState> {
-    if !key.starts_with("SPECTRA-") {
-        return None;
-    }
+    let clean_key = key.replace("-", "").to_uppercase();
     
-    let parts: Vec<&str> = key.split('-').collect();
-    if parts.len() != 3 {
-        return None;
-    }
-    
-    let transaction_id = parts[1];
-    let provided_hmac = parts[2];
-    
-    type HmacSha256 = Hmac<Sha256>;
-    let secret = option_env!("LICENSE_HMAC_SECRET").unwrap_or("spectra-space-migration-secret-salt-2026");
-    let mut mac = HmacSha256::new_from_slice(secret.as_bytes()).ok()?;
-    
-    let payload = format!("appstore:{}", transaction_id);
-    mac.update(payload.as_bytes());
-    let result = mac.finalize();
-    let code_bytes = result.into_bytes();
-    
-    let calculated_hmac: String = code_bytes.iter().map(|b| format!("{:02x}", b)).collect();
-    let calculated_hmac_slice = &calculated_hmac[..16].to_uppercase();
-    
-    if provided_hmac == calculated_hmac_slice {
-        let now = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_secs() as i64)
-            .unwrap_or(0);
+    // 1. Try to parse new 5x5 format first (e.g. SPECT-XXXXX-XXXXX-XXXXX-XXXXX)
+    if clean_key.len() == 25 && clean_key.starts_with("SPECT") {
+        let b32_txn = &clean_key[5..16];
+        let provided_hmac = &clean_key[16..25];
+        
+        if let Ok(txn_num) = crockford_decode(b32_txn) {
+            let transaction_id = txn_num.to_string();
             
-        Some(LicenseState {
-            key: key.to_string(),
-            status: LicenseStatus::Active,
-            instance_id: Some(format!("appstore_{}", transaction_id)),
-            validated_at: Some(now),
-            activation_limit: Some(10),
-            activation_usage: Some(1),
-        })
-    } else {
-        Some(LicenseState {
-            key: key.to_string(),
-            status: LicenseStatus::Disabled,
-            instance_id: None,
-            validated_at: None,
-            activation_limit: None,
-            activation_usage: None,
-        })
+            type HmacSha256 = Hmac<Sha256>;
+            let secret = option_env!("LICENSE_HMAC_SECRET").unwrap_or("spectra-space-migration-secret-salt-2026");
+            let mut mac = HmacSha256::new_from_slice(secret.as_bytes()).ok()?;
+            
+            let payload = format!("appstore:{}", transaction_id);
+            mac.update(payload.as_bytes());
+            let result = mac.finalize();
+            let code_bytes = result.into_bytes();
+            
+            let calculated_hmac: String = code_bytes.iter().map(|b| format!("{:02x}", b)).collect();
+            let calculated_hmac_slice = &calculated_hmac[..9].to_uppercase();
+            
+            if provided_hmac == calculated_hmac_slice {
+                let now = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|d| d.as_secs() as i64)
+                    .unwrap_or(0);
+                    
+                return Some(LicenseState {
+                    key: key.to_string(),
+                    status: LicenseStatus::Active,
+                    instance_id: Some(format!("appstore_{}", transaction_id)),
+                    validated_at: Some(now),
+                    activation_limit: Some(10),
+                    activation_usage: Some(1),
+                });
+            }
+        }
     }
+    
+    // Invalid signature / fallback disabled state
+    Some(LicenseState {
+        key: key.to_string(),
+        status: LicenseStatus::Disabled,
+        instance_id: None,
+        validated_at: None,
+        activation_limit: None,
+        activation_usage: None,
+    })
 }
 
 pub async fn validate_license_key(key: &str) -> Result<LicenseState, String> {
@@ -170,7 +176,7 @@ pub async fn validate_license_key(key: &str) -> Result<LicenseState, String> {
 }
 
 pub async fn activate_license_key(key: &str, instance_name: &str) -> Result<LicenseState, String> {
-    if key.starts_with("SPECTRA-") {
+    if is_migration_key(key) {
         if let Some(state) = validate_hmac_license(key) {
             if state.status == LicenseStatus::Active {
                 return Ok(state);
@@ -224,7 +230,7 @@ pub async fn activate_license_key(key: &str, instance_name: &str) -> Result<Lice
 }
 
 pub async fn deactivate_license_key(key: &str, instance_id: &str) -> Result<(), String> {
-    if key.starts_with("SPECTRA-") {
+    if is_migration_key(key) {
         return Ok(());
     }
 
@@ -401,7 +407,7 @@ pub fn get_license_status() -> Option<LicenseState> {
 #[tauri::command]
 pub async fn revalidate_license() -> Result<LicenseState, String> {
     if let Some(state) = load_cached_license() {
-        if state.key.starts_with("SPECTRA-") {
+        if is_migration_key(&state.key) {
             if let Some(new_state) = validate_hmac_license(&state.key) {
                 save_cached_license(&new_state);
                 return Ok(new_state);

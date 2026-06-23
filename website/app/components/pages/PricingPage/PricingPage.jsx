@@ -61,7 +61,7 @@ export default function PricingPage({ lang = 'en', dict }) {
 
   const renderCell = (val) => {
     if (val === true) return <span className={styles['cell-check']} aria-label="Included"><Check size={16} /></span>;
-    if (val === false) return <span className={styles['cell-minus']} aria-label="Not included"><Minus size={14} /></span>;
+    if (val === false) return <span className={styles['cell-minus']} aria-label={t("aria_not_included")}><Minus size={14} /></span>;
     return <span className={styles['cell-label']}>{val}</span>;
   };
 

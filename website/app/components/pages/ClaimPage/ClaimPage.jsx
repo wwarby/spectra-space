@@ -1,34 +1,42 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Key } from 'lucide-react';
+import { Key, Copy, Check } from 'lucide-react';
 import InfoPageLayout from '../../organisms/InfoPageLayout/InfoPageLayout';
 import Button from '../../atoms/Button/Button';
+import ErrorMessage from '../../atoms/ErrorMessage/ErrorMessage';
+import { DMG_DOWNLOAD_URL } from '../../../constants';
 
 export default function ClaimPage({ dict }) {
   const t = (key) => dict?.[key] || key;
   const searchParams = useSearchParams();
 
-  const [transactionId, setTransactionId] = useState('');
-  const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successData, setSuccessData] = useState(null);
-  const [autoFilled, setAutoFilled] = useState(false);
+  const [hasCode, setHasCode] = useState(true);
+  const [copied, setCopied] = useState(false);
 
-  // Pre-fill transaction ID from URL query parameter
-  useEffect(() => {
-    const txn = searchParams.get('txn');
-    if (txn) {
-      setTransactionId(txn);
-      setAutoFilled(true);
+  const handleCopy = useCallback(async () => {
+    if (!successData) return;
+    try {
+      await navigator.clipboard.writeText(successData);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy: ', err);
     }
-  }, [searchParams]);
+  }, [successData]);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!transactionId.trim() || !email.trim()) return;
+  // Use a ref to ensure we only auto-submit once when searchParams is loaded
+  const hasAutoSubmitted = useRef(false);
+
+  const verifyTransaction = useCallback(async (txnId) => {
+    if (!txnId.trim()) {
+      setHasCode(false);
+      return;
+    }
 
     setSubmitting(true);
     setErrorMsg('');
@@ -41,24 +49,36 @@ export default function ClaimPage({ dict }) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          transactionId: transactionId.trim(),
-          email: email.trim(),
+          transactionId: txnId.trim(),
         }),
       });
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setErrorMsg(data.error || t('claim_error_failed'));
+        setErrorMsg(data.error || dict?.['claim_error_failed'] || 'claim_error_failed');
       } else {
         setSuccessData(data.licenseKey);
       }
     } catch (err) {
       console.error(err);
-      setErrorMsg(t('claim_error_network'));
+      setErrorMsg(dict?.['claim_error_network'] || 'claim_error_network');
     } finally {
       setSubmitting(false);
     }
-  };
+  }, [dict]);
+
+  // Pre-fill transaction ID from URL query parameter and auto-verify
+  useEffect(() => {
+    const txn = searchParams.get('txn');
+    if (txn) {
+      if (!hasAutoSubmitted.current) {
+        hasAutoSubmitted.current = true;
+        verifyTransaction(txn);
+      }
+    } else {
+      setHasCode(false);
+    }
+  }, [searchParams, verifyTransaction]);
 
   return (
     <InfoPageLayout
@@ -68,53 +88,46 @@ export default function ClaimPage({ dict }) {
     >
       <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px 0' }}>
         
-        {/* Auto-filled explanation or manual instructions */}
-        <div style={{
-          background: autoFilled ? 'rgba(34, 197, 94, 0.05)' : 'rgba(255, 255, 255, 0.01)',
-          border: `1px solid ${autoFilled ? 'rgba(34, 197, 94, 0.15)' : 'rgba(255, 255, 255, 0.03)'}`,
-          borderRadius: '12px',
-          padding: '20px',
-          marginBottom: '30px'
-        }}>
-          {autoFilled ? (
-            <>
-              <h3 style={{ fontSize: '1rem', fontWeight: '700', marginBottom: '8px', color: '#22c55e' }}>
-                {t('claim_auto_title')}
-              </h3>
-              <p style={{
-                fontSize: '0.9rem',
-                color: 'var(--text-secondary)',
-                lineHeight: '1.4',
-                margin: 0
-              }}>
-                {t('claim_auto_body')}
-              </p>
-            </>
-          ) : (
-            <>
-              <h3 style={{ fontSize: '1rem', fontWeight: '700', marginBottom: '12px' }}>
-                {t('claim_manual_title')}
-              </h3>
-              <ol style={{
-                margin: 0,
-                paddingLeft: '20px',
-                fontSize: '0.9rem',
-                color: 'var(--text-secondary)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-                lineHeight: '1.4'
-              }}>
-                <li>{t('claim_step_1')}</li>
-                <li>{t('claim_step_2')}</li>
-                <li>{t('claim_step_3')}</li>
-              </ol>
-            </>
-          )}
-        </div>
-
-        {/* Claim Form */}
-        {successData ? (
+        {!hasCode ? (
+          /* Case 1: No claim code found in the URL */
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <ErrorMessage message={t('claim_no_code_error')} />
+          </div>
+        ) : submitting ? (
+          /* Case 2: Verification in progress */
+          <div style={{
+            background: 'rgba(255, 255, 255, 0.01)',
+            border: '1px solid rgba(255, 255, 255, 0.03)',
+            borderRadius: '12px',
+            padding: '40px 20px',
+            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '16px'
+          }}>
+            <div style={{
+              width: '40px',
+              height: '40px',
+              border: '3px solid rgba(168, 85, 247, 0.1)',
+              borderTopColor: 'var(--accent-purple || #a855f7)',
+              borderRadius: '50%',
+              animation: 'spin 1s linear infinite'
+            }} />
+            <style>{`
+              @keyframes spin {
+                to { transform: rotate(360deg); }
+              }
+            `}</style>
+            <h3 style={{ fontSize: '1.15rem', fontWeight: '700' }}>
+              {t('claim_validating_purchase')}
+            </h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
+              {t('claim_validating_purchase_sub')}
+            </p>
+          </div>
+        ) : successData ? (
+          /* Case 3: Verification Succeeded */
           <div style={{
             background: 'rgba(34, 197, 94, 0.05)',
             border: '1px solid rgba(34, 197, 94, 0.2)',
@@ -129,124 +142,106 @@ export default function ClaimPage({ dict }) {
               {t('claim_success_body')}
             </p>
             <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
               background: 'rgba(0, 0, 0, 0.2)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '8px',
-              padding: '12px',
+              padding: '12px 16px',
               fontSize: '1.1rem',
               fontFamily: 'monospace',
               fontWeight: 'bold',
               color: 'var(--text-primary)',
               letterSpacing: '1px',
-              marginBottom: '20px',
-              userSelect: 'all'
+              marginBottom: '24px'
             }}>
-              {successData}
+              <span style={{ userSelect: 'all', wordBreak: 'break-all' }}>
+                {successData}
+              </span>
+              <button
+                onClick={handleCopy}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: copied ? '#22c55e' : 'var(--text-secondary)',
+                  padding: '4px 8px',
+                  borderRadius: '4px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '0.8rem',
+                  fontFamily: 'inherit',
+                  fontWeight: '500',
+                  transition: 'all 0.2s ease',
+                  marginLeft: '12px',
+                  userSelect: 'none',
+                  border: '1px solid rgba(255, 255, 255, 0.05)',
+                  backgroundColor: 'rgba(255, 255, 255, 0.02)'
+                }}
+                aria-label={copied ? t('btn_copied') : t('btn_copy')}
+                title={copied ? t('btn_copied') : t('btn_copy')}
+              >
+                {copied ? <Check size={14} /> : <Copy size={14} />}
+                <span>
+                  {copied ? t('btn_copied') : t('btn_copy')}
+                </span>
+              </button>
             </div>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>
-              {t('claim_success_instructions')}
-            </p>
+            
+            {/* Step-by-step instructions to switch to unsandboxed direct download version */}
+            <div style={{
+              textAlign: 'left',
+              background: 'rgba(255, 255, 255, 0.01)',
+              border: '1px solid rgba(255, 255, 255, 0.03)',
+              borderRadius: '8px',
+              padding: '16px',
+              marginBottom: '24px'
+            }}>
+              <h4 style={{ fontSize: '0.9rem', fontWeight: '700', marginBottom: '12px', color: 'var(--text-primary)' }}>
+                {t('claim_success_instructions_title')}
+              </h4>
+              <ol style={{
+                margin: 0,
+                paddingLeft: '20px',
+                fontSize: '0.85rem',
+                color: 'var(--text-secondary)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+                lineHeight: '1.4'
+              }}>
+                <li>{t('claim_success_step_1')}</li>
+                <li>{t('claim_success_step_2')}</li>
+                <li>{t('claim_success_step_3')}</li>
+              </ol>
+            </div>
+
             <Button 
-              href="https://github.com/wwarby/spectra-space/releases" 
-              target="_blank"
-              rel="noopener noreferrer"
+              href={DMG_DOWNLOAD_URL} 
               variant="primary" 
               size="md"
             >
-              {t('btn_download_free')}
+              {t('btn_download_direct_edition')}
             </Button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.05)',
-            borderRadius: '12px',
-            padding: '24px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px'
-          }}>
-             <div style={{ display: autoFilled ? 'none' : 'flex', flexDirection: 'column', gap: '6px' }}>
-              <label htmlFor="transactionId" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-secondary)' }}>
-                {t('claim_field_code_label')}
-              </label>
-              <input
-                id="transactionId"
-                type="text"
-                required
-                autoComplete="off"
-                data-1pass-ignore="true"
-                spellCheck="false"
-                value={transactionId}
-                onChange={(e) => setTransactionId(e.target.value)}
-                readOnly={autoFilled}
-                placeholder="e.g. SSMC-3V6FXZKP3L5-A3F8"
-                style={{
-                  padding: '10px',
-                  borderRadius: '8px',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  background: autoFilled ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.2)',
-                  color: 'var(--text-main)',
-                  fontSize: '0.95rem',
-                  opacity: autoFilled ? 0.7 : 1
-                }}
-              />
-              {autoFilled && (
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                  {t('claim_auto_prefilled')}
-                </span>
-              )}
+          /* Case 4: Verification Failed */
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <ErrorMessage message={errorMsg} />
+            <div style={{
+              background: 'rgba(255, 255, 255, 0.01)',
+              border: '1px solid rgba(255, 255, 255, 0.03)',
+              borderRadius: '12px',
+              padding: '20px',
+              fontSize: '0.9rem',
+              color: 'var(--text-secondary)',
+              lineHeight: '1.5'
+            }}>
+              {t('claim_retry_in_app')}
             </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <label htmlFor="email" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-secondary)' }}>
-                {t('claim_field_email_label')}
-              </label>
-              <input
-                id="email"
-                type="email"
-                required
-                autoComplete="off"
-                data-1pass-ignore="true"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your.email@example.com"
-                style={{
-                  padding: '10px',
-                  borderRadius: '8px',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  background: 'rgba(0, 0, 0, 0.2)',
-                  color: 'var(--text-main)',
-                  fontSize: '0.95rem'
-                }}
-              />
-            </div>
-
-            {errorMsg && (
-              <div style={{ color: '#ef4444', fontSize: '0.85rem', marginTop: '4px' }}>
-                {errorMsg}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={submitting || !transactionId.trim() || !email.trim()}
-              style={{
-                background: 'linear-gradient(135deg, var(--accent-indigo), var(--accent-purple))',
-                color: 'white',
-                border: 'none',
-                borderRadius: '8px',
-                padding: '12px',
-                fontSize: '1rem',
-                fontWeight: '600',
-                cursor: (submitting || !transactionId.trim() || !email.trim()) ? 'not-allowed' : 'pointer',
-                opacity: (submitting || !transactionId.trim() || !email.trim()) ? 0.6 : 1,
-                marginTop: '8px'
-              }}
-            >
-              {submitting ? t('claim_verifying') : t('claim_submit')}
-            </button>
-          </form>
+          </div>
         )}
       </div>
     </InfoPageLayout>

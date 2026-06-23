@@ -67,7 +67,7 @@ export default function DuplicateGroupCard({
         <button 
           className={styles.expandLink} 
           onClick={(e) => onToggleExpandPath(path, e)}
-          title="Click to show full path"
+          title={t("duplicate_click_show_path")}
         >
           ...
         </button>

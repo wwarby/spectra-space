@@ -21,7 +21,10 @@ const appEnglish = {
   "buy_pro_price": "Buy Pro — {price}",
   "migration_hint_title": "Get the full experience",
   "migration_hint_body": "SpectraSpace also offers a direct download edition that runs without macOS sandbox restrictions, giving you broader filesystem access. If you'd like to switch, you can claim a free license key for the direct edition.",
-  "migration_hint_link": "Learn more"
+  "migration_hint_link": "Learn more",
+  "aria_license_key": "License key",
+  "duplicate_click_show_path": "Click to show full path",
+  "aria_settings_sections": "Settings sections"
 };
 
 const websiteEnglish = {
@@ -80,6 +83,13 @@ const websiteEnglish = {
   "nav_editions": "Editions",
   "claim_error_failed": "Failed to claim license key.",
   "claim_error_network": "An unexpected network error occurred.",
+  "claim_success_title": "License Key Generated!",
+  "claim_success_body": "Here is your direct download license key. Copy it and keep it safe.",
+  "claim_success_instructions_title": "Next Steps to Switch to the Direct Edition:",
+  "claim_success_step_1": "Remove App Store Version: Open your Applications folder in Finder and drag the App Store version of SpectraSpace to the Trash to avoid conflicts.",
+  "claim_success_step_2": "Download & Install: Click the button below to download the direct DMG. Double-click it and drag SpectraSpace to your Applications folder.",
+  "claim_success_step_3": "Activate: Launch the new direct edition and paste your license key when prompted to unlock Pro features.",
+  "btn_download_direct_edition": "Download Direct Edition",
   "btn_back_home": "Back to Home",
   "pricing_one_time": "one-time",
   "table_group_core": "Core Features",
@@ -106,7 +116,17 @@ const websiteEnglish = {
   "aria_next_slide": "Next slide",
   "aria_pause_autoplay": "Pause autoplay",
   "aria_play_autoplay": "Play autoplay",
-  "aria_go_to_slide": "Go to slide {number}"
+  "aria_go_to_slide": "Go to slide {number}",
+  "aria_back_to_home": "SpectraSpace — back to homepage",
+  "placeholder_claim_code": "e.g. SSMC-3V6FXZKP3L5-A3F8",
+  "placeholder_email": "your.email@example.com",
+  "aria_not_included": "Not included",
+  "claim_validating_purchase": "Validating your purchase, please hold…",
+  "claim_no_code_error": "No claim code found. To claim your direct download license, please open SpectraSpace on your Mac, click the Settings icon (⚙) in the top-right corner, and click 'Claim Your Free Licence Key'.",
+  "claim_retry_in_app": "To try again, please open the app and click the 'Claim Your Free Licence Key' button again.",
+  "claim_validating_purchase_sub": "Connecting to Apple App Store to verify your purchase...",
+  "btn_copy": "Copy",
+  "btn_copied": "Copied!"
 };
 
 mergeLocale(path.join(APP_LOCALES_DIR, 'en.json'), appEnglish);

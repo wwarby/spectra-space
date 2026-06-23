@@ -360,7 +360,7 @@ export default function SettingsModal({ isOpen, onClose }) {
         <div className={s.body}>
 
           {/* Vertical sidebar */}
-          <nav className={s.sidebar} aria-label="Settings sections">
+          <nav className={s.sidebar} aria-label={t("aria_settings_sections")}>
             {TABS.map(tab => (
               <button
                 key={tab}
