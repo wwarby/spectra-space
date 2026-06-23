@@ -143,6 +143,7 @@ export function getSchemaGraph({ lang, dict }) {
 export function getSoftwareApplicationSchema({ lang, dict }) {
   const description = getSeoDescription(dict, 'hero_subtitle');
   const allLanguages = ['en', ...locales];
+  const siteUrl = lang === 'en' ? 'https://spectraspace.app' : `https://spectraspace.app/${lang}`;
   
   return {
     "@context": "https://schema.org",
@@ -221,7 +222,7 @@ export function getSoftwareApplicationSchema({ lang, dict }) {
         "priceCurrency": "USD",
         "name": dict.table_header_pro || "Pro Edition",
         "category": "Paid",
-        "url": "https://store.spectraspace.app"
+        "url": `${siteUrl}/pricing`
       }
     ],
     "publisher": {

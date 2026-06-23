@@ -63,18 +63,18 @@ describe("Website SEO and Route Helpers", () => {
   describe("makeGenerateMetadata", () => {
     it("generates correct metadata for root path (en)", async () => {
       const generator = makeGenerateMetadata({
-        path: "get-started",
-        titleKey: "nav_get_started",
-        descKey: "get_started_seo_desc",
-        fallbackTitle: "Get Started"
+        path: "pricing",
+        titleKey: "pricing_page_title",
+        descKey: "pricing_seo_desc",
+        fallbackTitle: "Pricing"
       });
       
       const metadata = await generator();
       
-      expect(metadata.title).toContain(translations.en.nav_get_started);
-      expect(metadata.alternates.canonical).toBe("https://spectraspace.app/get-started");
-      expect(metadata.alternates.languages.en).toBe("https://spectraspace.app/get-started");
-      expect(metadata.alternates.languages.fr).toBe("https://spectraspace.app/fr/get-started");
+      expect(metadata.title).toContain(translations.en.pricing_page_title);
+      expect(metadata.alternates.canonical).toBe("https://spectraspace.app/pricing");
+      expect(metadata.alternates.languages.en).toBe("https://spectraspace.app/pricing");
+      expect(metadata.alternates.languages.fr).toBe("https://spectraspace.app/fr/pricing");
     });
 
     it("generates correct metadata for localized path (fr)", async () => {

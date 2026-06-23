@@ -6,7 +6,7 @@ describe("Website Sitemap Generator", () => {
     const entries = await sitemap();
     
     expect(Array.isArray(entries)).toBe(true);
-    expect(entries.length).toBe(720); // 60 locales * 12 routes = 720
+    expect(entries.length).toBe(660); // 60 locales * 11 routes = 660
     
     // Ensure all entries have required fields
     for (const entry of entries) {
@@ -45,7 +45,6 @@ describe("Website Sitemap Generator", () => {
       "https://spectraspace.app/fr",
       "https://spectraspace.app/fr/changelog",
       "https://spectraspace.app/fr/claim",
-      "https://spectraspace.app/fr/editions",
       "https://spectraspace.app/fr/faq",
       "https://spectraspace.app/fr/features",
       "https://spectraspace.app/fr/license",
