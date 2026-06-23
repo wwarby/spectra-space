@@ -288,7 +288,7 @@
   "changelog_title": "Historie verzí",
   "changelog_subtitle": "Poznámky k vydání a aktualizace SpectraSpace.",
   "changelog_badge": "Beta aktualizace",
-  "changelog_version_title": "v2026.6.1-beta — Beta aktualizace",
+  "changelog_version_title": "v2026.6.2-beta — Beta aktualizace",
   "changelog_version_date": "23. června 2026",
   "changelog_version_desc": "Vylepšili jsme rozhraní Nastavení a proces licencování, aby byl přechod mezi verzemi z App Store a přímé distribuce plynulejší, zavedli jsme dynamické lokální ceny a přidali komplexní testování stability.",
   "changelog_version_bullet_1": "Vylepšené rozvržení panelu Nastavení s lepšími přechody UX a odkazy pro vývojáře.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Bleskurychlá vizualizace úložiště poháněná vysoce výkonným jádrem v jazyce Rust.",
   "changelog_version_bullet_2_v0_1_45": "Interaktivní režimy vizualizace: Sloupcový graf (Column), Stromová mapa (Treemap) a Paprskový graf (Sunburst).",
   "changelog_version_bullet_3_v0_1_45": "Vyhledávač duplicitních souborů na úrovni bajtů.",
-  "changelog_version_bullet_4_v0_1_45": "Bezpečné mazání přes koš s integrovanými pravidly pro ochranu systému."
+  "changelog_version_bullet_4_v0_1_45": "Bezpečné mazání přes koš s integrovanými pravidly pro ochranu systému.",
+  "changelog_badge_v2026_6_1_beta": "Beta aktualizace",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Beta aktualizace",
+  "changelog_version_date_v2026_6_1_beta": "23. června 2026",
+  "changelog_version_desc_v2026_6_1_beta": "Vylepšili jsme rozhraní Nastavení a proces licencování, aby byl přechod mezi verzemi z App Store a přímé distribuce plynulejší, zavedli jsme dynamické lokální ceny a přidali komplexní testování stability.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Vylepšené rozvržení panelu Nastavení s lepšími přechody UX a odkazy pro vývojáře.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Zjednodušený proces vyžádání přímého licenčního klíče s jasnými pokyny a integrací Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Zavedení dynamických cen podle polohy na webu přímo z náhledů pokladny Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "Implementace přísných kontrol stability a důkladných funkčních testů k zamezení problémů s uživatelským rozhraním a úniků paměti."
 }

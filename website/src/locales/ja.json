@@ -288,7 +288,7 @@
   "changelog_title": "バージョン履歴",
   "changelog_subtitle": "SpectraSpaceのリリースの詳細とアップデート情報。",
   "changelog_badge": "ベータ版アップデート",
-  "changelog_version_title": "v2026.6.1-beta — ベータ版アップデート",
+  "changelog_version_title": "v2026.6.2-beta — ベータ版アップデート",
   "changelog_version_date": "2026年6月23日",
   "changelog_version_desc": "Settings（設定）インターフェースとライセンス体験を改善し、App Store版と直販版の切り替えをよりスムーズにしました。また、動的なローカライズ価格を導入し、包括的な安定性テストを追加しました。",
   "changelog_version_bullet_1": "設定パネル of レイアウトを改善し、UXの遷移を滑らかにし、開発者向けリンクを追加しました。",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "高性能なRustコアによって実現された、超高速なストレージ視覚化機能。",
   "changelog_version_bullet_2_v0_1_45": "インタラクティブなカラム、ツリーマップ、サンバーストの視覚化モード。",
   "changelog_version_bullet_3_v0_1_45": "バイト単位で正確な重複ファイル検索機能。",
-  "changelog_version_bullet_4_v0_1_45": "システム保護ルールが組み込まれた、ゴミ箱経由の安全な削除機能。"
+  "changelog_version_bullet_4_v0_1_45": "システム保護ルールが組み込まれた、ゴミ箱経由の安全な削除機能。",
+  "changelog_badge_v2026_6_1_beta": "ベータ版アップデート",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — ベータ版アップデート",
+  "changelog_version_date_v2026_6_1_beta": "2026年6月23日",
+  "changelog_version_desc_v2026_6_1_beta": "Settings（設定）インターフェースとライセンス体験を改善し、App Store版と直販版の切り替えをよりスムーズにしました。また、動的なローカライズ価格を導入し、包括的な安定性テストを追加しました。",
+  "changelog_version_bullet_1_v2026_6_1_beta": "設定パネル of レイアウトを改善し、UXの遷移を滑らかにし、開発者向けリンクを追加しました。",
+  "changelog_version_bullet_2_v2026_6_1_beta": "明確でわかりやすい手順とCloudflare R2の統合により、直接ライセンスキーの申請プロセスを合理化しました。",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Lemon Squeezyのチェックアウトプレビューから直接、ウェブサイトに動的な地域別価格を導入しました。",
+  "changelog_version_bullet_4_v2026_6_1_beta": "UIの問題やメモリリークを防ぐため、厳格な安定性検証と徹底的な機能テストを実施しました。"
 }

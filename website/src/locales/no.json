@@ -288,7 +288,7 @@
   "changelog_title": "Versjonshistorikk",
   "changelog_subtitle": "SpectraSpace-versjonsmerknader og oppdateringer.",
   "changelog_badge": "Beta-oppdatering",
-  "changelog_version_title": "v2026.6.1-beta — Beta-oppdatering",
+  "changelog_version_title": "v2026.6.2-beta — Beta-oppdatering",
   "changelog_version_date": "23. juni 2026",
   "changelog_version_desc": "Vi har forbedret innstillingsgrensesnittet og lisensieringsopplevelsen for å gjøre vekslingen mellom App Store- og Direct-utgavene smidigere, introdusert dynamiske lokaliserte priser, og lagt til omfattende stabilitetstesting.",
   "changelog_version_bullet_1": "Forbedret oppsett for innstillingspanelet med bedre UX-overganger og utviklervennlige lenker.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Lynrask lagringsvisualisering drevet av en Rust-kjerne med høy ytelse.",
   "changelog_version_bullet_2_v0_1_45": "Interaktive visualiseringsmoduser for kolonne, treemap og sunburst.",
   "changelog_version_bullet_3_v0_1_45": "Byte-for-byte duplikatfilfinner.",
-  "changelog_version_bullet_4_v0_1_45": "Sikker sletting via papirkurven med innebygde regler for systembeskyttelse."
+  "changelog_version_bullet_4_v0_1_45": "Sikker sletting via papirkurven med innebygde regler for systembeskyttelse.",
+  "changelog_badge_v2026_6_1_beta": "Beta-oppdatering",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Beta-oppdatering",
+  "changelog_version_date_v2026_6_1_beta": "23. juni 2026",
+  "changelog_version_desc_v2026_6_1_beta": "Vi har forbedret innstillingsgrensesnittet og lisensieringsopplevelsen for å gjøre vekslingen mellom App Store- og Direct-utgavene smidigere, introdusert dynamiske lokaliserte priser, og lagt til omfattende stabilitetstesting.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Forbedret oppsett for innstillingspanelet med bedre UX-overganger og utviklervennlige lenker.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Strømlinjeformet prosess for å hente direkte lisensnøkler med klare instruksjoner og Cloudflare R2-integrasjon.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Introdusert dynamisk stedsbasert prising på nettstedet direkte fra forhåndsvisninger av Lemon Squeezy-kassen.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "Implementert strenge stabilitetsvalideringer og omfattende funksjonelle tester for å forhindre UI-problemer og minnelekkasjer."
 }

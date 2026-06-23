@@ -288,7 +288,7 @@
   "changelog_title": "Bertsioen historia",
   "changelog_subtitle": "SpectraSpace bertsio-oharrak eta eguneratzeak.",
   "changelog_badge": "Beta eguneratzea",
-  "changelog_version_title": "v2026.6.1-beta — Beta eguneratzea",
+  "changelog_version_title": "v2026.6.2-beta — Beta eguneratzea",
   "changelog_version_date": "2026ko ekainak 23",
   "changelog_version_desc": "Ezarpenen interfazea eta lizentzia-esperientzia hobetu ditugu, App Store eta bertsio zuzenen arteko trantsizioa leunagoa izan dadin, kokapenean oinarritutako prezio dinamikoak sartu ditugu eta egonkortasun-test integralak gehitu ditugu.",
   "changelog_version_bullet_1": "Ezarpenen paneleko diseinu hobetua, UX trantsizio optimoekin eta garatzaileentzako esteka erabilgarriekin.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Biltegiratze-bistaratze bizkorra, errendimendu handiko Rust nukleo batek bultzatua.",
   "changelog_version_bullet_2_v0_1_45": "Zutabe (Column), Treemap eta Sunburst bistaratze-modu interaktiboak.",
   "changelog_version_bullet_3_v0_1_45": "Baitez baiteko fitxategi bikoiztuen bilatzailea.",
-  "changelog_version_bullet_4_v0_1_45": "Zaborrontzian oinarritutako ezabaketa segurua, sistemaren babes-arau integratuekin."
+  "changelog_version_bullet_4_v0_1_45": "Zaborrontzian oinarritutako ezabaketa segurua, sistemaren babes-arau integratuekin.",
+  "changelog_badge_v2026_6_1_beta": "Beta eguneratzea",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Beta eguneratzea",
+  "changelog_version_date_v2026_6_1_beta": "2026ko ekainak 23",
+  "changelog_version_desc_v2026_6_1_beta": "Ezarpenen interfazea eta lizentzia-esperientzia hobetu ditugu, App Store eta bertsio zuzenen arteko trantsizioa leunagoa izan dadin, kokapenean oinarritutako prezio dinamikoak sartu ditugu eta egonkortasun-test integralak gehitu ditugu.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Ezarpenen paneleko diseinu hobetua, UX trantsizio optimoekin eta garatzaileentzako esteka erabilgarriekin.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Lizentzia-gako zuzena eskatzeko prozesu erraztua, argibide argiekin eta Cloudflare R2 integrazioarekin.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Kokapenean oinarritutako prezio dinamikoak webgunean, zuzenean Lemon Squeezy-ko ordainketa-aurrebistatik.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "Egonkortasun-balidazio zorrotzak eta proba funtzional sakonak ezarri dira UI arazoak eta memoria-ihesak saihesteko."
 }

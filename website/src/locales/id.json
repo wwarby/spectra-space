@@ -288,7 +288,7 @@
   "changelog_title": "Riwayat Versi",
   "changelog_subtitle": "Catatan rilis dan pembaruan SpectraSpace.",
   "changelog_badge": "Pembaruan Beta",
-  "changelog_version_title": "v2026.6.1-beta — Pembaruan Beta",
+  "changelog_version_title": "v2026.6.2-beta — Pembaruan Beta",
   "changelog_version_date": "23 Juni 2026",
   "changelog_version_desc": "Kami telah menyempurnakan antarmuka Pengaturan dan pengalaman lisensi untuk membuat peralihan antara edisi App Store dan Langsung menjadi lebih lancar, memperkenalkan harga lokal yang dinamis, dan menambahkan pengujian stabilitas yang komprehensif.",
   "changelog_version_bullet_1": "Peningkatan tata letak panel Pengaturan dengan transisi UX yang lebih baik dan tautan yang ramah bagi pengembang.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Visualisasi penyimpanan super cepat yang ditenagai oleh inti Rust berkinerja tinggi.",
   "changelog_version_bullet_2_v0_1_45": "Mode visualisasi interaktif Kolom (Column), Peta Pohon (Treemap), dan Sunburst.",
   "changelog_version_bullet_3_v0_1_45": "Pencari File Duplikat yang akurat byte-demi-byte.",
-  "changelog_version_bullet_4_v0_1_45": "Penghapusan aman berbasis Tempat Sampah dengan aturan perlindungan sistem bawaan."
+  "changelog_version_bullet_4_v0_1_45": "Penghapusan aman berbasis Tempat Sampah dengan aturan perlindungan sistem bawaan.",
+  "changelog_badge_v2026_6_1_beta": "Pembaruan Beta",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Pembaruan Beta",
+  "changelog_version_date_v2026_6_1_beta": "23 Juni 2026",
+  "changelog_version_desc_v2026_6_1_beta": "Kami telah menyempurnakan antarmuka Pengaturan dan pengalaman lisensi untuk membuat peralihan antara edisi App Store dan Langsung menjadi lebih lancar, memperkenalkan harga lokal yang dinamis, dan menambahkan pengujian stabilitas yang komprehensif.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Peningkatan tata letak panel Pengaturan dengan transisi UX yang lebih baik dan tautan yang ramah bagi pengembang.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Menyederhanakan proses klaim kunci lisensi langsung dengan instruksi yang jelas dan bermanfaat serta integrasi Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Memperkenalkan harga berbasis lokasi yang dinamis di situs web langsung dari pratinjau pembayaran Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "Menerapkan validasi stabilitas yang ketat dan pengujian fungsional yang menyeluruh untuk mencegah masalah UI dan kebocoran memori."
 }

@@ -288,7 +288,7 @@
   "changelog_title": "Version History",
   "changelog_subtitle": "SpectraSpace release notes and updates.",
   "changelog_badge": "Beta Update",
-  "changelog_version_title": "v2026.6.1-beta — Beta Update",
+  "changelog_version_title": "v2026.6.2-beta — Beta Update",
   "changelog_version_date": "June 23, 2026",
   "changelog_version_desc": "We've refined the Settings interface and licensing experience to make switching between the App Store and Direct editions smoother, introduced dynamic localized pricing, and added comprehensive stability testing.",
   "changelog_version_bullet_1": "Enhanced Settings panel layout with improved UX transitions and developer-friendly links.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Blazing fast storage visualization powered by a high-performance Rust core.",
   "changelog_version_bullet_2_v0_1_45": "Interactive Column, Treemap, and Sunburst visualization modes.",
   "changelog_version_bullet_3_v0_1_45": "Byte-for-byte Duplicate File Finder.",
-  "changelog_version_bullet_4_v0_1_45": "Secure Trash-based deletion with built-in system protection rules."
+  "changelog_version_bullet_4_v0_1_45": "Secure Trash-based deletion with built-in system protection rules.",
+  "changelog_badge_v2026_6_1_beta": "Beta Update",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Beta Update",
+  "changelog_version_date_v2026_6_1_beta": "June 23, 2026",
+  "changelog_version_desc_v2026_6_1_beta": "We've refined the Settings interface and licensing experience to make switching between the App Store and Direct editions smoother, introduced dynamic localized pricing, and added comprehensive stability testing.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Enhanced Settings panel layout with improved UX transitions and developer-friendly links.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Streamlined the direct license key claim process with clear, helpful instructions and Cloudflare R2 integration.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Introduced dynamic location-based pricing on the website directly from Lemon Squeezy checkout previews.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "Implemented strict stability validations and exhaustive functional tests to prevent UI issues and memory leaks."
 }

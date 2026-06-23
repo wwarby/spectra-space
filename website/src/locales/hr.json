@@ -288,7 +288,7 @@
   "changelog_title": "Povijest verzija",
   "changelog_subtitle": "SpectraSpace bilješke o izdanju i ažuriranja.",
   "changelog_badge": "Beta ažuriranje",
-  "changelog_version_title": "v2026.6.1-beta — Beta ažuriranje",
+  "changelog_version_title": "v2026.6.2-beta — Beta ažuriranje",
   "changelog_version_date": "23. lipnja 2026.",
   "changelog_version_desc": "Poboljšali smo sučelje postavki i licenciranje kako bismo prijelaz između App Store i Direct verzije učinili lakšim, uveli dinamične lokalizirane cijene i dodali sveobuhvatno testiranje stabilnosti.",
   "changelog_version_bullet_1": "Poboljšan raspored ploče s postavkama s boljim UX prijelazima i poveznicama prilagođenim razvojnim programerima.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Nevjerojatno brza vizualizacija pohrane pokretana Rust jezgrom visokih performansi.",
   "changelog_version_bullet_2_v0_1_45": "Interaktivni načini vizualizacije: stupci (Column), stablasta mapa (Treemap) i kružni grafikon (Sunburst).",
   "changelog_version_bullet_3_v0_1_45": "Pretraživač duplih datoteka koji uspoređuje bajt po bajt.",
-  "changelog_version_bullet_4_v0_1_45": "Sigurno brisanje premještanjem u smeće s ugrađenim pravilima za zaštitu sustava."
+  "changelog_version_bullet_4_v0_1_45": "Sigurno brisanje premještanjem u smeće s ugrađenim pravilima za zaštitu sustava.",
+  "changelog_badge_v2026_6_1_beta": "Beta ažuriranje",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Beta ažuriranje",
+  "changelog_version_date_v2026_6_1_beta": "23. lipnja 2026.",
+  "changelog_version_desc_v2026_6_1_beta": "Poboljšali smo sučelje postavki i licenciranje kako bismo prijelaz između App Store i Direct verzije učinili lakšim, uveli dinamične lokalizirane cijene i dodali sveobuhvatno testiranje stabilnosti.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Poboljšan raspored ploče s postavkama s boljim UX prijelazima i poveznicama prilagođenim razvojnim programerima.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Pojednostavljen postupak preuzimanja izravnog licenčnog ključa s jasnim uputama i integracijom s Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Uvedeno dinamičko određivanje cijena na temelju lokacije na web stranici izravno iz pregleda naplate Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "Implementirane stroge provjere stabilnosti i opsežni funkcionalni testovi kako bi se spriječili problemi s korisničkim sučeljem i curenje memorije."
 }
