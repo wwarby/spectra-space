@@ -288,7 +288,7 @@
   "changelog_title": "Historial de versions",
   "changelog_subtitle": "Notes de la versió i actualitzacions de SpectraSpace.",
   "changelog_badge": "Actualització beta",
-  "changelog_version_title": "v2026.6.1-beta — Actualització beta",
+  "changelog_version_title": "v2026.6.2-beta — Actualització beta",
   "changelog_version_date": "23 de juny de 2026",
   "changelog_version_desc": "Hem millorat la interfície de configuració i l'experiència de llicències per facilitar la transició entre les edicions de l'App Store i directa, hem introduït preus localitzats dinàmics i hem afegit proves d'estabilitat exhaustives.",
   "changelog_version_bullet_1": "Disseny del panell de configuració millorat amb millors transicions d'UX i enllaços útils per a desenvolupadors.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Visualització d'emmagatzematge increïblement ràpida gràcies a un nucli Rust d'alt rendiment.",
   "changelog_version_bullet_2_v0_1_45": "Modes de visualització interactius de columna (Column), mapa d'arbre (Treemap) i gràfic solar (Sunburst).",
   "changelog_version_bullet_3_v0_1_45": "Cercador de fitxers duplicats byte per byte.",
-  "changelog_version_bullet_4_v0_1_45": "Eliminació segura basada en la paperera amb regles integrades de protecció del sistema."
+  "changelog_version_bullet_4_v0_1_45": "Eliminació segura basada en la paperera amb regles integrades de protecció del sistema.",
+  "changelog_badge_v2026_6_1_beta": "Actualització beta",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Actualització beta",
+  "changelog_version_date_v2026_6_1_beta": "23 de juny de 2026",
+  "changelog_version_desc_v2026_6_1_beta": "Hem millorat la interfície de configuració i l'experiència de llicències per facilitar la transició entre les edicions de l'App Store i directa, hem introduït preus localitzats dinàmics i hem afegit proves d'estabilitat exhaustives.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Disseny del panell de configuració millorat amb millors transicions d'UX i enllaços útils per a desenvolupadors.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Procés simplificat de reclamació de claus de llicència directa amb instruccions clares i integració de Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Preus dinàmics basats en la ubicació al lloc web directament des de les previsualitzacions de pagament de Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "Validacions d'estabilitat estrictes i proves funcionals exhaustives implementades per evitar problemes d'interfície d'usuari i fugues de memòria."
 }

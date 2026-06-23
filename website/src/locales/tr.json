@@ -288,7 +288,7 @@
   "changelog_title": "Sürüm Geçmişi",
   "changelog_subtitle": "SpectraSpace sürüm notları ve güncellemeleri.",
   "changelog_badge": "Beta Güncellemesi",
-  "changelog_version_title": "v2026.6.1-beta — Beta Güncellemesi",
+  "changelog_version_title": "v2026.6.2-beta — Beta Güncellemesi",
   "changelog_version_date": "23 Haziran 2026",
   "changelog_version_desc": "App Store ve Doğrudan sürümler arasındaki geçişi daha sorunsuz hale getirmek için Ayarlar arayüzünü ve lisanslama deneyimini hassaslaştırdık, dinamik yerelleştirilmiş fiyatlandırmayı sunduk ve kapsamlı kararlılık testleri ekledik.",
   "changelog_version_bullet_1": "Geliştirilmiş UX geçişleri ve geliştirici dostu bağlantılarla Ayarlar paneli düzeni iyileştirildi.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Yüksek performanslı Rust çekirdeği ile desteklenen son derece hızlı depolama görselleştirme.",
   "changelog_version_bullet_2_v0_1_45": "Etkileşimli Sütun, Ağaç Haritası (Treemap) ve Güneş Patlaması (Sunburst) görselleştirme modları.",
   "changelog_version_bullet_3_v0_1_45": "Bayt bayt kopya dosya bulucu.",
-  "changelog_version_bullet_4_v0_1_45": "Yerleşik sistem koruma kuralları ile Çöp Kutusu tabanlı güvenli silme."
+  "changelog_version_bullet_4_v0_1_45": "Yerleşik sistem koruma kuralları ile Çöp Kutusu tabanlı güvenli silme.",
+  "changelog_badge_v2026_6_1_beta": "Beta Güncellemesi",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Beta Güncellemesi",
+  "changelog_version_date_v2026_6_1_beta": "23 Haziran 2026",
+  "changelog_version_desc_v2026_6_1_beta": "App Store ve Doğrudan sürümler arasındaki geçişi daha sorunsuz hale getirmek için Ayarlar arayüzünü ve lisanslama deneyimini hassaslaştırdık, dinamik yerelleştirilmiş fiyatlandırmayı sunduk ve kapsamlı kararlılık testleri ekledik.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Geliştirilmiş UX geçişleri ve geliştirici dostu bağlantılarla Ayarlar paneli düzeni iyileştirildi.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Net, yardımcı talimatlar ve Cloudflare R2 entegrasyonu ile doğrudan lisans anahtarı talep etme süreci kolaylaştırıldı.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Doğrudan Lemon Squeezy ödeme önizlemelerinden web sitesinde dinamik konum tabanlı fiyatlandırma sunuldu.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "UI sorunlarını ve bellek sızıntılarını önlemek için katı kararlılık doğrulamaları ve kapsamlı işlevsel testler uygulandı."
 }

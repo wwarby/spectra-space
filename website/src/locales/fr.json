@@ -288,7 +288,7 @@
   "changelog_title": "Historique des versions",
   "changelog_subtitle": "Notes de version et mises à jour de SpectraSpace.",
   "changelog_badge": "Mise à jour bêta",
-  "changelog_version_title": "v2026.6.1-beta — Mise à jour bêta",
+  "changelog_version_title": "v2026.6.2-beta — Mise à jour bêta",
   "changelog_version_date": "23 juin 2026",
   "changelog_version_desc": "Nous avons affiné l'interface des paramètres et l'expérience de licence pour faciliter la transition entre les éditions App Store et Directe, introduit des tarifs dynamiques localisés et ajouté des tests de stabilité complets.",
   "changelog_version_bullet_1": "Amélioration de la disposition du panneau de configuration avec de meilleures transitions UX et des liens utiles pour les développeurs.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Visualisation ultra-rapide du stockage propulsée par un cœur Rust haute performance.",
   "changelog_version_bullet_2_v0_1_45": "Modes de visualisation interactifs : Colonne (Column), Treemap et Sunburst.",
   "changelog_version_bullet_3_v0_1_45": "Recherche de fichiers doublons au niveau de l'octet.",
-  "changelog_version_bullet_4_v0_1_45": "Suppression sécurisée via la Corbeille avec règles intégrées de protection du système."
+  "changelog_version_bullet_4_v0_1_45": "Suppression sécurisée via la Corbeille avec règles intégrées de protection du système.",
+  "changelog_badge_v2026_6_1_beta": "Mise à jour bêta",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Mise à jour bêta",
+  "changelog_version_date_v2026_6_1_beta": "23 juin 2026",
+  "changelog_version_desc_v2026_6_1_beta": "Nous avons affiné l'interface des paramètres et l'expérience de licence pour faciliter la transition entre les éditions App Store et Directe, introduit des tarifs dynamiques localisés et ajouté des tests de stabilité complets.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Amélioration de la disposition du panneau de configuration avec de meilleures transitions UX et des liens utiles pour les développeurs.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Simplification du processus de réclamation de licence directe avec des instructions claires et l'intégration de Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Introduction de prix dynamiques basés sur la localisation sur le site Web directement depuis les aperçus de paiement Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "Mise en œuvre de validations de stabilité strictes et de tests fonctionnels exhaustifs pour éviter les problèmes d'interface utilisateur et les fuites de mémoire."
 }

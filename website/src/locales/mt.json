@@ -288,7 +288,7 @@
   "changelog_title": "Storja tal-Verżjoni",
   "changelog_subtitle": "Noti tar-rilaxx u aġġornamenti ta' SpectraSpace.",
   "changelog_badge": "Aġġornament Beta",
-  "changelog_version_title": "v2026.6.1-beta — Aġġornament Beta",
+  "changelog_version_title": "v2026.6.2-beta — Aġġornament Beta",
   "changelog_version_date": "23 ta' Ġunju 2026",
   "changelog_version_desc": "Irraffinajna l-interface tas-Settings u l-esperjenza tal-liċenzjar biex nagħmlu t-tranżizzjoni bejn l-App Store u l-edizzjoni Diretta aktar faċli, introduċejna prezzijiet lokalizzati dinamiċi, u żidna ttestjar komprensiv tal-istabbiltà.",
   "changelog_version_bullet_1": "Tqassim imtejjeb tal-pannell tas-Settings bi tranżizzjonijiet UX aħjar u links utli għall-iżviluppaturi.",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "Viżwalizzazzjoni ta' ħażna mgħaġġla ħafna mħaddma minn qalba Rust ta' prestazzjoni għolja.",
   "changelog_version_bullet_2_v0_1_45": "Modi ta' viżwalizzazzjoni interattivi ta' Column, Treemap, u Sunburst.",
   "changelog_version_bullet_3_v0_1_45": "Strument li jsib fajls duplikati b'mod preċiż byte b'byte.",
-  "changelog_version_bullet_4_v0_1_45": "Tħassir sikur ibbażat fuq it-Trash b'regoli ta' protezzjoni tas-sistema integrati."
+  "changelog_version_bullet_4_v0_1_45": "Tħassir sikur ibbażat fuq it-Trash b'regoli ta' protezzjoni tas-sistema integrati.",
+  "changelog_badge_v2026_6_1_beta": "Aġġornament Beta",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Aġġornament Beta",
+  "changelog_version_date_v2026_6_1_beta": "23 ta' Ġunju 2026",
+  "changelog_version_desc_v2026_6_1_beta": "Irraffinajna l-interface tas-Settings u l-esperjenza tal-liċenzjar biex nagħmlu t-tranżizzjoni bejn l-App Store u l-edizzjoni Diretta aktar faċli, introduċejna prezzijiet lokalizzati dinamiċi, u żidna ttestjar komprensiv tal-istabbiltà.",
+  "changelog_version_bullet_1_v2026_6_1_beta": "Tqassim imtejjeb tal-pannell tas-Settings bi tranżizzjonijiet UX aħjar u links utli għall-iżviluppaturi.",
+  "changelog_version_bullet_2_v2026_6_1_beta": "Proċess issimplifikat ta' pretensjoni ta' ċavetta tal-liċenzja diretta bi struzzjonijiet ċari u integrazzjoni ta' Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_1_beta": "Introduzzjoni ta' prezzijiet dinamiċi bbażati fuq il-lokazzjoni fuq il-websajt direttament minn previżjonijiet ta' Lemon Squeezy checkout.",
+  "changelog_version_bullet_4_v2026_6_1_beta": "Implimentazzjoni ta' validazzjonijiet stretti tal-istabbiltà u testijiet funzjonali eżawrjenti biex jiġu evitati kwistjonijiet tal-UI u tnixxija tal-memorja."
 }

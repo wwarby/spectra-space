@@ -288,7 +288,7 @@
   "changelog_title": "版本历史",
   "changelog_subtitle": "SpectraSpace 版本说明与更新。",
   "changelog_badge": "Beta 测试版更新",
-  "changelog_version_title": "v2026.6.1-beta — Beta 测试版更新",
+  "changelog_version_title": "v2026.6.2-beta — Beta 测试版更新",
   "changelog_version_date": "2026年6月23日",
   "changelog_version_desc": "我们优化了设置界面和许可体验，使 App Store 版与直销版之间的切换更加顺畅，引入了动态本地化定价，并增加了全面的稳定性测试。",
   "changelog_version_bullet_1": "优化了设置面板布局，改善了用户体验过渡效果，并增加了对开发人员友好的链接。",
@@ -336,5 +336,13 @@
   "changelog_version_bullet_1_v0_1_45": "由高性能 Rust 内核驱动的极速存储可视化。",
   "changelog_version_bullet_2_v0_1_45": "交互式柱状图、矩形树图 (Treemap) 和旭日图 (Sunburst) 可视化模式。",
   "changelog_version_bullet_3_v0_1_45": "逐字节的重复文件查找器。",
-  "changelog_version_bullet_4_v0_1_45": "基于废纸篓的安全删除，内置系统保护规则。"
+  "changelog_version_bullet_4_v0_1_45": "基于废纸篓的安全删除，内置系统保护规则。",
+  "changelog_badge_v2026_6_1_beta": "Beta 测试版更新",
+  "changelog_version_title_v2026_6_1_beta": "v2026.6.1-beta — Beta 测试版更新",
+  "changelog_version_date_v2026_6_1_beta": "2026年6月23日",
+  "changelog_version_desc_v2026_6_1_beta": "我们优化了设置界面和许可体验，使 App Store 版与直销版之间的切换更加顺畅，引入了动态本地化定价，并增加了全面的稳定性测试。",
+  "changelog_version_bullet_1_v2026_6_1_beta": "优化了设置面板布局，改善了用户体验过渡效果，并增加了对开发人员友好的链接。",
+  "changelog_version_bullet_2_v2026_6_1_beta": "简化了直接许可证密钥的申领流程，提供清晰有用的说明并集成了 Cloudflare R2。",
+  "changelog_version_bullet_3_v2026_6_1_beta": "网站直接从 Lemon Squeezy 结账预览中引入了基于位置的动态定价。",
+  "changelog_version_bullet_4_v2026_6_1_beta": "实施了严格的稳定性验证和详尽的功能测试，以防止 UI 问题和内存泄漏。"
 }

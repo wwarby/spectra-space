@@ -6,7 +6,7 @@ import InfoPageLayout from '../../organisms/InfoPageLayout/InfoPageLayout';
 import styles from './ChangelogPage.module.css';
 
 // This array is updated automatically by the release script
-const PREVIOUS_VERSIONS = ["0.1.45"];
+const PREVIOUS_VERSIONS = ["2026.6.1-beta", "0.1.45"];
 
 function getDownloadUrl(ver) {
   return `https://download.spectraspace.app/releases/v${ver}/SpectraSpace.dmg`;
