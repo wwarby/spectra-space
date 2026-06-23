@@ -11,17 +11,21 @@ export default function EditionsPage({ lang = 'en', dict }) {
   const [price, setPrice] = useState(dict?.['pro_price_localized'] || '$9.99');
 
   useEffect(() => {
-    const cached = sessionStorage.getItem('ss_price_cache');
+    const params = new URLSearchParams(window.location.search);
+    const mockCountry = params.get('mockCountry');
+    const cacheKey = `ss_price_cache_${lang}_${mockCountry || ''}`;
+    const cached = sessionStorage.getItem(cacheKey);
     if (cached) {
       setPrice(cached);
       return;
     }
-    fetch(`/api/detect-price?lang=${lang}`)
+    const fetchUrl = `/api/detect-price?lang=${lang}` + (mockCountry ? `&mockCountry=${mockCountry}` : '');
+    fetch(fetchUrl)
       .then(res => res.json())
       .then(data => {
         if (data && data.price) {
           setPrice(data.price);
-          sessionStorage.setItem('ss_price_cache', data.price);
+          sessionStorage.setItem(cacheKey, data.price);
         }
       })
       .catch(() => {});

@@ -25,7 +25,7 @@ export default async function FAQ({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <FAQPage dict={dict} />
+      <FAQPage lang={lang} dict={dict} />
     </PageLayout>
   );
 }
