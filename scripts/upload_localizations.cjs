@@ -9,7 +9,7 @@ const jwt = require('jsonwebtoken');
 const ISSUER_ID = "69a6de6e-53e0-47e3-e053-5b8c7c11a4d1"; // Found in App Store Connect -> Users & Access -> Integrations
 const KEY_ID = "H4THVVDRTA";       // Found on the same page next to the downloaded .p8 key
 const PRIVATE_KEY_PATH = require('path').join(__dirname, '../private_keys/AuthKey_H4THVVDRTA.p8'); // Path to the downloaded .p8 private key file
-const SUBSCRIPTION_INTERNAL_ID = "6779937606"; // Retrieve this from the URL when viewing your subscription page in App Store Connect
+const IAP_INTERNAL_ID = "6779937606"; // Retrieve this from the URL when viewing your in-app purchase page in App Store Connect
 
 // Subscription Name & Localized Descriptions Map
 // Shortened descriptions to comply with Apple's 55-character limit for subscriptions!
@@ -238,11 +238,11 @@ function apiCall(options, data = null) {
   });
 }
 
-// Fetch all existing localizations for the subscription
+// Fetch all existing localizations for the IAP
 async function getExistingLocalizations(token) {
   const options = {
     hostname: 'api.appstoreconnect.apple.com',
-    path: `/v1/subscriptions/${SUBSCRIPTION_INTERNAL_ID}/subscriptionLocalizations?limit=200`,
+    path: `/v1/inAppPurchases/${IAP_INTERNAL_ID}/inAppPurchaseLocalizations?limit=200`,
     method: 'GET',
     headers: {
       'Authorization': `Bearer ${token}`,
@@ -268,7 +268,7 @@ async function getExistingLocalizations(token) {
 async function createLocalization(token, locale, name, description) {
   const options = {
     hostname: 'api.appstoreconnect.apple.com',
-    path: '/v1/subscriptionLocalizations',
+    path: '/v1/inAppPurchaseLocalizations',
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${token}`,
@@ -278,17 +278,17 @@ async function createLocalization(token, locale, name, description) {
 
   const body = {
     data: {
-      type: "subscriptionLocalizations",
+      type: "inAppPurchaseLocalizations",
       attributes: {
         name: name,
         description: description,
         locale: locale
       },
       relationships: {
-        subscription: {
+        inAppPurchase: {
           data: {
-            type: "subscriptions",
-            id: SUBSCRIPTION_INTERNAL_ID
+            type: "inAppPurchases",
+            id: IAP_INTERNAL_ID
           }
         }
       }
@@ -310,7 +310,7 @@ async function createLocalization(token, locale, name, description) {
 async function updateLocalization(token, id, locale, name, description) {
   const options = {
     hostname: 'api.appstoreconnect.apple.com',
-    path: `/v1/subscriptionLocalizations/${id}`,
+    path: `/v1/inAppPurchaseLocalizations/${id}`,
     method: 'PATCH',
     headers: {
       'Authorization': `Bearer ${token}`,
@@ -320,7 +320,7 @@ async function updateLocalization(token, id, locale, name, description) {
 
   const body = {
     data: {
-      type: "subscriptionLocalizations",
+      type: "inAppPurchaseLocalizations",
       id: id,
       attributes: {
         name: name,

@@ -5,7 +5,7 @@ import rootPkg from '../../package.json';
 
 export { locales };
 
-export function makeGenerateMetadata({ path, titleKey, descKey, fallbackTitle }) {
+export function makeGenerateMetadata({ path, titleKey, descKey, fallbackTitle, noindex = false }) {
   return async function generateMetadata({ params } = {}) {
     const resolvedParams = await params;
     const lang = resolvedParams?.lang || 'en';
@@ -39,6 +39,7 @@ export function makeGenerateMetadata({ path, titleKey, descKey, fallbackTitle })
         canonical: canonicalUrl,
         languages
       },
+      ...(noindex ? { robots: { index: false, follow: false } } : {}),
       ...getBaseMetadata({
         title,
         description,
@@ -205,43 +206,24 @@ export function getSoftwareApplicationSchema({ lang, dict }) {
       `${dict.feat_3_title}: ${dict.feat_3_desc}`,
       `${dict.feat_4_title}: ${dict.feat_4_desc}`
     ],
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "lowPrice": "0.00",
-      "highPrice": "4.99",
-      "offerCount": "2",
-      "offers": [
-        {
-          "@type": "Offer",
-          "price": "0.00",
-          "priceCurrency": "USD",
-          "name": dict.table_price_free || "Free Edition",
-          "category": "Free",
-          "description": dict.license_sec_2_body ? dict.license_sec_2_body.split('.')[0] : "Scan Home Directory under Sandbox model",
-          "url": "https://apps.apple.com/app/id6779937344"
-        },
-        {
-          "@type": "Offer",
-          "price": "4.99",
-          "priceCurrency": "USD",
-          "name": dict.table_header_pro || "Pro Subscription",
-          "category": "Paid",
-          "description": dict.license_sec_2_body ? dict.license_sec_2_body.split('.')[1]?.trim() || "Unlock custom folders and entire disks scanning" : "Unlock custom folders and entire disks scanning",
-          "url": "https://apps.apple.com/app/id6779937344",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "4.99",
-            "priceCurrency": "USD",
-            "referenceQuantity": {
-              "@type": "QuantitativeValue",
-              "value": "1",
-              "unitCode": "ANN"
-            }
-          }
-        }
-      ]
-    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD",
+        "name": dict.table_price_free || "Free Edition",
+        "category": "Free",
+        "url": "https://apps.apple.com/app/id6779937344"
+      },
+      {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "name": dict.table_header_pro || "Pro Edition",
+        "category": "Paid",
+        "url": "https://store.spectraspace.app"
+      }
+    ],
     "publisher": {
       "@id": "https://spectraspace.app/#organization"
     }
@@ -278,9 +260,9 @@ export function getFAQSchema({ dict, lang }) {
   const faqUrl = lang === 'en' ? "https://spectraspace.app/faq" : `https://spectraspace.app/${lang}/faq`;
   const questions = [];
   
-  for (let i = 1; i <= 10; i++) {
-    const q = dict[`faq_q_${i}`];
-    const a = dict[`faq_a_${i}`];
+  for (let i = 1; i <= 14; i++) {
+    const q = dict[`faq_q${i}_title`];
+    const a = dict[`faq_q${i}_body`];
     if (q && a) {
       questions.push({
         "@type": "Question",

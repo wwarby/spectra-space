@@ -1,15 +1,18 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { HardDrive, ChevronLeft, ChevronRight, Play, Pause, CheckCircle } from 'lucide-react';
+import { HardDrive, ChevronLeft, ChevronRight, Play, Pause, CheckCircle, Check, Minus, Zap } from 'lucide-react';
 import InfoPageLayout from '../../organisms/InfoPageLayout/InfoPageLayout';
 import Badge from '../../atoms/Badge/Badge';
 import Button from '../../atoms/Button/Button';
+import MacAppStoreButton from '../../atoms/MacAppStoreButton/MacAppStoreButton';
+import { DMG_DOWNLOAD_URL, STORE_URL } from '../../../constants';
 import styles from './FeaturesPage.module.css';
 
-export default function FeaturesPage({ dict }) {
+export default function FeaturesPage({ lang = 'en', dict }) {
   const t = (key) => dict?.[key] || key;
+  const price = t('pro_price_localized');
 
   const slides = [
     {
@@ -91,6 +94,7 @@ export default function FeaturesPage({ dict }) {
       ]
     }
   ];
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const timerRef = useRef(null);
@@ -127,37 +131,59 @@ export default function FeaturesPage({ dict }) {
 
   const activeSlide = slides[activeIndex];
 
-  const tableRows = [
-    // 1. Free features ordered by impact
-    { name: t('table_feat_visual'), free: '✔', pro: '✔', isProOnly: false },
-    { name: t('table_feat_bulk'), free: '✔', pro: '✔', isProOnly: false },
-    { name: t('table_feat_protection'), free: '✔', pro: '✔', isProOnly: false },
-    { name: t('table_feat_quicklook'), free: '✔', pro: '✔', isProOnly: false },
-    { name: t('table_feat_i18n'), free: '✔', pro: '✔', isProOnly: false },
+  // ── Four-column comparison table ──────────────────────────────────────
+  // cols: [App Store Free, App Store Pro, Direct Free, Direct Pro]
+  const renderCell = (val) => {
+    if (val === true) return <span className={styles['cell-check']} aria-label="Included"><Check size={15} /></span>;
+    if (val === false) return <span className={styles['cell-minus']} aria-label="Not included"><Minus size={13} /></span>;
+    return <span className={styles['cell-label']}>{val}</span>;
+  };
 
-    // 2. Scan Locations (grouped together)
-    { name: t('table_feat_sandbox'), free: '✔', pro: '✔', isProOnly: false },
-    { name: t('table_feat_specific'), free: '—', pro: '✔', isProOnly: true },
-    { name: t('table_feat_external'), free: '—', pro: '✔', isProOnly: true },
-    { name: t('table_feat_whole'), free: '—', pro: '✔', isProOnly: true },
-
-    // 3. Pro features ordered by impact
-    { name: t('table_feat_duplicate'), free: '—', pro: '✔', isProOnly: true },
-    { name: t('table_feat_visualizers'), free: '—', pro: '✔', isProOnly: true },
-    { name: t('table_feat_support'), free: '—', pro: '✔', isProOnly: true }
+  const tableGroups = [
+    {
+      label: 'Core Features',
+      rows: [
+        { name: t('table_feat_visual'),          cols: [true, true, true, true] },
+        { name: t('table_feat_bulk'),             cols: [true, true, true, true] },
+        { name: t('table_feat_quicklook'),        cols: [true, true, true, true] },
+        { name: t('table_feat_protection'),       cols: [true, true, true, true] },
+        { name: t('table_feat_i18n'),             cols: [true, true, true, true] },
+      ]
+    },
+    {
+      label: 'Pro Features',
+      rows: [
+        { name: t('table_feat_visualizers'),      cols: [false, true, false, true] },
+        { name: t('table_feat_duplicate'),        cols: [false, true, false, true] },
+        { name: t('table_feat_support'),          cols: [false, true, false, true] },
+      ]
+    },
+    {
+      label: 'Scan Locations',
+      rows: [
+        { name: t('table_feat_sandbox'),          cols: [true, true, true, true] },
+        { name: t('table_feat_specific'),         cols: [false, true, false, true] },
+        { name: t('table_feat_whole'),            cols: [false, true, false, true] },
+        { name: t('table_feat_external_seamless'), cols: [false, t('table_cell_with_prompts'), false, t('table_cell_seamless')] },
+      ]
+    },
+    {
+      label: 'Direct Edition Advantages',
+      rows: [
+        { name: t('table_feat_no_sandbox'),       cols: [false, false, true, true] },
+        { name: t('table_feat_no_prompts'),       cols: [false, false, true, true] },
+        { name: t('table_feat_delete_anywhere'),  cols: [false, t('table_cell_limited'), false, true] },
+        { name: t('table_feat_licence_key'),      cols: [false, false, false, true] },
+        { name: t('table_feat_refund'),           cols: [false, t('table_cell_via_apple'), false, true] },
+      ]
+    },
+    {
+      label: 'Upgrades',
+      rows: [
+        { name: t('table_feat_lifetime_upgrades'), cols: [true, true, true, true] },
+      ]
+    }
   ];
-
-  const tableRowElements = tableRows.map((row, index) => {
-    const freeClass = row.free === '✔' ? styles['icon-green'] : styles['text-muted'];
-    const proClass = row.pro === '✔' ? styles['icon-green'] : styles['text-muted'];
-    return (
-      <tr key={index} className={styles['table-row']}>
-        <td>{row.name}</td>
-        <td className={`${styles['text-center']} ${freeClass}`}>{row.free}</td>
-        <td className={`${styles['text-center']} ${proClass}`}>{row.pro}</td>
-      </tr>
-    );
-  });
 
   return (
     <InfoPageLayout noFrame={true}>
@@ -181,20 +207,23 @@ export default function FeaturesPage({ dict }) {
           </div>
         </div>
         <div className={styles['header-right']}>
-          <Button 
-            href="https://apps.apple.com/app/id6779937344" 
-            variant="primary" 
-            size="md"
-          >
-            <HardDrive size={18} aria-hidden="true" />
-            {t('btn_download')}
-          </Button>
+          <div className={styles['header-cta-group']}>
+            <Button 
+              href={STORE_URL} 
+              variant="primary" 
+              size="md"
+            >
+              <HardDrive size={18} aria-hidden="true" />
+              {t('btn_get_pro').replace('{price}', price)}
+            </Button>
+            <MacAppStoreButton lang={lang} height={44} dict={dict} />
+          </div>
         </div>
       </div>
 
       {/* Main Split Layout: Screenshot on Left, Features list on Right */}
       <div className={styles['split-layout']}>
-        {/* Left Column: Carousel viewport (No outer page border, is as big as possible) */}
+        {/* Left Column: Carousel viewport */}
         <div className={styles['carousel-column']}>
           <div className={styles['macos-window-frame']}>
             <div className={styles['macos-titlebar']}>
@@ -269,7 +298,7 @@ export default function FeaturesPage({ dict }) {
           </div>
         </div>
 
-        {/* Right Column: Features Info Panels (SSR Rendered, Active is Visible) */}
+        {/* Right Column: Features Info Panels */}
         <div className={styles['info-column']}>
           {slides.map((slide, idx) => (
             <div 
@@ -313,47 +342,75 @@ export default function FeaturesPage({ dict }) {
         </div>
       </div>
 
-      {/* Comparison Table Section */}
+      {/* Pro Upsell Banner */}
+      <div className={styles['pro-upsell-banner']}>
+        <div className={styles['upsell-icon']} aria-hidden="true"><Zap size={22} /></div>
+        <div className={styles['upsell-text']}>
+          <h3>{t('features_pro_upsell_title')}</h3>
+          <p>{t('features_pro_upsell_body')}</p>
+        </div>
+        <div className={styles['upsell-actions']}>
+          <Button href={STORE_URL} variant="primary" size="md">
+            {t('features_pro_upsell_cta_direct').replace('{price}', price)}
+          </Button>
+          <MacAppStoreButton lang={lang} height={44} dict={dict} />
+        </div>
+      </div>
+
+      {/* Four-Column Comparison Table */}
       <h3 className={styles['section-title']}>{t('features_compare_editions')}</h3>
       <div className={styles['table-wrapper']}>
         <table className={styles['comparison-table']}>
           <thead>
             <tr className={styles['table-header-row']}>
-              <th>{t('table_header_feature')}</th>
-              <th className={styles['text-center']}>
-                <span className={styles['desktop-label']}>{t('table_header_free')}</span>
-                <span className={styles['mobile-label']}>{t('table_header_free_mobile') || "Free"}</span>
-              </th>
-              <th className={styles['text-center']}>
-                <span className={styles['desktop-label']}>{t('table_header_pro')}</span>
-                <span className={styles['mobile-label']}>{t('table_header_pro_mobile') || "Pro"}</span>
+              <th style={{ textAlign: 'left' }}>{t('table_header_feature')}</th>
+              <th className={styles['text-center']}>{t('table_header_as_free')}</th>
+              <th className={styles['text-center']}>{t('table_header_as_pro')}</th>
+              <th className={styles['text-center']}>{t('table_header_direct_free')}</th>
+              <th className={`${styles['text-center']} ${styles['col-direct-pro']}`}>
+                {t('table_header_direct_pro')} ⭐
               </th>
             </tr>
           </thead>
           <tbody>
-            {tableRowElements}
+            {tableGroups.map((group) => (
+              <React.Fragment key={group.label}>
+                <tr className={styles['group-header-row']}>
+                  <td colSpan={5} className={styles['group-label']}>{group.label}</td>
+                </tr>
+                {group.rows.map((row, idx) => (
+                  <tr key={`${group.label}-${idx}`} className={styles['table-row']}>
+                    <td>{row.name}</td>
+                    {row.cols.map((val, ci) => (
+                      <td key={ci} className={`${styles['text-center']} ${ci === 3 ? styles['cell-featured-col'] : ''}`}>
+                        {renderCell(val)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </React.Fragment>
+            ))}
+            {/* Pricing row */}
             <tr className={styles['table-row-last']}>
               <td>{t('table_feat_pricing')}</td>
               <td className={styles['text-center']}>
-                <a 
-                  href="https://apps.apple.com/app/id6779937344" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className={styles['price-free-link']}
-                >
-                  <span className={styles['desktop-label']}>{t('table_price_free')}</span>
-                  <span className={styles['mobile-label']}>{t('table_price_free_mobile') || "Free"}</span>
+                <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className={styles['price-free-link']}>
+                  {t('table_price_free')}
                 </a>
               </td>
               <td className={styles['text-center']}>
-                <a 
-                  href="https://apps.apple.com/app/id6779937344" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className={styles['price-pro-link']}
-                >
-                  <span className={styles['desktop-label']}>{t('pro_price_localized')}</span>
-                  <span className={styles['mobile-label']}>{t('table_price_pro_mobile_localized') || "$4.99"}</span>
+                <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className={styles['price-pro-link']}>
+                  {price}
+                </a>
+              </td>
+              <td className={styles['text-center']}>
+                <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className={styles['price-free-link']}>
+                  {t('table_price_free')}
+                </a>
+              </td>
+              <td className={`${styles['text-center']} ${styles['cell-featured-col']}`}>
+                <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className={styles['price-pro-link']}>
+                  {price}
                 </a>
               </td>
             </tr>
@@ -361,15 +418,20 @@ export default function FeaturesPage({ dict }) {
         </table>
       </div>
 
-      <div className={styles['bottom-btn-container']}>
-        <Button 
-          href="https://apps.apple.com/app/id6779937344" 
-          variant="primary" 
-          size="lg"
-        >
-          <HardDrive size={20} aria-hidden="true" />
-          {t('btn_get_app_store')}
-        </Button>
+      {/* Bottom CTAs */}
+      <div className={styles['bottom-btn-container']} style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", justifyContent: "center", alignItems: "center" }}>
+          <MacAppStoreButton lang={lang} height={52} dict={dict} />
+          <Button 
+            href={STORE_URL} 
+            variant="primary" 
+            size="lg"
+            style={{ height: '52px' }}
+          >
+            {t('btn_buy_direct').replace('{price}', price)}
+          </Button>
+        </div>
+        <p className={styles['try-free-note']}>{t('features_try_free_note')}</p>
       </div>
     </InfoPageLayout>
   );

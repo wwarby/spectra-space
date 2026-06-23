@@ -59,7 +59,7 @@ import assert from 'assert';
 
     const openedWebsiteUrl = await page.evaluate(() => window.__lastOpenedUrl);
     console.log("Opened Website URL:", openedWebsiteUrl);
-    assert.strictEqual(openedWebsiteUrl, "https://spectraspace.app", "Website link should open the correct URL");
+    assert.strictEqual(openedWebsiteUrl, "http://localhost:3000", "Website link should open the correct URL");
     logStep("Website link opens the correct URL.");
 
     // Reset URL mock tracker

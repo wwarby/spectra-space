@@ -107,4 +107,13 @@
   .mobile-menu-toggle {
     display: block;
   }
+
+  .header-cta-btn {
+    display: none;
+  }
+}
+
+.mobile-cta-btn {
+  align-self: flex-start;
+  margin-top: 0.5rem;
 }

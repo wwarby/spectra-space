@@ -1,0 +1,24 @@
+.errorBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  color: #f87171;
+  padding: 10px 12px;
+  background: rgb(239 68 68 / 8%);
+  border: 1px solid rgb(239 68 68 / 22%);
+  border-radius: 8px;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #f87171;
+}
+
+.text {
+  flex: 1;
+}

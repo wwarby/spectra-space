@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
-import { listen } from "@tauri-apps/api/event";
 import * as Sentry from "@sentry/react";
 import { t } from "../i18n";
-import { invoke } from "../utils";
+import { invoke, listen } from "../utils";
 
 /**
  * Scan lifecycle: start, cancel, reset, progress tracking, demo toggle,
@@ -334,17 +333,7 @@ export default function useScanEngine({
 
     selectCleanup: async (mode) => {
       if (mode === "duplicate-finder") {
-        let isDev = false;
-        try {
-          isDev = !!(import.meta.env && import.meta.env.DEV);
-          if (typeof window !== "undefined" && window.__mockIsDev !== undefined) {
-            isDev = window.__mockIsDev;
-          }
-        } catch {
-          isDev = false;
-        }
-
-        if (!proStatus.isProRef.current && !isDev) {
+        if (!proStatus.isProRef.current) {
           nudgeTriggerSourceRef.current = "button_duplicate_finder";
           if (modalRef.current) modalRef.current.open("upgrade");
           return;

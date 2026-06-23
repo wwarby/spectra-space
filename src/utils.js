@@ -1,5 +1,16 @@
 import { getActiveLanguage } from "./i18n";
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
+import { listen as tauriListen } from "@tauri-apps/api/event";
+
+export async function listen(event, handler) {
+  if (typeof window !== "undefined" && (!window.__TAURI_INTERNALS__ || !window.__TAURI_INTERNALS__.transformCallback)) {
+    console.log(`[Mock Event Listen] Registered listener for: ${event}`);
+    return () => {
+      console.log(`[Mock Event Unlisten] Unsubscribed from: ${event}`);
+    };
+  }
+  return tauriListen(event, handler);
+}
 
 export async function invoke(cmd, args) {
   if (typeof window !== "undefined") {
@@ -7,6 +18,26 @@ export async function invoke(cmd, args) {
     window.__invokes.push({ cmd, args });
     if (window.__mockInvokes && window.__mockInvokes[cmd]) {
       return window.__mockInvokes[cmd](args);
+    }
+    const hasTauri = window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke;
+    const isTest = typeof process !== "undefined" && process.env && process.env.NODE_ENV === "test";
+    if (!hasTauri && !isTest) {
+      console.warn(`[Mock Invoke] ${cmd} called in browser mode without Tauri backend.`);
+      if (cmd === "check_app_sandboxed") return true;
+      if (cmd === "get_home_dir") return "/Users/mock-user";
+      if (cmd === "get_disk_space") return { available: 200000000000, total: 500000000000 };
+      if (cmd === "update_pro_status") return;
+      if (cmd === "get_license_status") return null;
+      if (cmd === "fetch_pro_price") return;
+      if (cmd === "get_system_telemetry") return { os_version: "macOS 12.0", device_model: "MacBook Pro", device_arch: "arm64" };
+      if (cmd === "update_menu_state") return;
+      if (cmd === "update_demo_data_status") return;
+      if (cmd === "check_directory_read_permission") return true;
+      if (cmd === "cancel_scan") return;
+      if (cmd === "clear_scan_state") return;
+      if (cmd === "get_claim_code") return "SSMC-MOCKCODE0001-AB12";
+      if (cmd === "get_transaction_id") return "MOCK-TXN-00001";
+      return Promise.resolve();
     }
   }
   return tauriInvoke(cmd, args);
@@ -289,4 +320,19 @@ export function deduplicateCheckedItems(checkedItems) {
   }
   return result;
 }
+
+export function getWebsiteUrl(path = "", subdomain = "") {
+  if (import.meta.env.DEV) {
+    let cleanPath = path && !path.startsWith("/") ? `/${path}` : path;
+    if (subdomain === "store" && !path) {
+      cleanPath = "/pricing";
+    }
+    return `http://localhost:3000${cleanPath}`;
+  } else {
+    const domain = subdomain ? `${subdomain}.spectraspace.app` : "spectraspace.app";
+    const cleanPath = path && !path.startsWith("/") ? `/${path}` : path;
+    return `https://${domain}${cleanPath}`;
+  }
+}
+
 

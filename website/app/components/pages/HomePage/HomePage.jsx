@@ -1,8 +1,10 @@
 "use client";
 
-import { FolderOpen, Columns, List, LayoutGrid, PieChart, Copy } from 'lucide-react';
+import { FolderOpen, Columns, List, LayoutGrid, PieChart, Copy, HardDrive } from 'lucide-react';
 import Badge from '../../atoms/Badge/Badge';
 import Button from '../../atoms/Button/Button';
+import MacAppStoreButton from '../../atoms/MacAppStoreButton/MacAppStoreButton';
+import { DMG_DOWNLOAD_URL } from '../../../constants';
 import styles from './HomePage.module.css';
 
 export default function HomePage({ lang, dict }) {
@@ -38,14 +40,19 @@ export default function HomePage({ lang, dict }) {
           <h1 className={styles['hero-title']}>{t('hero_title')}</h1>
           <p className={styles['hero-subtitle']}>{t('hero_subtitle')}</p>
           <div className={styles['hero-actions']}>
-            <Button href="https://apps.apple.com/app/id6779937344" variant="primary">
-              <FolderOpen size={18} />
-              {t('btn_download')}
-            </Button>
-            <Button href={getLocalizedLink('features')} variant="secondary">
-              {t('btn_get_started')}
+            <MacAppStoreButton lang={lang} height={44} dict={dict} />
+            <Button href={DMG_DOWNLOAD_URL} variant="secondary" target="_blank" rel="noopener noreferrer">
+              <HardDrive size={16} aria-hidden="true" />
+              {t('btn_download_dmg')}
             </Button>
           </div>
+          <p className={styles['hero-microcopy']}>
+            {t('hero_free_note').replace('{price}', t('pro_price_localized'))}
+            {' '}
+            <a href={getLocalizedLink('pricing')} className={styles['hero-pricing-link']}>
+              {t('btn_see_pricing')}
+            </a>
+          </p>
         </div>
 
         <div className={styles['hero-visual']} data-nosnippet>

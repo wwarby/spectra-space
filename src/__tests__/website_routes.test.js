@@ -109,7 +109,7 @@ describe("Website SEO and Route Helpers", () => {
       expect(software["@context"]).toBe("https://schema.org");
       expect(software["@type"]).toBe("SoftwareApplication");
       expect(software.softwareVersion).toBe(rootPkg.version);
-      expect(software.offers.offers.length).toBe(2);
+      expect(software.offers.length).toBe(2);
     });
 
     it("generates schema structures correctly for localized language", () => {

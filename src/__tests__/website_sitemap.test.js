@@ -6,7 +6,7 @@ describe("Website Sitemap Generator", () => {
     const entries = await sitemap();
     
     expect(Array.isArray(entries)).toBe(true);
-    expect(entries.length).toBe(420); // 60 locales * 7 routes = 420
+    expect(entries.length).toBe(720); // 60 locales * 12 routes = 720
     
     // Ensure all entries have required fields
     for (const entry of entries) {
@@ -43,12 +43,17 @@ describe("Website Sitemap Generator", () => {
     const frUrls = entries.filter(e => e.url.includes("/fr"));
     expect(frUrls.map(e => e.url)).toEqual([
       "https://spectraspace.app/fr",
+      "https://spectraspace.app/fr/changelog",
+      "https://spectraspace.app/fr/claim",
+      "https://spectraspace.app/fr/editions",
       "https://spectraspace.app/fr/faq",
       "https://spectraspace.app/fr/features",
       "https://spectraspace.app/fr/license",
+      "https://spectraspace.app/fr/pricing",
       "https://spectraspace.app/fr/privacy",
       "https://spectraspace.app/fr/support",
-      "https://spectraspace.app/fr/terms"
+      "https://spectraspace.app/fr/terms",
+      "https://spectraspace.app/fr/thank-you"
     ]);
   });
 

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { listen } from "@tauri-apps/api/event";
 import * as Sentry from "@sentry/react";
-import { invoke, isPathUndeletable } from "../utils";
+import { invoke, listen, isPathUndeletable } from "../utils";
+import { showDevErrorOverlay } from "../utils/devErrorOverlay";
 
 /**
  * Sets up listeners for Tauri native menu events and wires them to the
@@ -18,6 +18,9 @@ export default function useMenuListeners({ appState, proStatus, modal, demoData 
         ["menu-about", () => {
           modal.open("about");
         }],
+        ["menu-settings", () => {
+          modal.open("settings");
+        }],
         ["menu-select-folder", () => {
           appState.scanTriggerSourceRef.current = "menu";
           appState.handle.selectDirectory();
@@ -27,6 +30,13 @@ export default function useMenuListeners({ appState, proStatus, modal, demoData 
           appState.handle.scanWholeDisk();
         }],
         ["menu-select-all", () => {
+          // If a text input or textarea has focus, Cmd+A should select its text
+          // (standard macOS behaviour — delegate to the focused control first)
+          const focused = document.activeElement;
+          if (focused && (focused.tagName === "INPUT" || focused.tagName === "TEXTAREA" || focused.isContentEditable)) {
+            focused.select?.();
+            return;
+          }
           appState.handle.selectAllInActiveColumn();
         }],
         ["menu-move-to-trash", () => {
@@ -130,6 +140,32 @@ export default function useMenuListeners({ appState, proStatus, modal, demoData 
         }],
         ["menu-reset-warnings", () => {
           appState.handle.resetWarnings();
+        }],
+        ["menu-trigger-js-error", () => {
+          const obj = null;
+          obj.triggerJsError();
+        }],
+        ["menu-trigger-comms-error", () => {
+          invoke("non_existent_command_to_trigger_comms_failure").catch((err) => {
+            const error = new Error(`Tauri IPC Bridge Failure: ${err}`);
+            error.name = "Tauri Comms Error";
+            if (Sentry.getClient()) {
+              Sentry.captureException(error);
+            } else {
+              showDevErrorOverlay(error);
+            }
+          });
+        }],
+        ["menu-trigger-rust-error", () => {
+          invoke("trigger_rust_error").catch((err) => {
+            const error = new Error(err);
+            error.name = "Tauri Rust FFI Error";
+            if (Sentry.getClient()) {
+              Sentry.captureException(error);
+            } else {
+              showDevErrorOverlay(error);
+            }
+          });
         }],
       ];
 

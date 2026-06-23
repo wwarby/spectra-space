@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import Logo from '../../atoms/Logo/Logo';
+import Button from '../../atoms/Button/Button';
 import LanguageSwitcher from '../../molecules/LanguageSwitcher/LanguageSwitcher';
 import styles from './Header.module.css';
 
@@ -18,7 +19,7 @@ export default function Header({ lang, t }) {
   if (pathname) {
     const segments = pathname.split('/').filter(Boolean);
     const lastSegment = segments[segments.length - 1];
-    if (lastSegment && ['features', 'faq', 'support', 'privacy', 'terms', 'license'].includes(lastSegment)) {
+    if (lastSegment && ['features', 'faq', 'support', 'privacy', 'terms', 'license', 'pricing', 'changelog'].includes(lastSegment)) {
       tab = lastSegment;
     }
   }
@@ -48,6 +49,7 @@ export default function Header({ lang, t }) {
   const navItems = [
     { id: 'home', label: t('nav_home') },
     { id: 'features', label: t('nav_features') },
+    { id: 'pricing', label: t('nav_pricing') },
     { id: 'faq', label: t('nav_faq') },
     { id: 'support', label: t('nav_support') }
   ];
@@ -86,6 +88,14 @@ export default function Header({ lang, t }) {
         </nav>
 
         <div className={styles['header-actions']}>
+          <Button
+            href={getLocalizedLink('pricing')}
+            variant="header-cta"
+            className={styles['header-cta-btn']}
+            aria-label={t('btn_header_get_pro')}
+          >
+            {t('btn_header_get_pro')}
+          </Button>
           <LanguageSwitcher lang={lang} onChange={handle.languageChange} t={t} />
 
           <button 
@@ -102,6 +112,15 @@ export default function Header({ lang, t }) {
       {isMobileMenuOpen && (
         <nav className={styles['mobile-nav-drawer']} aria-label={t('aria_mobile_navigation')}>
           {mobileNavElements}
+          <Button
+            href={getLocalizedLink('pricing')}
+            variant="primary"
+            size="sm"
+            className={styles['mobile-cta-btn']}
+            onClick={handle.mobileMenuClose}
+          >
+            {t('btn_header_get_pro')}
+          </Button>
         </nav>
       )}
     </header>

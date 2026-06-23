@@ -44,7 +44,8 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
   const [skipSternWarning, setSkipSternWarning] = useState(
     () => localStorage.getItem("spectraspace_skip_stern_warning") === "true"
   );
-  const [isSandboxed, setIsSandboxed] = useState(false);
+  const [isSandboxed, setIsSandboxed] = useState(null);
+  const [updateInfo, setUpdateInfo] = useState(null);
 
   useEffect(() => {
     invoke("check_app_sandboxed")
@@ -54,6 +55,36 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
         Sentry.captureException(err);
       });
   }, []);
+
+  useEffect(() => {
+    if (isSandboxed === null || isSandboxed === true) return;
+
+    const autoUpdateEnabled = localStorage.getItem("settings.autoUpdate") !== "false";
+    if (!autoUpdateEnabled) return;
+
+    const checkUpdates = async () => {
+      try {
+        const { check } = await import("@tauri-apps/plugin-updater");
+        const includeBeta = localStorage.getItem("settings.includeBeta") === "true";
+        const update = await check({
+          headers: {
+            "x-include-beta": includeBeta ? "true" : "false"
+          }
+        });
+        if (update) {
+          setUpdateInfo(update);
+          if (modalRef.current) {
+            modalRef.current.open("update");
+          }
+        }
+      } catch (err) {
+        console.warn("Failed to check for updates on startup:", err);
+      }
+    };
+
+    const timer = setTimeout(checkUpdates, 2000);
+    return () => clearTimeout(timer);
+  }, [isSandboxed]);
 
   function setViewMode(mode) {
     setViewModeState(mode);
@@ -173,7 +204,7 @@ export default function AppStateProvider({ children, proStatus, telemetry, demoD
     navigationPath, loadTrigger,
     errorMsg, setErrorMsg,
     activeLanguage, viewMode, skipSternWarning, isSandboxed,
-    demoData,
+    demoData, updateInfo, setUpdateInfo,
     // Refs (for menu/keyboard listeners)
     scanTriggerSourceRef, nudgeTriggerSourceRef,
     scanStateRef, scanResultRef, checkedItemsRef, viewPathsRef,

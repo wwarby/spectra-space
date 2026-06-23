@@ -1,0 +1,17 @@
+.appStoreLink {
+  display: inline-block;
+  vertical-align: middle;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  outline: none;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.appStoreLink:hover {
+  transform: scale(1.02);
+  opacity: 0.95;
+}
+
+.appStoreLink:active {
+  transform: scale(0.98);
+}

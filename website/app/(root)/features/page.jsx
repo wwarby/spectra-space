@@ -24,7 +24,7 @@ export default function Features() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <FeaturesPage dict={dict} />
+      <FeaturesPage lang={lang} dict={dict} />
     </PageLayout>
   );
 }
