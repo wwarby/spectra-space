@@ -7,7 +7,7 @@ import styles from './FAQPage.module.css';
 
 export default function FAQPage({ lang = 'en', dict }) {
   const t = (key) => dict?.[key] || key;
-  const [price, setPrice] = useState(dict?.['pro_price_localized'] || '$9.99');
+  const [price, setPrice] = useState('$9.99');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
