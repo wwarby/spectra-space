@@ -6,13 +6,14 @@ import {
 import s from "./SettingsModal.module.css";
 import { t } from "../../../i18n";
 import useProStatus from "../../../providers/useProStatus";
+import useBuyProLabel from "../../../hooks/useBuyProLabel";
 import useAppStateContext from "../../../providers/useAppStateContext";
 import useModal from "../../../providers/useModal";
 import { invoke, getWebsiteUrl } from "../../../utils";
 import LicenseKeyInput from "../../atoms/LicenseKeyInput/LicenseKeyInput";
 import ErrorMessage from "../../atoms/ErrorMessage/ErrorMessage";
 
-const TABS = ["license", "updates"];
+
 
 // ─── Sub-components defined at MODULE scope ──────────────────────────────────
 // IMPORTANT: these must NOT be defined inside SettingsModal's render function.
@@ -33,10 +34,8 @@ function FeatureList() {
 }
 
 // State 1 — App Store, not Pro
-function AppStoreUpsell({ localizedPrice, isRestoring, purchasePro, restorePurchases, errorMsg }) {
-  const buyLabel = localizedPrice
-    ? t("buy_pro_price", { price: localizedPrice })
-    : t("upgrade_button");
+function AppStoreUpsell({ isRestoring, purchasePro, restorePurchases, errorMsg }) {
+  const buyLabel = useBuyProLabel();
 
   return (
     <div className={s.upsellCard}>
@@ -99,10 +98,8 @@ function AppStorePro({ transactionId, claimCode, claimCodeLoading, onOpenClaim }
 }
 
 // State 3 — Direct edition, not Pro
-function DirectUpsell({ localizedPrice, inputKey, onKeyChange, activating, onActivate, purchasePro, errorMsg }) {
-  const buyLabel = localizedPrice
-    ? t("buy_pro_price", { price: localizedPrice })
-    : t("upgrade_button");
+function DirectUpsell({ inputKey, onKeyChange, activating, onActivate, purchasePro, errorMsg }) {
+  const buyLabel = useBuyProLabel();
 
   return (
     <div className={s.upsellCard}>
@@ -189,7 +186,6 @@ export default function SettingsModal({ isOpen, onClose }) {
     isSandboxed,
     licenseKey,
     transactionId,
-    localizedPrice,
     isRestoring,
     enterLicenseKey,
     removeLicenseKey,
@@ -198,6 +194,7 @@ export default function SettingsModal({ isOpen, onClose }) {
     errorMsg,
     setErrorMsg,
   } = useProStatus();
+  const tabs = isSandboxed ? ["license"] : ["license", "updates"];
   const { setUpdateInfo } = useAppStateContext();
   const modal = useModal();
 
@@ -361,7 +358,7 @@ export default function SettingsModal({ isOpen, onClose }) {
 
           {/* Vertical sidebar */}
           <nav className={s.sidebar} aria-label={t("aria_settings_sections")}>
-            {TABS.map(tab => (
+            {tabs.map(tab => (
               <button
                 key={tab}
                 className={`${s.sideTab} ${activeTab === tab ? s.sideTabActive : ""}`}
@@ -389,7 +386,6 @@ export default function SettingsModal({ isOpen, onClose }) {
                         onOpenClaim={handleOpenClaimPage}
                       />
                     : <AppStoreUpsell
-                        localizedPrice={localizedPrice}
                         isRestoring={isRestoring}
                         purchasePro={purchasePro}
                         restorePurchases={restorePurchases}
@@ -405,7 +401,6 @@ export default function SettingsModal({ isOpen, onClose }) {
                         errorMsg={errorMsg}
                       />
                     : <DirectUpsell
-                        localizedPrice={localizedPrice}
                         inputKey={inputKey}
                         onKeyChange={setInputKey}
                         activating={activating}

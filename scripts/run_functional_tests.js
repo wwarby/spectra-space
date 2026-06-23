@@ -27,6 +27,9 @@ try {
   console.log("\n--- Part 8: Auto-Update Tests ---");
   execSync('node scripts/tests_autoupdate.js', { stdio: 'inherit' });
 
+  console.log("\n--- Part 9: Settings Tests ---");
+  execSync('node scripts/tests_settings.js', { stdio: 'inherit' });
+
   console.log("\n==================================================");
   console.log("🎉 All functional test suites completed successfully!");
   console.log("==================================================");

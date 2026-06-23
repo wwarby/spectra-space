@@ -4,6 +4,7 @@ import Modal from "../../atoms/Modal/Modal";
 import styles from "../../atoms/Modal/Modal.module.css";
 import { t } from "../../../i18n";
 import useProStatus from "../../../providers/useProStatus";
+import useBuyProLabel from "../../../hooks/useBuyProLabel";
 import LicenseKeyInput from "../../atoms/LicenseKeyInput/LicenseKeyInput";
 
 export default function UpgradeModal({ isOpen, onClose }) {
@@ -15,7 +16,6 @@ export default function UpgradeModal({ isOpen, onClose }) {
     purchasePro,
     restorePurchases,
     isSandboxed,
-    localizedPrice,
     licenseKey,
     enterLicenseKey,
     removeLicenseKey
@@ -54,9 +54,7 @@ export default function UpgradeModal({ isOpen, onClose }) {
     onClose();
   };
 
-  const buyButtonText = localizedPrice 
-    ? t("buy_pro_price", { price: localizedPrice })
-    : t("upgrade_button");
+  const buyButtonText = useBuyProLabel();
 
   return (
     <Modal isOpen={isOpen} onClose={handleClose} className={styles.proCard}>

@@ -10,7 +10,7 @@ function ProStatusProvider({ children }) {
   const [isRestoring, setIsRestoring] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [isSandboxed, setIsSandboxed] = useState(true);
-  const [localizedPrice, setLocalizedPrice] = useState("");
+  const [localizedPrice, setLocalizedPrice] = useState("$9.99");
   const [licenseKey, setLicenseKey] = useState("");
   const [licenseStatus, setLicenseStatus] = useState(null);
   const [transactionId, setTransactionId] = useState("");
