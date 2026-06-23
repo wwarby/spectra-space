@@ -288,7 +288,7 @@
   "changelog_title": "Historia ya Toleo",
   "changelog_subtitle": "Maelezo ya toleo la SpectraSpace na sasisho.",
   "changelog_badge": "Sasisho la Beta",
-  "changelog_version_title": "v2026.6.2-beta — Sasisho la Beta",
+  "changelog_version_title": "v2026.6.3-beta — Sasisho la Beta",
   "changelog_version_date": "Juni 23, 2026",
   "changelog_version_desc": "Tumeboresha kiolesura cha Mipangilio na uzoefu wa kutoa leseni ili kufanya mpito kati ya toleo la App Store na toleo la Moja kwa Moja uwe rahisi zaidi, tumeanzisha bei inayobadilika kulingana na eneo, na kuongeza upimaji wa kina wa uthabiti.",
   "changelog_version_bullet_1": "Muundo ulioboreshwa wa paneli ya Mipangilio yenye mabadiliko bora ya UX na viungo vinavyofaa wasanidi programu.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Muundo ulioboreshwa wa paneli ya Mipangilio yenye mabadiliko bora ya UX na viungo vinavyofaa wasanidi programu.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Imerahisisha mchakato wa kudai ufunguo wa leseni ya moja kwa moja kwa maelekezo ya wazi na ushirikiano wa Cloudflare R2.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Imeanzisha bei thabiti kulingana na eneo kwenye tovuti moja kwa moja kutoka kwa muhtasari wa malipo wa Lemon Squeezy.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Imeanzisha uthibitishaji thabiti wa uthabiti na vipimo vya kina vya utendaji ili kuzuia matatizo ya UI na uvujaji wa kumbukumbu."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Imeanzisha uthibitishaji thabiti wa uthabiti na vipimo vya kina vya utendaji ili kuzuia matatizo ya UI na uvujaji wa kumbukumbu.",
+  "changelog_badge_v2026_6_2_beta": "Sasisho la Beta",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Sasisho la Beta",
+  "changelog_version_date_v2026_6_2_beta": "Juni 23, 2026",
+  "changelog_version_desc_v2026_6_2_beta": "Tumeboresha kiolesura cha Mipangilio na uzoefu wa kutoa leseni ili kufanya mpito kati ya toleo la App Store na toleo la Moja kwa Moja uwe rahisi zaidi, tumeanzisha bei inayobadilika kulingana na eneo, na kuongeza upimaji wa kina wa uthabiti.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Muundo ulioboreshwa wa paneli ya Mipangilio yenye mabadiliko bora ya UX na viungo vinavyofaa wasanidi programu.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Imerahisisha mchakato wa kudai ufunguo wa leseni ya moja kwa moja kwa maelekezo ya wazi na ushirikiano wa Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Imeanzisha bei thabiti kulingana na eneo kwenye tovuti moja kwa moja kutoka kwa muhtasari wa malipo wa Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Imeanzisha uthibitishaji thabiti wa uthabiti na vipimo vya kina vya utendaji ili kuzuia matatizo ya UI na uvujaji wa kumbukumbu."
 }

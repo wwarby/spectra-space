@@ -288,7 +288,7 @@
   "changelog_title": "Historiku i versioneve",
   "changelog_subtitle": "Shënimet e lëshimit dhe përditësimet e SpectraSpace.",
   "changelog_badge": "Përditësim Beta",
-  "changelog_version_title": "v2026.6.2-beta — Përditësim Beta",
+  "changelog_version_title": "v2026.6.3-beta — Përditësim Beta",
   "changelog_version_date": "23 qershor 2026",
   "changelog_version_desc": "Kemi përmirësuar ndërfaqen e Cilësimeve dhe përvojën e licencimit për të bërë më të qetë kalimin midis edicionit të App Store dhe atij Direct, kemi prezantuar çmime dinamike të lokalizuara dhe kemi shtuar testime gjithëpërfshirëse të stabilitetit.",
   "changelog_version_bullet_1": "Strukturë e përmirësuar e panelit të Cilësimeve me tranzicione më të mira të UX dhe lidhje miqësore për zhvilluesit.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Strukturë e përmirësuar e panelit të Cilësimeve me tranzicione më të mira të UX dhe lidhje miqësore për zhvilluesit.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Thjeshtuar procesi i kërkesës për çelësin e licencës direkte me udhëzime të qarta e ndihmuese dhe integrimin e Cloudflare R2.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Prezantuar çmimet dinamike bazuar në vendndodhje në faqen e internetit drejtpërdrejt nga pamjet paraprake të pagesës në Lemon Squeezy.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Implementuar validime të rrepta të stabilitetit dhe teste funksionale shteruese për të parandaluar problemet e UI dhe rrjedhjet e kujtesës."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Implementuar validime të rrepta të stabilitetit dhe teste funksionale shteruese për të parandaluar problemet e UI dhe rrjedhjet e kujtesës.",
+  "changelog_badge_v2026_6_2_beta": "Përditësim Beta",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Përditësim Beta",
+  "changelog_version_date_v2026_6_2_beta": "23 qershor 2026",
+  "changelog_version_desc_v2026_6_2_beta": "Kemi përmirësuar ndërfaqen e Cilësimeve dhe përvojën e licencimit për të bërë më të qetë kalimin midis edicionit të App Store dhe atij Direct, kemi prezantuar çmime dinamike të lokalizuara dhe kemi shtuar testime gjithëpërfshirëse të stabilitetit.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Strukturë e përmirësuar e panelit të Cilësimeve me tranzicione më të mira të UX dhe lidhje miqësore për zhvilluesit.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Thjeshtuar procesi i kërkesës për çelësin e licencës direkte me udhëzime të qarta e ndihmuese dhe integrimin e Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Prezantuar çmimet dinamike bazuar në vendndodhje në faqen e internetit drejtpërdrejt nga pamjet paraprake të pagesës në Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Implementuar validime të rrepta të stabilitetit dhe teste funksionale shteruese për të parandaluar problemet e UI dhe rrjedhjet e kujtesës."
 }

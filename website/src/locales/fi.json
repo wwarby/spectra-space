@@ -288,7 +288,7 @@
   "changelog_title": "Versiohistoria",
   "changelog_subtitle": "SpectraSpace-julkaisutiedot ja -päivitykset.",
   "changelog_badge": "Beta-päivitys",
-  "changelog_version_title": "v2026.6.2-beta — Beta-päivitys",
+  "changelog_version_title": "v2026.6.3-beta — Beta-päivitys",
   "changelog_version_date": "23. kesäkuuta 2026",
   "changelog_version_desc": "Olemme hienosäätäneet asetusliittymää ja lisensointikokemusta tehdäksemme siirtymisestä App Store- ja Direct-versioiden välillä sujuvampaa, ottaneet käyttöön dynaamisen lokalisoidun hinnoittelun ja lisänneet kattavat vakautustestit.",
   "changelog_version_bullet_1": "Parannettu asetuspaneelin asettelu paremmilla UX-siirtymillä ja kehittäjäystävällisillä linkeillä.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Parannettu asetuspaneelin asettelu paremmilla UX-siirtymillä ja kehittäjäystävällisillä linkeillä.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Suoraviivaistettu suora lisenssiavaimen lunastusprosessi selkeillä ohjeilla ja Cloudflare R2 -integraatiolla.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Esitelty dynaaminen sijaintiin perustuva hinnoittelu verkkosivustolla suoraan Lemon Squeezy -kassaesikatseluista.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Otettu käyttöön tiukat vakauden tarkistukset ja kattavat toiminnalliset testit käyttöliittymäongelmien ja muistivuotojen estämiseksi."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Otettu käyttöön tiukat vakauden tarkistukset ja kattavat toiminnalliset testit käyttöliittymäongelmien ja muistivuotojen estämiseksi.",
+  "changelog_badge_v2026_6_2_beta": "Beta-päivitys",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Beta-päivitys",
+  "changelog_version_date_v2026_6_2_beta": "23. kesäkuuta 2026",
+  "changelog_version_desc_v2026_6_2_beta": "Olemme hienosäätäneet asetusliittymää ja lisensointikokemusta tehdäksemme siirtymisestä App Store- ja Direct-versioiden välillä sujuvampaa, ottaneet käyttöön dynaamisen lokalisoidun hinnoittelun ja lisänneet kattavat vakautustestit.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Parannettu asetuspaneelin asettelu paremmilla UX-siirtymillä ja kehittäjäystävällisillä linkeillä.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Suoraviivaistettu suora lisenssiavaimen lunastusprosessi selkeillä ohjeilla ja Cloudflare R2 -integraatiolla.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Esitelty dynaaminen sijaintiin perustuva hinnoittelu verkkosivustolla suoraan Lemon Squeezy -kassaesikatseluista.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Otettu käyttöön tiukat vakauden tarkistukset ja kattavat toiminnalliset testit käyttöliittymäongelmien ja muistivuotojen estämiseksi."
 }

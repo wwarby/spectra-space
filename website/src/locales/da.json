@@ -288,7 +288,7 @@
   "changelog_title": "Versionshistorik",
   "changelog_subtitle": "SpectraSpace versionsnoter og opdateringer.",
   "changelog_badge": "Beta-opdatering",
-  "changelog_version_title": "v2026.6.2-beta — Beta-opdatering",
+  "changelog_version_title": "v2026.6.3-beta — Beta-opdatering",
   "changelog_version_date": "23. juni 2026",
   "changelog_version_desc": "Vi har forfinet indstillingsgrænsefladen og licensoplevelsen for at gøre skiftet mellem App Store- og Direct-udgaverne mere smidigt, introduceret dynamiske lokaliserede priser og tilføjet omfattende stabilitetstest.",
   "changelog_version_bullet_1": "Forbedret layout af indstillingspanelet med forbedrede UX-overgange og udviklervenlige links.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Forbedret layout af indstillingspanelet med forbedrede UX-overgange og udviklervenlige links.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Strømlinet proces for direkte licensnøgleanmodning med klare, hjælpsomme instruktioner og Cloudflare R2-integration.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Introduceret dynamisk lokationsbaserat prissætning på webstedet direkte fra Lemon Squeezy betalingsforhåndsvisninger.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Implementeret strenge stabilitetsvalideringer og udtømmende funktionelle test for at forhindre UI-problemer og hukommelseslækager."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Implementeret strenge stabilitetsvalideringer og udtømmende funktionelle test for at forhindre UI-problemer og hukommelseslækager.",
+  "changelog_badge_v2026_6_2_beta": "Beta-opdatering",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Beta-opdatering",
+  "changelog_version_date_v2026_6_2_beta": "23. juni 2026",
+  "changelog_version_desc_v2026_6_2_beta": "Vi har forfinet indstillingsgrænsefladen og licensoplevelsen for at gøre skiftet mellem App Store- og Direct-udgaverne mere smidigt, introduceret dynamiske lokaliserede priser og tilføjet omfattende stabilitetstest.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Forbedret layout af indstillingspanelet med forbedrede UX-overgange og udviklervenlige links.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Strømlinet proces for direkte licensnøgleanmodning med klare, hjælpsomme instruktioner og Cloudflare R2-integration.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Introduceret dynamisk lokationsbaserat prissætning på webstedet direkte fra Lemon Squeezy betalingsforhåndsvisninger.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Implementeret strenge stabilitetsvalideringer og udtømmende funktionelle test for at forhindre UI-problemer og hukommelseslækager."
 }

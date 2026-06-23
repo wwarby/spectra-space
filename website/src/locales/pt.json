@@ -288,7 +288,7 @@
   "changelog_title": "Histórico de Versões",
   "changelog_subtitle": "Notas de lançamento e atualizações do SpectraSpace.",
   "changelog_badge": "Atualização Beta",
-  "changelog_version_title": "v2026.6.2-beta — Atualização Beta",
+  "changelog_version_title": "v2026.6.3-beta — Atualização Beta",
   "changelog_version_date": "23 de junho de 2026",
   "changelog_version_desc": "Refinámos a interface de Definições e a experiência de licenciamento para tornar mais suave a alternância entre as edições da App Store e Direta, introduzimos preços dinâmicos localizados e adicionámos testes de estabilidade abrangentes.",
   "changelog_version_bullet_1": "Esquema do painel de Definições aprimorado com melhores transições de UX e links úteis para programadores.",
@@ -344,5 +344,13 @@
   "changelog_version_bullet_1_v2026_6_1_beta": "Esquema do painel de Definições aprimorado com melhores transições de UX e links úteis para programadores.",
   "changelog_version_bullet_2_v2026_6_1_beta": "Simplificámos o processo de resgate de chave de licença direta com instruções claras e integração do Cloudflare R2.",
   "changelog_version_bullet_3_v2026_6_1_beta": "Introdução de preços dinâmicos baseados na localização no site diretamente das pré-visualizações de checkout do Lemon Squeezy.",
-  "changelog_version_bullet_4_v2026_6_1_beta": "Implementámos validações de estabilidade rigorosas e testes funcionais exaustivos para evitar problemas de interface de utilizador e fugas de memória."
+  "changelog_version_bullet_4_v2026_6_1_beta": "Implementámos validações de estabilidade rigorosas e testes funcionais exaustivos para evitar problemas de interface de utilizador e fugas de memória.",
+  "changelog_badge_v2026_6_2_beta": "Atualização Beta",
+  "changelog_version_title_v2026_6_2_beta": "v2026.6.2-beta — Atualização Beta",
+  "changelog_version_date_v2026_6_2_beta": "23 de junho de 2026",
+  "changelog_version_desc_v2026_6_2_beta": "Refinámos a interface de Definições e a experiência de licenciamento para tornar mais suave a alternância entre as edições da App Store e Direta, introduzimos preços dinâmicos localizados e adicionámos testes de estabilidade abrangentes.",
+  "changelog_version_bullet_1_v2026_6_2_beta": "Esquema do painel de Definições aprimorado com melhores transições de UX e links úteis para programadores.",
+  "changelog_version_bullet_2_v2026_6_2_beta": "Simplificámos o processo de resgate de chave de licença direta com instruções claras e integração do Cloudflare R2.",
+  "changelog_version_bullet_3_v2026_6_2_beta": "Introdução de preços dinâmicos baseados na localização no site diretamente das pré-visualizações de checkout do Lemon Squeezy.",
+  "changelog_version_bullet_4_v2026_6_2_beta": "Implementámos validações de estabilidade rigorosas e testes funcionais exaustivos para evitar problemas de interface de utilizador e fugas de memória."
 }
