@@ -407,5 +407,10 @@
   "aria_not_included": "Nem tartalmazza",
   "claim_validating_purchase_sub": "Kapcsolódás az Apple App Store-hoz a vásárlás ellenőrzéséhez...",
   "btn_copy": "Másolás",
-  "btn_copied": "Másolva!"
+  "btn_copied": "Másolva!",
+  "claim_instructions_title": "Hogyan igényelhető az ingyenes közvetlen letöltési licenc",
+  "claim_instructions_subtitle": "Ha megvásárolta a SpectraSpace Pro-t a Mac App Store-ban, ingyenesen áttérhet a homokozó nélküli (unsandboxed) közvetlen letöltési változatra. Kövesse az alábbi lépéseket:",
+  "claim_instructions_step_1": "Nyissa meg a SpectraSpace App Store-verzióját a Mac-en.",
+  "claim_instructions_step_2": "Kattintson az ablak jobb felső sarkában található Beállítások ikonra (⚙).",
+  "claim_instructions_step_3": "Kattintson az 'Ingyenes licenckulcs igénylése' lehetőségre. A böngészője megnyílik, és automatikusan létrehozza a licenckulcsot."
 }

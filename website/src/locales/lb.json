@@ -407,5 +407,10 @@
   "aria_not_included": "Net abegraff",
   "claim_validating_purchase_sub": "Verbindung mam Apple App Store gëtt hiergestallt fir Äre Kaf ze verifizéieren...",
   "btn_copy": "Kopéieren",
-  "btn_copied": "Kopéiert!"
+  "btn_copied": "Kopéiert!",
+  "claim_instructions_title": "Wéi Dir Äre gratis Direct Edition Lizenzschlüssel ufroen kënnt",
+  "claim_instructions_subtitle": "Wann Dir SpectraSpace Pro am Mac App Store kaaft hutt, kënnt Dir gratis op déi net-gesandboxt Direct Editioun wiesselen. Follegt dës Schrëtt:",
+  "claim_instructions_step_1": "Maacht d'App Store Versioun vu SpectraSpace op Ärem Mac op.",
+  "claim_instructions_step_2": "Klickt op d'Astellungssymbol (⚙) an der rietser ieweschter Eck vun der Fënster.",
+  "claim_instructions_step_3": "Klickt op 'Frot Äre gratis Lizenzschlüssel un'. Äre Webbrowser mécht sech op a generéiert automatesch Äre Lizenzschlüssel."
 }

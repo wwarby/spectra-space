@@ -407,5 +407,10 @@
   "aria_not_included": "Nezahrnuto",
   "claim_validating_purchase_sub": "Připojování k Apple App Store za účelem ověření vašeho nákupu...",
   "btn_copy": "Kopírovat",
-  "btn_copied": "Zkopírováno!"
+  "btn_copied": "Zkopírováno!",
+  "claim_instructions_title": "Jak získat bezplatnou licenci pro přímou edici",
+  "claim_instructions_subtitle": "Pokud jste zakoupili SpectraSpace Pro v Mac App Store, můžete bezplatně přejít na nesandboxovanou edici Direct. Postupujte podle následujících kroků:",
+  "claim_instructions_step_1": "Otevřete edici SpectraSpace z App Store na svém Macu.",
+  "claim_instructions_step_2": "Klikněte na ikonu Nastavení (⚙) v pravém horním rohu okna.",
+  "claim_instructions_step_3": "Klikněte na 'Získat bezplatný licenční klíč'. Otevře se váš webový prohlížeč a automaticky vygeneruje váš licenční klíč."
 }

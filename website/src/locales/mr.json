@@ -407,5 +407,10 @@
   "aria_not_included": "समाविष्ट नाही",
   "claim_validating_purchase_sub": "तुमच्या खरेदीची पडताळणी करण्यासाठी Apple App Store शी कनेक्ट करत आहे...",
   "btn_copy": "कॉपी करा",
-  "btn_copied": "कॉपी केले!"
+  "btn_copied": "कॉपी केले!",
+  "claim_instructions_title": "तुमच्या मोफत डायरेक्ट आवृत्ती परवान्याचा दावा कसा करावा",
+  "claim_instructions_subtitle": "तुम्ही Mac App Store वरून SpectraSpace Pro खरेदी केले असल्यास, तुम्ही विनामूल्य अनसँडबॉक्स्ड डायरेक्ट आवृत्तीवर स्थलांतरित करू शकता. पुढील पायऱ्या फॉलो करा:",
+  "claim_instructions_step_1": "तुमच्या Mac वर SpectraSpace ची App Store आवृत्ती उघडा.",
+  "claim_instructions_step_2": "विंडोच्या उजव्या वरच्या कोपऱ्यातील Settings आयकॉन (⚙) वर क्लिक करा.",
+  "claim_instructions_step_3": "'तुमची मोफत परवाना की मिळवा' वर क्लिक करा. तुमचे वेब ब्राउझर उघडेल आणि तुमची परवाना की स्वयंचलितपणे तयार होईल."
 }

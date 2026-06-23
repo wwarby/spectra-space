@@ -407,5 +407,10 @@
   "aria_not_included": "Niet inbegrepen",
   "claim_validating_purchase_sub": "Verbinding maken met de Apple App Store om uw aankoop te verifiëren...",
   "btn_copy": "Kopiëren",
-  "btn_copied": "Gekopieerd!"
+  "btn_copied": "Gekopieerd!",
+  "claim_instructions_title": "Hoe u uw gratis licentie voor de Directe editie claimt",
+  "claim_instructions_subtitle": "Als u SpectraSpace Pro in de Mac App Store hebt gekocht, kunt u gratis overstappen op de Directe editie zonder sandbox. Volg deze stappen:",
+  "claim_instructions_step_1": "Open de App Store-editie van SpectraSpace op uw Mac.",
+  "claim_instructions_step_2": "Klik op het pictogram Instellingen (⚙) in de rechterbovenhoek van het venster.",
+  "claim_instructions_step_3": "Klik op 'Je gratis licentiesleutel claimen'. Uw webbrowser wordt geopend en genereert automatisch uw licentiesleutel."
 }

@@ -407,5 +407,10 @@
   "aria_not_included": "Ei sisaldu",
   "claim_validating_purchase_sub": "Ühenduse loomine Apple App Store'iga teie ostu kontrollimiseks...",
   "btn_copy": "Kopeeri",
-  "btn_copied": "Kopeeritud!"
+  "btn_copied": "Kopeeritud!",
+  "claim_instructions_title": "Kuidas taotleda oma tasuta otseversiooni litsentsi",
+  "claim_instructions_subtitle": "Kui ostsite SpectraSpace Pro rakenduse Mac App Store kaudu, saate tasuta üle minna liivakastita Direct-versioonile. Järgige neid samme:",
+  "claim_instructions_step_1": "Avage oma Macis SpectraSpace rakenduse App Store versioon.",
+  "claim_instructions_step_2": "Klõpsake akna paremas ülanurgas seadete ikooni (⚙).",
+  "claim_instructions_step_3": "Klõpsake 'Nõudke oma tasuta litsentsivõtit'. Teie veebibrauser avaneb ja genereerib automaatselt litsentsivõtme."
 }

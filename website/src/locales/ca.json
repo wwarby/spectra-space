@@ -407,5 +407,10 @@
   "aria_not_included": "No inclòs",
   "claim_validating_purchase_sub": "Connectant a l'Apple App Store per verificar la vostra compra...",
   "btn_copy": "Copiar",
-  "btn_copied": "Copiat!"
+  "btn_copied": "Copiat!",
+  "claim_instructions_title": "Com reclamar la teva llicència gratuïta de l'edició directa",
+  "claim_instructions_subtitle": "Si has comprat SpectraSpace Pro a la Mac App Store, pots passar-te a l'edició Direct sense sandbox de franc. Segueix aquests passos:",
+  "claim_instructions_step_1": "Obre l'edició de l'App Store de SpectraSpace al teu Mac.",
+  "claim_instructions_step_2": "Fes clic a l'icona de Configuració (⚙) a la cantonada superior dreta de la finestra.",
+  "claim_instructions_step_3": "Fes clic a 'Reclama la teva clau de llicència gratuïta'. El teu navegador web s'obrirà i generarà automàticament la teva clau de llicència."
 }

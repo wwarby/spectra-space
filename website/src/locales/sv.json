@@ -407,5 +407,10 @@
   "aria_not_included": "Ingår ej",
   "claim_validating_purchase_sub": "Ansluter till Apple App Store för att verifiera ditt köp...",
   "btn_copy": "Kopiera",
-  "btn_copied": "Kopierad!"
+  "btn_copied": "Kopierad!",
+  "claim_instructions_title": "Hur du hämtar din gratis licensnyckel för direktutgåvan",
+  "claim_instructions_subtitle": "Om du har köpt SpectraSpace Pro i Mac App Store kan du övergå till den osandboxade direktutgåvan gratis. Följ dessa steg:",
+  "claim_instructions_step_1": "Öppna App Store-versionen av SpectraSpace på din Mac.",
+  "claim_instructions_step_2": "Klicka på Inställningar-ikonen (⚙) i det övre högra hörnet av fönstret.",
+  "claim_instructions_step_3": "Klicka på 'Hämta din gratis licensnyckel'. Din webbläsare öppnas och genererar automatiskt din licensnyckel."
 }

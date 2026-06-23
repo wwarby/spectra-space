@@ -407,5 +407,10 @@
   "aria_not_included": "Không bao gồm",
   "claim_validating_purchase_sub": "Đang kết nối với Apple App Store để xác minh giao dịch mua của bạn...",
   "btn_copy": "Sao chép",
-  "btn_copied": "Đã sao chép!"
+  "btn_copied": "Đã sao chép!",
+  "claim_instructions_title": "Cách Nhận Bản Quyền Phiên Bản Trực Tiếp Miễn Phí Của Bạn",
+  "claim_instructions_subtitle": "Nếu bạn đã mua SpectraSpace Pro trên Mac App Store, bạn có thể chuyển sang Phiên bản Trực tiếp (Direct edition) không bị giới hạn bởi sandbox miễn phí. Hãy làm theo các bước sau:",
+  "claim_instructions_step_1": "Mở phiên bản App Store của SpectraSpace trên máy Mac của bạn.",
+  "claim_instructions_step_2": "Nhấp vào biểu tượng Cài đặt (⚙) ở góc trên bên phải của cửa sổ.",
+  "claim_instructions_step_3": "Nhấp vào 'Nhận mã bản quyền miễn phí của bạn'. Trình duyệt web của bạn sẽ mở ra và tự động tạo mã bản quyền."
 }

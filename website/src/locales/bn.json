@@ -407,5 +407,10 @@
   "aria_not_included": "অন্তর্ভুক্ত নয়",
   "claim_validating_purchase_sub": "আপনার কেনাকাটা যাচাই করতে Apple App Store-এর সাথে সংযোগ করা হচ্ছে...",
   "btn_copy": "অনুলিপি",
-  "btn_copied": "অনুলিপিকৃত!"
+  "btn_copied": "অনুলিপিকৃত!",
+  "claim_instructions_title": "কীভাবে আপনার বিনামূল্যে ডিরেক্ট এডিশন লাইসেন্স দাবি করবেন",
+  "claim_instructions_subtitle": "আপনি যদি Mac App Store থেকে SpectraSpace Pro কিনে থাকেন, তবে আপনি বিনামূল্যে আনস্যান্ডবক্সড ডিরেক্ট এডিশনে রূপান্তর করতে পারেন। এই পদক্ষেপগুলি অনুসরণ করুন:",
+  "claim_instructions_step_1": "আপনার Mac-এ SpectraSpace-এর App Store সংস্করণটি খুলুন।",
+  "claim_instructions_step_2": "উইন্ডোর উপরের ডানদিকের কোণায় সেটিংস আইকনে (⚙) ক্লিক করুন।",
+  "claim_instructions_step_3": "ক্লিক করুন 'আপনার বিনামূল্যে লাইসেন্স কী দাবি করুন'। আপনার ওয়েব ব্রাউজারটি খুলবে এবং স্বয়ংক্রিয়ভাবে আপনার লাইসেন্স কী তৈরি করবে।"
 }

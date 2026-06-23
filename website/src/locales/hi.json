@@ -407,5 +407,10 @@
   "aria_not_included": "शामिल नहीं",
   "claim_validating_purchase_sub": "आपकी खरीदारी को सत्यापित करने के लिए Apple App Store से कनेक्ट किया जा रहा है...",
   "btn_copy": "कॉपी करें",
-  "btn_copied": "कॉपी किया गया!"
+  "btn_copied": "कॉपी किया गया!",
+  "claim_instructions_title": "अपने मुफ्त डायरेक्ट संस्करण लाइसेंस का दावा कैसे करें",
+  "claim_instructions_subtitle": "यदि आपने Mac App Store पर SpectraSpace Pro खरीदा है, तो आप बिना सैंडबॉक्स (unsandboxed) वाले डायरेक्ट संस्करण में मुफ्त में ट्रांसफर कर सकते हैं। इन चरणों का पालन करें:",
+  "claim_instructions_step_1": "अपने Mac पर SpectraSpace का App Store संस्करण खोलें।",
+  "claim_instructions_step_2": "विंडो के ऊपरी-दाएँ कोने में सेटिंग्स आइकन (⚙) पर क्लिक करें।",
+  "claim_instructions_step_3": "‘अपनी मुफ्त लाइसेंस कुंजी का दावा करें’ पर क्लिक करें। आपका वेब ब्राउज़र खुल जाएगा और स्वचालित रूप से आपकी लाइसेंस कुंजी जनरेट कर देगा।"
 }

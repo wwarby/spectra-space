@@ -407,5 +407,10 @@
   "aria_not_included": "Није укључено",
   "claim_validating_purchase_sub": "Повезивање са Apple App Store-ом ради провере ваше куповине...",
   "btn_copy": "Kopiraj",
-  "btn_copied": "Kopirano!"
+  "btn_copied": "Kopirano!",
+  "claim_instructions_title": "Како да преузмете своју бесплатну лиценцу за директно издање",
+  "claim_instructions_subtitle": "Ако сте купили SpectraSpace Pro у продавници Mac App Store, можете бесплатно прећи на директно издање без песковног окружења (unsandboxed). Пратите следеће кораке:",
+  "claim_instructions_step_1": "Отворите верзију SpectraSpace са App Store-а на свом Mac-у.",
+  "claim_instructions_step_2": "Кликните на икону Подешавања (⚙) у горњем десном углу прозора.",
+  "claim_instructions_step_3": "Кликните на „Затражите свој бесплатни лиценцни кључ“. Ваш веб прегледач ће се отворити и аутоматски генерисати ваш лиценцни кључ."
 }

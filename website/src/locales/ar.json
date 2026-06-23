@@ -407,5 +407,10 @@
   "aria_not_included": "غير مدرج",
   "claim_validating_purchase_sub": "جاري الاتصال بـ Apple App Store للتحقق من عملية الشراء الخاصة بك...",
   "btn_copy": "نسخ",
-  "btn_copied": "تم النسخ!"
+  "btn_copied": "تم النسخ!",
+  "claim_instructions_title": "كيفية المطالبة بترخيص النسخة المباشرة المجانية",
+  "claim_instructions_subtitle": "إذا قمت بشراء SpectraSpace Pro من Mac App Store، فيمكنك الانتقال إلى نسخة Direct غير المقيدة مجانًا. اتبع الخطوات التالية:",
+  "claim_instructions_step_1": "افتح نسخة App Store من SpectraSpace على جهاز Mac الخاص بك.",
+  "claim_instructions_step_2": "انقر فوق أيقونة الإعدادات (⚙) في الزاوية العلوية اليمنى من النافذة.",
+  "claim_instructions_step_3": "انقر فوق 'طالب بمفتاح الترخيص المجاني الخاص بك'. سيفتح متصفح الويب الخاص بك ويقوم بإنشاء مفتاح الترخيص تلقائيًا."
 }

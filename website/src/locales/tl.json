@@ -407,5 +407,10 @@
   "aria_not_included": "Hindi kasama",
   "claim_validating_purchase_sub": "Kumokonekta sa Apple App Store para i-verify ang iyong pagbili...",
   "btn_copy": "Kopyahin",
-  "btn_copied": "Na-kopya na!"
+  "btn_copied": "Na-kopya na!",
+  "claim_instructions_title": "Paano I-claim ang Iyong Libreng Lisensya sa Edisyong Direct",
+  "claim_instructions_subtitle": "Kung binili mo ang SpectraSpace Pro sa Mac App Store, maaari kang lumipat sa unsandboxed na Edisyong Direct nang libre. Sundin ang mga hakbang na ito:",
+  "claim_instructions_step_1": "Buksan ang edisyon ng App Store ng SpectraSpace sa iyong Mac.",
+  "claim_instructions_step_2": "I-click ang icon ng Mga Setting (⚙) sa kanang sulok sa itaas ng window.",
+  "claim_instructions_step_3": "I-click ang 'Kunin ang Iyong Libreng License Key'. Magbubukas ang iyong web browser at awtomatikong bubuo ng iyong license key."
 }

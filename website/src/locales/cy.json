@@ -407,5 +407,10 @@
   "aria_not_included": "Heb ei gynnwys",
   "claim_validating_purchase_sub": "Wrthi'n cysylltu ag Apple App Store i ddilysu eich pryniant...",
   "btn_copy": "Copïo",
-  "btn_copied": "Wedi'i gopïo!"
+  "btn_copied": "Wedi'i gopïo!",
+  "claim_instructions_title": "Sut i Hawlio Eich Trwydded Argraffiad Uniongyrchol Am Ddim",
+  "claim_instructions_subtitle": "Os gwnaethoch brynu SpectraSpace Pro ar y Mac App Store, gallwch drosglwyddo i'r argraffiad Direct heb fod mewn blwch tywod am ddim. Dilynwch y camau hyn:",
+  "claim_instructions_step_1": "Agorwch argraffiad App Store o SpectraSpace ar eich Mac.",
+  "claim_instructions_step_2": "Cliciwch ar yr eicon Gosodiadau (⚙) yn nghornel dde-uchaf y ffenestr.",
+  "claim_instructions_step_3": "Cliciwch 'Hawlio Eich Allwedd Trwydded Am Ddim'. Bydd eich porwr gwe yn agor ac yn cynhyrchu eich allwedd trwydded yn awtomatig."
 }

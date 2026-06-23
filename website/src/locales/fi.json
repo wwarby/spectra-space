@@ -407,5 +407,10 @@
   "aria_not_included": "Ei sisälly",
   "claim_validating_purchase_sub": "Yhdistetään Apple App Storeen ostoksesi vahvistamiseksi...",
   "btn_copy": "Kopioi",
-  "btn_copied": "Kopioitu!"
+  "btn_copied": "Kopioitu!",
+  "claim_instructions_title": "Kuinka lunastaa ilmainen Direct Edition -lisenssisi",
+  "claim_instructions_subtitle": "Jos ostit SpectraSpace Pro -version Mac App Store -kaupasta, voit siirtyä hiekkalaatikottomaan Direct-versioon ilmaiseksi. Seuraa näitä ohjeita:",
+  "claim_instructions_step_1": "Avaa SpectraSpace App Store -versio Mac-tietokoneellasi.",
+  "claim_instructions_step_2": "Napsauta Asetukset-kuvaketta (⚙) ikkunan oikeassa yläkulmassa.",
+  "claim_instructions_step_3": "Napsauta 'Hanki ilmainen lisenssiavain'. Selaimesi avautuu ja luo lisenssiavaimesi automaattisesti."
 }

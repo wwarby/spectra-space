@@ -407,5 +407,10 @@
   "aria_not_included": "Nuk përfshihet",
   "claim_validating_purchase_sub": "Duke u lidhur me Apple App Store për të verifikuar blerjen tuaj...",
   "btn_copy": "Kopjo",
-  "btn_copied": "U kopjua!"
+  "btn_copied": "U kopjua!",
+  "claim_instructions_title": "Si të kërkoni licencën tuaj falas të Edicionit Direkt",
+  "claim_instructions_subtitle": "Nëse keni blerë SpectraSpace Pro në Mac App Store, mund të kaloni falas në Edicionin Direkt pa sandbox. Ndiqni këto hapa:",
+  "claim_instructions_step_1": "Hapni edicionin e App Store të SpectraSpace në Mac-un tuaj.",
+  "claim_instructions_step_2": "Klikoni ikonën e Cilësimeve (⚙) në këndin e sipërm djathtas të dritares.",
+  "claim_instructions_step_3": "Klikoni 'Kërkoni çelësin tuaj të licencës falas'. Shfletuesi juaj i internetit do të hapet dhe do të gjenerojë automatikisht çelësin tuaj të licencës."
 }

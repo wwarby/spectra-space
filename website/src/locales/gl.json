@@ -407,5 +407,10 @@
   "aria_not_included": "Non incluído",
   "claim_validating_purchase_sub": "Conectando coa App Store de Apple para verificar a túa compra...",
   "btn_copy": "Copiar",
-  "btn_copied": "Copiado!"
+  "btn_copied": "Copiado!",
+  "claim_instructions_title": "Como solicitar a túa licenza gratuíta da edición directa",
+  "claim_instructions_subtitle": "Se mercaches SpectraSpace Pro na Mac App Store, podes pasar á edición directa sen sandbox de balde. Sigue estes pasos:",
+  "claim_instructions_step_1": "Abre a versión de SpectraSpace da App Store no teu Mac.",
+  "claim_instructions_step_2": "Fai clic na icona de Axustes (⚙) na esquina superior dereita da xanela.",
+  "claim_instructions_step_3": "Fai clic en 'Solicita a túa clave de licenza gratuíta'. O teu navegador web abrirase e xerará automaticamente a túa clave de licenza."
 }
