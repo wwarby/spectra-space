@@ -13,17 +13,21 @@ export default function PricingPage({ lang = 'en', dict }) {
   const [price, setPrice] = useState(dict?.['pro_price_localized'] || '$9.99');
 
   useEffect(() => {
-    const cached = sessionStorage.getItem('ss_price_cache');
+    const params = new URLSearchParams(window.location.search);
+    const mockCountry = params.get('mockCountry');
+    const cacheKey = `ss_price_cache_${lang}_${mockCountry || ''}`;
+    const cached = sessionStorage.getItem(cacheKey);
     if (cached) {
       setPrice(cached);
       return;
     }
-    fetch(`/api/detect-price?lang=${lang}`)
+    const fetchUrl = `/api/detect-price?lang=${lang}` + (mockCountry ? `&mockCountry=${mockCountry}` : '');
+    fetch(fetchUrl)
       .then(res => res.json())
       .then(data => {
         if (data && data.price) {
           setPrice(data.price);
-          sessionStorage.setItem('ss_price_cache', data.price);
+          sessionStorage.setItem(cacheKey, data.price);
         }
       })
       .catch(() => {});
@@ -93,7 +97,7 @@ export default function PricingPage({ lang = 'en', dict }) {
 
       {/* ── Trust badges ── */}
       <div className={styles['trust-row']}>
-        <span className={styles['trust-badge']}><Check size={14} /> {t('pricing_trust_same_price')}</span>
+        <span className={styles['trust-badge']}><Check size={14} /> {t('pricing_trust_same_price').replace('{price}', price)}</span>
         <span className={styles['trust-badge']}><Check size={14} /> {t('pricing_trust_upgrades')}</span>
         <span className={styles['trust-badge']}><Check size={14} /> {t('pricing_trust_no_sub')}</span>
       </div>
@@ -239,7 +243,7 @@ export default function PricingPage({ lang = 'en', dict }) {
           </div>
         </div>
       </div>
-      <p className={styles['choose-summary']}>{t('pricing_choose_summary')}</p>
+      <p className={styles['choose-summary']}>{t('pricing_choose_summary').replace('{price}', price)}</p>
 
       {/* ── Claim banner ── */}
       <div className={styles['claim-banner']}>

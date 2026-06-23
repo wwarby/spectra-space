@@ -15,17 +15,21 @@ export default function FeaturesPage({ lang = 'en', dict }) {
   const [price, setPrice] = useState(t('pro_price_localized'));
 
   useEffect(() => {
-    const cached = sessionStorage.getItem('ss_price_cache');
+    const params = new URLSearchParams(window.location.search);
+    const mockCountry = params.get('mockCountry');
+    const cacheKey = `ss_price_cache_${lang}_${mockCountry || ''}`;
+    const cached = sessionStorage.getItem(cacheKey);
     if (cached) {
       setPrice(cached);
       return;
     }
-    fetch(`/api/detect-price?lang=${lang}`)
+    const fetchUrl = `/api/detect-price?lang=${lang}` + (mockCountry ? `&mockCountry=${mockCountry}` : '');
+    fetch(fetchUrl)
       .then(res => res.json())
       .then(data => {
         if (data && data.price) {
           setPrice(data.price);
-          sessionStorage.setItem('ss_price_cache', data.price);
+          sessionStorage.setItem(cacheKey, data.price);
         }
       })
       .catch(() => {});
@@ -363,7 +367,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
       <div className={styles['pro-upsell-banner']}>
         <div className={styles['upsell-icon']} aria-hidden="true"><Zap size={22} /></div>
         <div className={styles['upsell-text']}>
-          <h3>{t('features_pro_upsell_title')}</h3>
+          <h3>{t('features_pro_upsell_title').replace('{price}', price)}</h3>
           <p>{t('features_pro_upsell_body')}</p>
         </div>
         <div className={styles['upsell-actions']}>
