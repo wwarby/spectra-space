@@ -67,6 +67,7 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
   const ogLocale = getOpenGraphLocale(locale);
 
   return {
+    applicationName: 'SpectraSpace',
     openGraph: {
       title,
       description,
@@ -77,18 +78,18 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
       type: 'website',
       images: [
         {
-          url: 'https://spectraspace.app/screenshots/homepage.png',
-          width: 1200,
-          height: 800,
-          alt: resolvedDict.about_description || 'SpectraSpace Disk Space Visualizer',
+          url: 'https://spectraspace.app/icon-512.png',
+          width: 512,
+          height: 512,
+          alt: 'SpectraSpace - Blazing Fast Disk Space Visualizer for macOS',
         }
       ],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: 'summary',
       title,
       description,
-      images: ['https://spectraspace.app/screenshots/homepage.png'],
+      images: ['https://spectraspace.app/icon-512.png'],
     },
     robots: {
       index: true,
@@ -106,8 +107,8 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
         { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
         { url: '/icon-96.png', sizes: '96x96', type: 'image/png' },
         { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: '/favicon.ico', rel: 'shortcut icon' },
       ],
-      shortcut: '/favicon.ico',
       apple: '/apple-touch-icon.png',
     }
   };

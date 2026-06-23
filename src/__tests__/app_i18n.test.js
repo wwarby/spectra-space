@@ -31,18 +31,6 @@ const SHARED_VALUES_WHITELIST = new Set([
   "GPU",
   "RAM",
   "SSD",
-  "Audio",
-  "Video",
-  "Document",
-  "System",
-  "OK",
-  "Version",
-  "Folder",
-  "File",
-  "Archive",
-  "Website",
-  "Sunburst",
-  "macOS Sandbox",
   "MB",
   "GB",
   "KB",
@@ -64,12 +52,26 @@ const SHARED_VALUES_WHITELIST = new Set([
   "john@example.com",
   "John Doe",
   "e.g. SSMC-3V6FXZKP3L5-A3F8",
-  "$9.99",
   "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
 ]);
 
-function isAllowedIdentical(value) {
+const ALLOWED_IDENTICAL_BY_KEY = {
+  video: ["af", "cs", "da", "de", "es", "fi", "hr", "hu", "it", "lb", "lt", "lv", "ms", "nl", "no", "pl", "ro", "sk", "sl", "sv", "sw", "tr"],
+  audio: ["de", "es", "fi", "fr", "hu", "it", "lb", "lt", "lv", "ms", "nl", "pl", "pt", "ro", "sk", "sl", "sv", "sw", "tr"],
+  view_sunburst: ["ca", "cy", "da", "de", "el", "es", "fi", "fr", "ga", "gl", "hu", "id", "is", "it", "lb", "lt", "lv", "ms", "mt", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sv", "tr", "vi"],
+  sandbox_title: ["de", "es", "fr", "it", "lb", "mk", "mt", "nl", "no", "pt", "sv"],
+  ok: ["af", "ca", "da", "de", "es", "fi", "fr", "hr", "hu", "id", "is", "it", "lb", "lt", "lv", "ms", "mt", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sq", "sv", "sw", "tr", "vi"],
+  system: ["da", "de", "lb", "nl", "no", "pl", "sv"],
+  document: ["nl", "fr"],
+  about_website_link: ["da", "de", "nl", "no", "pt", "sv"],
+  folder: ["ms", "pl"]
+};
+
+function isAllowedIdentical(value, key, lang) {
   if (SHARED_VALUES_WHITELIST.has(value)) {
+    return true;
+  }
+  if (key && lang && ALLOWED_IDENTICAL_BY_KEY[key] && ALLOWED_IDENTICAL_BY_KEY[key].includes(lang)) {
     return true;
   }
   // Replace whitelisted terms with space
@@ -146,7 +148,7 @@ describe("App translation validation unit test", () => {
         const langVal = content[key];
 
         if (langVal !== undefined && langVal === enVal) {
-          if (!isAllowedIdentical(enVal)) {
+          if (!isAllowedIdentical(enVal, key, lang)) {
             failures.push(`Language "${lang}" has untranslated English value for key "${key}": "${enVal}"`);
           }
         }

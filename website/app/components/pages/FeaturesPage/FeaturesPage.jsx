@@ -12,7 +12,7 @@ import styles from './FeaturesPage.module.css';
 
 export default function FeaturesPage({ lang = 'en', dict }) {
   const t = (key) => dict?.[key] || key;
-  const [price, setPrice] = useState(t('pro_price_localized'));
+  const [price, setPrice] = useState('$9.99');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

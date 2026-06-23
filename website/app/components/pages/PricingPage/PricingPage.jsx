@@ -10,7 +10,7 @@ import styles from './PricingPage.module.css';
 
 export default function PricingPage({ lang = 'en', dict }) {
   const t = (key) => dict?.[key] || key;
-  const [price, setPrice] = useState(dict?.['pro_price_localized'] || '$9.99');
+  const [price, setPrice] = useState('$9.99');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
