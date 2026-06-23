@@ -407,5 +407,10 @@
   "aria_not_included": "含まれていません",
   "claim_validating_purchase_sub": "購入を検証するためにApple App Storeに接続しています...",
   "btn_copy": "コピー",
-  "btn_copied": "コピーしました！"
+  "btn_copied": "コピーしました！",
+  "claim_instructions_title": "無料の直接ダウンロード版ライセンスを請求する方法",
+  "claim_instructions_subtitle": "Mac App StoreでSpectraSpace Proを購入された方は、サンドボックス制限のない直接ダウンロード版へ無料で移行できます。以下の手順に従ってください。",
+  "claim_instructions_step_1": "MacでApp Store版のSpectraSpaceを開きます。",
+  "claim_instructions_step_2": "ウィンドウの右上にある設定アイコン（⚙）をクリックします。",
+  "claim_instructions_step_3": "「無料ライセンスキーを請求する」をクリックします。ウェブブラウザが起動し、ライセンスキーが自動的に生成されます。"
 }

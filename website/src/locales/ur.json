@@ -407,5 +407,10 @@
   "aria_not_included": "شامل نہیں ہے",
   "claim_validating_purchase_sub": "آپ کی خریداری کی توثیق کے لیے Apple App Store سے منسلک ہو رہا ہے...",
   "btn_copy": "کاپی کریں",
-  "btn_copied": "کاپی ہو گیا!"
+  "btn_copied": "کاپی ہو گیا!",
+  "claim_instructions_title": "اپنا مفت ڈائریکٹ ایڈیشن لائسنس کیسے حاصل کریں",
+  "claim_instructions_subtitle": "اگر آپ نے Mac App Store سے SpectraSpace Pro خریدا ہے، تو آپ بغیر سینڈ باکس کے ڈائریکٹ ایڈیشن پر مفت منتقل ہو سکتے ہیں۔ ان مراحل پر عمل کریں:",
+  "claim_instructions_step_1": "اپنے Mac پر SpectraSpace کا App Store ورژن کھولیں۔",
+  "claim_instructions_step_2": "ونڈو کے اوپر دائیں کونے میں سیٹنگز آئیکن (⚙) پر کلک کریں۔",
+  "claim_instructions_step_3": "'اپنی مفت لائسنس کی حاصل کریں' پر کلک کریں۔ آپ کا ویب براؤزر کھل جائے گا اور خود بخود آپ کی لائسنس کی تیار کر دے گا۔"
 }

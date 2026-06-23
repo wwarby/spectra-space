@@ -407,5 +407,10 @@
   "aria_not_included": "Ekki innifalið",
   "claim_validating_purchase_sub": "Tengist við Apple App Store til að staðfesta kaupin þín...",
   "btn_copy": "Afrita",
-  "btn_copied": "Afritað!"
+  "btn_copied": "Afritað!",
+  "claim_instructions_title": "Hvernig á að fá ókeypis leyfi fyrir beinu niðurhali",
+  "claim_instructions_subtitle": "Ef þú keyptir SpectraSpace Pro í Mac App Store geturðu skipt yfir í beinu útgáfuna án sandkassa (unsandboxed) ókeypis. Fylgdu þessum skrefum:",
+  "claim_instructions_step_1": "Opnaðu App Store útgáfuna af SpectraSpace á Mac-tölvunni þinni.",
+  "claim_instructions_step_2": "Smelltu á Stillingar-táknið (⚙) efst í hægra horni gluggans.",
+  "claim_instructions_step_3": "Smelltu á 'Fáðu ókeypis leyfislykilinn þinn'. Vefarinn þinn mun opnast og útbúa leyfislykilinn þinn sjálfkrafa."
 }

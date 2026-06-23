@@ -407,5 +407,10 @@
   "aria_not_included": "Tidak disertakan",
   "claim_validating_purchase_sub": "Menghubungkan ke Apple App Store untuk mengesahkan pembelian anda...",
   "btn_copy": "Salin",
-  "btn_copied": "Disalin!"
+  "btn_copied": "Disalin!",
+  "claim_instructions_title": "Cara Menuntut Lesen Edisi Langsung Percuma Anda",
+  "claim_instructions_subtitle": "Jika anda membeli SpectraSpace Pro di Mac App Store, anda boleh beralih ke Edisi Langsung tanpa peti pasir (unsandboxed) secara percuma. Ikuti langkah-langkah ini:",
+  "claim_instructions_step_1": "Buka edisi App Store SpectraSpace pada Mac anda.",
+  "claim_instructions_step_2": "Klik ikon Tetapan (⚙) di penjuru kanan sebelah atas tetingkap.",
+  "claim_instructions_step_3": "Klik 'Tuntut Kunci Lesen Percuma Anda'. Penyemak imbas web anda akan dibuka dan menjana kunci lesen anda secara automatik."
 }

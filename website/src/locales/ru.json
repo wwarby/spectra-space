@@ -407,5 +407,10 @@
   "aria_not_included": "Не включено",
   "claim_validating_purchase_sub": "Подключение к Apple App Store для проверки вашей покупки...",
   "btn_copy": "Копировать",
-  "btn_copied": "Скопировано!"
+  "btn_copied": "Скопировано!",
+  "claim_instructions_title": "Как получить бесплатную лицензию на прямую версию",
+  "claim_instructions_subtitle": "Если вы приобрели SpectraSpace Pro в Mac App Store, вы можете бесплатно перейти на прямую версию, работающую без песочницы. Выполните следующие действия:",
+  "claim_instructions_step_1": "Откройте версию SpectraSpace из App Store на вашем Mac.",
+  "claim_instructions_step_2": "Нажмите на значок Настройки (⚙) в правом верхнем углу окна.",
+  "claim_instructions_step_3": "Нажмите «Запросить бесплатный лицензионный ключ». Ваш веб-браузер откроется и автоматически создаст ваш лицензионный ключ."
 }

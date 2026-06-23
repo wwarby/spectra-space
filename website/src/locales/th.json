@@ -407,5 +407,10 @@
   "aria_not_included": "ไม่รวมอยู่ด้วย",
   "claim_validating_purchase_sub": "กำลังเชื่อมต่อกับ Apple App Store เพื่อตรวจสอบการซื้อของคุณ...",
   "btn_copy": "คัดลอก",
-  "btn_copied": "คัดลอกแล้ว!"
+  "btn_copied": "คัดลอกแล้ว!",
+  "claim_instructions_title": "วิธีขอรับใบอนุญาตรุ่นดาวน์โหลดโดยตรงฟรีของคุณ",
+  "claim_instructions_subtitle": "หากคุณซื้อ SpectraSpace Pro บน Mac App Store คุณสามารถเปลี่ยนมาใช้รุ่นดาวน์โหลดโดยตรง (Direct edition) ที่ไม่มีข้อจำกัดของ sandbox ได้ฟรี ทำตามขั้นตอนดังนี้:",
+  "claim_instructions_step_1": "เปิด SpectraSpace เวอร์ชัน App Store บน Mac ของคุณ",
+  "claim_instructions_step_2": "คลิกไอคอนการตั้งค่า (⚙) ที่มุมขวาบนของหน้าต่าง",
+  "claim_instructions_step_3": "คลิก 'ขอรับรหัสใบอนุญาตฟรีของคุณ' เบราว์เซอร์ของคุณจะเปิดขึ้นและสร้างรหัสใบอนุญาตให้คุณโดยอัตโนมัติ"
 }

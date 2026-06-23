@@ -407,5 +407,10 @@
   "aria_not_included": "ଅନ୍ତର୍ଭୁକ୍ତ ନୁହେଁ",
   "claim_validating_purchase_sub": "ଆପଣଙ୍କର କ୍ରୟ ଯାଞ୍ચ କରିବାକୁ Apple App Store ସହିତ ସଂଯୋଗ ହେଉଛି...",
   "btn_copy": "କପି କରନ୍ତୁ",
-  "btn_copied": "କପି ହୋଇଗଲା!"
+  "btn_copied": "କପି ହୋଇଗଲା!",
+  "claim_instructions_title": "ଆପଣଙ୍କର ମାଗଣା ଡାଇରେକ୍ଟ ସଂସ୍କରଣ ଲାଇସେନ୍ସ କିପରି ଦାବି କରିବେ",
+  "claim_instructions_subtitle": "ଯଦି ଆପଣ Mac App Store ରେ SpectraSpace Pro କିଣିଛନ୍ତି, ତେବେ ଆପଣ ମାଗଣାରେ ଅନ୍-ସ୍ୟାଣ୍ଡବକ୍ସଡ୍ ଡାଇରେକ୍ଟ ସଂସ୍କରଣକୁ ଯାଇପାରିବେ। ଏହି ପଦକ୍ଷેପଗୁଡିକ ଅନੁସରଣ କରନ୍ତୁ:",
+  "claim_instructions_step_1": "ଆପଣଙ୍କ Mac ରେ SpectraSpace ର App Store ସଂସ୍କରଣ ଖୋଲନ୍ତୁ।",
+  "claim_instructions_step_2": "ୱିଣ୍ଡୋର ଉପର-ଡାହାଣ କୋଣରେ ଥିବା ସେଟିଙ୍ଗ୍ ଆଇକନ୍ (⚙) ଉପରେ କ୍ଲିକ୍ କରନ୍ତু।",
+  "claim_instructions_step_3": "‘ଆପଣଙ୍କ ମାଗଣା ଲାଇସେନ୍ସ କି ଦାବି କରନ୍ତୁ’ ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ। ଆପଣଙ୍କର ୱେବ୍ ବ୍ରାଉଜର୍ ଖୋଲିବ ଏବੰ ଆପଣଙ୍କର ଲାଇସେନ୍ସ କି ସ୍ୱୟଂଚାଳିତ ଭାବରେ ପ୍ରସ୍ତੁତ କରିବ।"
 }

@@ -407,5 +407,10 @@
   "aria_not_included": "Δεν περιλαμβάνεται",
   "claim_validating_purchase_sub": "Σύνδεση στο Apple App Store για επαλήθευση της αγοράς σας...",
   "btn_copy": "Αντιγραφή",
-  "btn_copied": "Αντιγράφηκε!"
+  "btn_copied": "Αντιγράφηκε!",
+  "claim_instructions_title": "Πώς να διεκδικήσετε τη δωρεάν άδεια χρήσης της έκδοσης Direct",
+  "claim_instructions_subtitle": "Εάν αγοράσατε το SpectraSpace Pro από το Mac App Store, μπορείτε να μεταβείτε δωρεάν στην έκδοση Direct (χωρίς sandbox). Ακολουθήστε τα εξής βήματα:",
+  "claim_instructions_step_1": "Ανοίξτε την έκδοση του App Store του SpectraSpace στο Mac σας.",
+  "claim_instructions_step_2": "Κάντε κλικ στο εικονίδιο Ρυθμίσεις (⚙) στην επάνω δεξιά γωνία του παραθύρου.",
+  "claim_instructions_step_3": "Κάντε κλικ στο 'Διεκδικήστε το Δωρεάν Κλειδί Άδειάς σας'. Το πρόγραμμα περιήγησής σας θα ανοίξει και θα δημιουργήσει αυτόματα το κλειδί άδειας χρήσης σας."
 }

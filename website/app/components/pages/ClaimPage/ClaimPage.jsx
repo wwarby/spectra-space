@@ -90,8 +90,94 @@ export default function ClaimPage({ dict }) {
         
         {!hasCode ? (
           /* Case 1: No claim code found in the URL */
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <ErrorMessage message={t('claim_no_code_error')} />
+          <div style={{
+            background: 'rgba(255, 255, 255, 0.01)',
+            border: '1px solid rgba(255, 255, 255, 0.05)',
+            borderRadius: '16px',
+            padding: '32px 24px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '24px',
+            boxShadow: '0 4px 30px rgba(0, 0, 0, 0.2)',
+            backdropFilter: 'blur(5px)',
+            textAlign: 'left'
+          }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: '700', margin: 0, color: 'var(--text-primary)' }}>
+              {t('claim_instructions_title')}
+            </h3>
+            
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', margin: 0, lineHeight: '1.6' }}>
+              {t('claim_instructions_subtitle')}
+            </p>
+
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '20px',
+            }}>
+              <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
+                <div style={{
+                  background: 'rgba(168, 85, 247, 0.1)',
+                  color: '#a855f7',
+                  borderRadius: '50%',
+                  width: '28px',
+                  height: '28px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: '700',
+                  fontSize: '0.9rem',
+                  flexShrink: 0
+                }}>1</div>
+                <div>
+                  <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', margin: 0, lineHeight: '1.5' }}>
+                    {t('claim_instructions_step_1')}
+                  </p>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
+                <div style={{
+                  background: 'rgba(168, 85, 247, 0.1)',
+                  color: '#a855f7',
+                  borderRadius: '50%',
+                  width: '28px',
+                  height: '28px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: '700',
+                  fontSize: '0.9rem',
+                  flexShrink: 0
+                }}>2</div>
+                <div>
+                  <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', margin: 0, lineHeight: '1.5' }}>
+                    {t('claim_instructions_step_2')}
+                  </p>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
+                <div style={{
+                  background: 'rgba(168, 85, 247, 0.1)',
+                  color: '#a855f7',
+                  borderRadius: '50%',
+                  width: '28px',
+                  height: '28px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: '700',
+                  fontSize: '0.9rem',
+                  flexShrink: 0
+                }}>3</div>
+                <div>
+                  <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', margin: 0, lineHeight: '1.5' }}>
+                    {t('claim_instructions_step_3')}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         ) : submitting ? (
           /* Case 2: Verification in progress */

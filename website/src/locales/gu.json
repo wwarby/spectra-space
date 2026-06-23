@@ -407,5 +407,10 @@
   "aria_not_included": "શામેલ નથી",
   "claim_validating_purchase_sub": "તમારી ખરીદીની ચકાસણી કરવા માટે Apple App Store સાથે કનેક્ટ થઈ રહ્યું છે...",
   "btn_copy": "નકલ કરો",
-  "btn_copied": "નકલ થઈ ગઈ!"
+  "btn_copied": "નકલ થઈ ગઈ!",
+  "claim_instructions_title": "તમારા મફત ડાયરેક્ટ એડિશન લાઇસન્સનો દાવો કેવી રીતે કરવો",
+  "claim_instructions_subtitle": "જો તમે Mac App Store પર SpectraSpace Pro ખરીદ્યું હોય, તો તમે મફતમાં અનસેન્ડબોક્સ્ડ (unsandboxed) ડાયરેક્ટ એડિશનમાં સંક્રમણ કરી શકો છો. આ પગલાં અનુસરો:",
+  "claim_instructions_step_1": "તમારા Mac પર SpectraSpace ની App Store એડિશન ખોલો.",
+  "claim_instructions_step_2": "વિન્ડોની ઉપર જમણા ખૂણામાં આવેલા સેટિંગ્સ આઇકોન (⚙) પર ક્લિક કરો.",
+  "claim_instructions_step_3": "‘તમારી મફત લાઇસન્સ કી મેળવો’ પર ક્લિક કરો. તમારું વેબ બ્રાઉઝર ખુલશે અને તમારી લાઇસન્સ કી આપમેળે જનરેટ કરશે."
 }

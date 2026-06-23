@@ -407,5 +407,10 @@
   "aria_not_included": "சேர்க்கப்படவில்லை",
   "claim_validating_purchase_sub": "உங்கள் வாங்குதலைச் சரிபார்க்க Apple App Store உடன் இணைக்கிறது...",
   "btn_copy": "நகலெடு",
-  "btn_copied": "நகலெடுக்கப்பட்டது!"
+  "btn_copied": "நகலெடுக்கப்பட்டது!",
+  "claim_instructions_title": "உங்கள் இலவச நேரdi பதிப்பு உரிமத்தை எவ்வாறு கோருவது",
+  "claim_instructions_subtitle": "Mac App Store இல் நீங்கள் SpectraSpace Pro ஐ வாங்கியிருந்தால், கட்டுப்பாடற்ற (unsandboxed) நேரடி பதிப்பிற்கு இலவசமாக மாறலாம். இந்த படிகளைப் பின்பற்றவும்:",
+  "claim_instructions_step_1": "உங்கள் Mac இல் SpectraSpace இன் App Store பதிப்பைத் திறக்கவும்.",
+  "claim_instructions_step_2": "சாளரத்தின் மேல்-வலது மூலையில் உள்ள அமைப்புகள் ஐகானை (⚙) கிளிக் செய்யவும்.",
+  "claim_instructions_step_3": "'உங்கள் இலவச உரிம விசையைக் கோரவும்' என்பதை கிளிக் செய்யவும். உங்கள் இணைய உலாவி திறந்து உங்கள் உரிம விசையை தானாகவே உருவாக்கும்."
 }

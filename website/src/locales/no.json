@@ -407,5 +407,10 @@
   "aria_not_included": "Ikke inkludert",
   "claim_validating_purchase_sub": "Kobler til Apple App Store for å verifisere kjøpet ditt...",
   "btn_copy": "Kopier",
-  "btn_copied": "Kopiert!"
+  "btn_copied": "Kopiert!",
+  "claim_instructions_title": "Hvordan hente din gratis lisens for Direkteversjonen",
+  "claim_instructions_subtitle": "Hvis du kjøpte SpectraSpace Pro i Mac App Store, kan du overføre gratis til Direkteversjonen uten sandkasse. Følg disse trinnene:",
+  "claim_instructions_step_1": "Åpne App Store-versjonen av SpectraSpace på din Mac.",
+  "claim_instructions_step_2": "Klikk på Innstillinger-ikonet (⚙) i øverste høyre hjørne av vinduet.",
+  "claim_instructions_step_3": "Klikk på 'Hent din gratis lisensnøkkel'. Nettleseren din vil åpne seg og automatisk generere lisensnøkkelen din."
 }

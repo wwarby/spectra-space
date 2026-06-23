@@ -407,5 +407,10 @@
   "aria_not_included": "Neinclus",
   "claim_validating_purchase_sub": "Se conectează la Apple App Store pentru a vă verifica achiziția...",
   "btn_copy": "Copiază",
-  "btn_copied": "Copiat!"
+  "btn_copied": "Copiat!",
+  "claim_instructions_title": "Cum să solicitați licența gratuită pentru Ediția Directă",
+  "claim_instructions_subtitle": "Dacă ați achiziționat SpectraSpace Pro din Mac App Store, puteți trece gratuit la Ediția Directă fără sandbox. Urmați acești pași:",
+  "claim_instructions_step_1": "Deschideți versiunea din App Store a SpectraSpace pe Mac-ul dvs.",
+  "claim_instructions_step_2": "Faceți clic pe pictograma Setări (⚙) din colțul din dreapta sus al ferestrei.",
+  "claim_instructions_step_3": "Faceți clic pe „Solicită cheia ta de licență gratuită”. Navigatorul dvs. web se va deschide și vă va genera automat cheia de licență."
 }

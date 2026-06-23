@@ -407,5 +407,10 @@
   "aria_not_included": "Nav iekļauts",
   "claim_validating_purchase_sub": "Savienojuma izveide ar Apple App Store, lai apstiprinātu jūsu pirkumu...",
   "btn_copy": "Kopēt",
-  "btn_copied": "Kopēts!"
+  "btn_copied": "Kopēts!",
+  "claim_instructions_title": "Kā pieprasīt savu bezmaksas Direct izdevuma licenci",
+  "claim_instructions_subtitle": "Ja iegādājāties SpectraSpace Pro lietotnē Mac App Store, varat bez maksas pāriet uz tiešo (Direct) izdevumu bez smilškastes ierobežojumiem. Veiciet šīs darbības:",
+  "claim_instructions_step_1": "Atveriet SpectraSpace App Store versiju savā Mac datorā.",
+  "claim_instructions_step_2": "Noklikšķiniet uz iestatījumu ikonas (⚙) loga augšējā labajā stūrī.",
+  "claim_instructions_step_3": "Noklikšķiniet uz 'Pieprasiet savu bezmaksas licences atslēgu'. Atvērsies jūsu tīmekļa pārlūkprogramma un automātiski ģenerēs licences atslēgu."
 }

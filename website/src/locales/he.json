@@ -407,5 +407,10 @@
   "aria_not_included": "לא כלול",
   "claim_validating_purchase_sub": "מתחבר ל-Apple App Store כדי לאמת את הרכישה שלך...",
   "btn_copy": "העתק",
-  "btn_copied": "הועתק!"
+  "btn_copied": "הועתק!",
+  "claim_instructions_title": "כיצד לקבל את רישיון המהדורה הישירה החינמי שלך",
+  "claim_instructions_subtitle": "אם רכשת את SpectraSpace Pro ב-Mac App Store, תוכל לעבור למהדורה הישירה שאינה מוגבלת בארגז חול (unsandboxed) בחינם. בצע את השלבים הבאים:",
+  "claim_instructions_step_1": "פתח את מהדורת ה-App Store של SpectraSpace ב-Mac שלך.",
+  "claim_instructions_step_2": "לחץ על סמל ההגדרות (⚙) בפינה הימנית העליונה של החלון.",
+  "claim_instructions_step_3": "לחץ על 'קבל את מפתח הרישיון החינמי שלך'. דפדפן האינטרנט שלך ייפתח ויפיק את מפתח הרישיון שלך באופן אוטומטי."
 }

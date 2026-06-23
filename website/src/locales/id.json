@@ -407,5 +407,10 @@
   "aria_not_included": "Tidak termasuk",
   "claim_validating_purchase_sub": "Menghubungkan ke Apple App Store untuk memverifikasi pembelian Anda...",
   "btn_copy": "Salin",
-  "btn_copied": "Disalin!"
+  "btn_copied": "Disalin!",
+  "claim_instructions_title": "Cara Mengklaim Lisensi Edisi Langsung Gratis Anda",
+  "claim_instructions_subtitle": "Jika Anda membeli SpectraSpace Pro di Mac App Store, Anda dapat beralih ke edisi Langsung tanpa sandbox secara gratis. Ikuti langkah-langkah berikut:",
+  "claim_instructions_step_1": "Buka SpectraSpace edisi App Store di Mac Anda.",
+  "claim_instructions_step_2": "Klik ikon Pengaturan (⚙) di sudut kanan atas jendela.",
+  "claim_instructions_step_3": "Klik 'Klaim Kunci Lisensi Gratis Anda'. Browser web Anda akan terbuka dan secara otomatis menghasilkan kunci lisensi Anda."
 }

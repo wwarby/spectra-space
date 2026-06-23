@@ -407,5 +407,10 @@
   "aria_not_included": "Haitajumuishwa",
   "claim_validating_purchase_sub": "Inaunganisha kwenye Apple App Store ili kuthibitisha ununuzi wako...",
   "btn_copy": "Nakili",
-  "btn_copied": "Imenakiliwa!"
+  "btn_copied": "Imenakiliwa!",
+  "claim_instructions_title": "Jinsi ya Kudai Leseni Yako ya Bure ya Toleo la Moja kwa Moja",
+  "claim_instructions_subtitle": "Ikiwa ulinunua SpectraSpace Pro kwenye Mac App Store, unaweza kubadilisha kwenda Toleo la Moja kwa Moja ambalo haliko kwenye sandbox bure. Fuata hatua hizi:",
+  "claim_instructions_step_1": "Fungua toleo la App Store la SpectraSpace kwenye Mac yako.",
+  "claim_instructions_step_2": "Bofya ikoni ya Mipangilio (⚙) kwenye kona ya juu kulia ya dirisha.",
+  "claim_instructions_step_3": "Bofya 'Dai Ufunguo Wako wa Leseni ya Bure'. Kivinjari chako cha wavuti kitafunguka na kuzalisha ufunguo wako wa leseni kiotomatiki."
 }

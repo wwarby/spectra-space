@@ -407,5 +407,10 @@
   "aria_not_included": "포함되지 않음",
   "claim_validating_purchase_sub": "구매를 확인하기 위해 Apple App Store에 연결하는 중...",
   "btn_copy": "복사",
-  "btn_copied": "복사됨!"
+  "btn_copied": "복사됨!",
+  "claim_instructions_title": "무료 직접 다운로드 버전 라이선스 요청 방법",
+  "claim_instructions_subtitle": "Mac App Store에서 SpectraSpace Pro를 구입하신 경우, 샌드박스가 적용되지 않은 직접 다운로드 에디션으로 무료로 전환하실 수 있습니다. 다음 단계를 따르세요.",
+  "claim_instructions_step_1": "Mac에서 App Store 버전 SpectraSpace를 엽니다.",
+  "claim_instructions_step_2": "창 오른쪽 상단의 설정 아이콘(⚙)을 클릭합니다.",
+  "claim_instructions_step_3": "'무료 라이선스 키 요청하기'를 클릭합니다. 웹 브라우저가 열리고 라이선스 키가 자동으로 생성됩니다."
 }

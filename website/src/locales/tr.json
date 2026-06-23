@@ -407,5 +407,10 @@
   "aria_not_included": "Dahil değil",
   "claim_validating_purchase_sub": "Satın alma işleminizi doğrulamak için Apple App Store'a bağlanılıyor...",
   "btn_copy": "Kopyala",
-  "btn_copied": "Kopyalandı!"
+  "btn_copied": "Kopyalandı!",
+  "claim_instructions_title": "Ücretsiz Doğrudan Sürüm Lisansınızı Nasıl Talep Edersiniz",
+  "claim_instructions_subtitle": "Mac App Store'dan SpectraSpace Pro satın aldıysanız, korumalı alansız (unsandboxed) Doğrudan sürüme ücretsiz olarak geçiş yapabilirsiniz. Aşağıdaki adımları takip edin:",
+  "claim_instructions_step_1": "Mac'inizde SpectraSpace uygulamasının App Store sürümünü açın.",
+  "claim_instructions_step_2": "Pencerenin sağ üst köşesindeki Ayarlar simgesine (⚙) tıklayın.",
+  "claim_instructions_step_3": "'Ücretsiz Lisans Anahtarınızı Alın' seçeneğine tıklayın. Web tarayıcınız açılacak ve lisans anahtarınızı otomatik olarak oluşturacaktır."
 }

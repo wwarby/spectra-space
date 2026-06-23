@@ -407,5 +407,10 @@
   "aria_not_included": "ਸ਼ਾਮਲ ਨਹੀਂ",
   "claim_validating_purchase_sub": "ਤੁਹਾਡੀ ਖਰੀਦ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ Apple App Store ਨਾਲ ਕਨੈਕਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
   "btn_copy": "ਕਾਪੀ ਕਰੋ",
-  "btn_copied": "ਕਾਪੀ ਕੀਤਾ!"
+  "btn_copied": "ਕਾਪੀ ਕੀਤਾ!",
+  "claim_instructions_title": "ਆਪਣੇ ਮੁਫ਼ਤ ਡਾਇਰੈਕਟ ਸੰਸਕਰਣ ਲਾਇਸੈਂਸ ਦਾ ਦਾਅਵਾ ਕਿਵੇਂ ਕਰਨਾ ਹੈ",
+  "claim_instructions_subtitle": "ਜੇਕਰ ਤੁਸੀਂ Mac App Store 'ਤੇ SpectraSpace Pro ਖਰੀਦਿਆ ਹੈ, ਤਾਂ ਤੁਸੀਂ ਮੁਫ਼ਤ ਵਿੱਚ ਅਣ-ਸੈਂਡਬਾਕਸਡ ਡਾਇਰੈਕਟ ਸੰਸਕਰਣ 'ਤੇ ਜਾ ਸਕਦੇ ਹੋ। ਇਹਨਾਂ ਕਦਮਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ:",
+  "claim_instructions_step_1": "ਆਪਣੇ Mac 'ਤੇ SpectraSpace ਦਾ App Store ਸੰਸਕਰਣ ਖੋਲ੍ਹੋ।",
+  "claim_instructions_step_2": "ਵਿੰਡੋ ਦੇ ਉੱਪਰ-ਸੱਜੇ ਕੋਨੇ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਆਈਕਾਨ (⚙) 'ਤੇ ਕਲਿੱਕ ਕਰੋ।",
+  "claim_instructions_step_3": "'ਆਪਣੀ ਮੁਫ਼ਤ ਲਾਇਸੈਂਸ ਕੁੰਜੀ ਦਾ ਦਾਅਵਾ ਕਰੋ' 'ਤੇ ਕਲਿੱਕ ਕਰੋ। ਤੁਹਾਡა ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਖੁੱਲ੍ਹੇਗਾ ਅਤੇ ਆਪਣੇ ਆਪ ਤੁਹਾਡੀ ਲਾਇਸੈਂਸ ਕੁੰਜੀ ਤਿਆਰ ਕਰੇਗਾ।"
 }

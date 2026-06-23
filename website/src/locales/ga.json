@@ -407,5 +407,10 @@
   "aria_not_included": "Gan a bheith san áireamh",
   "claim_validating_purchase_sub": "Ag nascadh le Apple App Store chun do cheannachán a fhíorú...",
   "btn_copy": "Cóipeáil",
-  "btn_copied": "Cóipeáilte!"
+  "btn_copied": "Cóipeáilte!",
+  "claim_instructions_title": "Conas Do Cheadúnas Eagrán Díreach Saor in Aisce a Éileamh",
+  "claim_instructions_subtitle": "Má cheannaigh tú SpectraSpace Pro ar an Mac App Store, is féidir leat aistriú chuig an eagrán Direct neamh-ghaineamhlach saor in aisce. Lean na céimeanna seo:",
+  "claim_instructions_step_1": "Oscail an eagrán App Store de SpectraSpace ar do Mac.",
+  "claim_instructions_step_2": "Cliceáil ar an deilbhín Socruithe (⚙) sa chúinne barr ar dheis den fhuinneog.",
+  "claim_instructions_step_3": "Cliceáil ar 'Éiligh d'Eochair Cheadúnais Saor in Aisce'. Osclóidh do bhrabhsálaí gréasáin agus ginfidh sé d'eochair cheadúnais go huathoibríoch."
 }

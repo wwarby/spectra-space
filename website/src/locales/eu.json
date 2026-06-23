@@ -407,5 +407,10 @@
   "aria_not_included": "Ez dago sartuta",
   "claim_validating_purchase_sub": "Apple App Store-rekin konektatzen zure erosketa egiaztatzeko...",
   "btn_copy": "Kopiatu",
-  "btn_copied": "Kopiatuta!"
+  "btn_copied": "Kopiatuta!",
+  "claim_instructions_title": "Nola eskatu zure doako Direct argitalpenaren lizentzia",
+  "claim_instructions_subtitle": "SpectraSpace Pro Mac App Store-n erosi baduzu, doan pasa zaitezke sandbox gabeko Direct argitalpenera. Jarraitu urrats hauek:",
+  "claim_instructions_step_1": "Ireki SpectraSpace-ren App Store argitalpena zure Mac-ean.",
+  "claim_instructions_step_2": "Egin klik leihoaren goiko eskuineko izkinan dagoen Ezarpenak ikonoan (⚙).",
+  "claim_instructions_step_3": "Egin klik 'Eskatu zure doako lizentzia-gakoa' aukeran. Zure web-arakatzailea irekiko da eta automatikoki sortuko du zure lizentzia-gakoa."
 }

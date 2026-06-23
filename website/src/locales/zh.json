@@ -407,5 +407,10 @@
   "aria_not_included": "不包含",
   "claim_validating_purchase_sub": "正在连接到 Apple App Store 以验证您的购买...",
   "btn_copy": "复制",
-  "btn_copied": "已复制！"
+  "btn_copied": "已复制！",
+  "claim_instructions_title": "如何申请您的免费直接下载版许可证",
+  "claim_instructions_subtitle": "如果您在 Mac App Store 上购买了 SpectraSpace Pro，您可以免费转换到无沙盒限制的直接下载版（Direct edition）。请按照以下步骤操作：",
+  "claim_instructions_step_1": "在您的 Mac 上打开 App Store 版本的 SpectraSpace。",
+  "claim_instructions_step_2": "点击窗口右上角的设置图标 (⚙)。",
+  "claim_instructions_step_3": "点击“申请您的免费许可密钥”。您的浏览器将打开并自动生成您的许可密钥。"
 }

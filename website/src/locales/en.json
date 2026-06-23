@@ -407,5 +407,10 @@
   "claim_retry_in_app": "To try again, please open the app and click the 'Claim Your Free Licence Key' button again.",
   "claim_validating_purchase_sub": "Connecting to Apple App Store to verify your purchase...",
   "btn_copy": "Copy",
-  "btn_copied": "Copied!"
+  "btn_copied": "Copied!",
+  "claim_instructions_title": "How to Claim Your Free Direct Edition License",
+  "claim_instructions_subtitle": "If you purchased SpectraSpace Pro on the Mac App Store, you can transition to the unsandboxed Direct edition for free. Follow these steps:",
+  "claim_instructions_step_1": "Open the App Store edition of SpectraSpace on your Mac.",
+  "claim_instructions_step_2": "Click the Settings icon (⚙) in the top-right corner of the window.",
+  "claim_instructions_step_3": "Click 'Claim Your Free Licence Key'. Your web browser will open and automatically generate your license key."
 }

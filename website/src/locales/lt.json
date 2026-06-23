@@ -407,5 +407,10 @@
   "aria_not_included": "Neįtraukta",
   "claim_validating_purchase_sub": "Jungiamasi prie Apple App Store, kad būtų patvirtintas jūsų pirkimas...",
   "btn_copy": "Kopijuoti",
-  "btn_copied": "Nukopijuota!"
+  "btn_copied": "Nukopijuota!",
+  "claim_instructions_title": "Kaip gauti nemokamą tiesioginio atsisiuntimo versijos licenciją",
+  "claim_instructions_subtitle": "Jei įsigijote SpectraSpace Pro programėlę „Mac App Store“, galite nemokamai pereiti prie ribojimų neturinčios tiesioginio atsisiuntimo versijos. Atlikite šiuos veiksmus:",
+  "claim_instructions_step_1": "Savo Mac kompiuteryje atidarykite „App Store“ versiją „SpectraSpace“.",
+  "claim_instructions_step_2": "Spustelėkite nustatymų ikoną (⚙) viršutiniame dešiniajame lango kampe.",
+  "claim_instructions_step_3": "Spustelėkite 'Gaukite nemokamą licencijos raktą'. Atsidarys jūsų interneto naršyklė ir automatiškai sugeneruos licencijos raktą."
 }

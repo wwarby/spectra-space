@@ -407,5 +407,10 @@
   "aria_not_included": "Mhux inkluż",
   "claim_validating_purchase_sub": "Qed nistabbilixxu konnessjoni mal-Apple App Store biex nivverifikaw ix-xiri tiegħek...",
   "btn_copy": "Ikkopja",
-  "btn_copied": "Ikkopjat!"
+  "btn_copied": "Ikkopjat!",
+  "claim_instructions_title": "Kif Titlob il-Liċenzja B'xejn Tiegħek tal-Edizzjoni Diretta",
+  "claim_instructions_subtitle": "Jekk xtrajt SpectraSpace Pro mill-Mac App Store, tista' tgħaddi għall-Edizzjoni Diretta mingħajr sandbox b'xejn. Segwi dawn il-passi:",
+  "claim_instructions_step_1": "Iftaħ il-verżjoni tal-App Store ta' SpectraSpace fuq il-Mac tiegħek.",
+  "claim_instructions_step_2": "Ikklikkja fuq l-ikona tas-Settings (⚙) fir-rokna ta' fuq tal-lemin tat-tieqa.",
+  "claim_instructions_step_3": "Ikklikkja 'Itlob Iċ-ċavetta tal-Liċenz B'xejn Tiegħek'. Il-web browser tiegħek jinfetaħ u awtomatikament jiġġenera ċ-ċavetta tal-liċenzja tiegħek."
 }
