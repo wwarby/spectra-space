@@ -15,7 +15,17 @@ export async function listen(event, handler) {
       }
     };
   }
-  return tauriListen(event, handler);
+  const unlisten = await tauriListen(event, handler);
+  return () => {
+    try {
+      const res = unlisten();
+      if (res instanceof Promise) {
+        res.catch((err) => console.warn(`Failed to unlisten event ${event}:`, err));
+      }
+    } catch (err) {
+      console.warn(`Failed to unlisten event ${event}:`, err);
+    }
+  };
 }
 
 export async function invoke(cmd, args) {

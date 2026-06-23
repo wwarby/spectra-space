@@ -1,6 +1,7 @@
 import ChangelogPage from '../../components/pages/ChangelogPage/ChangelogPage';
 import PageLayout from '../../components/organisms/PageLayout/PageLayout';
 import { makeGenerateMetadata, getPageProps, getBreadcrumbSchema } from '../../route-helpers';
+import rootPkg from '../../../../package.json';
 
 export const generateMetadata = makeGenerateMetadata({
   path: 'changelog',
@@ -20,7 +21,7 @@ export default async function Changelog({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ChangelogPage dict={dict} />
+      <ChangelogPage dict={dict} currentVersion={rootPkg.version} />
     </PageLayout>
   );
 }
