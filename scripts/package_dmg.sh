@@ -30,7 +30,8 @@ export APPLE_SIGNING_IDENTITY="$SIGNING_IDENTITY"
 # Export Tauri updater signing private key if available
 if [ -f "private_keys/tauri_updater.key" ]; then
   export TAURI_SIGNING_PRIVATE_KEY=$(cat private_keys/tauri_updater.key)
-  echo "✓ Exported TAURI_SIGNING_PRIVATE_KEY"
+  export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
+  echo "✓ Exported TAURI_SIGNING_PRIVATE_KEY and set empty password"
 else
   echo "⚠️ Warning: private_keys/tauri_updater.key not found. Updater signature will not be generated!"
 fi
