@@ -17,7 +17,8 @@ static RustStoreKitCallback g_rust_callback = NULL;
         switch (transaction.transactionState) {
             case SKPaymentTransactionStatePurchased:
                 if (g_rust_callback) {
-                    g_rust_callback("purchased", [transaction.payment.productIdentifier UTF8String]);
+                    NSString *txnId = transaction.transactionIdentifier ?: transaction.payment.productIdentifier;
+                    g_rust_callback("purchased", [txnId UTF8String]);
                 }
                 [queue finishTransaction:transaction];
                 break;
@@ -28,6 +29,7 @@ static RustStoreKitCallback g_rust_callback = NULL;
                 [queue finishTransaction:transaction];
                 break;
             case SKPaymentTransactionStateFailed:
+                NSLog(@"SpectraSpace: Transaction failed: domain=%@, code=%ld, description=%@", transaction.error.domain, (long)transaction.error.code, transaction.error.localizedDescription);
                 if (g_rust_callback) {
                     NSString *errorMsg = transaction.error.localizedDescription ?: @"Unknown error";
                     g_rust_callback("failed", [errorMsg UTF8String]);
@@ -66,6 +68,16 @@ static NSString* g_pending_purchase_id = nil;
     
     for (SKProduct *product in myProducts) {
         NSLog(@"SpectraSpace: Found Product: %@ %@", product.productIdentifier, product.localizedTitle);
+        if ([product.productIdentifier isEqualToString:@"com.wwarby.spectraspace.pro_lifetime"]) {
+            NSNumberFormatter *formatter = [[NSNumberFormatter alloc] init];
+            [formatter setFormatterBehavior:NSNumberFormatterBehavior10_4];
+            [formatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+            [formatter setLocale:product.priceLocale];
+            NSString *formattedPrice = [formatter stringFromNumber:product.price];
+            if (g_rust_callback) {
+                g_rust_callback("price_loaded", [formattedPrice UTF8String]);
+            }
+        }
         if (g_pending_purchase_id && [product.productIdentifier isEqualToString:g_pending_purchase_id]) {
             targetProduct = product;
         }
@@ -76,16 +88,18 @@ static NSString* g_pending_purchase_id = nil;
         SKPayment *payment = [SKPayment paymentWithProduct:targetProduct];
         [[SKPaymentQueue defaultQueue] addPayment:payment];
     } else {
-        NSLog(@"SpectraSpace: Error: Product %@ not found in App Store Connect response.", g_pending_purchase_id);
-        if (g_rust_callback) {
-            g_rust_callback("failed", "Product not found in App Store Connect");
+        if (g_pending_purchase_id) {
+            NSLog(@"SpectraSpace: Error: Product %@ not found in App Store Connect response.", g_pending_purchase_id);
+            if (g_rust_callback) {
+                g_rust_callback("failed", "Product not found in App Store Connect");
+            }
         }
     }
     g_pending_purchase_id = nil;
 }
 
 - (void)request:(SKRequest *)request didFailWithError:(NSError *)error {
-    NSLog(@"SpectraSpace: StoreKit request failed: %@", error.localizedDescription);
+    NSLog(@"SpectraSpace: StoreKit request failed: domain=%@, code=%ld, description=%@", error.domain, (long)error.code, error.localizedDescription);
     if (g_rust_callback) {
         g_rust_callback("failed", [error.localizedDescription UTF8String]);
     }
@@ -129,6 +143,19 @@ void storekit_restore_purchases(void) {
     }
     NSLog(@"SpectraSpace: Restoring purchases");
     [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
+}
+
+void storekit_fetch_price(void) {
+    if (g_observer == nil) {
+        g_observer = [[StoreKitObserver alloc] init];
+        [[SKPaymentQueue defaultQueue] addTransactionObserver:g_observer];
+        NSLog(@"SpectraSpace: StoreKit observer registered");
+    }
+    NSLog(@"SpectraSpace: Fetching price for com.wwarby.spectraspace.pro_lifetime");
+    NSSet *productIdentifiers = [NSSet setWithObject:@"com.wwarby.spectraspace.pro_lifetime"];
+    SKProductsRequest *productsRequest = [[SKProductsRequest alloc] initWithProductIdentifiers:productIdentifiers];
+    productsRequest.delegate = g_observer;
+    [productsRequest start];
 }
 
 const char* get_macos_extension_kind(const char* ext) {

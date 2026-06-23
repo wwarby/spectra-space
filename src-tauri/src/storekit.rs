@@ -6,6 +6,7 @@ extern "C" {
     pub fn storekit_init(callback: extern "C" fn(*const c_char, *const c_char));
     pub fn storekit_purchase(product_id: *const c_char);
     pub fn storekit_restore_purchases();
+    pub fn storekit_fetch_price();
 }
 
 pub static mut APP_HANDLE: Option<AppHandle> = None;
@@ -23,6 +24,8 @@ pub extern "C" fn rust_storekit_callback(event: *const c_char, payload: *const c
                 let _ = handle.emit("pro-purchased-failed", payload_str);
             } else if event_str == "restore_finished" {
                 let _ = handle.emit("pro-restore-finished", payload_str);
+            } else if event_str == "price_loaded" {
+                let _ = handle.emit("pro-price-loaded", payload_str);
             }
         }
     }
@@ -33,7 +36,7 @@ pub fn purchase_pro_appstore() {
     #[cfg(target_os = "macos")]
     {
         use std::ffi::CString;
-        let product_id = CString::new("com.wwarby.spectraspace.pro_annual").unwrap();
+        let product_id = CString::new("com.wwarby.spectraspace.pro_lifetime").unwrap();
         unsafe {
             storekit_purchase(product_id.as_ptr());
         }
@@ -46,6 +49,16 @@ pub fn restore_purchases_appstore() {
     {
         unsafe {
             storekit_restore_purchases();
+        }
+    }
+}
+
+#[tauri::command]
+pub fn fetch_pro_price() {
+    #[cfg(target_os = "macos")]
+    {
+        unsafe {
+            storekit_fetch_price();
         }
     }
 }

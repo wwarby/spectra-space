@@ -6,7 +6,7 @@ The core objective of functional testing is to enable us to release application 
 
 ## Test Suite Architecture
 
-To keep the codebase modular and maintainable, the functional test suite is split into six logical parts executed sequentially by a master orchestrator:
+To keep the codebase modular and maintainable, the functional test suite is split into eight logical parts executed sequentially by a master orchestrator:
 
 1. **Welcome Suite** ([tests_welcome.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_welcome.js)): Tests the Scan & Cancel flows, Free Mode view, click paywall gates, and Pro Mode view on the welcome page.
 2. **About Suite** ([tests_about.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_about.js)): Tests the About Dialog's appearance, closing button, and correctness of the external Website and Privacy Policy links.
@@ -14,6 +14,8 @@ To keep the codebase modular and maintainable, the functional test suite is spli
 4. **Column View with Real Filesystem Suite** ([tests_column_view_real_fs.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view_real_fs.js)): Validates E2E safety logic, deletion restrictions, and file operations (e.g., Open, Copy Path, Reveal in Finder) on real temporary files on the host disk, with a Finder-based AppleScript cleanup step.
 5. **List View Suite** ([tests_list_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_list_view.js)): Validates list view rendering, breadcrumb navigation, inline tree expansion/collapse, double-click actions, multi-selection calculations, and keyboard/tab navigation in list layout.
 6. **Sandbox Deletion Tooltip Suite** ([tests_sandbox_deletion.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_sandbox_deletion.js)): Validates the delete button states, button label changes, and custom tooltips inside the macOS sandbox.
+7. **Duplicate Finder Slider Suite** ([tests_duplicate_slider.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_duplicate_slider.js)): Validates duplicate file size filtering, checked item persistence across filter adjustments, and search screen empty state resets.
+8. **Auto-Update Suite** ([tests_autoupdate.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_autoupdate.js)): Tests background/manual update checking, local and remote update manifest parsing, stream-based download progress tracking over HTTP, version comparisons, and the application relaunch hook.
 
 ---
 
@@ -350,3 +352,43 @@ These scenarios validate list view rendering, breadcrumb navigation, inline tree
 ### Multi-selection of only deletable items
 *   Selects multiple deletable items.
 *   Asserts the delete button is active, is labeled "Move 2 Items to Trash" or standard text, and no custom tooltip is rendered.
+
+---
+
+## Duplicate Finder Slider Tests
+
+### Statistics Card and Filtering Math
+*   Adjusts the minimum duplicate size slider from 500MB to 10MB.
+*   Verifies that the duplicate file list matches the active size threshold.
+*   Asserts that the "Filtered Size" statistics card calculates and displays the correct sum of files hidden below the active slider value.
+
+### Checked State Preservation
+*   Selects files for removal at 1MB size threshold.
+*   Drags the slider to 10MB (hiding some of the selected items).
+*   Drags the slider back to 1MB.
+*   Verifies that the items previously checked remain checked, ensuring checked state is preserved across dynamic threshold adjustments.
+
+### Filter-All Empty State and Reset
+*   Drags the slider to 500MB where zero items match the criteria.
+*   Asserts the view enters the empty state and displays helpful messaging with the count of filtered-out files.
+*   Clicks the "Show All Files" reset button and verifies the slider returns to 0 B, revealing all duplicate groups.
+
+---
+
+## Auto-Update Tests
+
+### Settings Updates Tab Check
+*   Opens Settings Modal via menu command.
+*   Switches to the "Updates" tab.
+*   Clicks "Check for Updates" and asserts that settings modal closes and the Software Update modal opens.
+
+### Software Update Version and Changelog
+*   Fetches local manifest `latest.json` dynamically served by Vite.
+*   Asserts that the update version `0.1.46` matches the manifest.
+*   Asserts that the changelog body displays the notes fetched from the manifest.
+
+### Stream-based Progress and Relaunch
+*   Clicks "Update and Relaunch".
+*   Downloads the gzip-compressed update tarball chunk-by-chunk from the local Vite server.
+*   Tracks stream progress in real-time, verifying that the progress percentage ticks up.
+*   Asserts that once the download completes, the `relaunch_app` command is successfully triggered.

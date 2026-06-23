@@ -25,6 +25,7 @@
   },
   "bundle": {
     "active": true,
+    "createUpdaterArtifacts": true,
     "targets": [
       "app",
       "dmg"
@@ -61,5 +62,15 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ]
+  },
+  "plugins": {
+    "updater": {
+      "active": true,
+      "endpoints": [
+        "http://localhost:1420/updates/latest.json",
+        "https://spectraspace.app/api/update"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDk4NjQxQUMzMEY5OURCQzIKUldUQzI1a1B3eHBrbUwvWTZyT3QwbXRkdUpOTDNvaGttZmF6S3FZRlc4V0FjWUJPY3UyYnFMUUkK"
+    }
   }
 }

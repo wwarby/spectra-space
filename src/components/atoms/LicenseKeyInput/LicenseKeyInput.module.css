@@ -1,0 +1,29 @@
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgb(0 0 0 / 20%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  caret-color: var(--accent-indigo);
+}
+
+.input::placeholder {
+  color: rgb(255 255 255 / 18%);
+  letter-spacing: 0.06em;
+}
+
+.input:focus {
+  border-color: rgb(99 102 241 / 60%);
+  box-shadow: 0 0 0 3px rgb(99 102 241 / 12%);
+}
+
+.input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

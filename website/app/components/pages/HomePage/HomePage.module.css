@@ -28,6 +28,27 @@
 .hero-actions {
   display: flex;
   gap: 1rem;
+  align-items: center;
+}
+
+.hero-microcopy {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  opacity: 0.75;
+  line-height: 1.5;
+}
+
+.hero-pricing-link {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s;
+}
+
+.hero-pricing-link:hover {
+  color: var(--primary);
+  opacity: 1;
 }
 
 /* App Visual Mock */

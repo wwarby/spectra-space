@@ -1,5 +1,5 @@
 import React from "react";
-import { Home, FolderOpen, HardDrive, Copy } from "lucide-react";
+import { Home, FolderOpen, HardDrive, Copy, Sparkles, Check, Settings } from "lucide-react";
 import { t } from "../../../i18n";
 import { formatBytes } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
@@ -23,10 +23,8 @@ export default function WelcomeScreen() {
   const { isPro } = useProStatus();
   const modal = useModal();
 
-  const onCancel = previousScanState
+  const onCancel = (scanResult && previousScanState)
     ? () => setScanState(previousScanState)
-    : scanResult
-    ? () => setScanState("results")
     : null;
 
   const handle = {
@@ -81,6 +79,15 @@ export default function WelcomeScreen() {
             <h1 className={styles.welcomeTitle}>SpectraSpace</h1>
             <p className={styles.welcomeDesc}>{t("welcome_tagline")}</p>
           </div>
+          <button
+            className={styles.settingsBtn}
+            onClick={() => modal.open("settings")}
+            title={t("settings")}
+            aria-label={t("settings")}
+          >
+            <Settings size={14} aria-hidden="true" />
+            {t("settings")}
+          </button>
         </div>
 
         {/* System Diagnostics Panel */}
@@ -177,8 +184,37 @@ export default function WelcomeScreen() {
             tabIndex={0}
             onKeyDown={handle.upgradeNudgeKeyDown}
           >
-            <div className={styles.proUpgradeTitle}>{t("upgrade_to_pro")}</div>
-            <div className={styles.proUpgradeDesc}>{t("upgrade_desc")}</div>
+            <div className={styles.nudgeHeader}>
+              <Sparkles className={styles.nudgeIcon} size={18} aria-hidden="true" />
+              <span className={styles.proUpgradeTitle}>{t("upgrade_to_pro")}</span>
+            </div>
+            
+            <ul className={styles.nudgeBulletPoints}>
+              <li>
+                <span className={styles.bulletCheck}>
+                  <Check size={10} strokeWidth={3} aria-hidden="true" />
+                </span>
+                <span>{t("pro_feature_1")}</span>
+              </li>
+              <li>
+                <span className={styles.bulletCheck}>
+                  <Check size={10} strokeWidth={3} aria-hidden="true" />
+                </span>
+                <span>{t("pro_feature_2")}</span>
+              </li>
+              <li>
+                <span className={styles.bulletCheck}>
+                  <Check size={10} strokeWidth={3} aria-hidden="true" />
+                </span>
+                <span>{t("pro_feature_3")}</span>
+              </li>
+              <li>
+                <span className={styles.bulletCheck}>
+                  <Check size={10} strokeWidth={3} aria-hidden="true" />
+                </span>
+                <span>{t("pro_feature_4")}</span>
+              </li>
+            </ul>
           </div>
         )}
 

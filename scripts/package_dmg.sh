@@ -5,7 +5,7 @@ set -e
 SIGNING_IDENTITY="Developer ID Application: William Warby (57KPKGV2SY)"
 API_KEY_ID="H4THVVDRTA"
 API_ISSUER_ID="69a6de6e-53e0-47e3-e053-5b8c7c11a4d1"
-API_KEY_PATH="" # Optional: Path to AuthKey_<key-id>.p8 file if notarizing
+API_KEY_PATH="${API_KEY_PATH:-}" # Optional: Path to AuthKey_<key-id>.p8 file if notarizing
 
 echo "=== 1. Checking Keychain for Developer ID Certificate ==="
 if security find-identity -v -p codesigning | grep -q "$SIGNING_IDENTITY"; then
@@ -27,6 +27,14 @@ export PATH="/Users/wwarby/.rustup/toolchains/stable-aarch64-apple-darwin/bin:$P
 export MACOSX_DEPLOYMENT_TARGET="12.0"
 export APPLE_SIGNING_IDENTITY="$SIGNING_IDENTITY"
 
+# Export Tauri updater signing private key if available
+if [ -f "private_keys/tauri_updater.key" ]; then
+  export TAURI_SIGNING_PRIVATE_KEY=$(cat private_keys/tauri_updater.key)
+  echo "✓ Exported TAURI_SIGNING_PRIVATE_KEY"
+else
+  echo "⚠️ Warning: private_keys/tauri_updater.key not found. Updater signature will not be generated!"
+fi
+
 # Disable App Store provisioning profile since this is a Developer ID build
 OVERRIDE_CONFIG='{
   "bundle": {
@@ -38,9 +46,9 @@ OVERRIDE_CONFIG='{
   }
 }'
 
-echo "=== 3. Building the Tauri App (Signed .dmg) ==="
-# We bundle only the DMG target to save time and use the custom config override
-npx tauri build --bundles dmg --config "$OVERRIDE_CONFIG"
+echo "=== 3. Building the Tauri App (Signed .dmg and updater .app) ==="
+# We bundle both DMG and APP targets to generate updater artifacts
+npx tauri build --bundles dmg,app --config "$OVERRIDE_CONFIG"
 
 echo "=== 4. Locating Built DMG ==="
 DMG_PATH=$(find src-tauri/target -name "*.dmg" -path "*/bundle/dmg/*" | head -n 1)
@@ -52,9 +60,9 @@ fi
 echo "Found DMG at: $DMG_PATH"
 
 VERSION=$(node -p "require('./package.json').version")
-echo "=== Renaming DMG to SpectraSpacePro_$VERSION.dmg ==="
+echo "=== Renaming DMG to SpectraSpace_$VERSION.dmg ==="
 DMG_DIR=$(dirname "$DMG_PATH")
-NEW_DMG_PATH="$DMG_DIR/SpectraSpacePro_$VERSION.dmg"
+NEW_DMG_PATH="$DMG_DIR/SpectraSpace_$VERSION.dmg"
 mv "$DMG_PATH" "$NEW_DMG_PATH"
 DMG_PATH="$NEW_DMG_PATH"
 echo "Renamed DMG is at: $DMG_PATH"

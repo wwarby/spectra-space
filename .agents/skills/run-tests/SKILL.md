@@ -37,7 +37,10 @@ About | 1 | 0
 Column View | 20 | 0
 Column View with Real Filesystem | 7 | 0
 List View | 28 | 0
-**Total** | **59** | **0**
+Sandbox Deletion Tooltip | 5 | 0
+Duplicate Finder Slider | 4 | 0
+Auto-Update | 5 | 0
+**Total** | **73** | **0**
 
 - **Duration**: 1m 28s
 - **Result**: <span style="color: green">Success</span>
@@ -55,7 +58,10 @@ About | 1 | 0
 Column View | 20 | 0
 Column View with Real Filesystem | 7 | 0
 List View | 27 | <span style="color: red">1</span>
-**Total** | **58** | **<span style="color: red">1</span>**
+Sandbox Deletion Tooltip | 5 | 0
+Duplicate Finder Slider | 4 | 0
+Auto-Update | 5 | 0
+**Total** | **72** | **<span style="color: red">1</span>**
 
 - **Duration**: 1m 32s
 - **Result**: <span style="color: red">Failed</span>

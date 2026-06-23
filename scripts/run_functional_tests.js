@@ -24,6 +24,9 @@ try {
   console.log("\n--- Part 7: Duplicate Finder Slider Tests ---");
   execSync('node scripts/tests_duplicate_slider.js', { stdio: 'inherit' });
 
+  console.log("\n--- Part 8: Auto-Update Tests ---");
+  execSync('node scripts/tests_autoupdate.js', { stdio: 'inherit' });
+
   console.log("\n==================================================");
   console.log("🎉 All functional test suites completed successfully!");
   console.log("==================================================");

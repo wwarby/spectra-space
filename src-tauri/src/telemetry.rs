@@ -73,3 +73,18 @@ pub fn check_app_sandboxed() -> bool {
     crate::is_sandboxed()
 }
 
+#[tauri::command]
+pub fn trigger_rust_error() -> Result<(), String> {
+    let backtrace = std::backtrace::Backtrace::force_capture();
+    Err(format!(
+        "Rust Runtime Exception: std::io::Error {{ kind: PermissionDenied, message: \"Access to '/Users/wwarby/Library/Application Support/com.wwarby.spectraspace' was denied by the OS Sandbox.\" }}\n\nRust Backtrace:\n{}",
+        backtrace
+    ))
+}
+
+#[tauri::command]
+pub fn relaunch_app(app: tauri::AppHandle) {
+    app.restart();
+}
+
+

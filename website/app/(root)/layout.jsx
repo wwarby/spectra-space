@@ -3,6 +3,7 @@ import '../globals.css';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/react';
+import { DevErrorBoundary } from '../../src/utils/devErrorOverlay';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -27,7 +28,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        {children}
+        <DevErrorBoundary>
+          {children}
+        </DevErrorBoundary>
         {process.env.VERCEL === '1' && (
           <>
             <SpeedInsights />

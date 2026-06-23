@@ -3,7 +3,7 @@ import Modal from "../../atoms/Modal/Modal";
 import styles from "../../atoms/Modal/Modal.module.css";
 import { t } from "../../../i18n";
 import logoSquare from "../../../assets/logo_square.jpg";
-import { invoke } from "../../../utils";
+import { invoke, getWebsiteUrl } from "../../../utils";
 
 export default function AboutModal({ isOpen, onClose }) {
   const handle = {
@@ -13,7 +13,7 @@ export default function AboutModal({ isOpen, onClose }) {
     },
     websiteLinkClick: (e) => {
       e.preventDefault();
-      invoke("open_url", { url: "https://spectraspace.app" });
+      invoke("open_url", { url: getWebsiteUrl() });
     }
   };
 

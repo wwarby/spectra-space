@@ -5,13 +5,15 @@ pub mod storekit;
 pub mod telemetry;
 pub mod menu;
 pub mod scanner;
+pub mod licensing;
 
 use tauri::{AppHandle, Manager, Emitter};
 use tauri::menu::{Menu, MenuItem, Submenu, PredefinedMenuItem, CheckMenuItem, CheckMenuItemBuilder};
 
-use storekit::{rust_storekit_callback, purchase_pro_appstore, restore_purchases_appstore};
-use telemetry::{get_sentry_environment, get_system_telemetry, open_url, check_app_sandboxed};
+use storekit::{rust_storekit_callback, purchase_pro_appstore, restore_purchases_appstore, fetch_pro_price};
+use telemetry::{get_sentry_environment, get_system_telemetry, open_url, check_app_sandboxed, trigger_rust_error, relaunch_app};
 use menu::{AppMenuState, update_menu_state, update_pro_status, update_demo_data_status};
+use licensing::{enter_license_key, remove_license_key, get_license_status, revalidate_license, get_claim_code};
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -72,6 +74,7 @@ pub fn run() {
             get_home_dir,
             purchase_pro_appstore,
             restore_purchases_appstore,
+            fetch_pro_price,
             get_system_telemetry,
             open_url,
             get_sentry_environment,
@@ -79,9 +82,19 @@ pub fn run() {
             clear_scan_state,
             check_directory_read_permission,
             get_extension_kind,
-            get_duplicate_files
+            get_duplicate_files,
+            enter_license_key,
+            remove_license_key,
+            get_license_status,
+            revalidate_license,
+            get_claim_code,
+            trigger_rust_error,
+            relaunch_app
         ])
         .setup(|app| {
+            #[cfg(desktop)]
+            app.handle().plugin(tauri_plugin_updater::Builder::new().build())?;
+
             #[cfg(debug_assertions)]
             {
                 SIMULATED_SANDBOX.store(std::env::var("APP_SANDBOX_CONTAINER_ID").is_ok(), Ordering::Relaxed);
@@ -96,14 +109,28 @@ pub fn run() {
                 storekit::storekit_init(rust_storekit_callback);
             }
 
+            // Spawn background task to check and run periodic license revalidation
+            tauri::async_runtime::spawn(async move {
+                // Wait 5 seconds after launch to run the initial validation
+                tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
+                let _ = licensing::revalidate_license().await;
+                
+                loop {
+                    // Check every 24 hours
+                    tokio::time::sleep(tokio::time::Duration::from_secs(24 * 3600)).await;
+                    let _ = licensing::revalidate_license().await;
+                }
+            });
+
             // SpectraSpace menu
             let about_item = MenuItem::with_id(app, "about", "About SpectraSpace", true, None::<&str>)?;
+            let settings_item = MenuItem::with_id(app, "settings", "Settings\u{2026}", true, Some("CmdOrCtrl+,"))?;
             let quit_item = PredefinedMenuItem::quit(app, None)?;
             let app_submenu = Submenu::with_items(
                 app,
                 "SpectraSpace",
                 true,
-                &[&about_item, &PredefinedMenuItem::separator(app)?, &quit_item]
+                &[&about_item, &PredefinedMenuItem::separator(app)?, &settings_item, &PredefinedMenuItem::separator(app)?, &quit_item]
             )?;
 
             // File menu - file operations
@@ -119,20 +146,16 @@ pub fn run() {
             let move_to_trash_item = MenuItem::with_id(app, "move_to_trash", "Move to Trash", false, Some("CmdOrCtrl+Backspace"))?;
             let reset_warnings_item = MenuItem::with_id(app, "reset_warnings", "Reset Warnings", true, None::<&str>)?;
             
-            // Checkable items for Developer -> User Experience menu
-            let mode_free_item = CheckMenuItemBuilder::new("Free")
-                .id("experience-free")
-                .checked(true)
-                .build(app)?;
-            let mode_pro_item = CheckMenuItemBuilder::new("Pro")
-                .id("experience-pro")
+            // Checkable items for Developer menu
+            let pro_unlocked_item = CheckMenuItemBuilder::new("Pro Unlocked")
+                .id("dev-pro-unlocked")
                 .checked(false)
                 .build(app)?;
             let demo_data_item = CheckMenuItemBuilder::new("Use Demo Data")
                 .id("dev-demo-data")
                 .checked(false)
                 .build(app)?;
-            let sandbox_item = CheckMenuItemBuilder::new("Launched in Sandbox")
+            let sandbox_item = CheckMenuItemBuilder::new("App Store Edition")
                 .id("dev-sandbox")
                 .checked(is_sandboxed())
                 .build(app)?;
@@ -143,8 +166,7 @@ pub fn run() {
                 *state.move_to_trash_item.lock().unwrap() = Some(move_to_trash_item.clone());
                 *state.select_folder_item.lock().unwrap() = Some(select_folder_item.clone());
                 *state.scan_whole_disk_item.lock().unwrap() = Some(scan_disk_item.clone());
-                *state.mode_free_item.lock().unwrap() = Some(mode_free_item.clone());
-                *state.mode_pro_item.lock().unwrap() = Some(mode_pro_item.clone());
+                *state.pro_unlocked_item.lock().unwrap() = Some(pro_unlocked_item.clone());
                 *state.demo_data_item.lock().unwrap() = Some(demo_data_item.clone());
                 *state.sandbox_item.lock().unwrap() = Some(sandbox_item.clone());
                 *state.open_menu_item.lock().unwrap() = Some(open_menu_item.clone());
@@ -256,13 +278,6 @@ pub fn run() {
             
             // Build menu
             let menu = if is_dev_mode {
-                let experience_submenu = Submenu::with_id_and_items(
-                    app,
-                    "experience_menu",
-                    "User Experience",
-                    true,
-                    &[&mode_free_item, &mode_pro_item]
-                )?;
                 let resize_1440 = MenuItem::with_id(app, "dev-resize-1440-900", "1440 x 900 px", true, None::<&str>)?;
                 let resize_2560 = MenuItem::with_id(app, "dev-resize-2560-1600", "2560 x 1600 px", true, None::<&str>)?;
                 let resize_submenu = Submenu::with_id_and_items(
@@ -272,6 +287,16 @@ pub fn run() {
                     true,
                     &[&resize_1440, &resize_2560]
                 )?;
+                let err_js_item = MenuItem::with_id(app, "dev-error-js", "JavaScript Error", true, None::<&str>)?;
+                let err_comms_item = MenuItem::with_id(app, "dev-error-comms", "React/Rust Communication Failure", true, None::<&str>)?;
+                let err_rust_item = MenuItem::with_id(app, "dev-error-rust", "Rust Error", true, None::<&str>)?;
+                let error_submenu = Submenu::with_id_and_items(
+                    app,
+                    "error_submenu",
+                    "Simulate Error",
+                    true,
+                    &[&err_js_item, &err_comms_item, &err_rust_item]
+                )?;
                 let restart_item = MenuItem::with_id(app, "dev-restart", "Restart Application", true, Some("CmdOrCtrl+Alt+R"))?;
                 let dev_submenu = Submenu::with_id_and_items(
                     app,
@@ -279,9 +304,11 @@ pub fn run() {
                     "Developer",
                     true,
                     &[
-                        &experience_submenu,
+                        &pro_unlocked_item,
                         &demo_data_item,
                         &sandbox_item,
+                        &PredefinedMenuItem::separator(app)?,
+                        &error_submenu,
                         &PredefinedMenuItem::separator(app)?,
                         &resize_submenu,
                         &PredefinedMenuItem::separator(app)?,
@@ -300,6 +327,8 @@ pub fn run() {
                 let id = event.id().as_ref();
                 if id == "about" {
                     let _ = app_handle.emit("menu-about", ());
+                } else if id == "settings" {
+                    let _ = app_handle.emit("menu-settings", ());
                 } else if id == "open" {
                     let _ = app_handle.emit("menu-open", ());
                 } else if id == "reveal" {
@@ -320,10 +349,13 @@ pub fn run() {
                     let _ = app_handle.emit("menu-move-to-trash", ());
                 } else if id == "reset_warnings" {
                     let _ = app_handle.emit("menu-reset-warnings", ());
-                } else if id == "experience-free" {
-                    let _ = app_handle.emit("menu-set-pro", false);
-                } else if id == "experience-pro" {
-                    let _ = app_handle.emit("menu-set-pro", true);
+                } else if id == "dev-pro-unlocked" {
+                    let state = app_handle.state::<AppMenuState>();
+                    let checked = {
+                        let guard = state.pro_unlocked_item.lock().unwrap();
+                        guard.as_ref().map(|x| x.is_checked().unwrap_or(false)).unwrap_or(false)
+                    };
+                    let _ = app_handle.emit("menu-set-pro", checked);
                 } else if id == "dev-demo-data" {
                     let state = app_handle.state::<AppMenuState>();
                     let checked = {
@@ -373,6 +405,12 @@ pub fn run() {
                             height: 1600.0,
                         }));
                     }
+                } else if id == "dev-error-js" {
+                    let _ = app_handle.emit("menu-trigger-js-error", ());
+                } else if id == "dev-error-comms" {
+                    let _ = app_handle.emit("menu-trigger-comms-error", ());
+                } else if id == "dev-error-rust" {
+                    let _ = app_handle.emit("menu-trigger-rust-error", ());
                 } else if id == "dev-restart" {
                     if let Some(window) = app_handle.get_webview_window("main") {
                         let _ = window.reload();

@@ -6,8 +6,7 @@ pub struct AppMenuState {
     pub move_to_trash_item: Mutex<Option<MenuItem<tauri::Wry>>>,
     pub select_folder_item: Mutex<Option<MenuItem<tauri::Wry>>>,
     pub scan_whole_disk_item: Mutex<Option<MenuItem<tauri::Wry>>>,
-    pub mode_free_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
-    pub mode_pro_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
+    pub pro_unlocked_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
     pub demo_data_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
     pub sandbox_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
     pub open_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
@@ -22,8 +21,7 @@ impl AppMenuState {
             move_to_trash_item: Mutex::new(None),
             select_folder_item: Mutex::new(None),
             scan_whole_disk_item: Mutex::new(None),
-            mode_free_item: Mutex::new(None),
-            mode_pro_item: Mutex::new(None),
+            pro_unlocked_item: Mutex::new(None),
             demo_data_item: Mutex::new(None),
             sandbox_item: Mutex::new(None),
             open_menu_item: Mutex::new(None),
@@ -98,18 +96,11 @@ pub fn update_pro_status(app: AppHandle, is_pro: bool) {
     }
 
     // Update CheckMenuItem states
-    let free_item = {
-        let guard = state.mode_free_item.lock().unwrap();
+    let pro_unlocked_item = {
+        let guard = state.pro_unlocked_item.lock().unwrap();
         guard.clone()
     };
-    if let Some(item) = free_item {
-        let _ = item.set_checked(!is_pro);
-    }
-    let pro_item = {
-        let guard = state.mode_pro_item.lock().unwrap();
-        guard.clone()
-    };
-    if let Some(item) = pro_item {
+    if let Some(item) = pro_unlocked_item {
         let _ = item.set_checked(is_pro);
     }
 }

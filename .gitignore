@@ -41,3 +41,4 @@ scratch/
 # Lighthouse reports
 reports/
 
+.vercel

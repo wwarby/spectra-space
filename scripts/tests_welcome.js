@@ -8,6 +8,12 @@ import assert from 'assert';
     viewport: { width: 1020, height: 720 }
   });
   const page = await context.newPage();
+  page.on('pageerror', exception => {
+    console.error(`Uncaught exception:`, exception);
+  });
+  page.on('console', msg => {
+    console.log(`BROWSER CONSOLE: [${msg.type()}] ${msg.text()}`);
+  });
 
   const logStep = (stepName) => console.log(`✓ [Step Passed] ${stepName}`);
   const logError = (name, err) => console.error(`✗ [Step Failed] ${name}:`, err);
@@ -53,6 +59,33 @@ import assert from 'assert';
     const welcomeUpgradeBanner = page.locator('div[class*="proUpgradeNudgeBanner"]');
     await welcomeUpgradeBanner.waitFor({ state: 'visible', timeout: 5000 });
     logStep("Successfully cancelled scan and returned to the welcome screen.");
+
+    // ----------------------------------------------------
+    // Scenario: Backdrop Click on Welcome Screen When User Hasn't Scanned
+    // ----------------------------------------------------
+    console.log("Navigating to welcome screen for backdrop click test (no scan)...");
+    await page.goto('http://localhost:1420');
+
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-pro', 'false');
+    });
+    await page.reload();
+    await page.waitForTimeout(1000);
+
+    // Verify we are on the welcome screen
+    const welcomeScreen = page.locator('div[class*="welcomeScreen"]');
+    await welcomeScreen.waitFor({ state: 'visible', timeout: 5000 });
+
+    // Perform backdrop click (clicking exactly on the welcome screen container outside the card)
+    console.log("Clicking the welcome screen background...");
+    await welcomeScreen.click({ position: { x: 5, y: 5 } });
+    await page.waitForTimeout(500);
+
+    // Assert that we are STILL on the welcome screen (upgrade banner is still visible)
+    const welcomeUpgradeBannerAfterClick = page.locator('div[class*="proUpgradeNudgeBanner"]');
+    assert.ok(await welcomeUpgradeBannerAfterClick.isVisible(), "Should remain on the welcome screen after background click if no scan was performed");
+    logStep("Backdrop click ignored when no scan has been performed in current session.");
 
     // ----------------------------------------------------
     // Scenario: Welcome Screen in Free Mode
