@@ -1,5 +1,6 @@
 "use client";
 
+import React, { useState, useEffect } from 'react';
 import { FolderOpen, Columns, List, LayoutGrid, PieChart, Copy, HardDrive } from 'lucide-react';
 import Badge from '../../atoms/Badge/Badge';
 import Button from '../../atoms/Button/Button';
@@ -9,6 +10,24 @@ import styles from './HomePage.module.css';
 
 export default function HomePage({ lang, dict }) {
   const t = (key) => dict?.[key] || key;
+  const [price, setPrice] = useState(t('pro_price_localized'));
+
+  useEffect(() => {
+    const cached = sessionStorage.getItem('ss_price_cache');
+    if (cached) {
+      setPrice(cached);
+      return;
+    }
+    fetch(`/api/detect-price?lang=${lang}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.price) {
+          setPrice(data.price);
+          sessionStorage.setItem('ss_price_cache', data.price);
+        }
+      })
+      .catch(() => {});
+  }, [lang]);
   const getLocalizedLink = (targetTab) => {
     let path = targetTab === 'home' ? '' : `/${targetTab}`;
     return lang === 'en' ? (path || '/') : `/${lang}${path}`;
@@ -47,7 +66,7 @@ export default function HomePage({ lang, dict }) {
             </Button>
           </div>
           <p className={styles['hero-microcopy']}>
-            {t('hero_free_note').replace('{price}', t('pro_price_localized'))}
+            {t('hero_free_note').replace('{price}', price)}
             {' '}
             <a href={getLocalizedLink('pricing')} className={styles['hero-pricing-link']}>
               {t('btn_see_pricing')}

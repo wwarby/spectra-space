@@ -12,7 +12,24 @@ import styles from './FeaturesPage.module.css';
 
 export default function FeaturesPage({ lang = 'en', dict }) {
   const t = (key) => dict?.[key] || key;
-  const price = t('pro_price_localized');
+  const [price, setPrice] = useState(t('pro_price_localized'));
+
+  useEffect(() => {
+    const cached = sessionStorage.getItem('ss_price_cache');
+    if (cached) {
+      setPrice(cached);
+      return;
+    }
+    fetch(`/api/detect-price?lang=${lang}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.price) {
+          setPrice(data.price);
+          sessionStorage.setItem('ss_price_cache', data.price);
+        }
+      })
+      .catch(() => {});
+  }, [lang]);
 
   const slides = [
     {
