@@ -21,6 +21,7 @@ export APPLE_SIGNING_IDENTITY="$SIGNING_IDENTITY"
 export APPLE_PROVISIONING_PROFILE="$PROVISIONING_PROFILE_PATH"
 export TAURI_SIGNING_IDENTITY="$SIGNING_IDENTITY"
 export CI=true
+export CI=true
 
 echo "=== 3. Cleaning and Installing Dependencies ==="
 npm install

@@ -55,6 +55,17 @@ function ProStatusProvider({ children }) {
           invoke("fetch_pro_price").catch((err) => {
             console.error("Failed to fetch StoreKit price:", err);
           });
+          // Retrieve app store purchase transaction ID if it exists
+          invoke("get_appstore_purchase")
+            .then((txId) => {
+              if (txId) {
+                setTransactionId(txId);
+                setIsPro(true);
+              }
+            })
+            .catch((err) => {
+              console.error("Failed to fetch App Store purchase:", err);
+            });
         } else {
           // Unsandboxed (direct) build: set hardcoded USD price, and check license status
           setLocalizedPrice("$9.99");

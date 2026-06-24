@@ -196,6 +196,10 @@ function cleanupMockFiles() {
       const end = (index) => {
         window.__TAURI_INTERNALS__.runCallback(channelId, { index, end: true });
       };
+
+      if (window.__mockDownloadBehavior === "fail") {
+        throw new Error("Mock download connection timed out");
+      }
       
       try {
         // Fetch the local JSON manifest to resolve download URL
@@ -230,11 +234,17 @@ function cleanupMockFiles() {
           send(index++, { event: "Progress", data: { chunkLength: value.length } });
         }
 
+        if (window.__mockDownloadBehavior === "hang") {
+          // Never resolve or call end
+          return new Promise(() => {});
+        }
+
         send(index++, { event: "Finished" });
         end(index++);
       } catch (err) {
         console.error("Mock download_and_install failed:", err);
         end(0);
+        throw err;
       }
       
       return Promise.resolve();
@@ -248,6 +258,7 @@ function cleanupMockFiles() {
     window.__updaterChecked = false;
     window.__updaterDownloadStarted = false;
     window.__relaunchAppCalled = false;
+    window.__mockDownloadBehavior = null;
   });
 
   const page = await context.newPage();
@@ -279,6 +290,7 @@ function cleanupMockFiles() {
     // ----------------------------------------------------
     // Scenario 1: Manual check via Settings Modal
     // ----------------------------------------------------
+    console.log("\n--- Scenario 1: Manual check and Relaunch ---");
     console.log("Opening Settings dialog...");
     await page.evaluate(() => {
       window.__triggerMenuEvent("menu-settings");
@@ -302,10 +314,15 @@ function cleanupMockFiles() {
     logStep("Update modal is visible.");
 
     // Check version description and changelog
-    const versionBadgeText = await page.locator('div[class*="versionBadge"]').innerText();
+    const versionBadge = page.locator('div[class*="versionBadge"]');
+    const versionBadgeText = await versionBadge.innerText();
     console.log("Version badge:", versionBadgeText);
-    assert.ok(versionBadgeText.includes("0.1.46"), "Should mention new version 0.1.46");
-    logStep("Correct update version displayed.");
+    assert.strictEqual(
+      versionBadgeText.trim(),
+      "Version 0.1.46 is now available (you have 0.1.45).",
+      "Version badge should display format 'Version {version} is now available (you have {current}).'"
+    );
+    logStep("Correct update version badge format displayed.");
 
     const changelogBody = await page.locator('div[class*="changelogBody"]').innerText();
     assert.ok(changelogBody.includes("Friction-free auto-update test passing"), "Changelog should render remote notes");
@@ -332,6 +349,131 @@ function cleanupMockFiles() {
     assert.strictEqual(updaterDownloadStarted, true, "Tauri updater download and install command should have been called");
     
     logStep("All update stages called correct IPC commands.");
+
+    // ----------------------------------------------------
+    // Scenario 2: UpdateModal cancel / dismiss behavior
+    // ----------------------------------------------------
+    console.log("\n--- Scenario 2: Cancel/dismiss behavior ---");
+    // Reload to clear active UpdateModal state
+    await page.reload();
+    await page.waitForTimeout(500);
+
+    // Open settings and check again
+    await page.evaluate(() => {
+      window.__triggerMenuEvent("menu-settings");
+    });
+    await settingsTitle.waitFor({ state: "visible", timeout: 5000 });
+    await page.click('button:has-text("Updates")');
+    await page.waitForTimeout(200);
+
+    console.log("Triggering update check for cancel test...");
+    await page.click('button:has-text("Check for Updates")');
+    await updateTitle.waitFor({ state: "visible", timeout: 5000 });
+
+    const closeBtn = page.locator('button[class*="closeBtn"]');
+    const laterBtn = page.locator('button[class*="laterBtn"]');
+
+    // Verify close buttons are visible in idle status
+    await closeBtn.waitFor({ state: "visible", timeout: 2000 });
+    await laterBtn.waitFor({ state: "visible", timeout: 2000 });
+    logStep("Cancel and Close buttons are visible in idle state.");
+
+    console.log("Clicking 'Update Later'...");
+    await laterBtn.click();
+    await updateTitle.waitFor({ state: "hidden", timeout: 5000 });
+    logStep("Update modal successfully dismissed via 'Update Later' button.");
+
+    // ----------------------------------------------------
+    // Scenario 3: UpdateModal error state during download
+    // ----------------------------------------------------
+    console.log("\n--- Scenario 3: Error state during download ---");
+    await page.evaluate(() => {
+      window.__mockDownloadBehavior = "fail";
+    });
+
+    // Open settings and check again
+    await page.evaluate(() => {
+      window.__triggerMenuEvent("menu-settings");
+    });
+    await settingsTitle.waitFor({ state: "visible", timeout: 5000 });
+    await page.click('button:has-text("Updates")');
+    await page.waitForTimeout(200);
+
+    console.log("Triggering update check for error test...");
+    await page.click('button:has-text("Check for Updates")');
+    await updateTitle.waitFor({ state: "visible", timeout: 5000 });
+
+    console.log("Clicking 'Update and Relaunch' (failing download)...");
+    await page.click('button:has-text("Update and Relaunch")');
+
+    // Wait for the error block to appear
+    const errorBox = page.locator('div[class*="errorBox"]');
+    await errorBox.waitFor({ state: "visible", timeout: 5000 });
+    const errorText = await errorBox.textContent();
+    console.log("Error text:", errorText);
+    logStep("Error message container is visible with error text.");
+
+    // Verify Close button (X) and Cancel button are visible in error state
+    await closeBtn.waitFor({ state: "visible", timeout: 2000 });
+    const actionsCancelBtn = page.locator('div[class*="actions"] button:has-text("Cancel")');
+    await actionsCancelBtn.waitFor({ state: "visible", timeout: 2000 });
+    logStep("Close X button and Cancel action button are visible in error state.");
+
+    console.log("Dismissing error modal via Cancel button...");
+    // Remove dev-error-overlay if it appeared due to Sentry captureException
+    await page.evaluate(() => {
+      const overlay = document.getElementById('dev-error-overlay');
+      if (overlay) overlay.remove();
+    });
+    await actionsCancelBtn.click();
+    await updateTitle.waitFor({ state: "hidden", timeout: 5000 });
+    logStep("Update modal dismissed from error state.");
+
+    // ----------------------------------------------------
+    // Scenario 4: UpdateModal locked during download
+    // ----------------------------------------------------
+    console.log("\n--- Scenario 4: Locked during download ---");
+    await page.evaluate(() => {
+      window.__mockDownloadBehavior = "hang";
+    });
+
+    // Open settings and check again
+    await page.evaluate(() => {
+      window.__triggerMenuEvent("menu-settings");
+    });
+    await settingsTitle.waitFor({ state: "visible", timeout: 5000 });
+    await page.click('button:has-text("Updates")');
+    await page.waitForTimeout(200);
+
+    console.log("Triggering update check for locked test...");
+    await page.click('button:has-text("Check for Updates")');
+    await updateTitle.waitFor({ state: "visible", timeout: 5000 });
+
+    console.log("Clicking 'Update and Relaunch' (hanging download)...");
+    await page.click('button:has-text("Update and Relaunch")');
+
+    // Wait for the download status
+    await progressLabel.waitFor({ state: "visible", timeout: 5000 });
+    logStep("Currently downloading...");
+
+    // Verify close buttons are HIDDEN / NOT visible during download
+    const closeBtnVisible = await closeBtn.isVisible();
+    const laterBtnCount = await page.locator('button[class*="laterBtn"]').count();
+    assert.strictEqual(closeBtnVisible, false, "Close X button must be hidden during download");
+    assert.strictEqual(laterBtnCount, 0, "Update Later button must not be rendered during download");
+    logStep("Dismissal controls are locked (hidden) during active download.");
+
+    // Try to trigger backdrop click and assert it does not close the modal
+    console.log("Attempting to click backdrop overlay...");
+    const overlay = page.locator('div[class*="modalOverlay"]');
+    if (await overlay.count() > 0) {
+      await overlay.click({ position: { x: 5, y: 5 } });
+      await page.waitForTimeout(500);
+      assert.ok(await updateTitle.isVisible(), "Modal must remain open after backdrop click during download");
+      logStep("Backdrop click is disabled during download.");
+    } else {
+      logStep("No backdrop overlay found to click (or backdrop not dismissible).");
+    }
 
     await browser.close();
     cleanupMockFiles();

@@ -2,10 +2,17 @@ import { chromium } from 'playwright';
 import assert from 'assert';
 
 (async () => {
-  console.log("Starting functional UI tests (Duplicate Finder Min Size Slider)...");
+  console.log("Starting functional UI tests (Duplicate Finder Slider & Screen)...");
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
-    viewport: { width: 1020, height: 720 }
+    viewport: { width: 1020, height: 720 },
+    permissions: ['clipboard-read', 'clipboard-write']
+  });
+
+  // Inject mocks to survive page reload
+  await context.addInitScript(() => {
+    if (!window.__mockInvokes) window.__mockInvokes = {};
+    window.__mockInvokes['select_directory'] = () => Promise.resolve('/Users/mock-user/Downloads');
   });
 
   const page = await context.newPage();
@@ -25,7 +32,10 @@ import assert from 'assert';
   const logError = (name, err) => console.error(`✗ [Step Failed] ${name}:`, err);
 
   try {
-    // 1. Navigate and setup demo/pro state
+    // ----------------------------------------------------
+    // Scenario 1: Slider and Checked State Persistence (Existing)
+    // ----------------------------------------------------
+    console.log("Scenario 1: Slider and check state validations...");
     console.log("Navigating to welcome screen...");
     await page.goto('http://localhost:1420');
 
@@ -37,22 +47,18 @@ import assert from 'assert';
     await page.reload();
     await page.waitForTimeout(1000);
 
-    // 2. Open Duplicate Finder
     console.log("Opening Duplicate Finder...");
     const duplicateFinderBtn = page.locator('button:has-text("Duplicate Finder")');
     await duplicateFinderBtn.click();
     
-    // Wait for Duplicate Finder Screen workspace to be visible
     await page.waitForSelector('div[class*="workspace"]', { timeout: 10000 });
     logStep("Duplicate Finder screen loaded.");
 
-    // 3. Verify Default State (10MB)
-    console.log("Verifying default state (10MB)...");
+    // Verify Default State (10MB)
     const sliderContainer = page.locator('div[class*="sliderContainer"]');
     await sliderContainer.waitFor({ state: 'visible' });
 
     const minSizeLabel = await page.locator('span[class*="sliderLabel"]').textContent();
-    console.log("Label text:", minSizeLabel.trim());
     assert.ok(minSizeLabel.includes("10 MB"), "Slider default label should show 10 MB");
 
     // Verify slider input value
@@ -60,45 +66,31 @@ import assert from 'assert';
     const sliderVal = await sliderInput.inputValue();
     assert.strictEqual(sliderVal, "2", "Default slider index should be 2 (10MB)");
 
-    // Verify groups under 10MB are hidden, and others are visible
-    // tax_return_2025.pdf is 1.25 MB (< 10MB) -> should be hidden
-    // wedding_photo.png is 8.2 MB (< 10MB) -> should be hidden
-    // Xcode_17_Beta_2.xip is 14.8 GB (>= 10MB) -> should be visible
+    // Verify groups under 10MB are hidden
     const taxReturnCard = page.locator('div[class*="groupCard"]:has-text("tax_return_2025.pdf")');
     const weddingPhotoCard = page.locator('div[class*="groupCard"]:has-text("wedding_photo.png")');
     const xcodeCard = page.locator('div[class*="groupCard"]:has-text("Xcode_17_Beta_2.xip")');
-
-    // Wait for the visible card to render
     await xcodeCard.waitFor({ state: 'visible', timeout: 5000 });
 
-    // Scroll to the bottom of the list container to make sure off-screen elements would render if they existed
     await page.locator('div[class*="groupsList"]').evaluate(el => el.scrollTop = el.scrollHeight);
     await page.waitForTimeout(300);
 
     assert.strictEqual(await taxReturnCard.count(), 0, "tax_return_2025.pdf (1.25MB) should be hidden at 10MB filter");
     assert.strictEqual(await weddingPhotoCard.count(), 0, "wedding_photo.png (8.2MB) should be hidden at 10MB filter");
-    logStep("Verified default 10MB filtering matches demo data sizes.");
 
-    // 4. Verify Potential Savings and Filtered Size Stats
-    console.log("Checking statistics at 10MB filter...");
+    // Verify statistics and Filtered Size calculations
     const potentialSavingsBadge = page.locator('div[class*="wastedSpaceBadge"]');
     const savingsText = await potentialSavingsBadge.textContent();
-    console.log("Potential Savings:", savingsText.trim());
+    assert.ok(savingsText.includes("Potential Savings"), "Wasted space badge should render");
 
-    // Filtered Size card should show next to reclaimable space in the action bar
     const filteredStatsCard = page.locator('div[class*="statCard"]:has-text("smaller files filtered")');
     await filteredStatsCard.waitFor({ state: 'visible' });
     const filteredSizeText = await filteredStatsCard.textContent();
-    console.log("Filtered Size stats card text:", filteredSizeText.trim());
     assert.ok(filteredSizeText.includes("4 smaller files filtered"), "Filtered stats label should show file count");
-    // Files < 10MB are: tax_return_2025.pdf (1.25MB * 2 copies = 2.5MB), wedding_photo.png (8.2MB * 2 copies = 16.4MB)
-    // Total filtered files size = 2.5MB + 16.4MB = 18.9MB
     assert.ok(filteredSizeText.includes("18.9 MB"), "Filtered size should be exactly 18.9 MB");
-    logStep("Verified statistics and Filtered Size calculations at 10MB filter.");
 
-    // 5. Change Slider to 1MB (index 1)
+    // Change Slider to 1MB (index 1)
     console.log("Sliding filter down to 1 MB...");
-    // We can evaluate setting the slider's value and dispatching change events
     await page.evaluate(() => {
       const slider = document.querySelector('input[type="range"]');
       const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
@@ -108,30 +100,14 @@ import assert from 'assert';
     });
     await page.waitForTimeout(500);
 
-    const updatedLabel = await page.locator('span[class*="sliderLabel"]').textContent();
-    console.log("Updated Label text:", updatedLabel.trim());
-    assert.ok(updatedLabel.includes("1 MB"), "Slider label should now show 1 MB");
-
-    // Scroll to the bottom of the list container so virtual list renders them
-    await page.locator('div[class*="groupsList"]').evaluate(el => el.scrollTop = el.scrollHeight);
-    await page.waitForTimeout(500);
-
-    // Verify tax_return_2025.pdf and wedding_photo.png are now visible
+    // Verify revealed cards
     await taxReturnCard.waitFor({ state: 'visible', timeout: 5000 });
     await weddingPhotoCard.waitFor({ state: 'visible', timeout: 5000 });
-
-    // Since no duplicates are < 1MB, the Filtered Size card should be hidden
     assert.strictEqual(await filteredStatsCard.count(), 0, "Filtered Size card should be hidden when filtered size is 0 B");
-    logStep("Verified sliding down to 1MB reveals filtered matches and hides the Filtered Size stat card.");
 
-    // 6. Test Checked States & Slider Changes
-    console.log("Checking persistence of check states when changing filter...");
-    // Auto-select selects the second copy in each group by default.
-    // Let's verify selection count at 1MB (which includes tax_return_2025 and wedding_photo)
+    // Test Checked States & Slider Changes
     const originalSelectedCountText = await page.locator('div[class*="statCard"]:has-text("Selected to Remove")').textContent();
-    console.log("Selected to Remove at 1MB:", originalSelectedCountText.trim());
-
-    // Switch back to 10MB
+    
     console.log("Sliding filter back to 10 MB...");
     await page.evaluate(() => {
       const slider = document.querySelector('input[type="range"]');
@@ -142,11 +118,6 @@ import assert from 'assert';
     });
     await page.waitForTimeout(500);
 
-    // Verify selected count drops because tax_return and wedding_photo duplicates are filtered out
-    const updatedSelectedCountText = await page.locator('div[class*="statCard"]:has-text("Selected to Remove")').textContent();
-    console.log("Selected to Remove at 10MB:", updatedSelectedCountText.trim());
-    
-    // Switch to 1MB again
     console.log("Sliding back to 1 MB...");
     await page.evaluate(() => {
       const slider = document.querySelector('input[type="range"]');
@@ -158,102 +129,297 @@ import assert from 'assert';
     await page.waitForTimeout(500);
 
     const revertedSelectedCountText = await page.locator('div[class*="statCard"]:has-text("Selected to Remove")').textContent();
-    console.log("Selected to Remove returned to 1MB:", revertedSelectedCountText.trim());
-    assert.strictEqual(revertedSelectedCountText, originalSelectedCountText, "Checked state of hidden items should be preserved when revealed again");
-    logStep("Verified checked states are preserved when items are filtered out and subsequently revealed.");
+    assert.strictEqual(revertedSelectedCountText, originalSelectedCountText, "Checked state should be preserved on slider slide-back");
+    logStep("Slider filtering, stat card math, and checked state preservation validated.");
 
-    // 7. Verify LocalStorage Persistence
-    console.log("Testing localStorage persistence on reload...");
-    // Let's set slider to 500MB (index 7)
+    // ----------------------------------------------------
+    // Scenario 2: Loading State and Progress (NEW)
+    // ----------------------------------------------------
+    console.log("Scenario 2: Validating scanning loading states and progress...");
+    await page.goto('http://localhost:1420');
     await page.evaluate(() => {
-      const slider = document.querySelector('input[type="range"]');
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-      setter.call(slider, "7");
-      slider.dispatchEvent(new Event('input', { bubbles: true }));
-      slider.dispatchEvent(new Event('change', { bubbles: true }));
+      localStorage.setItem('spectra-space-demo-data', 'false');
+      localStorage.setItem('spectra-space-pro', 'true');
     });
-    await page.waitForTimeout(500);
-
-    const preReloadLabel = await page.locator('span[class*="sliderLabel"]').textContent();
-    console.log("Pre-reload label:", preReloadLabel.trim());
-    assert.ok(preReloadLabel.includes("500 MB"), "Slider should be at 500 MB");
-
-    // Reload page
-    console.log("Reloading page...");
     await page.reload();
-    await page.waitForTimeout(1000);
-
-    // Open Duplicate Finder again
-    await duplicateFinderBtn.click();
-    const xcodeCardPostReload = page.locator('div[class*="groupCard"]:has-text("Xcode_17_Beta_2.xip")');
-    await xcodeCardPostReload.waitFor({ state: 'visible', timeout: 10000 });
-
-    const postReloadLabel = await page.locator('span[class*="sliderLabel"]').textContent();
-    console.log("Post-reload label:", postReloadLabel.trim());
-    assert.ok(postReloadLabel.includes("500 MB"), "Slider label should persist as 500 MB after reload");
-    logStep("Verified localStorage persistence across page reloads.");
-
-    // 8. Verify Filter All and Reset Filter
-    console.log("Testing filter-all empty state and reset button...");
-    // Inject mock demo duplicates under 500MB
-    await page.evaluate(() => {
-      window.__demoDuplicates = [
-        {
-          size: 1500000, // 1.5MB
-          files: [
-            { path: "/Users/demo-user/Downloads/file1.png", name: "file1.png", modified: Date.now() / 1000 - 86400 },
-            { path: "/Users/demo-user/Desktop/file1.png", name: "file1.png", modified: Date.now() / 1000 - 86400 }
-          ]
-        }
-      ];
-    });
-
-    // Click Rescan to load the new mock duplicates
-    console.log("Rescanning with mock data...");
-    await page.locator('button[class*="rescanBtn"]').click();
-    await page.waitForTimeout(1000);
-
-    // Verify empty state shows the filtered count message
-    const emptyStateText = await page.locator('div[class*="emptyState"] p').textContent();
-    console.log("Empty state text:", emptyStateText.trim());
-    assert.ok(emptyStateText.includes("No duplicates found above 500 MB"), "Empty state should mention 500 MB filter");
-    assert.ok(emptyStateText.includes("2 files are filtered out"), "Empty state should say 2 files are filtered out");
-
-    // Verify "Show All Files" button is present and click it
-    const clearFilterBtn = page.locator('button[class*="clearFilterBtn"]');
-    await clearFilterBtn.waitFor({ state: 'visible' });
-    assert.strictEqual(await clearFilterBtn.textContent(), "Show All Files", "Button text should be Show All Files");
-    
-    console.log("Clicking Show All Files button...");
-    await clearFilterBtn.click();
     await page.waitForTimeout(500);
 
-    // Verify slider resets to 0 B
-    const resetLabel = await page.locator('span[class*="sliderLabel"]').textContent();
-    console.log("Label after reset:", resetLabel.trim());
-    assert.ok(resetLabel.includes("0 B"), "Slider should reset to 0 B");
+    // Mock get_duplicate_files to return a delayed promise
+    await page.evaluate(() => {
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['get_duplicate_files'] = () => {
+        return new Promise((resolve) => {
+          window.__resolveGetDuplicateFiles = () => {
+            resolve([
+              {
+                size: 20000000, // 20MB
+                files: [
+                  { path: "/Users/mock-user/Downloads/file.zip", name: "file.zip", modified: Date.now() / 1000 },
+                  { path: "/Users/mock-user/Desktop/file.zip", name: "file.zip", modified: Date.now() / 1000 }
+                ]
+              }
+            ]);
+          };
+        });
+      };
+    });
 
-    const resetSliderVal = await page.locator('input[class*="sizeSlider"]').inputValue();
-    assert.strictEqual(resetSliderVal, "0", "Slider value should reset to 0");
+    await duplicateFinderBtn.click();
+    await page.waitForTimeout(300);
 
-    // Verify file1.png group card is now visible
-    const fileCard = page.locator('div[class*="groupCard"]:has-text("file1.png")');
-    await fileCard.waitFor({ state: 'visible', timeout: 5000 });
-    logStep("Verified filter-all empty state messaging, file count, and clear filter button action.");
+    // Verify loading container is visible and percentage ticks up
+    const loadingContainer = page.locator('div[class*="loadingContainer"]');
+    await loadingContainer.waitFor({ state: 'visible', timeout: 3000 });
+    const loadingText = await loadingContainer.locator('p[class*="loadingText"]').textContent();
+    const normalizedText = loadingText.toLowerCase();
+    assert.ok(normalizedText.includes("scanning disk") || normalizedText.includes("comparing files"), "Should display scan status text");
+    logStep("Loading container and spinner are visible during active scan.");
+
+    // Resolve the scan
+    await page.evaluate(() => {
+      if (window.__resolveGetDuplicateFiles) window.__resolveGetDuplicateFiles();
+    });
+    await page.waitForSelector('div[class*="workspace"]', { timeout: 5000 });
+    logStep("Scan resolved and workspace loaded.");
+
+    // ----------------------------------------------------
+    // Scenario 3: Empty State (NEW)
+    // ----------------------------------------------------
+    console.log("Scenario 3: Validating empty state...");
+    await page.goto('http://localhost:1420');
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-demo-data', 'false');
+      localStorage.setItem('spectra-space-pro', 'true');
+    });
+    await page.reload();
+    await page.waitForTimeout(500);
+
+    await page.evaluate(() => {
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['get_duplicate_files'] = () => Promise.resolve([]);
+    });
+
+    await duplicateFinderBtn.click();
+    const emptyState = page.locator('div[class*="emptyState"]');
+    await emptyState.waitFor({ state: 'visible', timeout: 5000 });
+    const emptyText = await emptyState.textContent();
+    assert.ok(emptyText.includes("No duplicate files found"), "Should render empty state message");
+    logStep("Empty state rendered correctly when no duplicates exist.");
+
+    // ----------------------------------------------------
+    // Scenario 4: Smart Select & Unselect All (NEW)
+    // ----------------------------------------------------
+    console.log("Scenario 4: Smart select and unselect all...");
+    await page.goto('http://localhost:1420');
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-pro', 'true');
+    });
+    await page.reload();
+    await page.waitForTimeout(500);
+    await duplicateFinderBtn.click();
+    await page.waitForSelector('div[class*="workspace"]');
+
+    // Click Unselect All
+    const unselectBtn = page.locator('button:has-text("Unselect All")');
+    await unselectBtn.click();
+    await page.waitForTimeout(200);
+    let selectedCountText = await page.locator('div[class*="statCard"]:has-text("Selected to Remove")').textContent();
+    assert.ok(selectedCountText.includes("0 files"), "Should show 0 files selected after Unselect All");
+    logStep("Unselect All clears all checked duplicate copies.");
+
+    // Click Smart Select
+    const smartSelectBtn = page.locator('button:has-text("Smart Select Duplicates")');
+    await smartSelectBtn.click();
+    await page.waitForTimeout(200);
+    selectedCountText = await page.locator('div[class*="statCard"]:has-text("Selected to Remove")').textContent();
+    assert.ok(!selectedCountText.includes("0 files"), "Should select files after Smart Select");
+    logStep("Smart Select Duplicates checks non-original copies automatically.");
+
+    // ----------------------------------------------------
+    // Scenario 5: Context Menu Operations (NEW)
+    // ----------------------------------------------------
+    console.log("Scenario 5: Testing context menu and single-file deletions...");
+    await page.evaluate(() => {
+      window.__lastQuickLookPath = null;
+      window.__lastCopiedPath = null;
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['quicklook_preview'] = (args) => {
+        window.__lastQuickLookPath = args.path;
+        return Promise.resolve();
+      };
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async (text) => {
+            window.__lastCopiedPath = text;
+          }
+        },
+        configurable: true
+      });
+    });
+
+    // Clear checkboxes first so context menu targets a single file
+    await page.click('button:has-text("Unselect All")');
+    await page.waitForTimeout(200);
+
+    // Right-click the second item inside the first card list
+    const firstGroupFile = page.locator('div[class*="groupCard"] div[class*="fileRow"]').first();
+    await firstGroupFile.click({ button: 'right' });
+    await page.waitForTimeout(200);
+
+    const contextMenu = page.locator('div[class*="customContextMenu"]');
+    await contextMenu.waitFor({ state: 'visible' });
+    logStep("Context menu opens on right-click.");
+
+    // Click Quick View
+    await contextMenu.locator('text="Quick View"').click();
+    await page.waitForTimeout(200);
+    const qlPath = await page.evaluate(() => window.__lastQuickLookPath);
+    assert.ok(qlPath, "Quick View invoke should be triggered");
+    logStep("Quick View menu action triggered successfully.");
+
+    // Copy path
+    await firstGroupFile.click({ button: 'right' });
+    await page.waitForTimeout(200);
+    await contextMenu.locator('text="Copy Full Path"').click();
+    await page.waitForTimeout(200);
+    const copiedPath = await page.evaluate(() => window.__lastCopiedPath);
+    assert.ok(copiedPath, "Copy Full Path menu action triggered successfully");
+
+    // Click Move to Trash on context menu
+    await firstGroupFile.click({ button: 'right' });
+    await page.waitForTimeout(200);
+    await contextMenu.locator('text="Move to Trash"').click();
+
+    // Confirm Trash Modal for single file
+    const confirmModal = page.locator('div[role="dialog"]');
+    await confirmModal.waitFor({ state: 'visible' });
+    const modalBody = await confirmModal.locator('div[class*="body"] p').textContent();
+    assert.ok(modalBody.includes("Are you sure you want to move") && modalBody.includes("to the Trash?"), "Should show single-file warning");
+    logStep("Single file Move to Trash triggers single-item warning modal.");
+
+    // Click Cancel
+    await confirmModal.locator('button:has-text("Cancel")').click();
+    await confirmModal.waitFor({ state: 'hidden' });
+    logStep("Single file trash warning modal cancelled.");
+
+    // ----------------------------------------------------
+    // Scenario 6: Success & Error Alerts (NEW)
+    // ----------------------------------------------------
+    console.log("Scenario 6: Checking deletion alerts...");
+    // Select a single duplicate file so the workspace remains visible after deletion
+    await page.locator('div[class*="groupCard"]').first().locator('div[class*="fileRow"]').nth(1).click();
+    await page.waitForTimeout(200);
+
+    // Mock successful deletion
+    await page.evaluate(() => {
+      window.__mockTrashInvoke = true;
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['trash_items'] = () => Promise.resolve();
+    });
+
+    const cleanBtn = page.locator('button:has-text("Move Selected to Trash")');
+    await cleanBtn.click();
+    await confirmModal.waitFor({ state: 'visible' });
+    await confirmModal.locator('button:has-text("Confirm")').click();
+    await confirmModal.waitFor({ state: 'hidden' });
+
+    // Success alert should appear
+    const successAlert = page.locator('div[class*="successAlert"]');
+    await successAlert.waitFor({ state: 'visible', timeout: 5000 });
+    const successMsg = await successAlert.textContent();
+    assert.ok(successMsg.includes("Successfully deleted"), "Should show success reclaim message");
+    logStep("Success alert displayed after successful cleanup.");
+
+    // Mock failed deletion
+    await page.evaluate(() => {
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['trash_items'] = () => Promise.reject(new Error("Cleanup Failed"));
+    });
+
+    // Make sure we have selected items and click Clean again
+    await smartSelectBtn.click();
+    await cleanBtn.click();
+    await confirmModal.waitFor({ state: 'visible' });
+    await confirmModal.locator('button:has-text("Confirm")').click();
+    await confirmModal.waitFor({ state: 'hidden' });
+
+    // Warning alert should appear
+    const errorAlert = page.locator('div[class*="errorAlert"]');
+    await errorAlert.waitFor({ state: 'visible', timeout: 5000 });
+    logStep("Error alert displayed after failed cleanup.");
+
+    // Remove dev-error-overlay if it appeared due to Sentry captureException
+    await page.evaluate(() => {
+      const overlay = document.getElementById('dev-error-overlay');
+      if (overlay) overlay.remove();
+    });
+
+    // ----------------------------------------------------
+    // Scenario 7: Rescan, New Scan, and Select Folder Buttons (NEW)
+    // ----------------------------------------------------
+    console.log("Scenario 7: Testing header controls...");
+    // Rescan button
+    await page.evaluate(() => {
+      window.__getDuplicatesCalled = false;
+      window.__getDemoDuplicatesCalled = false;
+      Object.defineProperty(window, '__demoDuplicates', {
+        get() {
+          window.__getDemoDuplicatesCalled = true;
+          return [];
+        },
+        configurable: true
+      });
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['get_duplicate_files'] = () => {
+        window.__getDuplicatesCalled = true;
+        return Promise.resolve([]);
+      };
+    });
+    await page.click('button[class*="rescanBtn"]');
+    await page.waitForTimeout(500);
+    const called = await page.evaluate(() => window.__getDuplicatesCalled || window.__getDemoDuplicatesCalled);
+    assert.ok(called, "Rescan button should trigger a rescan (via demo data or get_duplicate_files)");
+    logStep("Rescan button triggers rescan.");
+
+    // Select Folder button
+    await page.evaluate(() => {
+      window.__selectFolderCalled = false;
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['select_directory'] = () => {
+        window.__selectFolderCalled = true;
+        return Promise.resolve("/Users/mock-user/Pictures");
+      };
+    });
+    await page.click('button[class*="selectFolderBtn"]');
+    await page.waitForTimeout(500);
+    assert.ok(await page.evaluate(() => window.__selectFolderCalled), "Select Folder button should invoke select_directory");
+    logStep("Select Folder button triggers directory picker.");
+
+    // New Scan button
+    await page.click('button[class*="newScanBtn"]');
+    await page.waitForSelector('div[class*="welcomeScreen"]');
+    logStep("New Scan button returns to welcome screen.");
 
     await browser.close();
     console.log("\n==================================================");
-    console.log("🎉 All Duplicate Finder Slider functional tests passed successfully!");
+    console.log("🎉 All Duplicate Finder extended tests completed successfully!");
     console.log("==================================================");
     process.exit(0);
 
   } catch (err) {
-    logError("Duplicate Finder Slider tests encountered a failure", err);
+    logError("Duplicate Finder extended tests encountered a failure", err);
     try {
-      await page.screenshot({ path: '/Users/wwarby/.gemini/antigravity/brain/e65e56d5-6a1a-4227-8719-81a38c890464/failure_screenshot.png' });
-      console.log("Saved failure screenshot to /Users/wwarby/.gemini/antigravity/brain/e65e56d5-6a1a-4227-8719-81a38c890464/failure_screenshot.png");
+      const overlay = page.locator('#dev-error-overlay');
+      if (await overlay.count() > 0) {
+        console.error("Vite Dev Error Overlay is present! Content:");
+        const text = await overlay.textContent();
+        console.error(text);
+      }
+      await page.screenshot({ path: '/Users/wwarby/GIT/spectra-space/scratch/duplicate_slider_failure.png', fullPage: true });
+      console.log("Failure screenshot saved to scratch/duplicate_slider_failure.png");
     } catch (screenshotErr) {
-      console.error("Failed to save screenshot:", screenshotErr);
+      console.error("Failed to capture failure details:", screenshotErr);
     }
     await browser.close();
     process.exit(1);

@@ -146,6 +146,14 @@ export default function useDuplicateFinder({
 
   const deletePaths = async (pathsToClean) => {
     if (useDemoData) {
+      if (typeof window !== "undefined" && window.__mockTrashInvoke) {
+        try {
+          await onTrashPaths(pathsToClean);
+        } catch (err) {
+          setWarningMsg(t("err_deleting_items") || "Failed to delete duplicate files.");
+          return false;
+        }
+      }
       setRawGroups((prevGroups) => {
         const updated = prevGroups.map(group => {
           const remainingFiles = group.files.filter(f => !pathsToClean.includes(f.path));
@@ -161,7 +169,7 @@ export default function useDuplicateFinder({
         pathsToClean.forEach(p => next.delete(p));
         return next;
       });
-      return;
+      return true;
     }
 
     try {
@@ -172,10 +180,12 @@ export default function useDuplicateFinder({
         return next;
       });
       await loadDuplicates();
+      return true;
     } catch (err) {
       console.error("Duplicate cleanup failed:", err);
       Sentry.captureException(err);
-      throw err;
+      setWarningMsg(t("err_deleting_items") || "Failed to delete duplicate files.");
+      return false;
     }
   };
 
@@ -271,12 +281,10 @@ export default function useDuplicateFinder({
       const visiblePaths = Array.from(selectedPaths).filter(path =>
         filtered.some(g => g.files.some(f => f.path === path))
       );
-      try {
-        await deletePaths(visiblePaths);
+      const success = await deletePaths(visiblePaths);
+      if (success) {
         setSuccessMsg(t("duplicates_reclaimed_msg"));
         setTimeout(() => setSuccessMsg(""), 4000);
-      } catch {
-        // Error already handled and logged in deletePaths
       }
     },
 
