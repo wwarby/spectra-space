@@ -7,10 +7,15 @@
       {
         "ignoreProperties": [
           "background-clip",
+          "-webkit-background-clip",
           "text-fill-color",
+          "-webkit-text-fill-color",
           "backdrop-filter",
+          "-webkit-backdrop-filter",
           "font-smoothing",
-          "user-select"
+          "-webkit-font-smoothing",
+          "user-select",
+          "-webkit-user-select"
         ]
       }
     ]
