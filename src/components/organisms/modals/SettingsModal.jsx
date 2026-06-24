@@ -59,7 +59,7 @@ function AppStoreUpsell({ isRestoring, purchasePro, restorePurchases, errorMsg }
 }
 
 // State 2 — App Store, Pro active
-function AppStorePro({ transactionId, claimCode, claimCodeLoading, onOpenClaim }) {
+function AppStorePro({ transactionId, onOpenClaim }) {
   return (
     <>
       <div className={s.proBadge}>
@@ -76,9 +76,9 @@ function AppStorePro({ transactionId, claimCode, claimCodeLoading, onOpenClaim }
           <button
             className={s.secondaryBtn}
             onClick={onOpenClaim}
-            disabled={!claimCode || claimCodeLoading}
+            disabled={!transactionId}
           >
-            {claimCodeLoading ? "…" : t("settings_claim_license_btn")}
+            {t("settings_claim_license_btn")}
             <ExternalLink size={13} aria-hidden="true" />
           </button>
         ) : (
@@ -202,9 +202,7 @@ export default function SettingsModal({ isOpen, onClose }) {
   const [inputKey, setInputKey] = useState("");
   const [activating, setActivating] = useState(false);
 
-  // Claim code
-  const [claimCode, setClaimCode] = useState("");
-  const [claimCodeLoading, setClaimCodeLoading] = useState(false);
+
 
   // Updates tab
   const [checkingUpdate, setCheckingUpdate] = useState(false);
@@ -232,25 +230,7 @@ export default function SettingsModal({ isOpen, onClose }) {
     });
   };
 
-  const fetchClaimCode = useCallback(() => {
-    if (!transactionId || claimCode) return;
-    setClaimCodeLoading(true);
-    // In dev mode the transaction ID is synthetic — skip the Rust backend
-    // and return a display code directly so the UI flow can be tested.
-    if (import.meta.env.DEV && transactionId.startsWith("MOCK-")) {
-      setClaimCode("SSMC-MOCKCODE0001-AB12");
-      setClaimCodeLoading(false);
-      return;
-    }
-    invoke("get_claim_code", { transactionId })
-      .then(code => setClaimCode(code))
-      .catch(err => console.error("Failed to get claim code:", err))
-      .finally(() => setClaimCodeLoading(false));
-  }, [transactionId, claimCode]);
 
-  useEffect(() => {
-    if (isOpen && isSandboxed && isPro && transactionId) fetchClaimCode();
-  }, [isOpen, isSandboxed, isPro, transactionId, fetchClaimCode]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -275,8 +255,8 @@ export default function SettingsModal({ isOpen, onClose }) {
   };
 
   const handleOpenClaimPage = () => {
-    if (!claimCode) return;
-    invoke("open_url", { url: getWebsiteUrl(`/claim?txn=${claimCode}`) }).catch(console.error);
+    if (!transactionId) return;
+    invoke("open_url", { url: getWebsiteUrl(`/claim?txn=${transactionId}`) }).catch(console.error);
   };
 
   const handleCheckForUpdates = async () => {
@@ -381,8 +361,6 @@ export default function SettingsModal({ isOpen, onClose }) {
                   isPro
                     ? <AppStorePro
                         transactionId={transactionId}
-                        claimCode={claimCode}
-                        claimCodeLoading={claimCodeLoading}
                         onOpenClaim={handleOpenClaimPage}
                       />
                     : <AppStoreUpsell

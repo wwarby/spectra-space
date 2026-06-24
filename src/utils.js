@@ -51,7 +51,6 @@ export async function invoke(cmd, args) {
       if (cmd === "check_directory_read_permission") return true;
       if (cmd === "cancel_scan") return;
       if (cmd === "clear_scan_state") return;
-      if (cmd === "get_claim_code") return "SSMC-MOCKCODE0001-AB12";
       if (cmd === "get_transaction_id") return "MOCK-TXN-00001";
       return Promise.resolve();
     }

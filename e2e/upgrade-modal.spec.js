@@ -179,22 +179,16 @@ test.describe('Upgrade Modal', () => {
   });
 
   // -----------------------------------------------------------------------
-  // Scenario 4: UpgradeSuccessModal — claim code, copy, open settings
+  // Scenario 4: UpgradeSuccessModal — transactionId, copy, open settings
   // -----------------------------------------------------------------------
-  test('UpgradeSuccessModal shows claim code, copy button works, and Learn more opens settings', async ({ page }) => {
+  test('UpgradeSuccessModal shows transaction ID, copy button works, and Learn more opens settings', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-mock-sandboxed', 'true');
       localStorage.setItem('spectra-space-pro', 'true');
-      localStorage.setItem('spectra-space-mock-claim-code', 'SS-CLAIM-12345-67890');
     });
     await page.reload();
     await page.waitForTimeout(500);
-
-    await page.evaluate(() => {
-      if (!window.__mockInvokes) window.__mockInvokes = {};
-      window.__mockInvokes['get_claim_code'] = () => Promise.resolve('SS-CLAIM-12345-67890');
-    });
 
     // Trigger via native pro-purchased-success event
     await page.evaluate(() => {
@@ -207,15 +201,15 @@ test.describe('Upgrade Modal', () => {
     const successModalTitle = page.locator('h2[class*="title"]:has-text("Welcome to Pro!")');
     await expect(successModalTitle).toBeVisible({ timeout: 5000 });
 
-    // Claim code visible
-    const claimCodeBox = page.locator('div:has-text("SS-CLAIM-12345-67890")').first();
+    // Transaction ID visible
+    const claimCodeBox = page.locator('div:has-text("MOCK_TXN_ID_9999")').first();
     await expect(claimCodeBox).toBeVisible({ timeout: 2000 });
 
     // Copy button
     await page.locator('button:has-text("Copy")').click();
     await page.waitForTimeout(200);
     const lastCopied = await page.evaluate(() => window.__lastCopiedPath);
-    expect(lastCopied).toBe('SS-CLAIM-12345-67890');
+    expect(lastCopied).toBe('MOCK_TXN_ID_9999');
 
     // Learn more opens settings
     await page.locator('button:has-text("Learn more")').click();
