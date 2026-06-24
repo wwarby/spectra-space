@@ -17,9 +17,23 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      linting:
+        patterns:
+          - "stylelint"
+          - "stylelint-*"
+          - "eslint"
+          - "eslint-*"
 
   # Next.js marketing website (npm website)
   - package-ecosystem: "npm"
     directory: "/website"
     schedule:
       interval: "weekly"
+    groups:
+      linting:
+        patterns:
+          - "stylelint"
+          - "stylelint-*"
+          - "eslint"
+          - "eslint-*"
