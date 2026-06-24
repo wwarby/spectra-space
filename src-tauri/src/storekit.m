@@ -24,7 +24,8 @@ static RustStoreKitCallback g_rust_callback = NULL;
                 break;
             case SKPaymentTransactionStateRestored:
                 if (g_rust_callback) {
-                    g_rust_callback("restored", [transaction.originalTransaction.payment.productIdentifier UTF8String]);
+                    NSString *txnId = transaction.originalTransaction.transactionIdentifier ?: (transaction.transactionIdentifier ?: transaction.payment.productIdentifier);
+                    g_rust_callback("restored", [txnId UTF8String]);
                 }
                 [queue finishTransaction:transaction];
                 break;

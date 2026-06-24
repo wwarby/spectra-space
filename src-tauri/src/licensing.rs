@@ -296,16 +296,6 @@ pub fn is_license_valid(state: &LicenseState) -> bool {
 /// Crockford Base32 alphabet — avoids ambiguous characters (no I, L, O, U).
 const CROCKFORD: &[u8; 32] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
-/// Encode a u64 as Crockford Base32, zero-padded to `width` chars.
-fn crockford_encode(mut n: u64, width: usize) -> String {
-    let mut chars = vec![b'0'; width];
-    for i in (0..width).rev() {
-        chars[i] = CROCKFORD[(n % 32) as usize];
-        n /= 32;
-    }
-    String::from_utf8(chars).unwrap_or_default()
-}
-
 /// Decode a Crockford Base32 string back to u64.
 fn crockford_decode(s: &str) -> Result<u64, String> {
     let mut n: u64 = 0;
@@ -317,67 +307,6 @@ fn crockford_decode(s: &str) -> Result<u64, String> {
             .ok_or_else(|| "Overflow decoding claim code".to_string())?;
     }
     Ok(n)
-}
-
-/// Generate a `SSMC-XXXXXXXXXXX-XXXX` claim code from a numeric Apple transaction ID.
-/// 
-/// Format:
-///   - `SSMC-` prefix (SpectraSpace Migration Code)
-///   - 11-char Crockford base32 of the transaction ID (covers up to ~2^55)
-///   - 4-char uppercase hex HMAC-SHA256 checksum of `appstore:<txnId>`
-///
-/// The website decodes the base32 portion to recover the transaction ID,
-/// recomputes the HMAC checksum to verify authenticity, then proceeds with
-/// the existing Apple App Store Server API validation.
-#[tauri::command]
-pub fn get_claim_code(transaction_id: String) -> Result<String, String> {
-    let txn_num: u64 = transaction_id.trim().parse()
-        .map_err(|_| "Transaction ID must be a numeric string".to_string())?;
-
-    let b32 = crockford_encode(txn_num, 11);
-
-    type HmacSha256 = Hmac<Sha256>;
-    let secret = option_env!("LICENSE_HMAC_SECRET").unwrap_or("spectra-space-migration-secret-salt-2026");
-    let mut mac = HmacSha256::new_from_slice(secret.as_bytes())
-        .map_err(|e| e.to_string())?;
-    let payload = format!("appstore:{}", transaction_id.trim());
-    mac.update(payload.as_bytes());
-    let result = mac.finalize();
-    let hex: String = result.into_bytes().iter().map(|b| format!("{:02x}", b)).collect();
-    let checksum = hex[..4].to_uppercase();
-
-    Ok(format!("SSMC-{}-{}", b32, checksum))
-}
-
-/// Reverse of `get_claim_code`: parse an SSMC-* code and return the transaction ID string.
-/// Returns `None` if the format or HMAC is invalid.
-pub fn decode_claim_code(code: &str) -> Option<String> {
-    let code = code.trim().to_uppercase();
-    let stripped = code.strip_prefix("SSMC-")?;
-    let parts: Vec<&str> = stripped.rsplitn(2, '-').collect();
-    if parts.len() != 2 { return None; }
-    let provided_checksum = parts[0];
-    let b32_part = parts[1];
-    if b32_part.len() != 11 || provided_checksum.len() != 4 { return None; }
-
-    let txn_num = crockford_decode(b32_part).ok()?;
-    let transaction_id = txn_num.to_string();
-
-    // Verify checksum
-    type HmacSha256 = Hmac<Sha256>;
-    let secret = option_env!("LICENSE_HMAC_SECRET").unwrap_or("spectra-space-migration-secret-salt-2026");
-    let mut mac = HmacSha256::new_from_slice(secret.as_bytes()).ok()?;
-    let payload = format!("appstore:{}", transaction_id);
-    mac.update(payload.as_bytes());
-    let result = mac.finalize();
-    let hex: String = result.into_bytes().iter().map(|b| format!("{:02x}", b)).collect();
-    let expected_checksum = hex[..4].to_uppercase();
-
-    if provided_checksum == expected_checksum {
-        Some(transaction_id)
-    } else {
-        None
-    }
 }
 
 #[tauri::command]

@@ -63,13 +63,6 @@ test.describe('Settings Modal', () => {
         return Promise.resolve();
       };
       window.__mockInvokes['plugin:app|version'] = () => Promise.resolve('0.1.45');
-      window.__mockInvokes['get_claim_code'] = (args) => {
-        window.__getClaimCodeArgs = args;
-        if (localStorage.getItem('spectra-space-mock-claim-loading') === 'true') {
-          return new Promise(() => {}); // never resolves
-        }
-        return Promise.resolve(localStorage.getItem('spectra-space-mock-claim-code') || 'SSMC-MOCKCODE0001-AB12');
-      };
       window.__mockInvokes['plugin:updater|check'] = () => {
         const resp = localStorage.getItem('spectra-space-mock-updater-response');
         if (resp === 'error') return Promise.reject(new Error('Mock network error'));
@@ -150,7 +143,6 @@ test.describe('Settings Modal', () => {
       localStorage.setItem('spectra-space-demo-data', 'true');
       localStorage.setItem('spectra-space-pro', 'true');
       localStorage.setItem('spectra-space-mock-appstore-pro', 'true');
-      localStorage.setItem('spectra-space-mock-claim-code', 'SSMC-MOCKCODE0001-AB12');
     });
     await page.reload();
     await page.waitForTimeout(1000);
@@ -168,7 +160,7 @@ test.describe('Settings Modal', () => {
     await claimBtn.click();
     await page.waitForTimeout(200);
     const lastOpenedUrl = await page.evaluate(() => window.__lastOpenedUrl);
-    expect(lastOpenedUrl).toBe('http://localhost:3000/claim?txn=SSMC-MOCKCODE0001-AB12');
+    expect(lastOpenedUrl).toBe('http://localhost:3000/claim?txn=APPSTORE-TXN-00001');
 
     await page.locator('button[class*="closeX"]').click();
     await expect(settingsTitle).toBeHidden({ timeout: 5000 });
@@ -373,47 +365,7 @@ test.describe('Settings Modal', () => {
     await expect(settingsTitle).toBeHidden({ timeout: 5000 });
   });
 
-  // -----------------------------------------------------------------------
-  // Scenario 6: Claim button disabled during loading, enabled after
-  // -----------------------------------------------------------------------
-  test('Claim Direct License button is disabled while loading and enabled after', async ({ page }) => {
-    await page.goto('/');
-    await page.evaluate(() => {
-      localStorage.setItem('spectra-space-mock-sandboxed', 'true');
-      localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'true');
-      localStorage.setItem('spectra-space-mock-appstore-pro', 'true');
-      localStorage.setItem('spectra-space-mock-claim-loading', 'true');
-    });
-    await page.reload();
-    await page.waitForTimeout(1000);
 
-    const settingsTitle = page.locator('h2[class*="title"]:has-text("Settings")');
-    await page.evaluate(() => { window.__triggerMenuEvent('menu-settings'); });
-    await expect(settingsTitle).toBeVisible({ timeout: 5000 });
-
-    const claimBtn = page.locator('button[class*="secondaryBtn"]');
-    await expect(claimBtn).toBeVisible({ timeout: 5000 });
-    expect(await claimBtn.isDisabled()).toBe(true);
-
-    await page.locator('button[class*="closeX"]').click();
-    await expect(settingsTitle).toBeHidden({ timeout: 5000 });
-
-    // Loaded state
-    await page.evaluate(() => {
-      localStorage.setItem('spectra-space-mock-claim-loading', 'false');
-      localStorage.setItem('spectra-space-mock-claim-code', 'SSMC-MOCKCODE0001-AB12');
-    });
-    await page.evaluate(() => { window.__triggerMenuEvent('menu-settings'); });
-    await expect(settingsTitle).toBeVisible({ timeout: 5000 });
-
-    const claimBtnLoaded = page.locator('button[class*="secondaryBtn"]');
-    await expect(claimBtnLoaded).toBeVisible({ timeout: 5000 });
-    expect(await claimBtnLoaded.isDisabled()).toBe(false);
-
-    await page.locator('button[class*="closeX"]').click();
-    await expect(settingsTitle).toBeHidden({ timeout: 5000 });
-  });
 
   // -----------------------------------------------------------------------
   // Scenario 7: Lifetime Pro Unlocked message visible in both modes

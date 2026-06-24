@@ -13,7 +13,7 @@ use tauri::menu::{Menu, MenuItem, Submenu, PredefinedMenuItem, CheckMenuItem, Ch
 use storekit::{rust_storekit_callback, purchase_pro_appstore, restore_purchases_appstore, fetch_pro_price, get_appstore_purchase};
 use telemetry::{get_sentry_environment, get_system_telemetry, open_url, check_app_sandboxed, trigger_rust_error, relaunch_app};
 use menu::{AppMenuState, update_menu_state, update_pro_status, update_demo_data_status};
-use licensing::{enter_license_key, remove_license_key, get_license_status, revalidate_license, get_claim_code};
+use licensing::{enter_license_key, remove_license_key, get_license_status, revalidate_license};
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -88,7 +88,6 @@ pub fn run() {
             remove_license_key,
             get_license_status,
             revalidate_license,
-            get_claim_code,
             trigger_rust_error,
             relaunch_app
         ])

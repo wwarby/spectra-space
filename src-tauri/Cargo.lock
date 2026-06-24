@@ -4410,7 +4410,7 @@ dependencies = [
 
 [[package]]
 name = "spectra-space"
-version = "2026.6.3-beta"
+version = "2026.6.4"
 dependencies = [
  "cc",
  "compact_str",

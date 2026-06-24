@@ -11,28 +11,11 @@ export default function UpgradeSuccessModal({ isOpen, onClose }) {
   const { isSandboxed, transactionId } = useProStatus();
   const modal = useModal();
 
-  const [claimCode, setClaimCode] = useState("");
   const [claimCodeCopied, setClaimCodeCopied] = useState(false);
-  const [claimCodeLoading, setClaimCodeLoading] = useState(false);
-
-  const fetchClaimCode = useCallback(() => {
-    if (!transactionId || claimCode) return;
-    setClaimCodeLoading(true);
-    invoke("get_claim_code", { transactionId })
-      .then((code) => setClaimCode(code))
-      .catch((err) => console.error("Failed to get claim code:", err))
-      .finally(() => setClaimCodeLoading(false));
-  }, [transactionId, claimCode]);
-
-  useEffect(() => {
-    if (isOpen && isSandboxed && transactionId) {
-      fetchClaimCode();
-    }
-  }, [isOpen, isSandboxed, transactionId, fetchClaimCode]);
 
   const handleCopyClaimCode = () => {
-    if (!claimCode) return;
-    navigator.clipboard.writeText(claimCode).then(() => {
+    if (!transactionId) return;
+    navigator.clipboard.writeText(transactionId).then(() => {
       setClaimCodeCopied(true);
       setTimeout(() => setClaimCodeCopied(false), 2000);
     });
@@ -97,11 +80,11 @@ export default function UpgradeSuccessModal({ isOpen, onClose }) {
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap"
                 }}>
-                  {claimCodeLoading ? "…" : (claimCode || "—")}
+                  {transactionId || "—"}
                 </div>
                 <button
                   onClick={handleCopyClaimCode}
-                  disabled={!claimCode || claimCodeLoading}
+                  disabled={!transactionId}
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -113,8 +96,8 @@ export default function UpgradeSuccessModal({ isOpen, onClose }) {
                     color: claimCodeCopied ? "#22c55e" : "var(--text-secondary)",
                     fontSize: "0.78rem",
                     fontWeight: "600",
-                    cursor: (!claimCode || claimCodeLoading) ? "not-allowed" : "pointer",
-                    opacity: (!claimCode || claimCodeLoading) ? 0.5 : 1,
+                    cursor: !transactionId ? "not-allowed" : "pointer",
+                    opacity: !transactionId ? 0.5 : 1,
                     flexShrink: 0,
                     transition: "all 0.15s ease"
                   }}
