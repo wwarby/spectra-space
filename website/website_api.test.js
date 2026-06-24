@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { POST } from "../../website/app/api/submit-issue/route";
+import { POST } from "./app/api/submit-issue/route";
 
 describe("Website submit-issue API Route", () => {
   const mockRequest = (body) => {

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { showDevErrorOverlay, initDevErrorOverlay, resetOverlayShowingForTesting } from "../utils/devErrorOverlay";
+import { showDevErrorOverlay, initDevErrorOverlay, resetOverlayShowingForTesting } from "./devErrorOverlay";
 import * as Sentry from "@sentry/react";
 
 // Mock @sentry/react

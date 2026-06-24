@@ -1,91 +1,10 @@
 import { describe, it, expect } from "vitest";
 import fs from "fs";
 import path from "path";
-
-const SHARED_VALUES_WHITELIST = new Set([
-  "Pro",
-  "PRO",
-  "SpectraSpace",
-  "Tauri",
-  "React",
-  "Rust",
-  "macOS",
-  "Apple",
-  "Sentry",
-  "Safari",
-  "Vite",
-  "Next.js",
-  "GitHub",
-  "Mac App Store",
-  "App Store",
-  "Lemon Squeezy",
-  "Vercel",
-  "TestFlight",
-  "iOS",
-  "Android",
-  "Linux",
-  "Windows",
-  "OS",
-  "OS:",
-  "CPU",
-  "GPU",
-  "RAM",
-  "SSD",
-  "MB",
-  "GB",
-  "KB",
-  "B",
-  "ID",
-  "API",
-  "URL",
-  "DMG",
-  "HMAC",
-  "SHA-256",
-  "JWT",
-  "REST",
-  "KV",
-  "DNS",
-  "Intel x86_64",
-  "Apple Silicon (ARM64)",
-  "FAQ",
-  "your.email@example.com",
-  "john@example.com",
-  "John Doe",
-  "e.g. SSMC-3V6FXZKP3L5-A3F8",
-  "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
-]);
-
-const ALLOWED_IDENTICAL_BY_KEY = {
-  video: ["af", "cs", "da", "de", "es", "fi", "hr", "hu", "it", "lb", "lt", "lv", "ms", "nl", "no", "pl", "ro", "sk", "sl", "sv", "sw", "tr"],
-  audio: ["de", "es", "fi", "fr", "hu", "it", "lb", "lt", "lv", "ms", "nl", "pl", "pt", "ro", "sk", "sl", "sv", "sw", "tr"],
-  view_sunburst: ["ca", "cy", "da", "de", "el", "es", "fi", "fr", "ga", "gl", "hu", "id", "is", "it", "lb", "lt", "lv", "ms", "mt", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sv", "tr", "vi"],
-  sandbox_title: ["de", "es", "fr", "it", "lb", "mk", "mt", "nl", "no", "pt", "sv"],
-  ok: ["af", "ca", "da", "de", "es", "fi", "fr", "hr", "hu", "id", "is", "it", "lb", "lt", "lv", "ms", "mt", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sq", "sv", "sw", "tr", "vi"],
-  system: ["da", "de", "lb", "nl", "no", "pl", "sv"],
-  document: ["nl", "fr"],
-  about_website_link: ["da", "de", "nl", "no", "pt", "sv"],
-  folder: ["ms", "pl"]
-};
-
-function isAllowedIdentical(value, key, lang) {
-  if (SHARED_VALUES_WHITELIST.has(value)) {
-    return true;
-  }
-  if (key && lang && ALLOWED_IDENTICAL_BY_KEY[key] && ALLOWED_IDENTICAL_BY_KEY[key].includes(lang)) {
-    return true;
-  }
-  // Replace whitelisted terms with space
-  let temp = value;
-  const sortedWhitelist = Array.from(SHARED_VALUES_WHITELIST).sort((a, b) => b.length - a.length);
-  for (const term of sortedWhitelist) {
-    temp = temp.replaceAll(term, " ");
-  }
-  // Allow numbers, punctuation, templates (e.g. {count}), percent, etc.
-  return /^[\d\s%\-/:.,(){}_|—+]*$/.test(temp.trim());
-}
+import { SHARED_VALUES_WHITELIST, ALLOWED_IDENTICAL_BY_KEY, isAllowedIdentical } from "./test-utils/i18nWhitelist";
 
 describe("App translation validation unit test", () => {
-  const localesDir = path.resolve(__dirname, "../locales");
+  const localesDir = path.resolve(__dirname, "./locales");
   const files = fs.readdirSync(localesDir);
   const enFilePath = path.join(localesDir, "en.json");
   const enContent = JSON.parse(fs.readFileSync(enFilePath, "utf8"));
@@ -162,5 +81,32 @@ describe("App translation validation unit test", () => {
         }`
       );
     }
+  });
+});
+
+// Verify the shared whitelist export has the expected shape (smoke test)
+describe("Shared i18n whitelist utility", () => {
+  it("exports a SHARED_VALUES_WHITELIST Set with known brand names", () => {
+    expect(SHARED_VALUES_WHITELIST).toBeInstanceOf(Set);
+    expect(SHARED_VALUES_WHITELIST.has("SpectraSpace")).toBe(true);
+    expect(SHARED_VALUES_WHITELIST.has("Pro")).toBe(true);
+  });
+
+  it("exports ALLOWED_IDENTICAL_BY_KEY map with correct structure", () => {
+    expect(typeof ALLOWED_IDENTICAL_BY_KEY).toBe("object");
+    expect(Array.isArray(ALLOWED_IDENTICAL_BY_KEY.video)).toBe(true);
+  });
+
+  it("isAllowedIdentical allows whitelisted values", () => {
+    expect(isAllowedIdentical("SpectraSpace", "some_key", "de")).toBe(true);
+    expect(isAllowedIdentical("Pro", "some_key", "fr")).toBe(true);
+  });
+
+  it("isAllowedIdentical allows key+lang specific exceptions", () => {
+    expect(isAllowedIdentical("video", "video", "de")).toBe(true);
+  });
+
+  it("isAllowedIdentical rejects untranslated English text", () => {
+    expect(isAllowedIdentical("Discover what's eating your storage space.", "welcome_tagline", "de")).toBe(false);
   });
 });
