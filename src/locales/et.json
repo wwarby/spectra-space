@@ -93,7 +93,6 @@
   "no_duplicates_found": "Duplikaatfaile ei leitud.",
   "confirm_delete_duplicates": "Kas olete kindel, et soovite valitud duplikaatfailid kustutada?",
   "duplicates_reclaimed_msg": "Valitud duplikaatfailid on edukalt kustutatud!",
-  "scan_locations": "Skannimise asukohad",
   "loading": "Laadimine...",
   "loading_storage_info": "Salvestusruumi teabe laadimine...",
   "pro_features_list_title": "SpectraSpace Pro sisaldab:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Süsteemi stringivõtmete eraldamine ebaõnnestus.",
   "err_statvfs_query_failed": "Kettaruumi päring ebaõnnestus.",
   "err_reveal_unsupported": "Valik \"Näita Finderis\" on toetatud ainult macOS-is.",
-  "tools": "Tööriistad",
   "about_website_link": "Veebisait",
   "ok": "Sobib",
   "close": "Sulge",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Taotle tasuta otseallalaadimise litsentsi",
   "aria_license_key": "Litsentsivõti",
   "duplicate_click_show_path": "Klõpsake täieliku tee kuvamiseks",
-  "aria_settings_sections": "Seadete jaotised"
+  "aria_settings_sections": "Seadete jaotised",
+  "upgrade_desc_sandbox_bypass": "Tasuta versioonis saate valida ainult oma kodukausta või selle sees olevaid kaustu. Täiendage Pro versioonile, et skannida mis tahes kohandatud kausta, välist draivi või kogu kõvaketast."
 }

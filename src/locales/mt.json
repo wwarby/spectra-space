@@ -93,7 +93,6 @@
   "no_duplicates_found": "Ma nstabu l-ebda fajls duplikati.",
   "confirm_delete_duplicates": "Inti żgur li trid tħassar il-fajls duplikati magħżula?",
   "duplicates_reclaimed_msg": "Il-fajls duplikati magħżula tħassru b'suċċess!",
-  "scan_locations": "Postijiet tal-Iskannjar",
   "loading": "Qed jitgħabba...",
   "loading_storage_info": "Qed jitgħabba l-informazzjoni tal-ħażna...",
   "pro_features_list_title": "Inkluż ma' SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Naqas milli jiġu allokati l-keys tal-istring tas-sistema.",
   "err_statvfs_query_failed": "Naqas milli jinkiseb id-dettall tal-ispazju tad-disk.",
   "err_reveal_unsupported": "Uri fil-Finder huwa appoġġjat biss fuq macOS.",
-  "tools": "Għodod",
   "about_website_link": "Websajt",
   "ok": "OK",
   "close": "Agħlaq",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Ikseb Liċenzja Diretta Ħielsa",
   "aria_license_key": "Ċavetta tal-liċenzja",
   "duplicate_click_show_path": "Ikklikkja biex turi l-passaġġ sħiħ",
-  "aria_settings_sections": "Sezzjonijiet tas-settjar"
+  "aria_settings_sections": "Sezzjonijiet tas-settjar",
+  "upgrade_desc_sandbox_bypass": "Fil-verżjoni b'xejn, tista' tagħżel biss il-fowlder tad-Dar tiegħek u fowlders ġewwa fih. Aġġorna għal Pro biex tiskannja kwalunkwe fowlder personalizzat, drive estern, u l-hard drive kollu."
 }

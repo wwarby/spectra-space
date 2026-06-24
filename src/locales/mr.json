@@ -93,7 +93,6 @@
   "no_duplicates_found": "कोणत्याही डुप्लिकेट फाइल्स सापडल्या नाहीत.",
   "confirm_delete_duplicates": "तुम्हाला खात्री आहे की तुम्ही निवडलेल्या डुप्लिकेट फाइल्स हटवू इच्छिता?",
   "duplicates_reclaimed_msg": "निवडलेल्या डुप्लिकेट फाइल्स यशस्वीरित्या हटवल्या!",
-  "scan_locations": "स्कॅन ठिकाणे",
   "loading": "लोड होत आहे...",
   "loading_storage_info": "स्टोरेज माहिती लोड होत आहे...",
   "pro_features_list_title": "SpectraSpace Pro मध्ये समाविष्ट आहे:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "सिस्टम स्ट्रिंग की वाटप करण्यात अयशस्वी.",
   "err_statvfs_query_failed": "डिस्क स्पेसची चौकशी करण्यात अयशस्वी.",
   "err_reveal_unsupported": "फाइंडरमध्ये दाखवणे फक्त macOS वर समर्थित आहे.",
-  "tools": "साधने",
   "about_website_link": "वेबसाइट",
   "ok": "ठीक आहे",
   "close": "बंद करा",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "विनामूल्य डायरेक्ट लायसन्सचा दावा करा",
   "aria_license_key": "परवाना की",
   "duplicate_click_show_path": "पूर्ण पाथ दाखवण्यासाठी क्लिक करा",
-  "aria_settings_sections": "सेटिंग्ज विभाग"
+  "aria_settings_sections": "सेटिंग्ज विभाग",
+  "upgrade_desc_sandbox_bypass": "विनामूल्य आवृत्तीमध्ये, तुम्ही फक्त तुमचे होम फोल्डर किंवा त्यामधील फोल्डर निवडू शकता. कोणतेही सानुकूल फोल्डर, बाह्य ड्राइव्ह किंवा संपूर्ण हार्ड ड्राइव्ह स्कॅन करण्यासाठी प्रो वर श्रेणीसुधारित करा."
 }

@@ -93,7 +93,6 @@
   "no_duplicates_found": "Nu s-au găsit fișiere duplicate.",
   "confirm_delete_duplicates": "Sigur doriți să ștergeți fișierele duplicate selectate?",
   "duplicates_reclaimed_msg": "Fișierele duplicate selectate au fost șterse cu succes!",
-  "scan_locations": "Locații de scanare",
   "loading": "Se încarcă...",
   "loading_storage_info": "Se încarcă informațiile de stocare...",
   "pro_features_list_title": "Inclus în SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Alocarea cheilor șirului de sistem a eșuat.",
   "err_statvfs_query_failed": "Interogarea spațiului pe disc a eșuat.",
   "err_reveal_unsupported": "Afișarea în Finder este acceptată numai pe macOS.",
-  "tools": "Instrumente",
   "about_website_link": "Site web",
   "ok": "De acord",
   "close": "Închide",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Revendică Licența Directă Gratuită",
   "aria_license_key": "Cheie de licență",
   "duplicate_click_show_path": "Faceți clic pentru a afișa calea completă",
-  "aria_settings_sections": "Secțiuni de setări"
+  "aria_settings_sections": "Secțiuni de setări",
+  "upgrade_desc_sandbox_bypass": "În versiunea gratuită, puteți selecta doar folderul Acasă sau folderele din interiorul acestuia. Faceți upgrade la Pro pentru a scana orice folder personalizat, unitate externă sau întregul hard disk."
 }

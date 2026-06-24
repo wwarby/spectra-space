@@ -93,7 +93,6 @@
   "no_duplicates_found": "ไม่พบไฟล์ซ้ำ",
   "confirm_delete_duplicates": "คุณแน่ใจหรือไม่ว่าต้องการลบไฟล์ซ้ำที่เลือก?",
   "duplicates_reclaimed_msg": "ลบไฟล์ซ้ำที่เลือกสำเร็จแล้ว!",
-  "scan_locations": "ตำแหน่งการสแกน",
   "loading": "กำลังโหลด...",
   "loading_storage_info": "กำลังโหลดข้อมูลพื้นที่จัดเก็บ...",
   "pro_features_list_title": "มีอยู่ใน SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "ไม่สามารถจองหน่วยความจำสำหรับคีย์สตริงระบบได้",
   "err_statvfs_query_failed": "ไม่สามารถเรียกค้นข้อมูลพื้นที่ดิสก์ได้",
   "err_reveal_unsupported": "การแสดงใน Finder รองรับเฉพาะบน macOS เท่านั้น",
-  "tools": "เครื่องมือ",
   "about_website_link": "เว็บไซต์",
   "ok": "ตกลง",
   "close": "ปิด",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "รับใบอนุญาตใช้งานโดยตรงฟรี",
   "aria_license_key": "คีย์ใบอนุญาต",
   "duplicate_click_show_path": "คลิกเพื่อแสดงพาธแบบเต็ม",
-  "aria_settings_sections": "ส่วนการตั้งค่า"
+  "aria_settings_sections": "ส่วนการตั้งค่า",
+  "upgrade_desc_sandbox_bypass": "ในเวอร์ชันฟรี คุณสามารถเลือกได้เฉพาะโฟลเดอร์หลักของคุณหรือโฟลเดอร์ภายในเท่านั้น อัปเกรดเป็น Pro เพื่อสแกนโฟลเดอร์ที่กำหนดเอง ไดรฟ์ภายนอก หรือฮาร์ดไดรฟ์ทั้งหมด"
 }

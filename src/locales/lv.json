@@ -93,7 +93,6 @@
   "no_duplicates_found": "Netika atrasts neviens dublēts fails.",
   "confirm_delete_duplicates": "Vai tiešām vēlaties dzēst atlasītos dublētos failus?",
   "duplicates_reclaimed_msg": "Atlasītie dublētie faili ir veiksmīgi izdzēsti!",
-  "scan_locations": "Skenēšanas vietas",
   "loading": "Ielādē...",
   "loading_storage_info": "Ielādē krātuves informāciju...",
   "pro_features_list_title": "Iekļauts SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Neizdevās piešķirt sistēmas virknes atslēgas.",
   "err_statvfs_query_failed": "Neizdevās pieprasīt diska vietu.",
   "err_reveal_unsupported": "Funkcija „Parādīt meklētājā“ (Reveal in Finder) tiek atbalstīta tikai operētājsistēmā macOS.",
-  "tools": "Rīki",
   "about_website_link": "Mājaslapa",
   "ok": "Labi",
   "close": "Aizvērt",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Pieprasīt bezmaksas tiešo licenci",
   "aria_license_key": "Licences atslēga",
   "duplicate_click_show_path": "Noklikšķiniet, lai parādītu pilno ceļu",
-  "aria_settings_sections": "Iestatījumu sadaļas"
+  "aria_settings_sections": "Iestatījumu sadaļas",
+  "upgrade_desc_sandbox_bypass": "Bezmaksas versijā varat izvēlēties tikai savu mājas mapi vai mapes tajā. Jauniniet uz Pro, lai skenētu jebkuru pielāgotu mapi, ārējo disku vai visu cieto disku."
 }

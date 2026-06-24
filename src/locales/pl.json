@@ -93,7 +93,6 @@
   "no_duplicates_found": "Nie znaleziono duplikatów plików.",
   "confirm_delete_duplicates": "Czy na pewno chcesz usunąć wybrane duplikaty plików?",
   "duplicates_reclaimed_msg": "Pomyślnie usunięto wybrane duplikaty plików!",
-  "scan_locations": "Lokalizacje skanowania",
   "loading": "Ładowanie...",
   "loading_storage_info": "Ładowanie informacji o pamięci...",
   "pro_features_list_title": "Zawarte w SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Błąd alokacji systemowych kluczy tekstowych.",
   "err_statvfs_query_failed": "Nie udało się pobrać informacji o wolnej przestrzeni dyskowej.",
   "err_reveal_unsupported": "Opcja „Pokaż w Finderze” jest obsługiwana tylko w systemie macOS.",
-  "tools": "Narzędzia",
   "about_website_link": "Witryna internetowa",
   "ok": "OK",
   "close": "Zamknij",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Odbierz darmową licencję bezpośrednią",
   "aria_license_key": "Klucz licencyjny",
   "duplicate_click_show_path": "Kliknij, aby pokazać pełną ścieżkę",
-  "aria_settings_sections": "Sekcje ustawień"
+  "aria_settings_sections": "Sekcje ustawień",
+  "upgrade_desc_sandbox_bypass": "W wersji darmowej możesz wybrać tylko swój folder domowy lub foldery w nim zawarte. Uaktualnij do wersji Pro, aby skanować dowolny folder niestandardowy, dysk zewnętrzny lub cały dysk twardy."
 }

@@ -93,7 +93,6 @@
   "no_duplicates_found": "Nem találhatók duplikált fájlok.",
   "confirm_delete_duplicates": "Biztosan törölni szeretné a kiválasztott duplikált fájlokat?",
   "duplicates_reclaimed_msg": "A kiválasztott duplikált fájlok sikeresen törölve!",
-  "scan_locations": "Szkennelési helyek",
   "loading": "Betöltés...",
   "loading_storage_info": "Tárhelyinformációk betöltése...",
   "pro_features_list_title": "A SpectraSpace Pro tartalma:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Nem sikerült lefoglalni a rendszer karakterlánc kulcsait.",
   "err_statvfs_query_failed": "Nem sikerült lekérdezni a lemezterületet.",
   "err_reveal_unsupported": "A megjelenítés a Finderben funkció csak macOS rendszeren támogatott.",
-  "tools": "Eszközök",
   "about_website_link": "Weboldal",
   "ok": "Rendben",
   "close": "Bezárás",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Ingyenes közvetlen licenc igénylése",
   "aria_license_key": "Licenckulcs",
   "duplicate_click_show_path": "Kattintson a teljes útvonal megjelenítéséhez",
-  "aria_settings_sections": "Beállítási szakaszok"
+  "aria_settings_sections": "Beállítási szakaszok",
+  "upgrade_desc_sandbox_bypass": "Ingyenes verzióban csak a Saját mappa vagy a benne lévő mappák választohatók ki. Frissítsen Pro verzióra bármely egyéni mappa, külső meghajtó vagy a teljes merevlemez beolvasásához."
 }

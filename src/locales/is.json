@@ -93,7 +93,6 @@
   "no_duplicates_found": "Engar tvíteknar skrár fundust.",
   "confirm_delete_duplicates": "Ertu viss um að þú viljir eyða völdum tvíteknum skrám?",
   "duplicates_reclaimed_msg": "Völdum tvíteknum skrám eytt!",
-  "scan_locations": "Staðsetningar skönnunar",
   "loading": "Hleður...",
   "loading_storage_info": "Hleður geymsluupplýsingum...",
   "pro_features_list_title": "Innifalið í SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Ekki tókst að úthluta lyklum kerfisstrengs.",
   "err_statvfs_query_failed": "Ekki tókst að leita að diskplássi.",
   "err_reveal_unsupported": "Sýna í Finder er eingöngu stutt á macOS.",
-  "tools": "Verkfæri",
   "about_website_link": "Vefsíða",
   "ok": "Í lagi",
   "close": "Loka",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Krefjast ókeypis beins leyfis",
   "aria_license_key": "Leyfislykill",
   "duplicate_click_show_path": "Smelltu til að sýna fulla slóð",
-  "aria_settings_sections": "Stillingahlutar"
+  "aria_settings_sections": "Stillingahlutar",
+  "upgrade_desc_sandbox_bypass": "Í ókeypis útgáfunni geturðu aðeins valið heimamöppuna þína eða möppur í henni. Uppfærðu í Pro til að skanna hvaða sérsniðnu möppu sem er, ytri drif eða allan harða diskinn."
 }

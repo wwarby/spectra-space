@@ -43,10 +43,10 @@ test.describe('Upgrade Modal', () => {
       window.__mockInvokes['restore_purchases_appstore'] = () => { window.__restorePurchasesCalled = true; return Promise.resolve(); };
     });
 
-    const selectFolderBtn = page.locator('button:has-text("Select a Folder & Scan")');
+    const nudgeBanner = page.locator('div[class*="proUpgradeNudgeBanner"]');
     const upgradeModalTitle = page.locator('h2[class*="title"]:has-text("Upgrade to Pro")');
 
-    await selectFolderBtn.click();
+    await nudgeBanner.click();
     await expect(upgradeModalTitle).toBeVisible({ timeout: 5000 });
 
     const buyBtn = page.locator('button:has-text("Buy Pro — $9.99")');
@@ -67,7 +67,7 @@ test.describe('Upgrade Modal', () => {
     await expect(upgradeModalTitle).toBeHidden({ timeout: 5000 });
 
     // Backdrop click dismisses
-    await selectFolderBtn.click();
+    await nudgeBanner.click();
     await expect(upgradeModalTitle).toBeVisible({ timeout: 5000 });
     await page.locator('div[class*="overlay"]').click({ position: { x: 5, y: 5 } });
     await expect(upgradeModalTitle).toBeHidden({ timeout: 5000 });
@@ -98,10 +98,10 @@ test.describe('Upgrade Modal', () => {
       };
     });
 
-    const selectFolderBtn = page.locator('button:has-text("Select a Folder & Scan")');
+    const nudgeBanner = page.locator('div[class*="proUpgradeNudgeBanner"]');
     const upgradeModalTitle = page.locator('h2[class*="title"]:has-text("Upgrade to Pro")');
 
-    await selectFolderBtn.click();
+    await nudgeBanner.click();
     await expect(upgradeModalTitle).toBeVisible({ timeout: 5000 });
 
     // Buy License opens correct URL
@@ -156,7 +156,7 @@ test.describe('Upgrade Modal', () => {
       window.__mockInvokes['clear_scan_state'] = () => Promise.resolve();
     });
 
-    await page.click('button:has-text("Scan Whole Hard Drive")');
+    await page.evaluate(() => { window.__triggerMenuEvent('menu-scan-whole-disk'); });
 
     const sandboxModalTitle = page.locator('h2[class*="title"]:has-text("macOS Sandbox")');
     await expect(sandboxModalTitle).toBeVisible({ timeout: 5000 });
@@ -167,7 +167,7 @@ test.describe('Upgrade Modal', () => {
     expect(await page.evaluate(() => window.__selectDirCalled)).toBe(false);
 
     // Confirm — select_directory called
-    await page.click('button:has-text("Scan Whole Hard Drive")');
+    await page.evaluate(() => { window.__triggerMenuEvent('menu-scan-whole-disk'); });
     await expect(sandboxModalTitle).toBeVisible({ timeout: 5000 });
     await page.locator('div[role="dialog"] button:has-text("Select a Folder & Scan")').click();
     await expect(sandboxModalTitle).toBeHidden({ timeout: 5000 });

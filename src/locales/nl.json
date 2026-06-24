@@ -93,7 +93,6 @@
   "no_duplicates_found": "Geen dubbele bestanden gevonden.",
   "confirm_delete_duplicates": "Weet u zeker dat u de geselecteerde dubbele bestanden wilt verwijderen?",
   "duplicates_reclaimed_msg": "Geselecteerde dubbele bestanden succesvol verwijderd!",
-  "scan_locations": "Scanlocaties",
   "loading": "Laden...",
   "loading_storage_info": "Opslaginfo laden...",
   "pro_features_list_title": "Inbegrepen bij SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Toewijzen van systeemtekenreekssleutels mislukt.",
   "err_statvfs_query_failed": "Opvragen van schijfruimte mislukt.",
   "err_reveal_unsupported": "Toon in Finder wordt alleen ondersteund op macOS.",
-  "tools": "Gereedschap",
   "about_website_link": "Website",
   "ok": "OK",
   "close": "Sluiten",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Claim gratis directe licentie",
   "aria_license_key": "Licentiesleutel",
   "duplicate_click_show_path": "Klik om het volledige pad te tonen",
-  "aria_settings_sections": "Instellingen secties"
+  "aria_settings_sections": "Instellingen secties",
+  "upgrade_desc_sandbox_bypass": "In de gratis versie kunt u alleen uw thuismap of mappen daarin selecteren. Upgrade naar Pro om een aangepaste map, externe schijf of de hele harde schijf te scannen."
 }

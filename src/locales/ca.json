@@ -93,7 +93,6 @@
   "no_duplicates_found": "No s'han trobat fitxers duplicats.",
   "confirm_delete_duplicates": "Esteu segur que voleu suprimir els fitxers duplicats seleccionats?",
   "duplicates_reclaimed_msg": "S'han suprimit correctament els fitxers duplicats seleccionats.",
-  "scan_locations": "Ubicacions d'escaneig",
   "loading": "S'està carregant...",
   "loading_storage_info": "S'està carregant la informació d'emmagatzematge...",
   "pro_features_list_title": "Inclòs amb SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "No s'ha pogut assignar les claus de cadena del sistema.",
   "err_statvfs_query_failed": "Error en consultar l'espai de disc.",
   "err_reveal_unsupported": "Revelar al Finder només és compatible amb macOS.",
-  "tools": "Eines",
   "about_website_link": "Lloc web",
   "ok": "D'acord",
   "close": "Tanca",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Reclama la llicència directa gratuïta",
   "aria_license_key": "Clau de llicència",
   "duplicate_click_show_path": "Fes clic per veure la ruta completa",
-  "aria_settings_sections": "Seccions de configuració"
+  "aria_settings_sections": "Seccions de configuració",
+  "upgrade_desc_sandbox_bypass": "A la versió gratuïta, només podeu seleccionar la vostra carpeta d'inici o carpetas a dins. Actualitzeu a Pro per escanejar qualsevol carpeta personalitzada, unitat externa o tot el disc dur."
 }

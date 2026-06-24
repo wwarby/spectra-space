@@ -93,7 +93,6 @@
   "no_duplicates_found": "کوئی ڈپلیکیٹ فائلیں نہیں ملیں۔",
   "confirm_delete_duplicates": "کیا آپ واقعی منتخب کردہ ڈپلیکیٹ فائلوں کو حذف کرنا چاہتے ہیں؟",
   "duplicates_reclaimed_msg": "منتخب کردہ ڈپلیکیٹ فائلیں کامیابی سے حذف کر دی گئیں!",
-  "scan_locations": "اسکین کے مقامات",
   "loading": "لوڈ ہو رہا ہے...",
   "loading_storage_info": "اسٹوریج کی معلومات لوڈ ہو رہی ہے...",
   "pro_features_list_title": "SpectraSpace Pro میں شامل ہے:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "سسٹم اسٹرنگ کیز مختص کرنے میں ناکامی۔",
   "err_statvfs_query_failed": "ڈسک کی جگہ معلوم کرنے میں ناکامی۔",
   "err_reveal_unsupported": "فائنڈر میں دکھانا صرف macOS پر دستیاب ہے۔",
-  "tools": "Cleanup Tools",
   "about_website_link": "ویب سائٹ",
   "ok": "ٹھیک ہے",
   "close": "بند کریں",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "مفت ڈائریکٹ لائسنس کا کلیم کریں",
   "aria_license_key": "لائسنس کی",
   "duplicate_click_show_path": "مکمل راستہ دیکھنے کے لیے کلک کریں",
-  "aria_settings_sections": "ترتیبات کے حصے"
+  "aria_settings_sections": "ترتیبات کے حصے",
+  "upgrade_desc_sandbox_bypass": "مفت ورژن میں، آپ صرف اپنے ہوم فولڈر یا اس کے اندر موجود فولڈرز کو منتخب کر سکتے ہیں۔ کسی بھی حسب ضرورت فولڈر، بیرونی ڈرائیو، یا پوری ہارڈ ڈرائیو کو اسکین کرنے کے لیے پرو میں اپ گریڈ کریں۔"
 }

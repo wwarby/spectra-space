@@ -93,7 +93,6 @@
   "no_duplicates_found": "Níor aimsíodh aon chomhaid dhúblacha.",
   "confirm_delete_duplicates": "An bhfuil tú cinnte gur mhaith leat na comhaid dhúblacha roghnaithe a scriosadh?",
   "duplicates_reclaimed_msg": "Scriosadh na comhaid dhúblacha roghnaithe go rathúil!",
-  "scan_locations": "Suímh Scanadh",
   "loading": "Ag lódáil...",
   "loading_storage_info": "Faisnéis stórála á lódáil...",
   "pro_features_list_title": "San áireamh le SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Theip ar eochracha teaghrán an chórais a leithdháileadh.",
   "err_statvfs_query_failed": "Theip ar spás diosca a fhiosrú.",
   "err_reveal_unsupported": "Ní thacaítear le Taispeáin i Finder ach ar macOS.",
-  "tools": "Uirlisí",
   "about_website_link": "Suíomh Gréasáin",
   "ok": "Ceart go leor",
   "close": "Dún",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Éiligh Ceadúnas Díreach Saor in Aisce",
   "aria_license_key": "Eochair cheadúnais",
   "duplicate_click_show_path": "Cliceáil chun an chonair iomlán a thaispeáint",
-  "aria_settings_sections": "Rannóga socruithe"
+  "aria_settings_sections": "Rannóga socruithe",
+  "upgrade_desc_sandbox_bypass": "Sa leagan saor in aisce, ní féidir leat ach d'fhillteán Baile nó fillteáin laistigh de a roghnú. Uasghrádaigh go Pro chun aon fhillteán saincheaptha, tiomántán seachtrach, nó an tiomántán crua iomlán a scanadh."
 }

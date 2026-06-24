@@ -93,7 +93,6 @@
   "no_duplicates_found": "कोई डुप्लिकेट फ़ाइलें नहीं मिलीं।",
   "confirm_delete_duplicates": "क्या आप निश्चित रूप से चयनित डुप्लिकेट फ़ाइलों को हटाना चाहते हैं?",
   "duplicates_reclaimed_msg": "चयनित डुप्लिकेट फ़ाइलें सफलतापूर्वक हटा दी गईं!",
-  "scan_locations": "स्कैन स्थान",
   "loading": "लोड हो रहा है...",
   "loading_storage_info": "संग्रहण जानकारी लोड हो रही है...",
   "pro_features_list_title": "SpectraSpace Pro के साथ शामिल है:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "सिस्टम स्ट्रिंग कुंजी आवंटित करने में विफल।",
   "err_statvfs_query_failed": "डिस्क स्थान क्वेरी करने में विफल।",
   "err_reveal_unsupported": "फ़ाइंडर में दिखाएं केवल macOS पर समर्थित है।",
-  "tools": "उपकरण",
   "about_website_link": "वेबसाइट",
   "ok": "ठीक है",
   "close": "बंद करें",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "मुफ़्त डायरेक्ट लाइसेंस का दावा करें",
   "aria_license_key": "लाइसेंस कुंजी",
   "duplicate_click_show_path": "पूरा पथ देखने के लिए क्लिक करें",
-  "aria_settings_sections": "सेटिंग्स अनुभाग"
+  "aria_settings_sections": "सेटिंग्स अनुभाग",
+  "upgrade_desc_sandbox_bypass": "मुफ़्त संस्करण में, आप केवल अपने होम फ़ोल्डर या उसके अंदर के फ़ोल्डरों का चयन कर सकते हैं। किसी भी कस्टम फ़ोल्डर, बाहरी ड्राइव, या पूरे हार्ड ड्राइव को स्कैन करने के लिए प्रो में अपग्रेड करें।"
 }

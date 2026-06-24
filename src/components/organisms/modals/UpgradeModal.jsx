@@ -6,6 +6,7 @@ import { t } from "../../../i18n";
 import useProStatus from "../../../providers/useProStatus";
 import useBuyProLabel from "../../../hooks/useBuyProLabel";
 import LicenseKeyInput from "../../atoms/LicenseKeyInput/LicenseKeyInput";
+import useAppStateContext from "../../../providers/useAppStateContext";
 
 export default function UpgradeModal({ isOpen, onClose }) {
   const {
@@ -20,6 +21,8 @@ export default function UpgradeModal({ isOpen, onClose }) {
     enterLicenseKey,
     removeLicenseKey
   } = useProStatus();
+
+  const { nudgeTriggerSourceRef } = useAppStateContext();
 
   const [inputKey, setInputKey] = useState("");
   const [activating, setActivating] = useState(false);
@@ -67,7 +70,9 @@ export default function UpgradeModal({ isOpen, onClose }) {
       
       <div className={styles.body} style={{ textAlign: "left", padding: "0 10px" }}>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.5", textAlign: "center", marginBottom: "16px" }}>
-          {t("upgrade_desc")}
+          {nudgeTriggerSourceRef?.current === "free_sandbox_home_bypass"
+            ? t("upgrade_desc_sandbox_bypass")
+            : t("upgrade_desc")}
         </p>
         
         <div style={{ background: "rgba(255, 255, 255, 0.02)", border: "1px solid rgba(255, 255, 255, 0.05)", borderRadius: "12px", padding: "16px", marginBottom: "20px" }}>

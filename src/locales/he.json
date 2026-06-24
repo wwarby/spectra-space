@@ -93,7 +93,6 @@
   "no_duplicates_found": "לא נמצאו קבצים כפולים.",
   "confirm_delete_duplicates": "האם אתה בטוח שברצונך למחוק את הקבצים הכפולים שנבחרו?",
   "duplicates_reclaimed_msg": "הקבצים הכפולים שנבחרו נמחקו בהצלחה!",
-  "scan_locations": "מיקומי סריקה",
   "loading": "טוען...",
   "loading_storage_info": "טוען מידע על אחסון...",
   "pro_features_list_title": "כלול ב-SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "כשל בהקצאת מפתחות מחרוזת המערכת.",
   "err_statvfs_query_failed": "כשל בשאילתת שטח הדיסק.",
   "err_reveal_unsupported": "הצגה ב-Finder נתמכת רק ב-macOS.",
-  "tools": "כלים",
   "about_website_link": "אתר אינטרנט",
   "ok": "אישור",
   "close": "סגור",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "תבע רישיון ישיר חינם",
   "aria_license_key": "מפתח רישיון",
   "duplicate_click_show_path": "לחץ כדי להציג את הנתיב המלא",
-  "aria_settings_sections": "מדורי הגדרות"
+  "aria_settings_sections": "מדורי הגדרות",
+  "upgrade_desc_sandbox_bypass": "בגרסה החינמית, באפשרותך לבחור רק את תיקיית הבית שלך או תיקיות בתוכה. שדרג ל-Pro כדי לסרוק כל תיקייה מותאמת אישית, כונן חיצוני או את הדיסק הקשיח כולו."
 }

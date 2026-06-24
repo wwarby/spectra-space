@@ -93,7 +93,6 @@
   "no_duplicates_found": "لم يتم العثور على ملفات مكررة.",
   "confirm_delete_duplicates": "هل أنت متأكد أنك تريد حذف الملفات المكررة المحددة؟",
   "duplicates_reclaimed_msg": "تم حذف الملفات المكررة المحددة بنجاح!",
-  "scan_locations": "مواقع المسح",
   "loading": "جاري التحميل...",
   "loading_storage_info": "جاري تحميل معلومات التخزين...",
   "pro_features_list_title": "مشمول مع SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "فشل تخصيص مفاتيح سلسلة النظام.",
   "err_statvfs_query_failed": "فشل الاستعلام عن مساحة القرص.",
   "err_reveal_unsupported": "الإظهار في Finder مدعوم فقط على نظام التشغيل macOS.",
-  "tools": "أدوات",
   "about_website_link": "الموقع الإلكتروني",
   "ok": "موافق",
   "close": "إغلاق",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "طالب بترخيص مباشر مجاني",
   "aria_license_key": "مفتاح الترخيص",
   "duplicate_click_show_path": "انقر لعرض المسار الكامل",
-  "aria_settings_sections": "أقسام الإعدادات"
+  "aria_settings_sections": "أقسام الإعدادات",
+  "upgrade_desc_sandbox_bypass": "في النسخة المجانية، يمكنك فقط تحديد مجلد الصفحة الرئيسية الخاص بك أو المجلدات الموجودة بداخله. قم بالترقية إلى Pro لمسح أي مجلد مخصص أو محرك أقراص خارجي أو القرص الصلب بالكامل."
 }

@@ -67,7 +67,22 @@ pub async fn select_directory(default_path: Option<String>) -> Option<String> {
 
 #[tauri::command]
 pub fn check_directory_read_permission(path: String) -> bool {
-    std::fs::read_dir(path).is_ok()
+    if crate::is_sandboxed() {
+        let path_lower = path.to_lowercase();
+        // A sandboxed app only has direct read access to its container and system caches/temp paths.
+        // Any other directories (such as the main Home directory) will not have direct read access.
+        if path_lower.contains("/library/containers/") 
+            || path_lower.contains("/library/caches/") 
+            || path_lower.contains("/tmp/") 
+            || path_lower.contains("/var/folders/") 
+        {
+            std::fs::read_dir(path).is_ok()
+        } else {
+            false
+        }
+    } else {
+        std::fs::read_dir(path).is_ok()
+    }
 }
 
 #[tauri::command]

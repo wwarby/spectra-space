@@ -93,7 +93,6 @@
   "no_duplicates_found": "কোনো ডুপ্লিকেট ফাইল পাওয়া যায়নি।",
   "confirm_delete_duplicates": "আপনি কি নিশ্চিত যে আপনি নির্বাচিত ডুপ্লিকেট ফাইলগুলি মুছে ফেলতে চান?",
   "duplicates_reclaimed_msg": "নির্বাচিত ডুপ্লিকেট ফাইলগুলি সফলভাবে মুছে ফেলা হয়েছে!",
-  "scan_locations": "স্ক্যান অবস্থান",
   "loading": "লোড হচ্ছে...",
   "loading_storage_info": "স্টোরেজ তথ্য লোড হচ্ছে...",
   "pro_features_list_title": "SpectraSpace Pro-এর সাথে যা পাবেন:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "সিস্টেম স্ট্রিং কী বরাদ্দ করতে ব্যর্থ হয়েছে।",
   "err_statvfs_query_failed": "ডিস্ক স্পেস কোয়েরি করতে ব্যর্থ হয়েছে।",
   "err_reveal_unsupported": "রিভিল ইন ফাইন্ডার শুধুমাত্র macOS-এ সমর্থিত।",
-  "tools": "সরঞ্জাম",
   "about_website_link": "ওয়েবসাইট",
   "ok": "ঠিক আছে",
   "close": "বন্ধ করুন",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "বিনামূল্যে ডাইরেক্ট লাইসেন্স দাবি করুন",
   "aria_license_key": "লাইসেন্স কী",
   "duplicate_click_show_path": "সম্পূর্ণ পাথ দেখতে ক্লিক করুন",
-  "aria_settings_sections": "সেটিংস বিভাগ"
+  "aria_settings_sections": "সেটিংস বিভাগ",
+  "upgrade_desc_sandbox_bypass": "বিনামূল্যে সংস্করণে, আপনি কেবল আপনার হোম ফোল্ডার বা এর ভিতরের ফোল্ডারগুলি নির্বাচন করতে পারেন। যেকোনো কাস্টม ফোল্ডার, এক্সটার্নাল ড্রাইভ বা পুরো হার্ড ড্রাইভ স্ক্যান করতে প্রো-তে আপগ্রেড করুন।"
 }

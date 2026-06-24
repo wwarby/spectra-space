@@ -7,6 +7,15 @@
 import { test, expect } from './fixtures/app.fixture.js';
 
 test.describe('Welcome Screen', () => {
+  test.beforeEach(async ({ context }) => {
+    await context.addInitScript(() => {
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['check_app_sandboxed'] = () => {
+        const isSandboxedVal = localStorage.getItem('spectra-space-mock-sandboxed') === 'true';
+        return Promise.resolve(isSandboxedVal);
+      };
+    });
+  });
   // -----------------------------------------------------------------------
   // Settings Button Opens SettingsModal
   // -----------------------------------------------------------------------
@@ -232,11 +241,12 @@ test.describe('Welcome Screen', () => {
   // -----------------------------------------------------------------------
   // Welcome Screen in Free Mode
   // -----------------------------------------------------------------------
-  test('Free mode shows upgrade banner and pro badges on gated buttons', async ({ page, mocks }) => {
+  test('Free mode (sandboxed) shows upgrade banner and only one scan button', async ({ page, mocks }) => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
       localStorage.setItem('spectra-space-pro', 'false');
+      localStorage.setItem('spectra-space-mock-sandboxed', 'true');
       localStorage.removeItem('spectra-space-mock-delayed-disk');
     });
     await page.reload();
@@ -248,8 +258,40 @@ test.describe('Welcome Screen', () => {
     expect(upgradeBannerText).toContain('Upgrade to Pro');
 
     const selectFolderBtn = page.locator('button:has-text("Select a Folder & Scan")');
+    await expect(selectFolderBtn).toBeVisible({ timeout: 2000 });
+
     const scanWholeDiskBtn = page.locator('button:has-text("Scan Whole Hard Drive")');
     const duplicateFinderBtn = page.locator('button:has-text("Duplicate Finder")');
+    const scanHomeBtn = page.locator('button:has-text("Scan Home Directory")');
+
+    await expect(scanWholeDiskBtn).toBeHidden({ timeout: 2000 });
+    await expect(duplicateFinderBtn).toBeHidden({ timeout: 2000 });
+    await expect(scanHomeBtn).toBeHidden({ timeout: 2000 });
+  });
+
+  test('Free mode (unsandboxed) shows upgrade banner and 4 options (3 gated)', async ({ page, mocks }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-pro', 'false');
+      localStorage.setItem('spectra-space-mock-sandboxed', 'false');
+      localStorage.removeItem('spectra-space-mock-delayed-disk');
+    });
+    await page.reload();
+    await page.waitForTimeout(1000);
+
+    const upgradeBanner = page.locator('div[class*="proUpgradeNudgeBanner"]');
+    await expect(upgradeBanner).toBeVisible({ timeout: 5000 });
+
+    const scanHomeBtn = page.locator('button:has-text("Scan Home Directory")');
+    const selectFolderBtn = page.locator('button:has-text("Select a Folder & Scan")');
+    const scanWholeDiskBtn = page.locator('button:has-text("Scan Whole Hard Drive")');
+    const duplicateFinderBtn = page.locator('button:has-text("Duplicate Finder")');
+
+    await expect(scanHomeBtn).toBeVisible({ timeout: 2000 });
+    await expect(selectFolderBtn).toBeVisible({ timeout: 2000 });
+    await expect(scanWholeDiskBtn).toBeVisible({ timeout: 2000 });
+    await expect(duplicateFinderBtn).toBeVisible({ timeout: 2000 });
 
     expect(await selectFolderBtn.locator('span[class*="proBadgeLabel"]').isVisible()).toBe(true);
     expect(await scanWholeDiskBtn.locator('span[class*="proBadgeLabel"]').isVisible()).toBe(true);
@@ -259,11 +301,12 @@ test.describe('Welcome Screen', () => {
   // -----------------------------------------------------------------------
   // Click Gated Buttons in Free Mode & Verify Paywall
   // -----------------------------------------------------------------------
-  test('Gated buttons open upgrade modal and do not invoke restricted commands', async ({ page, mocks }) => {
+  test('Selecting a folder outside home in free mode opens upgrade modal', async ({ page, mocks }) => {
     await page.goto('/');
     await page.evaluate(() => {
-      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-demo-data', 'false');
       localStorage.setItem('spectra-space-pro', 'false');
+      localStorage.setItem('spectra-space-mock-sandboxed', 'true');
       localStorage.removeItem('spectra-space-mock-delayed-disk');
     });
     await page.reload();
@@ -273,44 +316,31 @@ test.describe('Welcome Screen', () => {
       window.__mockIsDev = false;
       window.__invokes = [];
       if (!window.__mockInvokes) window.__mockInvokes = {};
-      window.__mockInvokes['select_directory'] = () => Promise.resolve('/Mock/Selected/Path');
+      window.__mockInvokes['get_home_dir'] = () => Promise.resolve('/Users/mock-user');
+      window.__mockInvokes['check_directory_read_permission'] = () => Promise.resolve(false);
+      window.__mockInvokes['select_directory'] = () => Promise.resolve('/Volumes/ExternalDrive'); // Outside Home!
     });
 
     const selectFolderBtn = page.locator('button:has-text("Select a Folder & Scan")');
-    const scanWholeDiskBtn = page.locator('button:has-text("Scan Whole Hard Drive")');
-    const duplicateFinderBtn = page.locator('button:has-text("Duplicate Finder")');
     const upgradeModal = page.locator('div[role="dialog"] h2:has-text("Upgrade to Pro")');
     const cancelModalBtn = page.locator('div[role="dialog"] button:has-text("Cancel")');
 
-    // 1. Select a Folder & Scan
     await selectFolderBtn.click();
     await expect(upgradeModal).toBeVisible({ timeout: 5000 });
     await cancelModalBtn.click();
     await expect(upgradeModal).toBeHidden({ timeout: 5000 });
 
-    // 2. Scan Whole Hard Drive
-    await scanWholeDiskBtn.click();
-    await expect(upgradeModal).toBeVisible({ timeout: 5000 });
-    await cancelModalBtn.click();
-    await expect(upgradeModal).toBeHidden({ timeout: 5000 });
-
-    // 3. Duplicate Finder
-    await duplicateFinderBtn.click();
-    await expect(upgradeModal).toBeVisible({ timeout: 5000 });
-    await cancelModalBtn.click();
-    await expect(upgradeModal).toBeHidden({ timeout: 5000 });
-
-    // Verify no restricted invokes
-    const selectDirInvoked = await page.evaluate(() => {
-      return (window.__invokes || []).some(inv => inv.cmd === 'select_directory');
+    // Verify no start_scan was invoked
+    const startScanInvoked = await page.evaluate(() => {
+      return (window.__invokes || []).some(inv => inv.cmd === 'start_scan');
     });
-    expect(selectDirInvoked).toBe(false);
+    expect(startScanInvoked).toBe(false);
   });
 
   // -----------------------------------------------------------------------
   // Welcome Screen in Pro Mode
   // -----------------------------------------------------------------------
-  test('Pro mode hides upgrade banner and pro badges', async ({ page, mocks }) => {
+  test('Pro mode hides upgrade banner and shows all 4 scan/cleanup options', async ({ page, mocks }) => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
@@ -323,7 +353,40 @@ test.describe('Welcome Screen', () => {
     const upgradeBanner = page.locator('div[class*="proUpgradeNudgeBanner"]');
     await expect(upgradeBanner).toBeHidden({ timeout: 5000 });
 
+    const scanHomeBtn = page.locator('button:has-text("Scan Home Directory")');
     const selectFolderBtn = page.locator('button:has-text("Select a Folder & Scan")');
-    expect(await selectFolderBtn.locator('span[class*="proBadgeLabel"]').isVisible()).toBe(false);
+    const scanWholeDiskBtn = page.locator('button:has-text("Scan Whole Hard Drive")');
+    const duplicateFinderBtn = page.locator('button:has-text("Duplicate Finder")');
+
+    await expect(scanHomeBtn).toBeVisible({ timeout: 2000 });
+    await expect(selectFolderBtn).toBeVisible({ timeout: 2000 });
+    await expect(scanWholeDiskBtn).toBeVisible({ timeout: 2000 });
+    await expect(duplicateFinderBtn).toBeVisible({ timeout: 2000 });
+  });
+
+  test('Sandboxed Pro mode hides upgrade banner and shows only 2 options (Select Folder & Duplicate Finder)', async ({ page, mocks }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-pro', 'true');
+      localStorage.setItem('spectra-space-mock-sandboxed', 'true');
+      localStorage.removeItem('spectra-space-mock-delayed-disk');
+    });
+    await page.reload();
+    await page.waitForTimeout(1000);
+
+    const upgradeBanner = page.locator('div[class*="proUpgradeNudgeBanner"]');
+    await expect(upgradeBanner).toBeHidden({ timeout: 5000 });
+
+    const selectFolderBtn = page.locator('button:has-text("Select a Folder & Scan")');
+    const duplicateFinderBtn = page.locator('button:has-text("Duplicate Finder")');
+    const scanHomeBtn = page.locator('button:has-text("Scan Home Directory")');
+    const scanWholeDiskBtn = page.locator('button:has-text("Scan Whole Hard Drive")');
+
+    await expect(selectFolderBtn).toBeVisible({ timeout: 2000 });
+    await expect(duplicateFinderBtn).toBeVisible({ timeout: 2000 });
+
+    await expect(scanHomeBtn).toBeHidden({ timeout: 2000 });
+    await expect(scanWholeDiskBtn).toBeHidden({ timeout: 2000 });
   });
 });

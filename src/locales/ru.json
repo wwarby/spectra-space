@@ -93,7 +93,6 @@
   "no_duplicates_found": "Дубликаты файлов не найдены.",
   "confirm_delete_duplicates": "Вы действительно хотите удалить выбранные дубликаты?",
   "duplicates_reclaimed_msg": "Выбранные дубликаты успешно удалены!",
-  "scan_locations": "Места сканирования",
   "loading": "Загрузка...",
   "loading_storage_info": "Загрузка информации о накопителе...",
   "pro_features_list_title": "Доступно в SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Не удалось выделить системную строку ключей.",
   "err_statvfs_query_failed": "Не удалось запросить дисковое пространство.",
   "err_reveal_unsupported": "Функция «Показать в Finder» поддерживается только на macOS.",
-  "tools": "Инструменты очистки",
   "about_website_link": "Веб-сайт",
   "ok": "ОК",
   "close": "Закрыть",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Получить бесплатную прямую лицензию",
   "aria_license_key": "Лицензионный ключ",
   "duplicate_click_show_path": "Нажмите, чтобы показать полный путь",
-  "aria_settings_sections": "Разделы настроек"
+  "aria_settings_sections": "Разделы настроек",
+  "upgrade_desc_sandbox_bypass": "В бесплатной версии вы можете выбрать только свою домашнюю папку или папки внутри нее. Перейдите на версию Pro, чтобы сканировать любую пользовательскую папку, внешний диск или весь жесткий диск."
 }

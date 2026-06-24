@@ -93,7 +93,6 @@
   "no_duplicates_found": "Keine doppelten Dateien gefunden.",
   "confirm_delete_duplicates": "Sind Sie sicher, dass Sie die ausgewählten Duplikate löschen möchten?",
   "duplicates_reclaimed_msg": "Ausgewählte Duplikate erfolgreich gelöscht!",
-  "scan_locations": "Scan-Standorte",
   "loading": "Laden...",
   "loading_storage_info": "Speicherinformationen werden geladen...",
   "pro_features_list_title": "In SpectraSpace Pro enthalten:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Fehler beim Zuweisen der Systemzeichenfolgenschlüssel.",
   "err_statvfs_query_failed": "Fehler beim Abfragen des Speicherplatzes.",
   "err_reveal_unsupported": "\"Im Finder anzeigen\" wird nur unter macOS unterstützt.",
-  "tools": "Bereinigungswerkzeuge",
   "about_website_link": "Webseite",
   "ok": "Bereit",
   "close": "Schließen",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Kostenlose Direkt-Lizenz anfordern",
   "aria_license_key": "Lizenzschlüssel",
   "duplicate_click_show_path": "Klicken, um den vollständigen Pfad anzuzeigen",
-  "aria_settings_sections": "Einstellungsbereiche"
+  "aria_settings_sections": "Einstellungsbereiche",
+  "upgrade_desc_sandbox_bypass": "In der kostenlosen Version können Sie nur Ihren Benutzerordner oder Ordner darin auswählen. Aktualisieren Sie auf Pro, um beliebige benutzerdefinierte Ordner, externe Laufwerke oder die gesamte Festplatte zu scannen."
 }

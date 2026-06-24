@@ -93,7 +93,6 @@
   "no_duplicates_found": "Не са намерени дублиращи се файлове.",
   "confirm_delete_duplicates": "Наистина ли искате да изтриете избраните дублиращи се файлове?",
   "duplicates_reclaimed_msg": "Избраните дублиращи се файлове бяха изтрити успешно!",
-  "scan_locations": "Местоположения за сканиране",
   "loading": "Зареждане...",
   "loading_storage_info": "Зареждане на информация за хранилището...",
   "pro_features_list_title": "Включено със SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Неуспешно заделяне на системни низови ключове.",
   "err_statvfs_query_failed": "Неуспешна заявка за дисково пространство.",
   "err_reveal_unsupported": "Показването във Finder се поддържа само на macOS.",
-  "tools": "Инструменти",
   "about_website_link": "Уебсайт",
   "ok": "ОК",
   "close": "Затвори",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Заявете безплатен директен лиценз",
   "aria_license_key": "Лицензионен ключ",
   "duplicate_click_show_path": "Кликнете за показване на пълния път",
-  "aria_settings_sections": "Раздели на настройките"
+  "aria_settings_sections": "Раздели на настройките",
+  "upgrade_desc_sandbox_bypass": "В безплатната версия можете да изберете само вашата домашна папка или папки в нея. Надстройте до Pro, за да сканирате всяка персонализирана папка, външно устройство или целия твърд диск."
 }

@@ -93,7 +93,6 @@
   "no_duplicates_found": "Walang nahanap na mga duplicate na file.",
   "confirm_delete_duplicates": "Sigurado ka bang gusto mong burahin ang mga napiling duplicate na file?",
   "duplicates_reclaimed_msg": "Matagumpay na nabura ang mga napiling duplicate na file!",
-  "scan_locations": "Mga Lokasyon ng Scan",
   "loading": "Kinakarga...",
   "loading_storage_info": "Kinakarga ang impormasyon ng imbakan...",
   "pro_features_list_title": "Kasama sa SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Bigo sa pag-allocate ng system string keys.",
   "err_statvfs_query_failed": "Bigo sa pag-query ng disk space.",
   "err_reveal_unsupported": "Ang Reveal sa Finder ay suportado lamang sa macOS.",
-  "tools": "Mga Tool",
   "about_website_link": "Pahina sa Web",
   "ok": "Ayos",
   "close": "Isara",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "I-claim ang Libreng Direct License",
   "aria_license_key": "Susi ng lisensya",
   "duplicate_click_show_path": "I-click upang ipakita ang buong path",
-  "aria_settings_sections": "Mga seksyon ng mga setting"
+  "aria_settings_sections": "Mga seksyon ng mga setting",
+  "upgrade_desc_sandbox_bypass": "Sa libreng bersyon, maaari mo lamang piliin ang iyong Home folder o mga folder sa loob nito. Mag-upgrade sa Pro para i-scan ang anumang custom na folder, external drive, o ang buong hard drive."
 }

@@ -343,6 +343,11 @@ test.describe('Settings Modal', () => {
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
       localStorage.setItem('spectra-space-pro', 'true');
+      localStorage.setItem('spectra-space-mock-license-status', JSON.stringify({
+        status: 'active',
+        key: 'SPECT-RAVAL-IDKEY-12345-67890',
+        validated_at: Math.floor(Date.now() / 1000)
+      }));
       localStorage.setItem('spectra-space-mock-sandboxed', 'false');
     });
     await page.reload();

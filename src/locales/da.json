@@ -93,7 +93,6 @@
   "no_duplicates_found": "Ingen dublerede filer fundet.",
   "confirm_delete_duplicates": "Er du sikker på, at du vil slette de valgte dublerede filer?",
   "duplicates_reclaimed_msg": "De valgte dublerede filer blev slettet korrekt!",
-  "scan_locations": "Scanningslokationer",
   "loading": "Indlæser...",
   "loading_storage_info": "Indlæser lageroplysninger...",
   "pro_features_list_title": "Inkluderet i SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Kunne ikke allokere systemstrenge-nøgler.",
   "err_statvfs_query_failed": "Kunne ikke forespørge om diskplads.",
   "err_reveal_unsupported": "Vis i Finder understøttes kun på macOS.",
-  "tools": "Værktøjer",
   "about_website_link": "Hjemmeside",
   "ok": "Forstået",
   "close": "Luk",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Hent gratis direkte licens",
   "aria_license_key": "Licensnøgle",
   "duplicate_click_show_path": "Klik for at vise den fulde sti",
-  "aria_settings_sections": "Indstillingsafsnit"
+  "aria_settings_sections": "Indstillingsafsnit",
+  "upgrade_desc_sandbox_bypass": "I den gratis version kan du kun vælge din hjemmemappe eller mapper i den. Opgrader til Pro for at scanne enhver brugerdefineret mappe, eksternt drev eller hele harddisken."
 }

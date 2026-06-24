@@ -70,57 +70,16 @@
   -webkit-text-fill-color: transparent;
 }
 
-.rightSection {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-grow: 1;
-  justify-content: flex-end;
-  min-width: 0;
-  margin-left: 24px;
-}
-
 .scanSummary {
   display: flex;
   align-items: center;
   gap: 16px;
   font-size: 0.875rem;
   color: var(--text-secondary);
+  flex-grow: 1;
+  justify-content: flex-end;
   min-width: 0;
-}
-
-.languagePicker {
-  display: flex;
-  align-items: center;
-}
-
-.languageSelect {
-  background: rgb(255 255 255 / 4%);
-  border: 1px solid var(--border-glow);
-  border-radius: 6px;
-  color: var(--text-primary);
-  font-size: 0.8rem;
-  font-weight: 500;
-  padding: 4px 10px;
-  outline: none;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  font-family: var(--font-sans);
-}
-
-.languageSelect:hover {
-  background: rgb(255 255 255 / 8%);
-  border-color: rgb(99 102 241 / 40%);
-}
-
-.languageSelect:focus {
-  border-color: var(--accent-indigo);
-  box-shadow: 0 0 8px rgb(99 102 241 / 20%);
-}
-
-.languageSelect option {
-  background: #07070c;
-  color: var(--text-primary);
+  margin-left: 24px;
 }
 
 .scanSummary > *:not(.path) {
