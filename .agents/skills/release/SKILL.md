@@ -81,6 +81,7 @@ Run the apply script to bump configuration files, update the website's `Changelo
    - Tag the release on `main`:
      ```bash
      git tag vYYYY.m.rev
+     git tag vYYYY.m.rev
      git push origin vYYYY.m.rev
      ```
    - Trigger the release build script:

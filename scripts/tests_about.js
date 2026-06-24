@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import assert from 'assert';
+import fs from 'fs';
 
 (async () => {
   console.log("Starting functional UI tests (About)...");
@@ -13,6 +14,10 @@ import assert from 'assert';
   const logError = (name, err) => console.error(`✗ [Step Failed] ${name}:`, err);
 
   try {
+    // Read package.json to get expected version
+    const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+    const expectedVersion = `Version ${pkg.version}`;
+
     // ----------------------------------------------------
     // Setup and Open Welcome Screen
     // ----------------------------------------------------
@@ -40,7 +45,7 @@ import assert from 'assert';
     });
 
     // ----------------------------------------------------
-    // Scenario: About Dialog Links and Close
+    // Scenario: About Dialog Content & Interactions
     // ----------------------------------------------------
     console.log("Opening About dialog...");
     await page.evaluate(() => {
@@ -51,6 +56,34 @@ import assert from 'assert';
     const aboutTitle = page.locator('h2[class*="title"]:has-text("About SpectraSpace")');
     await aboutTitle.waitFor({ state: 'visible', timeout: 5000 });
     logStep("About dialog opened successfully.");
+
+    // Verify Version string
+    const versionSpan = page.locator('span[class*="version"]');
+    const versionText = await versionSpan.textContent();
+    console.log("Found Version text:", versionText);
+    assert.strictEqual(versionText.trim(), expectedVersion, `Version text should match package.json version: ${expectedVersion}`);
+    logStep("Version string in modal body matches package.json version.");
+
+    // Verify Telemetry description text is visible
+    // We can locate the telemetry text container by checking its content
+    const telemetryText = page.locator('p:has-text("Telemetry: We capture anonymous system information")');
+    await telemetryText.waitFor({ state: 'visible', timeout: 2000 });
+    logStep("Telemetry description text is visible.");
+
+    // Verify backdrop click does NOT close the modal
+    console.log("Attempting backdrop click on About Modal...");
+    const overlay = page.locator('div[class*="overlay"]');
+    await overlay.click({ position: { x: 5, y: 5 } });
+    await page.waitForTimeout(500);
+    assert.ok(await aboutTitle.isVisible(), "About Modal should remain open after backdrop click");
+    logStep("Backdrop click did not close the About Modal.");
+
+    // Verify Escape key does NOT close the modal
+    console.log("Pressing Escape key...");
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(500);
+    assert.ok(await aboutTitle.isVisible(), "About Modal should remain open after Escape key");
+    logStep("Escape key did not close the About Modal.");
 
     // Click Website Link
     console.log("Clicking Website link...");
@@ -76,10 +109,10 @@ import assert from 'assert';
     logStep("Privacy Policy link opens the correct URL.");
 
     // Click "Close" to close the About Modal
-    console.log("Closing About dialog...");
+    console.log("Closing About dialog via Close button...");
     await page.click('button:has-text("Close")');
     await aboutTitle.waitFor({ state: 'hidden', timeout: 5000 });
-    logStep("About dialog closed successfully.");
+    logStep("About dialog closed successfully via Close button.");
 
     await browser.close();
     console.log("\n==================================================");

@@ -18,7 +18,7 @@ export default function AboutModal({ isOpen, onClose }) {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <Modal isOpen={isOpen}>
       <div className={styles.header}>
         <div className={styles.logoBox}>
           <img src={logoSquare} className={styles.logo} alt={t("logo_alt")} />

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import AboutModal from "../components/organisms/modals/AboutModal";
 import ConfirmTrashModal from "../components/organisms/modals/ConfirmTrashModal";
@@ -10,6 +10,7 @@ import UpgradeSuccessModal from "../components/organisms/modals/UpgradeSuccessMo
 import SettingsModal from "../components/organisms/modals/SettingsModal";
 import UpdateModal from "../components/organisms/modals/UpdateModal";
 import { ModalContext } from "./ModalContext";
+import { listen } from "../utils";
 
 /**
  * Centralises all modal open/close states.
@@ -45,6 +46,31 @@ export default function ModalProvider({ children, appState, proStatus }) {
   }
 
   const value = { open, close, isOpen };
+
+  useEffect(() => {
+    let active = true;
+    let unlistenSuccess;
+
+    async function setup() {
+      const uSuccess = await listen("pro-purchased-success", () => {
+        if (!active) return;
+        close("upgrade");
+        open("upgradeSuccess");
+      });
+      if (!active) {
+        uSuccess();
+      } else {
+        unlistenSuccess = uSuccess;
+      }
+    }
+
+    setup();
+
+    return () => {
+      active = false;
+      if (unlistenSuccess) unlistenSuccess();
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <ModalContext value={value}>

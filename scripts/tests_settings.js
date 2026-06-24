@@ -53,6 +53,10 @@ import assert from 'assert';
       const isSandboxed = localStorage.getItem("spectra-space-mock-sandboxed") === "true";
       return Promise.resolve(isSandboxed);
     };
+    window.__mockInvokes["get_appstore_purchase"] = () => {
+      const isAppStorePro = localStorage.getItem("spectra-space-mock-appstore-pro") === "true";
+      return Promise.resolve(isAppStorePro ? "APPSTORE-TXN-00001" : null);
+    };
     window.__mockInvokes["get_home_dir"] = () => Promise.resolve("/Users/mock-user");
     window.__mockInvokes["check_directory_read_permission"] = () => Promise.resolve(true);
     window.__mockInvokes["get_disk_space"] = () => Promise.resolve({ available: 200000000000, total: 500000000000 });
@@ -70,6 +74,10 @@ import assert from 'assert';
       return Promise.resolve();
     };
     window.__mockInvokes["get_license_status"] = () => {
+      const mockStatusStr = localStorage.getItem("spectra-space-mock-license-status");
+      if (mockStatusStr) {
+        return Promise.resolve(JSON.parse(mockStatusStr));
+      }
       return Promise.resolve(window.__mockLicenseStatus || null);
     };
     window.__mockInvokes["enter_license_key"] = (args) => {
@@ -98,6 +106,9 @@ import assert from 'assert';
     window.__mockInvokes["plugin:event|unlisten"] = () => Promise.resolve();
     window.__mockInvokes["get_claim_code"] = (args) => {
       window.__getClaimCodeArgs = args;
+      if (localStorage.getItem("spectra-space-mock-claim-loading") === "true") {
+        return new Promise(() => {}); // never resolves
+      }
       return Promise.resolve(localStorage.getItem("spectra-space-mock-claim-code") || "SSMC-MOCKCODE0001-AB12");
     };
 
@@ -150,6 +161,7 @@ import assert from 'assert';
       localStorage.setItem('spectra-space-mock-sandboxed', 'true');
       localStorage.setItem('spectra-space-demo-data', 'true');
       localStorage.setItem('spectra-space-pro', 'false');
+      localStorage.setItem('spectra-space-mock-appstore-pro', 'false');
     });
     await page.reload();
     await page.waitForTimeout(1000);
@@ -221,6 +233,7 @@ import assert from 'assert';
       localStorage.setItem('spectra-space-mock-sandboxed', 'true');
       localStorage.setItem('spectra-space-demo-data', 'true');
       localStorage.setItem('spectra-space-pro', 'true');
+      localStorage.setItem('spectra-space-mock-appstore-pro', 'true');
       localStorage.setItem('spectra-space-mock-claim-code', 'SSMC-MOCKCODE0001-AB12');
     });
     await page.reload();
@@ -504,6 +517,171 @@ import assert from 'assert';
     await overlay.click({ position: { x: 5, y: 5 } });
     await settingsTitle.waitFor({ state: 'hidden', timeout: 5000 });
     logStep("Settings modal dismissed via backdrop click.");
+
+    // ----------------------------------------------------
+    // Scenario 5: Settings Modal on Top of Scan Results Page
+    // ----------------------------------------------------
+    console.log("\n--- Scenario 5: Settings Modal on Top of Scan Results Page ---");
+    console.log("Navigating to welcome screen...");
+    await page.goto('http://localhost:1420');
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-pro', 'true');
+      localStorage.setItem('spectra-space-mock-sandboxed', 'false');
+    });
+    await page.reload();
+    await page.waitForTimeout(1000);
+
+    console.log("Clicking scan button...");
+    await page.click('button:has-text("Scan Home Directory")');
+
+    console.log("Waiting for scan results (Column View) to render...");
+    await page.waitForSelector('div[class*="finderColumn"]', { timeout: 10000 });
+    logStep("Scan results page loaded.");
+
+    console.log("Invoking settings dialog via top menu event...");
+    await page.evaluate(() => {
+      window.__triggerMenuEvent('menu-settings');
+    });
+    await settingsTitle.waitFor({ state: 'visible', timeout: 5000 });
+    logStep("Settings dialog opened on top of scan results page.");
+
+    console.log("Dismissing settings dialog via close button...");
+    await closeBtn.click();
+    await settingsTitle.waitFor({ state: 'hidden', timeout: 5000 });
+    logStep("Settings dialog dismissed on top of scan results page.");
+
+    // Verify column view is still visible
+    const columnView = page.locator('div[class*="finderColumn"]');
+    const isColumnViewVisible = await columnView.first().isVisible();
+    assert.ok(isColumnViewVisible, "Scan results page should remain visible after settings modal is dismissed");
+    logStep("Scan results page is still visible.");
+
+    console.log("Opening Settings dialog again on top of scan results...");
+    await page.evaluate(() => {
+      window.__triggerMenuEvent('menu-settings');
+    });
+    await settingsTitle.waitFor({ state: 'visible', timeout: 5000 });
+
+    console.log("Dismissing settings dialog by clicking backdrop overlay...");
+    await overlay.click({ position: { x: 5, y: 5 } });
+    await settingsTitle.waitFor({ state: 'hidden', timeout: 5000 });
+    logStep("Settings dialog dismissed via backdrop on top of scan results page.");
+
+    // ----------------------------------------------------
+    // Scenario 6: Claim button enabled state when Pro Active in MAS version
+    // ----------------------------------------------------
+    console.log("\n--- Scenario 6: Claim Free Direct License Button Enabled Checks ---");
+    console.log("Navigating to welcome screen in sandboxed mode...");
+    await page.goto('http://localhost:1420');
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-mock-sandboxed', 'true');
+      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-pro', 'true');
+      localStorage.setItem('spectra-space-mock-appstore-pro', 'true');
+      localStorage.setItem('spectra-space-mock-claim-loading', 'true');
+    });
+    await page.reload();
+    await page.waitForTimeout(1000);
+
+    console.log("Opening Settings dialog...");
+    await page.evaluate(() => {
+      window.__triggerMenuEvent('menu-settings');
+    });
+    await settingsTitle.waitFor({ state: 'visible', timeout: 5000 });
+
+    const claimButtonEnabledCheck = page.locator('button[class*="secondaryBtn"]');
+    await claimButtonEnabledCheck.waitFor({ state: 'visible', timeout: 5000 });
+
+    // Assert that the claim button is disabled while the claim code is loading
+    const isClaimDisabledWhileLoading = await claimButtonEnabledCheck.isDisabled();
+    assert.strictEqual(isClaimDisabledWhileLoading, true, "Claim Free Direct License button must be disabled during claim code loading");
+    logStep("Claim Free Direct License button is correctly disabled during claim code loading.");
+
+    // Close settings dialog
+    await closeBtn.click();
+    await settingsTitle.waitFor({ state: 'hidden', timeout: 5000 });
+
+    // Part B: Now test that it becomes enabled once the claim code has loaded successfully
+    console.log("Setting Claim Code Loaded state...");
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-mock-claim-loading', 'false');
+      localStorage.setItem('spectra-space-mock-claim-code', 'SSMC-MOCKCODE0001-AB12');
+    });
+
+    console.log("Opening Settings dialog again...");
+    await page.evaluate(() => {
+      window.__triggerMenuEvent('menu-settings');
+    });
+    await settingsTitle.waitFor({ state: 'visible', timeout: 5000 });
+
+    const claimButtonEnabledCheckLoaded = page.locator('button[class*="secondaryBtn"]');
+    await claimButtonEnabledCheckLoaded.waitFor({ state: 'visible', timeout: 5000 });
+
+    const isClaimDisabledAfterLoaded = await claimButtonEnabledCheckLoaded.isDisabled();
+    assert.strictEqual(isClaimDisabledAfterLoaded, false, "Claim Free Direct License button must be enabled once claim code is loaded");
+    logStep("Claim Free Direct License button is enabled after claim code has loaded.");
+
+    // Close settings dialog
+    await closeBtn.click();
+    await settingsTitle.waitFor({ state: 'hidden', timeout: 5000 });
+
+    // ----------------------------------------------------
+    // Scenario 7: Lifetime Pro Unlocked Message Visibility
+    // ----------------------------------------------------
+    console.log("\n--- Scenario 7: Lifetime Pro Unlocked Message Verification ---");
+
+    // Part A: Mac App Store Mode
+    console.log("Verifying Lifetime Pro message in Mac App Store mode...");
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-mock-sandboxed', 'true');
+      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-pro', 'true');
+      localStorage.setItem('spectra-space-mock-appstore-pro', 'true');
+      localStorage.setItem('spectra-space-mock-claim-loading', 'false');
+    });
+    await page.reload();
+    await page.waitForTimeout(1000);
+
+    await page.evaluate(() => {
+      window.__triggerMenuEvent('menu-settings');
+    });
+    await settingsTitle.waitFor({ state: 'visible', timeout: 5000 });
+
+    const lifetimeTitleMAS = page.locator('h3:has-text("Lifetime Pro Unlocked")');
+    await lifetimeTitleMAS.waitFor({ state: 'visible', timeout: 5000 });
+    logStep("Lifetime Pro Unlocked message is visible in Mac App Store edition.");
+
+    await closeBtn.click();
+    await settingsTitle.waitFor({ state: 'hidden', timeout: 5000 });
+
+    // Part B: Direct Mode
+    console.log("Verifying Lifetime Pro message in Direct mode...");
+    await page.evaluate(() => {
+      localStorage.setItem('spectra-space-mock-sandboxed', 'false');
+      localStorage.setItem('spectra-space-demo-data', 'true');
+      localStorage.setItem('spectra-space-pro', 'true');
+      // Set active license status mock in localStorage
+      localStorage.setItem('spectra-space-mock-license-status', JSON.stringify({
+        status: "active",
+        key: "SPECT-RAVAL-IDKEY-12345-67890",
+        validated_at: Math.floor(Date.now() / 1000)
+      }));
+    });
+    await page.reload();
+    await page.waitForTimeout(1000);
+
+    await page.evaluate(() => {
+      window.__triggerMenuEvent('menu-settings');
+    });
+    await settingsTitle.waitFor({ state: 'visible', timeout: 5000 });
+
+    const lifetimeTitleDirect = page.locator('h3:has-text("Lifetime Pro Unlocked")');
+    await lifetimeTitleDirect.waitFor({ state: 'visible', timeout: 5000 });
+    logStep("Lifetime Pro Unlocked message is visible in Direct edition.");
+
+    await closeBtn.click();
+    await settingsTitle.waitFor({ state: 'hidden', timeout: 5000 });
 
     await browser.close();
     console.log("\n==================================================");

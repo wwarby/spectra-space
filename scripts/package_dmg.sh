@@ -27,6 +27,7 @@ export PATH="/Users/wwarby/.rustup/toolchains/stable-aarch64-apple-darwin/bin:$P
 export MACOSX_DEPLOYMENT_TARGET="12.0"
 export APPLE_SIGNING_IDENTITY="$SIGNING_IDENTITY"
 export CI=true
+export CI=true
 
 # Export Tauri updater signing private key if available
 if [ -f "private_keys/tauri_updater.key" ]; then

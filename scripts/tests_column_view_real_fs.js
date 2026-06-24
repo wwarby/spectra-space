@@ -31,6 +31,8 @@ function setupTempFiles() {
 
   // Create test files
   fs.writeFileSync(path.join(sternTestRoot, 'temp_stern.txt'), 'This file is in a protected path.');
+  fs.writeFileSync(path.join(sternTestRoot, 'temp_stern_skip.txt'), 'This file is in a protected path for skip test.');
+  fs.writeFileSync(path.join(sternTestRoot, 'temp_stern_subsequent.txt'), 'This file is in a protected path for subsequent skip test.');
   fs.writeFileSync(path.join(blockedTestRoot, 'temp_blocked.txt'), 'This file is in a blocked path.');
   fs.writeFileSync(path.join(normalTestRoot, 'temp.txt'), 'This file is in a normal path.');
   fs.writeFileSync(path.join(normalTestRoot, 'temp_operations.txt'), 'This file is used to test open, reveal, and copy path.');
@@ -48,6 +50,8 @@ function cleanupTempFiles() {
     blockedTestRoot,
     normalTestRoot,
     path.join(trashDir, 'temp_stern.txt'),
+    path.join(trashDir, 'temp_stern_skip.txt'),
+    path.join(trashDir, 'temp_stern_subsequent.txt'),
     path.join(trashDir, 'temp_blocked.txt'),
     path.join(trashDir, 'temp.txt'),
     path.join(trashDir, 'temp_operations.txt'),
@@ -317,14 +321,15 @@ function buildFileTree(dirPath, isRoot = true) {
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'false');
       localStorage.setItem('spectra-space-pro', 'true');
+      localStorage.removeItem('spectraspace_skip_stern_warning');
     });
     await page.reload();
     await page.waitForTimeout(1000);
 
     // ----------------------------------------------------
-    // Scenario 24: Danger Warning Deletion (Stern Warning Modal)
+    // Scenario 24a: SternWarningModal Cancel Behavior
     // ----------------------------------------------------
-    console.log("Scenario 24: Verifying danger warning (Stern Warning) deletion...");
+    console.log("Scenario 24a: Verifying SternWarningModal cancel behavior...");
     await page.evaluate((root) => {
       window.__mockSelectDirectoryPath = root;
     }, sternTestRoot);
@@ -332,15 +337,16 @@ function buildFileTree(dirPath, isRoot = true) {
     const selectFolderBtnReal = page.locator('button:has-text("Select a Folder & Scan")');
     await selectFolderBtnReal.click();
 
+    // Select temp_stern.txt
     const sternFileItem = page.locator('div[class*="finderColumn"] >> nth=0 >> li[class*="columnItem"]:has-text("temp_stern.txt")');
     await sternFileItem.waitFor({ state: 'visible', timeout: 5000 });
     await sternFileItem.click();
     await page.waitForTimeout(500);
 
-    // Click trash button in sidebar
+    // Click trash button
     await page.click('button[class*="trashBtn"]');
 
-    // Wait for the normal Trash modal
+    // Wait for the normal Move to Trash modal and confirm
     const confirmModalTitleReal = page.locator('h2[class*="title"]:has-text("Move to Trash")');
     await confirmModalTitleReal.waitFor({ state: 'visible', timeout: 5000 });
     await page.click('button[class*="confirmBtn"]');
@@ -349,13 +355,120 @@ function buildFileTree(dirPath, isRoot = true) {
     // Wait for the Stern Warning modal
     const sternModalTitle = page.locator('h2[class*="title"]:has-text("Warning: System Files")');
     await sternModalTitle.waitFor({ state: 'visible', timeout: 5000 });
+
+    // Click Cancel
+    console.log("Clicking Cancel on SternWarningModal...");
+    await page.click('button[class*="cancelBtn"]');
+    await sternModalTitle.waitFor({ state: 'hidden', timeout: 5000 });
+    await page.waitForTimeout(500);
+
+    // Verify file is NOT deleted from host disk
+    assert.ok(fs.existsSync(path.join(sternTestRoot, 'temp_stern.txt')), "temp_stern.txt should not be deleted after cancel");
+    logStep("SternWarningModal cancel behavior verified successfully.");
+
+    // ----------------------------------------------------
+    // Scenario 24b: SternWarningModal "Don't show again" Checkbox Behavior
+    // ----------------------------------------------------
+    console.log("Scenario 24b: Verifying SternWarningModal 'Don't show again' checkbox...");
+    
+    // Select temp_stern_skip.txt
+    const sternFileItemSkip = page.locator('div[class*="finderColumn"] >> nth=0 >> li[class*="columnItem"]:has-text("temp_stern_skip.txt")');
+    await sternFileItemSkip.waitFor({ state: 'visible', timeout: 5000 });
+    await sternFileItemSkip.click();
+    await page.waitForTimeout(500);
+
+    // Click trash button
+    await page.click('button[class*="trashBtn"]');
+
+    // Confirm normal Trash modal
+    await confirmModalTitleReal.waitFor({ state: 'visible', timeout: 5000 });
+    await page.click('button[class*="confirmBtn"]');
+    await confirmModalTitleReal.waitFor({ state: 'hidden', timeout: 5000 });
+
+    // Wait for the Stern Warning modal
+    await sternModalTitle.waitFor({ state: 'visible', timeout: 5000 });
+
+    // Check "Don't show again" checkbox
+    console.log("Checking 'Don't show again' checkbox...");
+    await page.check('input[type="checkbox"]');
+    
+    // Click Confirm
+    console.log("Confirming deletion...");
+    await page.click('button[class*="confirmBtn"]');
+    await sternModalTitle.waitFor({ state: 'hidden', timeout: 5000 });
+    await page.waitForTimeout(500);
+
+    // Verify file is deleted on host disk
+    assert.ok(!fs.existsSync(path.join(sternTestRoot, 'temp_stern_skip.txt')), "temp_stern_skip.txt should be deleted");
+
+    // Verify localStorage skip preference is set to true
+    const skipPref = await page.evaluate(() => localStorage.getItem('spectraspace_skip_stern_warning'));
+    assert.strictEqual(skipPref, "true", "spectraspace_skip_stern_warning should be persisted as true");
+    logStep("SternWarningModal 'Don't show again' checked & confirmed successfully.");
+
+    // ----------------------------------------------------
+    // Scenario 24c: Subsequent deletion skips SternWarningModal
+    // ----------------------------------------------------
+    console.log("Scenario 24c: Verifying subsequent deletion skips SternWarningModal...");
+
+    // Select temp_stern_subsequent.txt
+    const sternFileItemSubsequent = page.locator('div[class*="finderColumn"] >> nth=0 >> li[class*="columnItem"]:has-text("temp_stern_subsequent.txt")');
+    await sternFileItemSubsequent.waitFor({ state: 'visible', timeout: 5000 });
+    await sternFileItemSubsequent.click();
+    await page.waitForTimeout(500);
+
+    // Click trash button
+    await page.click('button[class*="trashBtn"]');
+
+    // Confirm normal Trash modal
+    await confirmModalTitleReal.waitFor({ state: 'visible', timeout: 5000 });
+    await page.click('button[class*="confirmBtn"]');
+    await confirmModalTitleReal.waitFor({ state: 'hidden', timeout: 5000 });
+
+    // Verify file is deleted on host disk directly, without the SternWarningModal showing up
+    await page.waitForTimeout(500);
+    const isSternWarningVisible = await sternModalTitle.isVisible();
+    assert.strictEqual(isSternWarningVisible, false, "Stern Warning modal should have been skipped");
+    assert.ok(!fs.existsSync(path.join(sternTestRoot, 'temp_stern_subsequent.txt')), "temp_stern_subsequent.txt should be deleted");
+    logStep("Subsequent deletion skipped SternWarningModal successfully.");
+
+    // ----------------------------------------------------
+    // Scenario 24: Danger Warning Deletion (Stern Warning Modal - default confirm)
+    // ----------------------------------------------------
+    console.log("Scenario 24: Verifying danger warning (Stern Warning) deletion (fresh state)...");
+    
+    // Clear skip preference so stern warning shows up again
+    await page.evaluate(() => {
+      localStorage.removeItem('spectraspace_skip_stern_warning');
+    });
+    await page.reload();
+    await page.waitForTimeout(1000);
+
+    // Trigger scan again since reload cleared React state
+    await page.evaluate((root) => {
+      window.__mockSelectDirectoryPath = root;
+    }, sternTestRoot);
+    await page.click('button:has-text("Select a Folder & Scan")');
+
+    // Click trash button on temp_stern.txt (reselected since we reloaded)
+    const sternFileItemResel = page.locator('div[class*="finderColumn"] >> nth=0 >> li[class*="columnItem"]:has-text("temp_stern.txt")');
+    await sternFileItemResel.waitFor({ state: 'visible', timeout: 5000 });
+    await sternFileItemResel.click();
+    await page.waitForTimeout(500);
+
+    await page.click('button[class*="trashBtn"]');
+    await confirmModalTitleReal.waitFor({ state: 'visible', timeout: 5000 });
+    await page.click('button[class*="confirmBtn"]');
+    await confirmModalTitleReal.waitFor({ state: 'hidden', timeout: 5000 });
+
+    await sternModalTitle.waitFor({ state: 'visible', timeout: 5000 });
     await page.click('button[class*="confirmBtn"]');
     await sternModalTitle.waitFor({ state: 'hidden', timeout: 5000 });
     await page.waitForTimeout(500);
 
     // Verify file is gone from host disk
     assert.ok(!fs.existsSync(path.join(sternTestRoot, 'temp_stern.txt')), "temp_stern.txt should be deleted from host disk");
-    logStep("Danger warning deletion (Stern Warning Modal) verified successfully.");
+    logStep("Danger warning deletion verified successfully.");
 
     // ----------------------------------------------------
     // Scenario 25: Refusal/Blocked Deletion (Blocked Modal)

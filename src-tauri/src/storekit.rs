@@ -62,3 +62,9 @@ pub fn fetch_pro_price() {
         }
     }
 }
+
+#[tauri::command]
+pub fn get_appstore_purchase() -> Option<String> {
+    None
+}
+

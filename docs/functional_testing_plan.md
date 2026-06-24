@@ -6,17 +6,21 @@ The core objective of functional testing is to enable us to release application 
 
 ## Test Suite Architecture
 
-To keep the codebase modular and maintainable, the functional test suite is split into nine logical parts executed sequentially by a master orchestrator:
+To keep the codebase modular and maintainable, the functional test suite is split into thirteen logical parts executed sequentially by a master orchestrator:
 
-1. **Welcome Suite** ([tests_welcome.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_welcome.js)): Tests the Scan & Cancel flows, Free Mode view, click paywall gates, and Pro Mode view on the welcome page.
-2. **About Suite** ([tests_about.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_about.js)): Tests the About Dialog's appearance, closing button, and correctness of the external Website and Privacy Policy links.
-3. **Column View Suite** ([tests_column_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view.js)): Tests the rich UI layouts, complex multi-selection modes, viewport clamping, localization toggles, and navigation flows using mock data in a sandboxed browser environment.
-4. **Column View with Real Filesystem Suite** ([tests_column_view_real_fs.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view_real_fs.js)): Validates E2E safety logic, deletion restrictions, and file operations (e.g., Open, Copy Path, Reveal in Finder) on real temporary files on the host disk, with a Finder-based AppleScript cleanup step.
-5. **List View Suite** ([tests_list_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_list_view.js)): Validates list view rendering, breadcrumb navigation, inline tree expansion/collapse, double-click actions, multi-selection calculations, and keyboard/tab navigation in list layout.
-6. **Sandbox Deletion Tooltip Suite** ([tests_sandbox_deletion.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_sandbox_deletion.js)): Validates the delete button states, button label changes, and custom tooltips inside the macOS sandbox.
-7. **Duplicate Finder Slider Suite** ([tests_duplicate_slider.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_duplicate_slider.js)): Validates duplicate file size filtering, checked item persistence across filter adjustments, and search screen empty state resets.
-8. **Auto-Update Suite** ([tests_autoupdate.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_autoupdate.js)): Tests background/manual update checking, local and remote update manifest parsing, stream-based download progress tracking over HTTP, version comparisons, and the application relaunch hook.
-9. **Settings Suite** ([tests_settings.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_settings.js)): Validates Settings Modal navigation, tab visibility configurations, and App Store vs. Direct edition license activations/restores.
+1. **Welcome Suite** ([tests_welcome.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_welcome.js)): Tests the Scan & Cancel flows, Free Mode view, click paywall gates, Settings button click, disk space diagnostics, keyboard nudge banner triggers, onCancel back-navigation, and scan error display.
+2. **About Suite** ([tests_about.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_about.js)): Tests the About Dialog's version validation, telemetry visibility, closing button, and the prevention of accidental backdrop/Escape dismissal.
+3. **Scanning Screen Suite** ([tests_scanning_screen.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_scanning_screen.js)): Tests scanning progress screens, processing statistics cards, cloud provider warning banners, cancel scan functionality, and progress counter updates.
+4. **Column View Suite** ([tests_column_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view.js)): Tests the rich UI layouts, complex multi-selection modes, viewport clamping, localization toggles, and navigation flows using mock data.
+5. **Column View with Real Filesystem Suite** ([tests_column_view_real_fs.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_column_view_real_fs.js)): Validates E2E safety logic, deletion restrictions, file operations, and the SternWarningModal cancel/skip settings on real files.
+6. **List View Suite** ([tests_list_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_list_view.js)): Validates list view rendering, breadcrumb navigation, inline tree expansion, double-click actions, multi-selection calculations, and keyboard navigation.
+7. **Sandbox Deletion Tooltip Suite** ([tests_sandbox_deletion.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_sandbox_deletion.js)): Validates delete button states and sandbox warnings.
+8. **Duplicate Finder Slider Suite** ([tests_duplicate_slider.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_duplicate_slider.js)): Validates duplicate file size filtering, checked item persistence, progress updates, empty state layouts, and context menus.
+9. **Auto-Update Suite** ([tests_autoupdate.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_autoupdate.js)): Tests manual/auto-checking, manifest parsing, download progress tracking, cancel/dismiss modal states, download errors, and locked-during-download modals.
+10. **Settings Suite** ([tests_settings.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_settings.js)): Validates Settings Modal navigation, tab configurations, App Store vs. Direct licensing, and modal dismissals.
+11. **Upgrade Modal Suite** ([tests_upgrade_modal.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_upgrade_modal.js)): Validates the Upgrade modal features, App Store vs. Direct edition layouts, license activated states, SandboxModal picker confirmations, and UpgradeSuccessModal direct claim code copy actions.
+12. **Treemap View Suite** ([tests_treemap_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_treemap_view.js)): Validates squarified treemap rendering, click selections, drill-down navigation, custom context menus, file gating restrictions, paywall triggers, and rescan actions.
+13. **Sunburst View Suite** ([tests_sunburst_view.js](file:///Users/wwarby/GIT/spectra-space/scripts/tests_sunburst_view.js)): Validates concentric ring rendering, sector click selections, center readout back-navigation, custom context menus, and Free mode paywall restrictions.
 
 ---
 
@@ -26,6 +30,38 @@ To keep the codebase modular and maintainable, the functional test suite is spli
 *   Triggers home directory scan without demo data.
 *   Asserts scanning progress screen appears with "Cancel Scan" button.
 *   Clicks "Cancel Scan" and verifies return to the welcome screen.
+
+### Settings Button Opens SettingsModal
+*   Launches app on the Welcome screen.
+*   Clicks the Settings gear button in the welcome card header.
+*   Asserts that the SettingsModal opens successfully, then closes the dialog.
+
+### Disk Space Diagnostic Panel (Loading & Populated)
+*   Mocks the `get_disk_space` command to return a slow-resolving Promise.
+*   Asserts that the loading placeholders ("Loading..." and "Loading storage info") appear initially.
+*   Resolves the mock disk space promise and asserts that the panel renders the correct disk space percentage, used storage volume, and total storage capacity.
+
+### Nudge Banner Keyboard Activation (Enter/Space)
+*   Launches app in Free Mode.
+*   Focuses the Upgrade to Pro nudge banner.
+*   Presses the `Enter` key and verifies that the Upgrade modal appears, then dismisses it.
+*   Presses the `Space` key and verifies that the Upgrade modal appears, then dismisses it.
+
+### Backdrop Click / onCancel Back-navigation
+*   Runs a demo scan to populate the results screen.
+*   Clicks the "New Scan" button to navigate back to the Welcome screen.
+*   Clicks the backdrop of the Welcome screen (outside the welcome card).
+*   Asserts that the view navigates back to the previous scan Results screen.
+
+### Backdrop Click on Welcome Screen When User Hasn't Scanned
+*   Launches app in Free Mode with no previous scan results.
+*   Clicks the Welcome screen backdrop overlay.
+*   Asserts that the view remains on the Welcome screen (backdrop click is ignored).
+
+### Scan Error Message Display
+*   Mocks the `start_scan` command to reject with a "Path does not exist" error.
+*   Clicks "Scan Home Directory".
+*   Asserts that the Welcome screen renders the correct localized error message.
 
 ### Welcome Screen in Free Mode
 *   Launches app in Free Mode.
@@ -55,6 +91,35 @@ To keep the codebase modular and maintainable, the functional test suite is spli
 *   Clicks the "Website" link and asserts it opens `https://spectraspace.app` via Tauri invoke command.
 *   Clicks the "Privacy Policy" link and asserts it opens `https://wwarby.github.io/spectra-space/privacy.html` via Tauri invoke command.
 *   Closes the dialog and verifies it is hidden.
+
+### About Dialog Content & Dismissal Gating
+*   Opens the About Dialog.
+*   Verifies that the version string rendered matches the project's `package.json` version.
+*   Verifies that the Sentry telemetry description text is visible in the modal body.
+*   Clicks the backdrop overlay and asserts that the About Modal remains open.
+*   Presses the `Escape` key and asserts that the About Modal remains open (gated against accidental close).
+*   Clicks the explicit "Close" button and asserts that the modal successfully closes.
+
+---
+
+## Scanning Screen Tests
+
+### Scanning Progress UI Layout
+*   Clicks "Scan Home Directory".
+*   Asserts that the Scanning Screen layout appears.
+*   Verifies that the progress bar track, files processed counter, data size processed counter, and active scan path label render correctly.
+
+### Cloud Provider Warning Banners
+*   Simulates a scan starting on a path within Google Drive, OneDrive, Dropbox, or iCloud.
+*   Asserts that the warning banner renders, displaying the correct localized notice advising that cloud paths can delay scan completion.
+
+### Scan Progress Incrementation
+*   Dispatches mock progress events (`scan-progress`) with increasing file and byte counts.
+*   Verifies that the stats card counters dynamically increment to reflect progress.
+
+### Cancel Scan Action
+*   Clicks the "Cancel Scan" button.
+*   Verifies that the scan is cancelled and the user is returned to the Welcome screen.
 
 ---
 
@@ -165,6 +230,20 @@ These scenarios use real temporary files on the host disk to verify critical saf
 *   Attempts deletion of the test file; confirms the "Move to Trash" confirmation modal appears.
 *   Confirms the subsequent "Warning: System Files" stern modal appears.
 *   Proceeds with deletion and asserts that the file is deleted from the host disk.
+
+### SternWarningModal Cancel Behavior
+*   Attempts deletion of a protected Cache file.
+*   Clicks "Cancel" on the system warning modal.
+*   Asserts that the file remains on the host disk (not deleted).
+
+### SternWarningModal "Don't Show Again" Checkbox
+*   Attempts deletion of a protected Cache file.
+*   Checks the "Don't show again" checkbox in the SternWarningModal and clicks Confirm.
+*   Asserts that the file is deleted and that the `spectraspace_skip_stern_warning` localStorage preference is set to `"true"`.
+
+### Subsequent Deletions Skip Warning Prompt
+*   With the skip preference enabled, attempts deletion of another protected Cache file.
+*   Asserts that the file is deleted directly without showing the SternWarningModal.
 
 ### Blocked Deletion Refusal (Blocked Modal)
 *   Scans a blocked folder `/Users/Shared/spectra-space-blocked-test` containing a test file.
@@ -388,11 +467,31 @@ These scenarios validate list view rendering, breadcrumb navigation, inline tree
 *   Asserts that the update version `0.1.46` matches the manifest.
 *   Asserts that the changelog body displays the notes fetched from the manifest.
 
+### Version Badge Format
+*   Verifies that the version badge displays the correct comparison format: `Version {version} is now available (you have {current}).`.
+
 ### Stream-based Progress and Relaunch
 *   Clicks "Update and Relaunch".
 *   Downloads the gzip-compressed update tarball chunk-by-chunk from the local Vite server.
 *   Tracks stream progress in real-time, verifying that the progress percentage ticks up.
 *   Asserts that once the download completes, the `relaunch_app` command is successfully triggered.
+
+### Cancel / Dismiss Modal Behavior
+*   Opens the Software Update modal.
+*   Verifies that the Close (X) button and "Update Later" buttons are visible in the idle status.
+*   Clicks "Update Later" and asserts that the modal successfully closes.
+
+### Error State During Download
+*   Mocks the update download process to reject with a connection timeout.
+*   Clicks "Update and Relaunch".
+*   Asserts that the modal transitions to the error layout, displaying the failure message.
+*   Verifies that the Close (X) and Cancel buttons are displayed in the error state, and clicks Cancel to dismiss.
+
+### Locked Dismissal Controls During Download
+*   Mocks the update download process to hang in progress.
+*   Clicks "Update and Relaunch".
+*   Asserts that the Close (X) button and "Update Later" buttons are hidden while download is active.
+*   Clicks the modal backdrop overlay and asserts that the modal remains open (backdrop dismiss is disabled).
 
 ---
 
@@ -447,4 +546,128 @@ These tests validate Settings Modal view conditions, tab lists, update mechanism
 *   Re-opens the Settings modal.
 *   Clicks the backdrop overlay and verifies that the modal closes.
 
+### Settings Modal on Top of Scan Results Page
+*   Scans the home directory to load the Column View scan results page.
+*   Triggers the `menu-settings` menu command to invoke the Settings modal.
+*   Asserts that the Settings dialog opens successfully on top of the scan results.
+*   Dismisses the Settings modal via the close button, and asserts that the scan results page remains visible.
+*   Triggers the `menu-settings` command again, clicks the backdrop overlay, and asserts that the Settings modal closes.
 
+### Claim Free Direct License Button Enabled Check
+*   Configures the environment to simulate a sandboxed Mac App Store build with active Pro subscription.
+*   Mocks the claim code generation command `get_claim_code` to return a slow-loading/pending promise.
+*   Opens the Settings modal and verifies that the "Claim Free Direct License" button is visible.
+*   Asserts that the claim button is enabled (not disabled) despite the active loading state.
+
+### Lifetime Pro Unlocked Message Verification
+*   **Mac App Store Edition**: Simulates a sandboxed build with active Pro subscription, opens Settings, and asserts that the "Lifetime Pro Unlocked" title is visible.
+*   **Direct Edition**: Simulates an unsandboxed build with active license key, opens Settings, and asserts that the "Lifetime Pro Unlocked" title is visible.
+
+---
+
+## Upgrade Modal Tests
+
+These tests cover the paywall itself and the associated Sandbox and Success modals.
+
+### UpgradeModal Paywall Triggers
+*   Clicks gated buttons on the Welcome Screen (Select Folder, Scan Disk, Duplicate Finder) when Pro status is inactive.
+*   Asserts that the "Upgrade to Pro" modal opens in response.
+*   Verifies that the Close (X) button and "Cancel" button successfully dismiss the modal.
+
+### Sandboxed vs. Direct Upgrade layouts
+*   **Sandboxed (App Store) Layout**: Mock `check_app_sandboxed` to return `true`. Verifies that explicit "Buy Pro" and "Restore Purchases" App Store action buttons are rendered.
+*   **Direct Layout**: Mock `check_app_sandboxed` to return `false`. Verifies that the direct license input field and "Activate License" actions are rendered.
+
+### License Validation & key formatting
+*   In Direct mode, types a license key in the input field.
+*   Asserts that the input formats the key automatically with hyphens (e.g. `SPECT-RAVAL-IDKEY-12345-67890`).
+*   Verifies that the activate button is disabled if raw key length is less than 25 characters.
+
+### SandboxModal Deletion / Selection Warning
+*   Mock `check_app_sandboxed` to return `true` and Pro status to be active.
+*   Clicks "Scan Whole Hard Drive".
+*   Asserts that the SandboxModal warning appears explaining system limitations.
+*   Clicks Cancel, verifies it dismisses.
+*   Re-opens and clicks the confirm button, verifying that it invokes the native Tauri `select_directory` command.
+
+### UpgradeSuccessModal Clipboard Actions
+*   Opens the UpgradeSuccessModal (simulating IAP success).
+*   Verifies that the direct claim code is rendered.
+*   Clicks the "Copy Code" button and asserts that the claim code is copied to the clipboard.
+*   Clicks "Open Settings", asserts that the success modal closes and the Settings modal opens.
+
+---
+
+## Treemap View Tests
+
+These tests validate the interactive, squarified treemap view.
+
+### Treemap View Rendering
+*   Transitions view mode to Treemap.
+*   Asserts that the treemap container is visible and that rectangular tiles are rendered matching child nodes.
+
+### Click Selection & Details Updates
+*   Clicks a file card tile (e.g. `mock_video.mp4`).
+*   Asserts that the selection checked state updates and the DetailsSidebar updates to show details for the clicked file.
+
+### Drill Down Navigation
+*   Clicks a directory tile (e.g. `Downloads`).
+*   Asserts that the view drills down, displaying the child items of `Downloads` as tiles, and that the breadcrumb bar updates to include `Downloads`.
+
+### Breadcrumb Navigation
+*   With a drilled-down path active, clicks the root folder in the breadcrumb bar.
+*   Asserts that navigation resets to the root folder, and the breadcrumbs update accordingly.
+
+### Context Menu Actions
+*   Right-clicks a directory tile to open the custom context menu.
+*   **Open**: Clicks "Open" and asserts that navigation drills into the folder.
+*   **Reveal in Finder**: Clicks "Reveal in Finder" and asserts it invokes the Tauri `quicklook_item` command.
+*   **Quick View**: Clicks "Quick View" and asserts it invokes the Tauri `quicklook_preview` command.
+*   **Copy Full Path**: Clicks "Copy Full Path" and asserts the path is copied to clipboard.
+*   **Move to Trash**: Clicks "Move to Trash" and asserts the deletion confirmation modal opens.
+
+### Gated File Actions
+*   Right-clicks a file tile.
+*   Asserts that "Open", "Reveal in Finder", "Quick View", and "Copy Full Path" context options are disabled.
+*   Asserts that "Move to Trash" is enabled.
+
+### Pro Paywall gating
+*   Switches to Free mode.
+*   Clicks the Treemap view toggle.
+*   Asserts that the Treemap view is blocked and the Upgrade paywall modal opens.
+
+### Rescan and New Scan
+*   Clicks the "Rescan" button and verifies that it refreshes the current scan.
+*   Clicks the "New Scan" button and verifies that it resets scan state and returns the user to the Welcome Screen.
+
+---
+
+## Sunburst View Tests
+
+These tests validate the interactive concentric ring sunburst chart.
+
+### Sunburst View Rendering
+*   Transitions view mode to Sunburst.
+*   Asserts that the SVG sunburst chart renders sector paths representing the directory tree.
+
+### Sector Click Selection
+*   Clicks a sector path representing a file.
+*   Asserts that the DetailsSidebar updates to reflect the clicked file.
+
+### Drill Down Navigation
+*   Clicks a sector path representing a directory.
+*   Asserts that the view drills down, rendering the children of that directory in the sunburst chart.
+
+### Center Circle Navigation
+*   Hovers over the center readout circle of the sunburst chart.
+*   Asserts that the center label updates to display a back-navigation arrow and label.
+*   Clicks the center circle and asserts that navigation moves up one level.
+
+### Context Menu Actions
+*   Right-clicks a directory sector path.
+*   Verifies that the custom context menu options (Open, Reveal, Quick View, Copy Path, Move to Trash) are available.
+
+### Pro Paywall gating
+*   Switches to Free mode.
+*   Clicks the Sunburst view toggle.
+*   Asserts that the view is blocked and the Upgrade paywall modal opens.
