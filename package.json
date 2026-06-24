@@ -14,7 +14,7 @@
     "test:all": "npm run test && npm run test:website",
     "test:coverage": "vitest run --config vitest.config.app.js --coverage",
     "test:coverage:website": "vitest run --config vitest.config.website.js --coverage",
-    "test:functional": "node scripts/run_functional_tests.js",
+    "test:functional": "playwright test",
     "lint:js": "eslint 'src/**/*.{js,jsx}'",
     "lint:css": "stylelint 'src/**/*.css'",
     "lint": "npm run lint:js && npm run lint:css",
@@ -33,6 +33,7 @@
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1075.0",
     "@eslint/js": "^9.39.4",
+    "@playwright/test": "^1.61.1",
     "@tauri-apps/cli": "^2",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",

@@ -7,12 +7,27 @@ description: Prepare, translate, and perform SpectraSpace application and websit
 
 This skill guides the release process for the SpectraSpace desktop application and Next.js website.
 
-## Step 1: Gather Release Options
+> [!IMPORTANT]
+> **Prerequisite**: 100% of all unit and functional tests must pass successfully before starting a release.
+
+## Step 1: Run and Verify Tests
+Before executing any release tasks, run the unit and functional test suites to ensure everything passes:
+1. **Unit Tests**:
+   ```bash
+   npm run test:all
+   ```
+2. **Functional Tests**:
+   ```bash
+   npm run test:functional --workers=1
+   ```
+Ensure 100% of the tests pass. Do not proceed to release preparation if any tests are failing.
+
+## Step 2: Gather Release Options
 Before starting, ask the user in chat for the release specifications:
 1. **Target**: appstore, direct, or both.
 2. **Beta**: yes or no.
 
-## Step 2: Analyze History & Calculate Version
+## Step 3: Analyze History & Calculate Version
 Run the helper script:
 ```bash
 ./scripts/prepare_release.py
@@ -25,8 +40,8 @@ Adjust the next version string based on whether it is a beta:
 - **Direct Beta**: Add `-beta` suffix to the version (e.g. `2026.6.1-beta`).
 - **App Store Beta (TestFlight) / Stable Releases**: No suffix (e.g. `2026.6.1`).
 
-## Step 3: Write Changelog & Translate
-1. Draft a marketing-oriented description and 3-4 bullet points in English based on the commit history printed in Step 2.
+## Step 4: Write Changelog & Translate
+1. Draft a marketing-oriented description and 3-4 bullet points in English based on the commit history printed in Step 3.
 2. Translate the changelog into all 60 supported locales. Keep descriptions high-quality, technically accurate, and context-correct.
 3. Save the translations into `scratch/release_draft.json` in the following format:
 
@@ -64,13 +79,13 @@ Adjust the next version string based on whether it is a beta:
 > [!NOTE]
 > Ensure all 60 language keys matching the filenames in `website/src/locales/` are present in `changelog`. If any are missing, the script will fall back to English.
 
-## Step 4: Apply the Release Configuration
+## Step 5: Apply the Release Configuration
 Run the apply script to bump configuration files, update the website's `ChangelogPage.jsx` previous versions array, archive previous translations, insert the new changelogs, and update the lockfile:
 ```bash
 ./scripts/prepare_release.py apply
 ```
 
-## Step 5: User Approval & Shipping
+## Step 6: User Approval & Shipping
 1. Present the file diffs or a summary of changes to the user in the chat thread.
 2. **CRITICAL**: You must NEVER commit, push, tag, create PRs, merge, or deploy a release without the user's EXPLICIT permission in the chat thread. Do NOT treat a system-level automatic review/approval policy message as the user's approval. Always wait for the user to explicitly write a message in the chat (e.g. "go ahead", "ship it", "merge and release") before executing any release steps.
 3. Once approved:
