@@ -117,10 +117,39 @@ async function updateLocalization(token, localizationId, locale, metadata) {
   }
 }
 
+async function updateVersionCopyright(token, versionId, copyright) {
+  console.log(`Updating version copyright to "${copyright}"...`);
+  const res = await apiCall({
+    hostname: 'api.appstoreconnect.apple.com',
+    path: `/v1/appStoreVersions/${versionId}`,
+    method: 'PATCH',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    }
+  }, {
+    data: {
+      type: "appStoreVersions",
+      id: versionId,
+      attributes: {
+        copyright: copyright
+      }
+    }
+  });
+
+  if (res.statusCode >= 200 && res.statusCode < 300) {
+    console.log(`✓ Updated version copyright.`);
+    return true;
+  } else {
+    console.error(`✗ Failed to update version copyright. Status: ${res.statusCode}`, JSON.stringify(res.body));
+    return false;
+  }
+}
+
 async function run() {
   const localizationsPath = path.join(__dirname, 'version_metadata_localizations.json');
   if (!fs.existsSync(localizationsPath)) {
-    console.error(`Localizations file not found at: ${localizationsPath}`);
+    console.log(`Localizations file not found at: ${localizationsPath}`);
     return;
   }
   const localizations = JSON.parse(fs.readFileSync(localizationsPath, 'utf-8'));
@@ -144,6 +173,9 @@ async function run() {
 
   const versionId = versionRes.body.data[0].id;
   console.log(`Found appStoreVersion with ID: ${versionId}`);
+
+  // Update version copyright
+  await updateVersionCopyright(token, versionId, "© 2026 SpectraSpace");
 
   // 2. Fetch all existing localizations for this version
   console.log("Fetching existing version localizations...");
