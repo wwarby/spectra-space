@@ -1,6 +1,6 @@
 [package]
 name = "spectra-space"
-version = "2026.6.3-beta"
+version = "2026.6.4"
 description = "A Tauri App"
 authors = ["you"]
 edition = "2021"

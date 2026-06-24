@@ -115,7 +115,7 @@ test.describe('Auto-Update', () => {
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
       localStorage.setItem('spectra-space-pro', 'true');
-      localStorage.setItem('settings.autoUpdate', 'true');
+      localStorage.setItem('settings.autoUpdate', 'false');
       localStorage.setItem('settings.includeBeta', 'false');
     });
     await page.reload();
