@@ -3,6 +3,31 @@ import { invoke } from "../utils";
 import { removePathAndRecalculate, deduplicateCheckedItems, isBlockedPath, shouldShowSternWarning } from "../utils";
 
 /**
+ * Re-syncs a navigation path array against an updated tree.
+ * Exported as a named export for independent unit-testing.
+ *
+ * @param {Array} pathArr - Current navigation path (array of tree nodes)
+ * @param {object|null} newTree - The new root node after deletion
+ * @returns {Array} - Synced path (stops at first missing node)
+ */
+export function syncPathWithTree(pathArr, newTree) {
+  if (!newTree) return [];
+  const synced = [newTree];
+  let current = newTree;
+  for (let i = 1; i < pathArr.length; i++) {
+    const nextTarget = pathArr[i];
+    const found = current.children?.find(c => c.path === nextTarget.path);
+    if (found) {
+      synced.push(found);
+      current = found;
+    } else {
+      break;
+    }
+  }
+  return synced;
+}
+
+/**
  * Trash operations: trigger, confirm, execute, and batch trash paths.
  *
  * Owns no state — receives all atoms and setters from AppStateProvider.
@@ -18,24 +43,6 @@ export default function useTrashActions({
   // External
   demoData, telemetry
 }) {
-  // --- Sync navigation path across views ---
-  function syncPathWithTree(pathArr, newTree) {
-    if (!newTree) return [];
-    const synced = [newTree];
-    let current = newTree;
-    for (let i = 1; i < pathArr.length; i++) {
-      const nextTarget = pathArr[i];
-      const found = current.children?.find(c => c.path === nextTarget.path);
-      if (found) {
-        synced.push(found);
-        current = found;
-      } else {
-        break;
-      }
-    }
-    return synced;
-  }
-
   return {
     triggerTrash: (items = checkedItems) => {
       if (items.length === 0) return;

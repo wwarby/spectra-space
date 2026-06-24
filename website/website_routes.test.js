@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { makeGenerateMetadata, getPageProps, getSchemaGraph, getSoftwareApplicationSchema } from "../../website/app/route-helpers";
-import { getSeoDescription, getBaseMetadata } from "../../website/app/seo-helper";
-import { translations } from "../../website/src/i18n";
-import rootPkg from "../../package.json";
+import { makeGenerateMetadata, getPageProps, getSchemaGraph, getSoftwareApplicationSchema } from "./app/route-helpers";
+import { getSeoDescription, getBaseMetadata } from "./app/seo-helper";
+import { translations } from "./src/i18n";
+import rootPkg from "../package.json";
 
 describe("Website SEO and Route Helpers", () => {
   describe("getSeoDescription", () => {
@@ -34,9 +34,13 @@ describe("Website SEO and Route Helpers", () => {
       
       expect(meta.openGraph.title).toBe("Test Title");
       expect(meta.openGraph.locale).toBe("fr_FR");
-      expect(meta.openGraph.alternateLocale).toContain("en_US");
-      expect(meta.openGraph.alternateLocale).toContain("de_DE");
-      expect(meta.openGraph.alternateLocale).not.toContain("fr_FR");
+      // Use explicit destructuring to verify the field name and contents precisely
+      const { alternateLocale } = meta.openGraph;
+      expect(Array.isArray(alternateLocale)).toBe(true);
+      expect(alternateLocale).toContain("en_US");
+      expect(alternateLocale).toContain("de_DE");
+      // Current locale should not appear in alternates
+      expect(alternateLocale).not.toContain("fr_FR");
       expect(meta.openGraph.url).toBe("https://spectraspace.app/test");
       expect(meta.openGraph.images[0].url).toBe("https://spectraspace.app/icon-512.png");
       expect(meta.twitter.card).toBe("summary");

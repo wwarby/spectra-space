@@ -1,12 +1,38 @@
 import { describe, it, expect } from "vitest";
-import sitemap from "../../website/app/sitemap";
+import sitemap from "./app/sitemap";
+import { translations } from "./src/i18n";
+import path from "path";
+import fs from "fs";
+
+/**
+ * Compute the expected sitemap entry count dynamically from the actual route list.
+ * This avoids the brittle magic number (previously hardcoded as 660) breaking whenever
+ * a new route is added — the formula now self-documents the intent.
+ */
+function getExpectedSitemapCount() {
+  // Detect routes the same way sitemap.js does at build time
+  const rootDir = path.join(process.cwd(), "website/app/(root)");
+  const subpages = fs.readdirSync(rootDir).filter(file => {
+    const fullPath = path.join(rootDir, file);
+    return fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, "page.jsx"));
+  });
+  const routes = ["", ...subpages]; // root + all subpages
+
+  const allLocales = Object.keys(translations);
+  const nonEnLocales = allLocales.filter(l => l !== "en");
+
+  // 1 set of English (root-level) routes + 1 set of routes per non-English locale
+  return routes.length + nonEnLocales.length * routes.length;
+}
 
 describe("Website Sitemap Generator", () => {
   it("generates a valid list of sitemap entries", async () => {
     const entries = await sitemap();
     
     expect(Array.isArray(entries)).toBe(true);
-    expect(entries.length).toBe(660); // 60 locales * 11 routes = 660
+
+    const expectedCount = getExpectedSitemapCount();
+    expect(entries.length).toBe(expectedCount);
     
     // Ensure all entries have required fields
     for (const entry of entries) {

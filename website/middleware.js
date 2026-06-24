@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { locales } from './app/locales';
 
-function getLocale(request) {
+export function getLocale(request) {
   const acceptLanguage = request.headers.get('accept-language');
   if (!acceptLanguage) return 'en';
 
