@@ -93,7 +93,6 @@
   "no_duplicates_found": "Ez da bikoiztutako fitxategirik aurkitu.",
   "confirm_delete_duplicates": "Ziur al zaude hautatutako fitxategi bikoiztuak ezabatu nahi dituzula?",
   "duplicates_reclaimed_msg": "Hautatutako fitxategi bikoiztuak ongi ezabatu dira!",
-  "scan_locations": "Eskaneatzeko kokapenak",
   "loading": "Kargatzen...",
   "loading_storage_info": "Biltegiratze informazioa kargatzen...",
   "pro_features_list_title": "SpectraSpace Pro-rekin sartuta:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Ezin izan dira sistemako katearen gakoak esleitu.",
   "err_statvfs_query_failed": "Ezin izan da diskoko lekua kontsultatu.",
   "err_reveal_unsupported": "Finder-en erakustea macOS-en bakarrik onartzen da.",
-  "tools": "Tresnak",
   "about_website_link": "Webgunea",
   "ok": "Ados",
   "close": "Itxi",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Erreklamatu Zuzeneko Lizentzia Doan",
   "aria_license_key": "Lizentzia-gakoa",
   "duplicate_click_show_path": "Egin klik bide osoa ikusteko",
-  "aria_settings_sections": "Ezarpenen atalak"
+  "aria_settings_sections": "Ezarpenen atalak",
+  "upgrade_desc_sandbox_bypass": "Doako bertsioan, zure karpeta nagusia edo barruko karpetak bakarrik hauta ditzakezu. Bertsio-berritu Pro-ra pertsonalizatutako edozein karpeta, kanpoko disko edo disko gogor osoa eskaneatzeko."
 }

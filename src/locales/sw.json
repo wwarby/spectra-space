@@ -93,7 +93,6 @@
   "no_duplicates_found": "Hakuna faili rudufu zilizopatikana.",
   "confirm_delete_duplicates": "Je, una uhakika unataka kufuta faili rudufu zilizochaguliwa?",
   "duplicates_reclaimed_msg": "Imefanikiwa kufuta faili rudufu zilizochaguliwa!",
-  "scan_locations": "Maeneo ya Skanning",
   "loading": "Inapakia...",
   "loading_storage_info": "Inapakia maelezo ya hifadhi...",
   "pro_features_list_title": "Imejumuishwa na SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Imeshindwa kutenga funguo za mfumo wa kamba.",
   "err_statvfs_query_failed": "Imeshindwa kuuliza nafasi ya diski.",
   "err_reveal_unsupported": "Onyesha kwenye Finder inasaidiwa tu kwenye macOS.",
-  "tools": "Zana",
   "about_website_link": "Tovuti",
   "ok": "Sawa",
   "close": "Funga",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Dai Leseni ya Moja kwa Moja ya Bure",
   "aria_license_key": "Ufunguo wa leseni",
   "duplicate_click_show_path": "Bofya ili kuonyesha njia kamili",
-  "aria_settings_sections": "Sehemu za mipangilio"
+  "aria_settings_sections": "Sehemu za mipangilio",
+  "upgrade_desc_sandbox_bypass": "Katika toleo la bure, unaweza kuchagua tu folda yako ya Nyumbani au folda zilizo ndani yake. Pata Pro ili kukagua folda yoyote maalum, gari la nje, au diski kuu yote."
 }

@@ -93,7 +93,6 @@
   "no_duplicates_found": "未发现重复文件。",
   "confirm_delete_duplicates": "您确定要删除所选的重复文件吗？",
   "duplicates_reclaimed_msg": "成功删除了所选的重复文件！",
-  "scan_locations": "扫描位置",
   "loading": "正在加载...",
   "loading_storage_info": "正在加载存储信息...",
   "pro_features_list_title": "SpectraSpace 专业版包含：",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "无法分配系统字符串键。",
   "err_statvfs_query_failed": "无法查询磁盘空间。",
   "err_reveal_unsupported": "“在 Finder 中显示”仅在 macOS 上受支持。",
-  "tools": "清理工具",
   "about_website_link": "官方网站",
   "ok": "确定",
   "close": "关闭",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "获取免费的直接下载版许可证",
   "aria_license_key": "许可密钥",
   "duplicate_click_show_path": "点击显示完整路径",
-  "aria_settings_sections": "设置部分"
+  "aria_settings_sections": "设置部分",
+  "upgrade_desc_sandbox_bypass": "在免费版本中，您只能选择您的个人主文件夹或其内部的文件夹。升级至专业版即可扫描任何自定义文件夹、外部驱动器或整个硬盘。"
 }

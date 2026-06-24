@@ -93,7 +93,6 @@
   "no_duplicates_found": "Nisu pronađene duplicirane datoteke.",
   "confirm_delete_duplicates": "Jeste li sigurni da želite obrisati odabrane duplicirane datoteke?",
   "duplicates_reclaimed_msg": "Odabrane duplicirane datoteke uspješno su obrisane!",
-  "scan_locations": "Lokacije skeniranja",
   "loading": "Učitavanje...",
   "loading_storage_info": "Učitavanje informacija o pohrani...",
   "pro_features_list_title": "Uključeno u SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Nije uspjelo dodjeljivanje ključeva sustavnog niza.",
   "err_statvfs_query_failed": "Nije uspjelo ispitivanje diskovnog prostora.",
   "err_reveal_unsupported": "Prikazivanje u Finderu podržano je samo na macOS-u.",
-  "tools": "Alati",
   "about_website_link": "Web-mjesto",
   "ok": "U redu",
   "close": "Zatvori",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Zatražite besplatnu izravnu licencu",
   "aria_license_key": "Ključ licence",
   "duplicate_click_show_path": "Kliknite za prikaz pune putanje",
-  "aria_settings_sections": "Odjeljci postavki"
+  "aria_settings_sections": "Odjeljci postavki",
+  "upgrade_desc_sandbox_bypass": "U besplatnoj verziji možete odabrati samo svoju početnu mapu ili mape unutar nje. Nadogradite na Pro za skeniranje bilo koje prilagođene mape, vanjskog pogona ili cijelog tvrdog diska."
 }

@@ -93,7 +93,6 @@
   "no_duplicates_found": "Tidak ada file duplikat yang ditemukan.",
   "confirm_delete_duplicates": "Apakah Anda yakin ingin menghapus file duplikat yang dipilih?",
   "duplicates_reclaimed_msg": "Berhasil menghapus file duplikat yang dipilih!",
-  "scan_locations": "Lokasi Pemindaian",
   "loading": "Memuat...",
   "loading_storage_info": "Memuat info penyimpanan...",
   "pro_features_list_title": "Termasuk dalam SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Gagal mengalokasikan kunci string sistem.",
   "err_statvfs_query_failed": "Gagal meminta ruang disk.",
   "err_reveal_unsupported": "Tampilkan di Finder hanya didukung di macOS.",
-  "tools": "Cleanup Tools",
   "about_website_link": "Situs Web",
   "ok": "Mengerti",
   "close": "Tutup",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Klaim Lisensi Langsung Gratis",
   "aria_license_key": "Kunci lisensi",
   "duplicate_click_show_path": "Klik untuk menampilkan jalur lengkap",
-  "aria_settings_sections": "Bagian pengaturan"
+  "aria_settings_sections": "Bagian pengaturan",
+  "upgrade_desc_sandbox_bypass": "Dalam versi gratis, Anda hanya dapat memilih folder Beranda Anda atau folder di dalamnya. Tingkatkan ke Pro untuk memindai folder khusus, drive eksternal, atau seluruh hard drive."
 }

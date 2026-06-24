@@ -93,7 +93,6 @@
   "no_duplicates_found": "Ni ddarganfuwyd unrhyw ffeiliau dyblyg.",
   "confirm_delete_duplicates": "A ydych yn siŵr eich bod am ddileu'r ffeiliau dyblyg a ddewiswyd?",
   "duplicates_reclaimed_msg": "Wedi dileu ffeiliau dyblyg a ddewiswyd yn llwyddiannus!",
-  "scan_locations": "Lleoliadau Sganio",
   "loading": "Llwytho...",
   "loading_storage_info": "Llwytho gwybodaeth storio...",
   "pro_features_list_title": "Wedi'i gynnwys gyda SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Methu dyrannu allweddau llinyn system.",
   "err_statvfs_query_failed": "Methu ymholi gofod disg.",
   "err_reveal_unsupported": "Dim ond ar macOS y cefnogir Dangos yn Finder.",
-  "tools": "Offer",
   "about_website_link": "Gwefan",
   "ok": "Iawn",
   "close": "Cau",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Hawlio Trwydded Uniongyrchol Am Ddim",
   "aria_license_key": "Allwedd drwydded",
   "duplicate_click_show_path": "Cliciwch i ddangos y llwybr llawn",
-  "aria_settings_sections": "Adrannau gosodiadau"
+  "aria_settings_sections": "Adrannau gosodiadau",
+  "upgrade_desc_sandbox_bypass": "Yn y fersiwn rhad ac am ddim, dim ond eich ffolder Cartref neu ffolderi ynddo y gallwch eu dewis. Uwchraddio i Pro i sganio unrhyw ffolder arferol, gyriant allanol, neu'r disg caled cyfan."
 }

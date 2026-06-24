@@ -93,7 +93,6 @@
   "no_duplicates_found": "Не се пронајдени дупликат датотеки.",
   "confirm_delete_duplicates": "Дали сте сигурни дека сакате да ги избришете избраните дупликат датотеки?",
   "duplicates_reclaimed_msg": "Успешно се избришани избраните дупликат датотеки!",
-  "scan_locations": "Локации на скенирање",
   "loading": "Се вчитува...",
   "loading_storage_info": "Се вчитуваат информации за складирање...",
   "pro_features_list_title": "Вклучено во SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Неуспешно алоцирање на клуч за системската низа.",
   "err_statvfs_query_failed": "Неуспешно испитување на просторот на дискот.",
   "err_reveal_unsupported": "Опцијата „Прикажи во Finder“ е поддржана само на macOS.",
-  "tools": "Алатки",
   "about_website_link": "Веб-страница",
   "ok": "Во ред",
   "close": "Затвори",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Преземете бесплатна директна лиценца",
   "aria_license_key": "Лиценцен клуч",
   "duplicate_click_show_path": "Кликнете за да ја прикажете целата патека",
-  "aria_settings_sections": "Делови за поставки"
+  "aria_settings_sections": "Делови за поставки",
+  "upgrade_desc_sandbox_bypass": "Во бесплатната верзија, можете да ја изберете само вашата домашна папка или папки во неа. Надградете во Pro за да скенирате која било сопствена папка, надворешен диск или целиот тврд диск."
 }

@@ -93,7 +93,6 @@
   "no_duplicates_found": "Keng duplizéiert Dateie fonnt.",
   "confirm_delete_duplicates": "Sidd Dir sécher, datt Dir déi gewielten duplizéiert Dateie läsche wëllt?",
   "duplicates_reclaimed_msg": "Déi gewielten duplizéiert Dateie goufen erfolgräich geläscht!",
-  "scan_locations": "Scann-Plazen",
   "loading": "Lueden...",
   "loading_storage_info": "Späicherinformatiounen ginn gelueden...",
   "pro_features_list_title": "A SpectraSpace Pro abegraff:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Systemstring-Schlëssel konnte net allouéiert ginn.",
   "err_statvfs_query_failed": "Späicherplaz-Ufro ass feelgeschloen.",
   "err_reveal_unsupported": "\"Am Finder weisen\" gëtt nëmmen op macOS ënnerstëtzt.",
-  "tools": "Geschier",
   "about_website_link": "Websäit",
   "ok": "OK",
   "close": "Schléissen",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Gratis Direct-Lizenz ufroen",
   "aria_license_key": "Lizenzschlüssel",
   "duplicate_click_show_path": "Klickt fir de komplette Wee ze weisen",
-  "aria_settings_sections": "Astellungs-Sektiounen"
+  "aria_settings_sections": "Astellungs-Sektiounen",
+  "upgrade_desc_sandbox_bypass": "An der gratis Versioun kënnt Dir nëmmen Ären Heem-Dossier oder Dossieren dobannen auswielen. Upgrade op Pro fir all personaliséierten Dossier, externe Drive oder de ganze Festplack ze scannen."
 }

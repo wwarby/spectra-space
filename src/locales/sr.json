@@ -93,7 +93,6 @@
   "no_duplicates_found": "Нису пронађене дуплиране датотеке.",
   "confirm_delete_duplicates": "Да ли сте сигурни да желите да избришете изабране дуплиране датотеке?",
   "duplicates_reclaimed_msg": "Изабране дуплиране датотеке су успешно избрисане!",
-  "scan_locations": "Локације скенирања",
   "loading": "Учитавање...",
   "loading_storage_info": "Учитавање информација о складишту...",
   "pro_features_list_title": "Укључено у SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Неуспело додељивање системских кључева стринга.",
   "err_statvfs_query_failed": "Неуспео упит за дисковни простор.",
   "err_reveal_unsupported": "Приказ у Finder-у је подржан само на macOS-у.",
-  "tools": "Алати",
   "about_website_link": "Веб-сајт",
   "ok": "У реду",
   "close": "Затвори",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Preuzmite besplatnu direktnu licencu",
   "aria_license_key": "Лиценцни кључ",
   "duplicate_click_show_path": "Кликните да бисте приказали целу путању",
-  "aria_settings_sections": "Одељци подешавања"
+  "aria_settings_sections": "Одељци подешавања",
+  "upgrade_desc_sandbox_bypass": "У бесплатној верзији можете изабрати само своју почетну фасциклу или фасцикле унутар ње. Надоградите на Про да бисте скенирали било коју прилагођену фасциклу, спољни диск или цео чврсти диск."
 }

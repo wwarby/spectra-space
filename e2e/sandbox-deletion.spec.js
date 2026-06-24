@@ -37,6 +37,7 @@ test.describe('Sandbox Deletion Tooltips', () => {
       window.__mockInvokes['get_disk_space'] = () => Promise.resolve({ available: 200000000000, total: 500000000000 });
       window.__mockInvokes['check_app_sandboxed'] = () => Promise.resolve(true); // Force sandboxed mode!
       window.__mockInvokes['start_scan'] = () => Promise.resolve({ tree, blocked_time_ms: 0 });
+      window.__mockInvokes['select_directory'] = () => Promise.resolve('/Users/mock-user');
       window.__mockInvokes['quicklook_item'] = () => Promise.resolve();
       window.__mockInvokes['get_directory_children'] = (args) => {
         const findNode = (node, targetPath) => {
@@ -63,7 +64,7 @@ test.describe('Sandbox Deletion Tooltips', () => {
     await page.reload();
     await page.waitForTimeout(1000);
 
-    await page.click('button:has-text("Scan Home Directory")');
+    await page.click('button:has-text("Select a Folder & Scan")');
     await page.waitForSelector('div[class*="finderColumn"]', { timeout: 10000 });
   });
 

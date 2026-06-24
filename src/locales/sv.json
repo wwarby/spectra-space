@@ -93,7 +93,6 @@
   "no_duplicates_found": "Inga dubblettfiler hittades.",
   "confirm_delete_duplicates": "Är du säker på att du vill ta bort de valda dubblettfilerna?",
   "duplicates_reclaimed_msg": "De valda dubblettfilerna har tagits bort!",
-  "scan_locations": "Skanningsplatser",
   "loading": "Läser in...",
   "loading_storage_info": "Läser in lagringsinfo...",
   "pro_features_list_title": "Ingår i SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Misslyckades med att allokera systemsökvägsnycklar.",
   "err_statvfs_query_failed": "Misslyckades med att hämta information om diskutrymme.",
   "err_reveal_unsupported": "Visa i Finder stöds endast på macOS.",
-  "tools": "Verktyg",
   "about_website_link": "Webbplats",
   "ok": "Bekräfta",
   "close": "Stäng",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Hämta din kostnadsfria direktlicens",
   "aria_license_key": "Licensnyckel",
   "duplicate_click_show_path": "Klicka för att visa hela sökvägen",
-  "aria_settings_sections": "Inställningssektioner"
+  "aria_settings_sections": "Inställningssektioner",
+  "upgrade_desc_sandbox_bypass": "I gratisversionen kan du bara välja din hemmapp eller mappar i den. Uppgradera till Pro för att skanna valfri anpassad mapp, extern enhet eller hela hårddisken."
 }

@@ -93,7 +93,6 @@
   "no_duplicates_found": "Không tìm thấy tệp trùng lặp nào.",
   "confirm_delete_duplicates": "Bạn có chắc chắn muốn xóa các tệp trùng lặp đã chọn không?",
   "duplicates_reclaimed_msg": "Đã xóa thành công các tệp trùng lặp được chọn!",
-  "scan_locations": "Vị trí Quét",
   "loading": "Đang tải...",
   "loading_storage_info": "Đang tải thông tin lưu trữ...",
   "pro_features_list_title": "Bao gồm trong SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Không thể cấp phát các khóa chuỗi hệ thống.",
   "err_statvfs_query_failed": "Không thể truy vấn dung lượng đĩa.",
   "err_reveal_unsupported": "Hiển thị trong Finder chỉ được hỗ trợ trên macOS.",
-  "tools": "Công cụ",
   "about_website_link": "Trang web",
   "ok": "Đồng ý",
   "close": "Đóng",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Nhận Bản quyền Trực tiếp Miễn phí",
   "aria_license_key": "Khóa bản quyền",
   "duplicate_click_show_path": "Nhấp để hiển thị đường dẫn đầy đủ",
-  "aria_settings_sections": "Các phần cài đặt"
+  "aria_settings_sections": "Các phần cài đặt",
+  "upgrade_desc_sandbox_bypass": "Trong phiên bản miễn phí, bạn chỉ có thể chọn thư mục Cá nhân của mình hoặc các thư mục bên trong nó. Nâng cấp lên Pro để quét bất kỳ thư mục tùy chỉnh, ổ đĩa ngoài hoặc toàn bộ ổ cứng nào."
 }

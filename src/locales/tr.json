@@ -93,7 +93,6 @@
   "no_duplicates_found": "Kopya dosya bulunamadı.",
   "confirm_delete_duplicates": "Seçili kopya dosyaları silmek istediğinizden emin misiniz?",
   "duplicates_reclaimed_msg": "Seçili kopya dosyalar başarıyla silindi!",
-  "scan_locations": "Tarama Konumları",
   "loading": "Yükleniyor...",
   "loading_storage_info": "Depolama bilgileri yükleniyor...",
   "pro_features_list_title": "SpectraSpace Pro ile Birlikte Gelir:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Sistem dizesi anahtarları atanamadı.",
   "err_statvfs_query_failed": "Disk alanı sorgulanamadı.",
   "err_reveal_unsupported": "Finder’da Göster özelliği yalnızca macOS’ta desteklenir.",
-  "tools": "Araçlar",
   "about_website_link": "Web sitesi",
   "ok": "Tamam",
   "close": "Kapat",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Ücretsiz Doğrudan Lisans Talep Et",
   "aria_license_key": "Lisans anahtarı",
   "duplicate_click_show_path": "Tam yolu göstermek için tıklayın",
-  "aria_settings_sections": "Ayarlar bölümleri"
+  "aria_settings_sections": "Ayarlar bölümleri",
+  "upgrade_desc_sandbox_bypass": "Ücretsiz sürümde yalnızca Ana klasörünüzü veya içindeki klasörleri seçebilirsiniz. Herhangi bir özel klasörü, harici sürücüyü veya tüm sabit sürücüyü taramak için Pro'ya yükseltin."
 }

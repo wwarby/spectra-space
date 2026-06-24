@@ -93,7 +93,6 @@
   "no_duplicates_found": "Aucun doublon trouvé.",
   "confirm_delete_duplicates": "Voulez-vous vraiment supprimer les doublons sélectionnés ?",
   "duplicates_reclaimed_msg": "Doublons sélectionnés supprimés avec succès !",
-  "scan_locations": "Emplacements de scan",
   "loading": "Chargement...",
   "loading_storage_info": "Chargement des informations de stockage...",
   "pro_features_list_title": "Inclus avec SpectraSpace Pro :",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Échec de l'allocation des clés de chaîne système.",
   "err_statvfs_query_failed": "Échec de la requête d'espace disque.",
   "err_reveal_unsupported": "La fonction Afficher dans le Finder est uniquement prise en charge sur macOS.",
-  "tools": "Outils de nettoyage",
   "about_website_link": "Site web",
   "ok": "D'accord",
   "close": "Fermer",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Réclamer une licence directe gratuite",
   "aria_license_key": "Clé de licence",
   "duplicate_click_show_path": "Cliquez pour afficher le chemin complet",
-  "aria_settings_sections": "Sections des paramètres"
+  "aria_settings_sections": "Sections des paramètres",
+  "upgrade_desc_sandbox_bypass": "Dans la version gratuite, vous pouvez uniquement sélectionner votre dossier de départ ou les dossiers qu'il contient. Passez à la version Pro pour analyser n'importe quel dossier personnalisé, lecteur externe ou l'intégralité du disque dur."
 }

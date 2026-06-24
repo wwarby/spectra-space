@@ -93,7 +93,6 @@
   "no_duplicates_found": "Najdenih ni nobenih podvojenih datotek.",
   "confirm_delete_duplicates": "Ali ste prepričani, da želite izbrisati izbrane podvojene datoteke?",
   "duplicates_reclaimed_msg": "Izbrane podvojene datoteke so bile uspešno izbrisane!",
-  "scan_locations": "Lokacije skeniranja",
   "loading": "Nalaganje...",
   "loading_storage_info": "Nalaganje informacij o shrambi...",
   "pro_features_list_title": "Vključeno v SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Dodelitev sistemskih ključev niza ni uspela.",
   "err_statvfs_query_failed": "Poizvedba o prostoru na disku ni uspela.",
   "err_reveal_unsupported": "Prikaz v Finderju je podprt samo v sistemu macOS.",
-  "tools": "Orodja",
   "about_website_link": "Spletno mesto",
   "ok": "V redu",
   "close": "Zapri",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Prevzemi brezplačno neposredno licenco",
   "aria_license_key": "Licenčni ključ",
   "duplicate_click_show_path": "Kliknite za prikaz celotne poti",
-  "aria_settings_sections": "Razdelki nastavitev"
+  "aria_settings_sections": "Razdelki nastavitev",
+  "upgrade_desc_sandbox_bypass": "V brezplačni različici lahko izberete le svojo domačo mapo ali mape v njej. Nadgradite na različico Pro za optično branje katere koli mape po meri, zunanjega pogona ali celotnega trdega diska."
 }

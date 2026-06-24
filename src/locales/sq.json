@@ -93,7 +93,6 @@
   "no_duplicates_found": "Nuk u gjet asnjë skedar duplikat.",
   "confirm_delete_duplicates": "A jeni të sigurt që dëshironi të fshini skedarët e përzgjedhur duplikat?",
   "duplicates_reclaimed_msg": "Skedarët e përzgjedhur duplikat u fshinë me sukses!",
-  "scan_locations": "Lokacionet e Skanimit",
   "loading": "Po ngarkohet...",
   "loading_storage_info": "Po ngarkohen të dhënat e hapësirës...",
   "pro_features_list_title": "Përfshihet me SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Dështoi alokimi i çelësave të vargut të sistemit.",
   "err_statvfs_query_failed": "Dështoi kërkimi për hapësirën e diskut.",
   "err_reveal_unsupported": "Shfaqja në Finder mbështetet vetëm në macOS.",
-  "tools": "Mjetet",
   "about_website_link": "Faqja e internetit",
   "ok": "Në rregull",
   "close": "Mbyll",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Pretendoni Licencën Direkte Falas",
   "aria_license_key": "Çelësi i licencës",
   "duplicate_click_show_path": "Klikoni për të shfaqur rrugën e plotë",
-  "aria_settings_sections": "Seksionet e cilësimeve"
+  "aria_settings_sections": "Seksionet e cilësimeve",
+  "upgrade_desc_sandbox_bypass": "Në versionin falas, mund të zgjidhni vetëm dosjen tuaj Shtëpi ose dosjet brenda saj. Kaloni në Pro për to skanuar çdo dosje të personalizuar, disk të jashtëm ose të gjithë diskun e ngurtë."
 }

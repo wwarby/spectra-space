@@ -93,7 +93,6 @@
   "no_duplicates_found": "No duplicate files found.",
   "confirm_delete_duplicates": "Are you sure you want to delete the selected duplicate files?",
   "duplicates_reclaimed_msg": "Successfully deleted selected duplicate files!",
-  "scan_locations": "Scan Locations",
   "loading": "Loading...",
   "loading_storage_info": "Loading storage info...",
   "pro_features_list_title": "Included with SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Failed to allocate system string keys.",
   "err_statvfs_query_failed": "Failed to query disk space.",
   "err_reveal_unsupported": "Reveal in Finder is only supported on macOS.",
-  "tools": "Tools",
   "about_website_link": "Website",
   "ok": "OK",
   "close": "Close",
@@ -205,5 +203,6 @@
   "update_modal_error": "Update failed. Please try again later.",
   "aria_license_key": "License key",
   "duplicate_click_show_path": "Click to show full path",
-  "aria_settings_sections": "Settings sections"
+  "aria_settings_sections": "Settings sections",
+  "upgrade_desc_sandbox_bypass": "In the free version, you can only select your Home folder or folders inside it. Upgrade to Pro to scan any custom folder, external drive, or the entire hard drive."
 }

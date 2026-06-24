@@ -18,6 +18,7 @@ export default function WelcomeScreen() {
     setScanState,
     scanTriggerSourceRef,
     nudgeTriggerSourceRef,
+    isSandboxed,
     handle: ctxHandle
   } = useAppStateContext();
   const { isPro } = useProStatus();
@@ -123,10 +124,36 @@ export default function WelcomeScreen() {
 
         {/* Dashboard Grid Options */}
         <div className={styles.dashboardGrid}>
-          {/* Panel 1: Scan Locations */}
-          <div className={styles.gridColumn}>
-            <h2 className={styles.gridSectionTitle}>{t("scan_locations")}</h2>
-            <div className={styles.btnList}>
+          {isSandboxed ? (
+            !isPro ? (
+              /* Sandboxed Free: exactly one button to select folder */
+              <button className={`${styles.selectBtn} ${styles.selectBtnSingle}`} onClick={handle.scanHome}>
+                <FolderOpen size={16} style={{ color: "var(--accent-cyan)" }} aria-hidden="true" />
+                <span>{t("select_folder")}</span>
+              </button>
+            ) : (
+              /* Sandboxed Pro: two buttons - Select Folder & Duplicate Finder */
+              <>
+                <button
+                  className={`${styles.selectBtn} ${styles.selectBtnMediumDark}`}
+                  onClick={handle.selectFolder}
+                >
+                  <FolderOpen size={16} aria-hidden="true" />
+                  <span>{t("select_folder")}</span>
+                </button>
+                <button
+                  className={`${styles.selectBtn} ${styles.cleanupBtn}`}
+                  onClick={() => handle.cleanupClick("duplicate-finder")}
+                  title={t("duplicate_finder_desc")}
+                >
+                  <Copy size={16} style={{ color: "var(--accent-cyan)" }} aria-hidden="true" />
+                  <span>{t("duplicate_finder")}</span>
+                </button>
+              </>
+            )
+          ) : (
+            /* Unsandboxed (Direct) Mode: 2x2 grid */
+            <>
               {/* Scan Home Directory (Free Option) */}
               <button className={styles.selectBtn} onClick={handle.scanHome}>
                 <Home size={16} style={{ color: "var(--accent-cyan)" }} aria-hidden="true" />
@@ -152,13 +179,7 @@ export default function WelcomeScreen() {
                 <span>{t("scan_disk")}</span>
                 {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
               </button>
-            </div>
-          </div>
 
-          {/* Panel 2: Quick Cleanups */}
-          <div className={styles.gridColumn}>
-            <h2 className={styles.gridSectionTitle}>{t("tools")}</h2>
-            <div className={styles.btnList}>
               {/* Duplicate Finder */}
               <button
                 className={`${styles.selectBtn} ${styles.cleanupBtn} ${!isPro ? styles.proLockedBtn : ""}`}
@@ -169,8 +190,8 @@ export default function WelcomeScreen() {
                 <span>{t("duplicate_finder")}</span>
                 {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
               </button>
-            </div>
-          </div>
+            </>
+          )}
         </div>
 
 

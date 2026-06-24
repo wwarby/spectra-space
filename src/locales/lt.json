@@ -93,7 +93,6 @@
   "no_duplicates_found": "Dubliuotų failų nerasta.",
   "confirm_delete_duplicates": "Ar tikrai norite ištrinti pasirinktus dubliuotus failus?",
   "duplicates_reclaimed_msg": "Pasirinkti dubliuoti failai sėkmingai ištrinti!",
-  "scan_locations": "Nuskaitymo vietos",
   "loading": "Įkeliama...",
   "loading_storage_info": "Įkeliama saugyklos informacija...",
   "pro_features_list_title": "Įtraukta į „SpectraSpace Pro“:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Nepavyko priskirti sistemos eilutės raktų.",
   "err_statvfs_query_failed": "Nepavyko gauti informacijos apie disko vietą.",
   "err_reveal_unsupported": "Funkcija „Parodyti ieškiklyje“ (Reveal in Finder) palaikoma tik „macOS“.",
-  "tools": "Įrankiai",
   "about_website_link": "Tinklalapis",
   "ok": "Gerai",
   "close": "Uždaryti",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Atsiimti nemokamą tiesioginę licenciją",
   "aria_license_key": "Licencijos raktas",
   "duplicate_click_show_path": "Spustelėkite, kad parodytumėte pilną kelią",
-  "aria_settings_sections": "Nustatymų skiltys"
+  "aria_settings_sections": "Nustatymų skiltys",
+  "upgrade_desc_sandbox_bypass": "Nemokamoje versijoje galite pasirinkti tik savo namų aplanką arba aplankus jame. Naujovinkite į „Pro“, kad nuskaitytumėte bet kurį pasirinktinį aplanką, išorinį diską arba visą kietąjį diską."
 }

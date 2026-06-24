@@ -93,7 +93,6 @@
   "no_duplicates_found": "No se encontraron archivos duplicados.",
   "confirm_delete_duplicates": "¿Está seguro de que desea eliminar los archivos duplicados seleccionados?",
   "duplicates_reclaimed_msg": "¡Archivos duplicados seleccionados eliminados con éxito!",
-  "scan_locations": "Ubicaciones de Escaneo",
   "loading": "Cargando...",
   "loading_storage_info": "Cargando información de almacenamiento...",
   "pro_features_list_title": "Incluido en SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Error al asignar las claves de la cadena del sistema.",
   "err_statvfs_query_failed": "Error al consultar el espacio en disco.",
   "err_reveal_unsupported": "Mostrar en el Finder solo es compatible con macOS.",
-  "tools": "Herramientas de Limpieza",
   "about_website_link": "Sitio web",
   "ok": "Aceptar",
   "close": "Cerrar",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Reclamar licencia directa gratuita",
   "aria_license_key": "Clave de licencia",
   "duplicate_click_show_path": "Haz clic para mostrar la ruta completa",
-  "aria_settings_sections": "Secciones de configuración"
+  "aria_settings_sections": "Secciones de configuración",
+  "upgrade_desc_sandbox_bypass": "En la versión gratuita, solo puedes seleccionar tu carpeta de inicio o carpetas dentro de ella. Actualiza a Pro para escanear cualquier carpeta personalizada, unidad externa o todo el disco duro."
 }

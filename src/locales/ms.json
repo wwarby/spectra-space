@@ -93,7 +93,6 @@
   "no_duplicates_found": "Tiada fail pendua ditemui.",
   "confirm_delete_duplicates": "Adakah anda pasti mahu memadamkan fail pendua yang dipilih?",
   "duplicates_reclaimed_msg": "Berjaya memadamkan fail pendua yang dipilih!",
-  "scan_locations": "Lokasi Imbasan",
   "loading": "Memuatkan...",
   "loading_storage_info": "Memuatkan info storan...",
   "pro_features_list_title": "Termasuk dalam SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Gagal memperuntukkan kunci rentetan sistem.",
   "err_statvfs_query_failed": "Gagal menanyakan ruang cakera.",
   "err_reveal_unsupported": "Tunjukkan dalam Finder hanya disokong pada macOS.",
-  "tools": "Alatan",
   "about_website_link": "Laman Web",
   "ok": "OK",
   "close": "Tutup",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Tuntut Lesen Langsung Percuma",
   "aria_license_key": "Kunci lesen",
   "duplicate_click_show_path": "Klik untuk menunjukkan laluan penuh",
-  "aria_settings_sections": "Seksyen tetapan"
+  "aria_settings_sections": "Seksyen tetapan",
+  "upgrade_desc_sandbox_bypass": "Dalam versi percuma, anda hanya boleh memilih folder Utama anda atau folder di dalamnya. Naik taraf ke Pro untuk mengimbas mana-mana folder tersuai, pemacu luaran, atau keseluruhan cakera keras."
 }

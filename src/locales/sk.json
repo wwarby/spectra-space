@@ -93,7 +93,6 @@
   "no_duplicates_found": "Nenašli sa žiadne duplicitné súbory.",
   "confirm_delete_duplicates": "Naozaj chcete vymazať vybrané duplicitné súbory?",
   "duplicates_reclaimed_msg": "Vybrané duplicitné súbory boli úspešne vymazané!",
-  "scan_locations": "Umiestnenia skenovania",
   "loading": "Načítavanie...",
   "loading_storage_info": "Načítavanie informácií o úložisku...",
   "pro_features_list_title": "Zahrnuté v SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Zlyhalo pridelenie systémových kľúčov reťazca.",
   "err_statvfs_query_failed": "Nepodarilo sa zistiť informácie o diskovom priestore.",
   "err_reveal_unsupported": "Zobrazenie vo Finderi je podporované iba v systéme macOS.",
-  "tools": "Nástroje",
   "about_website_link": "Webová lokalita",
   "ok": "Potvrdiť",
   "close": "Zatvoriť",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Uplatniť bezplatnú priamu licenciu",
   "aria_license_key": "Licenčný kľúč",
   "duplicate_click_show_path": "Kliknutím zobrazíte úplnú cestu",
-  "aria_settings_sections": "Sekcie nastavení"
+  "aria_settings_sections": "Sekcie nastavení",
+  "upgrade_desc_sandbox_bypass": "V bezplatnej verzii môžete vybrať iba svoj domovský priečinok alebo priečinky v ňom. Aktualizujte na verziu Pro a skenujte akýkoľvek vlastný priečinok, externý disk alebo celý pevný disk."
 }

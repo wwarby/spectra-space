@@ -93,7 +93,6 @@
   "no_duplicates_found": "કોઈ ડુપ્લિકેટ ફાઇલો મળી નથી.",
   "confirm_delete_duplicates": "શું તમે ખરેખર પસંદ કરેલી ડુપ્લિકેટ ફાઇલોને ડિલીટ કરવા માંગો છો?",
   "duplicates_reclaimed_msg": "પસંદ કરેલી ડુપ્લિકેટ ફાઇલો સફળતાપૂર્વક ડિલીટ થઈ ગઈ!",
-  "scan_locations": "સ્કેન સ્થાનો",
   "loading": "લોડ થઈ રહ્યું છે...",
   "loading_storage_info": "સ્ટોરેજ માહિતી લોડ થઈ રહી છે...",
   "pro_features_list_title": "SpectraSpace Pro માં શામેલ છે:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "સિસ્ટમ સ્ટ્રિંગ કીઝ ફાળવવામાં નિષ્ફળતા.",
   "err_statvfs_query_failed": "ડિસ્ક સ્પેસ ક્વેરી કરવામાં નિષ્ફળતા.",
   "err_reveal_unsupported": "ફાઇન્ડરમાં બતાવો ફક્ત macOS પર સમર્થિત છે.",
-  "tools": "સાધનો",
   "about_website_link": "વેબસાઇટ",
   "ok": "બરાબર",
   "close": "બંધ કરો",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "મફત ડાયરેક્ટ લાયસન્સનો ક્લેમ કરો",
   "aria_license_key": "લાઇસન્સ કી",
   "duplicate_click_show_path": "આખો પાથ જોવા માટે ક્લિક કરો",
-  "aria_settings_sections": "સેટિંગ્સ વિભાગો"
+  "aria_settings_sections": "સેટિંગ્સ વિભાગો",
+  "upgrade_desc_sandbox_bypass": "મફત સંસ્કરણમાં, તમે ફક્ત તમારા હોમ ફોલ્ડર અથવા તેની અંદરના ફોલ્ડર્સને પસંદ કરી શકો છો. કોઈપણ કસ્ટમ ફોલ્ડર, બાહ્ય ડ્રાઇવ અથવા આખી હાર્ડ ડ્રાઇવને સ્કેન કરવા માટે પ્રો પર અપગ્રેડ કરો."
 }

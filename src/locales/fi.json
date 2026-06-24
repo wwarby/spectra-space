@@ -93,7 +93,6 @@
   "no_duplicates_found": "Kaksoiskappaleita ei löytynyt.",
   "confirm_delete_duplicates": "Haluatko varmasti poistaa valitut kaksoiskappaleet?",
   "duplicates_reclaimed_msg": "Valitut kaksoiskappaleet poistettiin onnistuneesti!",
-  "scan_locations": "Skannauskohteet",
   "loading": "Ladataan...",
   "loading_storage_info": "Ladataan tallennustietoja...",
   "pro_features_list_title": "Sisältyy SpectraSpace Prohon:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Järjestelmän merkkijonoavainten varaaminen epäonnistui.",
   "err_statvfs_query_failed": "Levytilan tiedustelu epäonnistui.",
   "err_reveal_unsupported": "Etsi Finderissa -toiminto on tuettu vain macOS-käyttöjärjestelmässä.",
-  "tools": "Työkalut",
   "about_website_link": "Verkkosivusto",
   "ok": "Selvä",
   "close": "Sulje",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Lunasta ilmainen suora lisenssi",
   "aria_license_key": "Lisenssiavain",
   "duplicate_click_show_path": "Napsauta näyttääksesi koko polun",
-  "aria_settings_sections": "Asetukset-osiot"
+  "aria_settings_sections": "Asetukset-osiot",
+  "upgrade_desc_sandbox_bypass": "Ilmaisversiossa voit valita vain kotikansion tai sen sisällä olevia kansioita. Päivitä Pro-versioon skannataksesi minkä tahansa mukautetun kansion, ulkoisen aseman tai koko kiintolevyn."
 }

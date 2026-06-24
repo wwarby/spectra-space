@@ -93,7 +93,6 @@
   "no_duplicates_found": "Nenhum arquivo duplicado encontrado.",
   "confirm_delete_duplicates": "Tem certeza que deseja excluir os arquivos duplicados selecionados?",
   "duplicates_reclaimed_msg": "Arquivos duplicados selecionados excluídos com sucesso!",
-  "scan_locations": "Locais de Verificação",
   "loading": "Carregando...",
   "loading_storage_info": "Carregando informações de armazenamento...",
   "pro_features_list_title": "Incluído no SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Falha ao alocar as chaves da string do sistema.",
   "err_statvfs_query_failed": "Falha ao consultar o espaço em disco.",
   "err_reveal_unsupported": "Revelar no Finder só é suportado no macOS.",
-  "tools": "Ferramentas de Limpeza",
   "about_website_link": "Website",
   "ok": "OK",
   "close": "Fechar",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Resgatar Licença Direta Gratuita",
   "aria_license_key": "Chave de licença",
   "duplicate_click_show_path": "Clique para mostrar o caminho completo",
-  "aria_settings_sections": "Secções das definições"
+  "aria_settings_sections": "Secções das definições",
+  "upgrade_desc_sandbox_bypass": "Na versão gratuita, você só pode selecionar sua pasta Pessoal ou pastas dentro dela. Atualize para o Pro para verificar qualquer pasta personalizada, unidade externa ou todo o disco rígido."
 }

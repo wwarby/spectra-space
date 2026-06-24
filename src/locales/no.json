@@ -93,7 +93,6 @@
   "no_duplicates_found": "Ingen dupliserte filer funnet.",
   "confirm_delete_duplicates": "Er du sikker på at du vil slette de valgte dupliserte filene?",
   "duplicates_reclaimed_msg": "Sletting av valgte dupliserte filer var vellykket!",
-  "scan_locations": "Skanneplasseringer",
   "loading": "Laster...",
   "loading_storage_info": "Laster lagringsinfo...",
   "pro_features_list_title": "Inkludert i SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Kunne ikke tildele systemstrengnøkler.",
   "err_statvfs_query_failed": "Kunne ikke hente informasjon om diskplass.",
   "err_reveal_unsupported": "Vis i Finder støttes kun på macOS.",
-  "tools": "Verktøy",
   "about_website_link": "Nettsted",
   "ok": "OK",
   "close": "Lukk",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Krev gratis direkte lisens",
   "aria_license_key": "Lisensnøkkel",
   "duplicate_click_show_path": "Klikk for å vise full bane",
-  "aria_settings_sections": "Innstillingsseksjoner"
+  "aria_settings_sections": "Innstillingsseksjoner",
+  "upgrade_desc_sandbox_bypass": "I gratisversjonen kan du bare velge hjemmemappen din eller mapper i den. Oppgrader til Pro for å skanne en egendefinert mappe, ekstern stasjon eller hele harddisken."
 }

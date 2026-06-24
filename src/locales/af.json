@@ -93,7 +93,6 @@
   "no_duplicates_found": "Geen duplikaatlêers gevind nie.",
   "confirm_delete_duplicates": "Is jy seker jy wil die geselekteerde duplikaatlêers uitvee?",
   "duplicates_reclaimed_msg": "Geselekteerde duplikaatlêers is suksesvol uitgevee!",
-  "scan_locations": "Skandeerliggings",
   "loading": "Laai tans...",
   "loading_storage_info": "Laai tans berginginligting...",
   "pro_features_list_title": "Ingesluit by SpectraSpace Pro:",
@@ -132,7 +131,6 @@
   "err_nsstring_keys_failed": "Kon nie stelselstringsleutels toewys nie.",
   "err_statvfs_query_failed": "Kon nie skyfspasie navra nie.",
   "err_reveal_unsupported": "Wys in Finder word slegs op macOS ondersteun.",
-  "tools": "Gereedskap",
   "about_website_link": "Webwerf",
   "ok": "Goed",
   "close": "Sluit",
@@ -205,5 +203,6 @@
   "settings_claim_license_btn": "Eis Gratis Direkte Lisensie",
   "aria_license_key": "Lisensiesleutel",
   "duplicate_click_show_path": "Klik om die volledige pad te wys",
-  "aria_settings_sections": "Instellingsafdelings"
+  "aria_settings_sections": "Instellingsafdelings",
+  "upgrade_desc_sandbox_bypass": "In die gratis weergawe kan jy net jou Tuisgids of gidse daarin kies. Gradeer op na Pro om enige pasgemaakte gids, eksterne skyf of die hele hardeskyf te skandeer."
 }
