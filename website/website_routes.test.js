@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { makeGenerateMetadata, getPageProps, getSchemaGraph, getSoftwareApplicationSchema } from "./app/route-helpers";
+import { makeGenerateMetadata, getPageProps, getSchemaGraph, getSoftwareApplicationSchema, makeLayoutMetadata, getBreadcrumbSchema, getFAQSchema } from "./app/route-helpers";
 import { getSeoDescription, getBaseMetadata } from "./app/seo-helper";
 import { translations } from "./src/i18n";
 import rootPkg from "../package.json";
@@ -119,6 +119,54 @@ describe("Website SEO and Route Helpers", () => {
     it("generates schema structures correctly for localized language", () => {
       const software = getSoftwareApplicationSchema({ lang: "fr", dict: translations.fr });
       expect(software.inLanguage).toContain("fr");
+    });
+  });
+
+  describe("makeLayoutMetadata", () => {
+    it("generates layout metadata for en", async () => {
+      const generator = makeLayoutMetadata();
+      const metadata = await generator({ params: Promise.resolve({ lang: "en" }) });
+      expect(metadata.title).toContain(translations.en.hero_title.split('.')[0]);
+      expect(metadata.alternates.canonical).toBe("https://spectraspace.app");
+    });
+
+    it("generates layout metadata for fr", async () => {
+      const generator = makeLayoutMetadata();
+      const metadata = await generator({ params: Promise.resolve({ lang: "fr" }) });
+      expect(metadata.title).toContain(translations.fr.hero_title.split('.')[0]);
+      expect(metadata.alternates.canonical).toBe("https://spectraspace.app/fr");
+    });
+  });
+
+  describe("getBreadcrumbSchema", () => {
+    it("generates breadcrumb schema for en", () => {
+      const schema = getBreadcrumbSchema({ lang: "en", path: "pricing", pageName: "Pricing" });
+      expect(schema["@type"]).toBe("BreadcrumbList");
+      expect(schema.itemListElement[0].item).toBe("https://spectraspace.app");
+      expect(schema.itemListElement[1].item).toBe("https://spectraspace.app/pricing");
+    });
+
+    it("generates breadcrumb schema for fr", () => {
+      const schema = getBreadcrumbSchema({ lang: "fr", path: "faq", pageName: "FAQ" });
+      expect(schema["@type"]).toBe("BreadcrumbList");
+      expect(schema.itemListElement[0].item).toBe("https://spectraspace.app/fr");
+      expect(schema.itemListElement[1].item).toBe("https://spectraspace.app/fr/faq");
+    });
+  });
+
+  describe("getFAQSchema", () => {
+    it("generates faq schema correctly", () => {
+      const mockDict = {
+        faq_q1_title: "Question 1",
+        faq_q1_body: "Answer 1",
+        faq_q2_title: "Question 2",
+        faq_q2_body: "Answer 2"
+      };
+      const schema = getFAQSchema({ dict: mockDict, lang: "en" });
+      expect(schema["@type"]).toBe("FAQPage");
+      expect(schema.mainEntity.length).toBe(2);
+      expect(schema.mainEntity[0].name).toBe("Question 1");
+      expect(schema.mainEntity[1].acceptedAnswer.text).toBe("Answer 2");
     });
   });
 });

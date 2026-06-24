@@ -251,4 +251,228 @@ describe("selectAllInActiveColumn()", () => {
     // With no checked items and root (dir) as last node, should select root's children
     expect(props.setCheckedItems).toHaveBeenCalledWith([child1, child2]);
   });
+
+  it("selects all children in active column when some items are already checked", () => {
+    const child1 = { path: "/root/a", is_dir: false };
+    const child2 = { path: "/root/b", is_dir: false };
+    const root = { path: "/root", is_dir: true, children: [child1, child2] };
+
+    const props = makeNavProps({
+      navigationPath: [root],
+      scanResult: root,
+      scanState: "results",
+      checkedItems: [child1]
+    });
+
+    const { result } = renderHook(() => useNavigation(props));
+    props.scanStateRef.current = "results";
+    props.scanResultRef.current = root;
+    props.navigationPathRef.current = [root];
+    props.checkedItemsRef.current = [child1];
+
+    act(() => {
+      result.current.selectAllInActiveColumn();
+    });
+
+    expect(props.setCheckedItems).toHaveBeenCalledWith([child1, child2]);
+  });
+
+  it("selects all children in active column when the last node in navigationPath is a file", () => {
+    const child1 = { path: "/root/a", is_dir: false };
+    const child2 = { path: "/root/b", is_dir: false };
+    const root = { path: "/root", is_dir: true, children: [child1, child2] };
+
+    const props = makeNavProps({
+      navigationPath: [root, child1],
+      scanResult: root,
+      scanState: "results",
+      checkedItems: []
+    });
+
+    const { result } = renderHook(() => useNavigation(props));
+    props.scanStateRef.current = "results";
+    props.scanResultRef.current = root;
+    props.navigationPathRef.current = [root, child1];
+    props.checkedItemsRef.current = [];
+
+    act(() => {
+      result.current.selectAllInActiveColumn();
+    });
+
+    expect(props.setCheckedItems).toHaveBeenCalledWith([child1, child2]);
+  });
+});
+
+describe("initScanResultState()", () => {
+  it("initialises scan result and navigation path", () => {
+    const root = { path: "/root", is_dir: true, children: [] };
+    const props = makeNavProps();
+    const { result } = renderHook(() => useNavigation(props));
+
+    act(() => {
+      result.current.initScanResultState(root);
+    });
+
+    expect(props.setScanResult).toHaveBeenCalledWith(root);
+    expect(props.setNavigationPath).toHaveBeenCalledWith([root]);
+    expect(props.setCheckedItems).toHaveBeenCalledWith([root]);
+    expect(props.viewPathsRef.current.column).toEqual([root]);
+  });
+});
+
+describe("clearState()", () => {
+  it("clears all state and resets to welcome screen", () => {
+    const props = makeNavProps();
+    props.pendingLoadsRef.current.set("key", Promise.resolve());
+    const { result } = renderHook(() => useNavigation(props));
+
+    act(() => {
+      result.current.clearState();
+    });
+
+    expect(props.setScanResult).toHaveBeenCalledWith(null);
+    expect(props.setNavigationPath).toHaveBeenCalledWith([]);
+    expect(props.setCheckedItems).toHaveBeenCalledWith([]);
+    expect(props.setScanPath).toHaveBeenCalledWith("");
+    expect(props.setScanState).toHaveBeenCalledWith("welcome");
+    expect(props.pendingLoadsRef.current.size).toBe(0);
+  });
+});
+
+describe("columnSelect() - directories", () => {
+  it("loads directory children from backend if not already loaded", async () => {
+    const dirItem = { path: "/a/subdir", is_dir: true, children: null };
+    const nodeA = { path: "/a", is_dir: true, children: [dirItem] };
+
+    const props = makeNavProps({
+      navigationPath: [nodeA],
+      viewMode: "column"
+    });
+
+    const { invoke } = await import("../utils");
+    const mockChildren = [{ path: "/a/subdir/file.txt", is_dir: false }];
+    vi.mocked(invoke).mockResolvedValueOnce(mockChildren);
+
+    const { result } = renderHook(() => useNavigation(props));
+
+    await act(async () => {
+      await result.current.columnSelect(0, dirItem);
+    });
+
+    expect(invoke).toHaveBeenCalledWith("get_directory_children", { path: "/a/subdir" });
+    expect(dirItem.children).toEqual(mockChildren);
+    expect(props.setNavigationPath).toHaveBeenCalledWith([nodeA, dirItem]);
+  });
+
+  it("handles directory loading failure gracefully", async () => {
+    const dirItem = { path: "/a/subdir", is_dir: true, children: null };
+    const nodeA = { path: "/a", is_dir: true, children: [dirItem] };
+
+    const props = makeNavProps({
+      navigationPath: [nodeA],
+      viewMode: "column"
+    });
+
+    const { invoke } = await import("../utils");
+    vi.mocked(invoke).mockRejectedValueOnce(new Error("Failed to load"));
+
+    const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { result } = renderHook(() => useNavigation(props));
+
+    await act(async () => {
+      await result.current.columnSelect(0, dirItem);
+    });
+
+    expect(consoleSpy).toHaveBeenCalled();
+    consoleSpy.mockRestore();
+  });
+
+  it("reuses pending load promise if directory is already loading", async () => {
+    const dirItem = { path: "/a/subdir", is_dir: true, children: null };
+    const nodeA = { path: "/a", is_dir: true, children: [dirItem] };
+
+    const props = makeNavProps({
+      navigationPath: [nodeA],
+      viewMode: "column"
+    });
+
+    const { invoke } = await import("../utils");
+    let resolvePromise;
+    const promise = new Promise((resolve) => { resolvePromise = resolve; });
+    vi.mocked(invoke).mockReturnValueOnce(promise);
+
+    const { result } = renderHook(() => useNavigation(props));
+
+    // Start loading first time
+    let p1;
+    act(() => {
+      p1 = result.current.loadDirectory(dirItem);
+    });
+
+    // Attempt to load second time
+    let p2;
+    act(() => {
+      p2 = result.current.loadDirectory(dirItem);
+    });
+
+    expect(p1).toBe(p2); // Should be the same promise
+
+    await act(async () => {
+      resolvePromise([]);
+      await p1;
+    });
+  });
+
+  it("eager loads children of directory's children", async () => {
+    const grandchild = { path: "/a/subdir/subsubdir", is_dir: true, children: null };
+    const dirItem = { path: "/a/subdir", is_dir: true, children: [grandchild] };
+    const nodeA = { path: "/a", is_dir: true, children: [dirItem] };
+
+    const props = makeNavProps({
+      navigationPath: [nodeA],
+      viewMode: "column"
+    });
+
+    const { invoke } = await import("../utils");
+    vi.mocked(invoke).mockResolvedValue([]);
+
+    const { result } = renderHook(() => useNavigation(props));
+
+    await act(async () => {
+      await result.current.columnSelect(0, dirItem);
+    });
+
+    // Should eager load grandchild because it's a directory and children is null
+    expect(invoke).toHaveBeenCalledWith("get_directory_children", { path: "/a/subdir/subsubdir" });
+  });
+
+  it("loadDirectory returns resolved promise with children if already loaded", async () => {
+    const mockChildren = [{ path: "/a/subdir/file.txt", is_dir: false }];
+    const dirItem = { path: "/a/subdir", is_dir: true, children: mockChildren };
+    const props = makeNavProps();
+    const { result } = renderHook(() => useNavigation(props));
+
+    let res;
+    await act(async () => {
+      res = await result.current.loadDirectory(dirItem);
+    });
+    expect(res).toBe(mockChildren);
+  });
+
+  it("clears checkedItems if new mode has no saved path and scanResult is null", () => {
+    const props = makeNavProps({
+      navigationPath: [],
+      viewMode: "column",
+      scanResult: null,
+      viewPaths: { treemap: [] }
+    });
+
+    const { result } = renderHook(() => useNavigation(props));
+
+    act(() => {
+      result.current.handleViewModeChange("treemap");
+    });
+
+    expect(props.setCheckedItems).toHaveBeenCalledWith([]);
+  });
 });
