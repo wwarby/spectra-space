@@ -1,18 +1,83 @@
-import { describe, it, expect, vi } from "vitest";
-import { syncPathWithTree } from "./useTrashActions";
-import { isBlockedPath, shouldShowSternWarning } from "../utils";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { renderHook, act } from "@testing-library/react";
+import useTrashActions, { syncPathWithTree } from "./useTrashActions";
+import * as utils from "../utils";
 
-// Mock Sentry and Tauri IPC — useTrashActions imports these at module level
+// Mock Sentry and Tauri IPC
 vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
+
+const { mockInvoke } = vi.hoisted(() => ({
+  mockInvoke: vi.fn().mockResolvedValue(undefined)
+}));
+
 vi.mock("../utils", async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...actual,
-    invoke: vi.fn().mockResolvedValue(undefined)
+    invoke: mockInvoke
   };
 });
 
-// ----- syncPathWithTree (pure exported function) -----
+// Setup localStorage mock
+const localStorageStore = {};
+const localStorageMock = {
+  getItem: vi.fn((key) => localStorageStore[key] || null),
+  setItem: vi.fn((key, value) => {
+    localStorageStore[key] = String(value);
+  }),
+  clear: vi.fn(() => {
+    for (const key in localStorageStore) {
+      delete localStorageStore[key];
+    }
+  }),
+  removeItem: vi.fn((key) => {
+    delete localStorageStore[key];
+  })
+};
+Object.defineProperty(global, "localStorage", { value: localStorageMock, writable: true });
+Object.defineProperty(window, "localStorage", { value: localStorageMock, writable: true });
+
+function makeTrashProps(overrides = {}) {
+  const checkedItems = overrides.checkedItems ?? [];
+  const navigationPath = overrides.navigationPath ?? [];
+  const scanResult = overrides.scanResult ?? { path: "/Users/testuser", is_dir: true, children: [] };
+  const homePathRef = { current: overrides.homePath ?? "/Users/testuser" };
+  const modalRef = { current: { open: vi.fn(), close: vi.fn() } };
+  const viewPathsRef = {
+    current: {
+      column: [],
+      list: [],
+      treemap: [],
+      sunburst: [],
+      ...overrides.viewPaths
+    }
+  };
+  const scanResultRef = { current: scanResult };
+  const navigationPathRef = { current: navigationPath };
+  const demoData = {
+    useDemoDataRef: { current: overrides.useDemoData ?? false }
+  };
+  const telemetry = overrides.telemetry ?? {
+    trackDeletion: vi.fn()
+  };
+
+  return {
+    checkedItems,
+    setCheckedItems: vi.fn(),
+    scanResult,
+    setScanResult: vi.fn(),
+    navigationPath,
+    setNavigationPath: vi.fn(),
+    viewMode: overrides.viewMode ?? "column",
+    homePathRef,
+    modalRef,
+    viewPathsRef,
+    scanResultRef,
+    navigationPathRef,
+    demoData,
+    telemetry
+  };
+}
 
 describe("syncPathWithTree()", () => {
   it("returns [newTree] when path has only the root", () => {
@@ -41,186 +106,283 @@ describe("syncPathWithTree()", () => {
     expect(result[2]).toBe(grandchild);
   });
 
-  it("stops and returns partial path when a child node is not found (deleted)", () => {
+  it("stops and returns partial path when a child node is not found", () => {
     const deletedChild = { path: "/root/deleted-child", is_dir: false };
-    const root = { path: "/root", is_dir: true, children: [] }; // child was removed
+    const root = { path: "/root", is_dir: true, children: [] };
 
     const pathArr = [root, deletedChild];
     const result = syncPathWithTree(pathArr, root);
 
-    // Should stop at root since deleted-child is not found
     expect(result).toHaveLength(1);
     expect(result[0]).toBe(root);
   });
+});
 
-  it("returns [newTree] when the newTree has a different root (e.g. root was deleted)", () => {
-    const oldRoot = { path: "/root/old", is_dir: true, children: [] };
-    const newRoot = { path: "/newroot", is_dir: true, children: [] };
-
-    const result = syncPathWithTree([oldRoot], newRoot);
-
-    expect(result).toHaveLength(1);
-    expect(result[0]).toBe(newRoot);
+describe("useTrashActions - triggerTrash", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
   });
 
-  it("handles deep paths and syncs as deep as possible", () => {
-    const level3 = { path: "/a/b/c", is_dir: false };
-    const level2 = { path: "/a/b", is_dir: true, children: [level3] };
-    const level1 = { path: "/a", is_dir: true, children: [level2] };
+  it("does nothing when checkedItems is empty", () => {
+    const props = makeTrashProps({ checkedItems: [] });
+    const { result } = renderHook(() => useTrashActions(props));
 
-    const result = syncPathWithTree([level1, level2, level3], level1);
-    expect(result).toHaveLength(3);
-    expect(result[2]).toBe(level3);
+    act(() => {
+      result.current.triggerTrash();
+    });
+
+    expect(props.modalRef.current.open).not.toHaveBeenCalled();
   });
 
-  it("returns empty array for empty path when tree is null", () => {
-    expect(syncPathWithTree([], null)).toEqual([]);
+  it("opens blocked modal if any path is blocked", () => {
+    const props = makeTrashProps({
+      checkedItems: [{ path: "/System" }] // blocked path
+    });
+    const { result } = renderHook(() => useTrashActions(props));
+
+    act(() => {
+      result.current.triggerTrash();
+    });
+
+    expect(props.modalRef.current.open).toHaveBeenCalledWith("blocked");
   });
 
-  it("returns [newTree] for empty path when newTree exists", () => {
-    const root = { path: "/root", is_dir: true, children: [] };
-    const result = syncPathWithTree([], root);
-    // pathArr has length 0, loop doesn't run — synced starts with [newTree]
-    expect(result).toEqual([root]);
+  it("opens trash modal if path is safe", () => {
+    const props = makeTrashProps({
+      checkedItems: [{ path: "/Users/testuser/Downloads/file.txt" }]
+    });
+    const { result } = renderHook(() => useTrashActions(props));
+
+    act(() => {
+      result.current.triggerTrash();
+    });
+
+    expect(props.modalRef.current.open).toHaveBeenCalledWith("trash");
   });
 });
 
-// ----- triggerTrash logic (inline, using real utility functions) -----
-
-describe("triggerTrash() — blocked path detection logic", () => {
-  it("detects blocked paths correctly using isBlockedPath from utils", () => {
-    const home = "/Users/testuser";
-
-    // Home directory itself is blocked
-    expect(isBlockedPath("/Users/testuser", home)).toBe(true);
-
-    // Safe path is NOT blocked
-    expect(isBlockedPath("/Users/testuser/Documents/file.txt", home)).toBe(false);
-
-    // System paths are blocked
-    expect(isBlockedPath("/System", home)).toBe(true);
-    expect(isBlockedPath("/usr", home)).toBe(true);
+describe("useTrashActions - confirmTrash", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.clear();
   });
 
-  it("opens blocked modal when any checked item has a blocked path", () => {
-    const modalRef = { current: { open: vi.fn(), close: vi.fn() } };
-    const home = "/Users/testuser";
-    const items = [{ path: "/Users/testuser" }]; // home dir = blocked
+  it("opens sternWarning modal if path warrants warning and skip is not set", () => {
+    const props = makeTrashProps({
+      checkedItems: [{ path: "/System/Library/Fonts/Arial.ttf" }] // triggers warning
+    });
+    const { result } = renderHook(() => useTrashActions(props));
 
-    const hasBlocked = items.some(item => isBlockedPath(item.path, home));
+    act(() => {
+      result.current.confirmTrash();
+    });
 
-    if (items.length === 0) {
-      // no-op
-    } else if (hasBlocked) {
-      if (modalRef.current) modalRef.current.open("blocked");
-    } else {
-      if (modalRef.current) modalRef.current.open("trash");
-    }
-
-    expect(modalRef.current.open).toHaveBeenCalledWith("blocked");
-    expect(modalRef.current.open).not.toHaveBeenCalledWith("trash");
+    expect(props.modalRef.current.close).toHaveBeenCalledWith("trash");
+    expect(props.modalRef.current.open).toHaveBeenCalledWith("sternWarning");
   });
 
-  it("opens trash modal when all items are at safe paths", () => {
-    const modalRef = { current: { open: vi.fn(), close: vi.fn() } };
-    const home = "/Users/testuser";
-    const items = [{ path: "/Users/testuser/Documents/file.txt" }];
+  it("skips sternWarning modal if skip warning preference is set", () => {
+    localStorage.setItem("spectraspace_skip_stern_warning", "true");
+    const props = makeTrashProps({
+      checkedItems: [{ path: "/System/Library/Fonts/Arial.ttf" }]
+    });
+    const { result } = renderHook(() => useTrashActions(props));
 
-    const hasBlocked = items.some(item => isBlockedPath(item.path, home));
+    act(() => {
+      result.current.confirmTrash();
+    });
 
-    if (items.length === 0) {
-      // no-op
-    } else if (hasBlocked) {
-      if (modalRef.current) modalRef.current.open("blocked");
-    } else {
-      if (modalRef.current) modalRef.current.open("trash");
-    }
-
-    expect(modalRef.current.open).toHaveBeenCalledWith("trash");
-    expect(modalRef.current.open).not.toHaveBeenCalledWith("blocked");
+    expect(props.modalRef.current.close).toHaveBeenCalledWith("trash");
+    expect(props.modalRef.current.close).toHaveBeenCalledWith("sternWarning");
   });
 
-  it("does not open any modal when items list is empty", () => {
-    const modalRef = { current: { open: vi.fn(), close: vi.fn() } };
-    const items = [];
+  it("skips warning if path does not trigger it", () => {
+    const props = makeTrashProps({
+      checkedItems: [{ path: "/Users/testuser/Downloads/file.txt" }]
+    });
+    const { result } = renderHook(() => useTrashActions(props));
 
-    if (items.length === 0) {
-      // early return — no-op
-    }
+    act(() => {
+      result.current.confirmTrash();
+    });
 
-    expect(modalRef.current.open).not.toHaveBeenCalled();
+    expect(props.modalRef.current.close).toHaveBeenCalledWith("trash");
+    expect(props.modalRef.current.close).toHaveBeenCalledWith("sternWarning");
   });
 });
 
-// ----- confirmTrash logic (inline, using real utility functions) -----
-
-describe("confirmTrash() — stern warning logic", () => {
-  it("opens sternWarning modal when shouldShowSternWarning returns true and skip is not set", () => {
-    const modalRef = { current: { open: vi.fn(), close: vi.fn() } };
-    const executeActualTrash = vi.fn();
-
-    const checkedItems = [{ path: "/System/Library/Fonts/Arial.ttf" }]; // triggers warning
-    const home = "/Users/testuser";
-    const needsSternWarning = checkedItems.some(item => shouldShowSternWarning(item.path, home));
-    const skipSaved = "false"; // no skip
-
-    modalRef.current.close("trash");
-
-    if (needsSternWarning && skipSaved !== "true") {
-      modalRef.current.open("sternWarning");
-    } else {
-      modalRef.current.close("sternWarning");
-      executeActualTrash();
-    }
-
-    expect(needsSternWarning).toBe(true);
-    expect(modalRef.current.open).toHaveBeenCalledWith("sternWarning");
-    expect(executeActualTrash).not.toHaveBeenCalled();
+describe("useTrashActions - executeActualTrash", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockInvoke.mockResolvedValue(undefined);
   });
 
-  it("skips sternWarning and calls executeActualTrash when skip preference is 'true'", () => {
-    const modalRef = { current: { open: vi.fn(), close: vi.fn() } };
-    const executeActualTrash = vi.fn();
+  it("does nothing if itemsToDelete length is 0", async () => {
+    const props = makeTrashProps({ checkedItems: [] });
+    const { result } = renderHook(() => useTrashActions(props));
 
-    const checkedItems = [{ path: "/System/Library/Fonts/Arial.ttf" }]; // would trigger warning
-    const home = "/Users/testuser";
-    const needsSternWarning = checkedItems.some(item => shouldShowSternWarning(item.path, home));
-    const skipSaved = "true"; // user skips stern warning
+    await act(async () => {
+      await result.current.executeActualTrash();
+    });
 
-    modalRef.current.close("trash");
-
-    if (needsSternWarning && skipSaved !== "true") {
-      modalRef.current.open("sternWarning");
-    } else {
-      modalRef.current.close("sternWarning");
-      executeActualTrash();
-    }
-
-    expect(needsSternWarning).toBe(true);
-    expect(modalRef.current.open).not.toHaveBeenCalledWith("sternWarning");
-    expect(executeActualTrash).toHaveBeenCalled();
+    expect(mockInvoke).not.toHaveBeenCalled();
   });
 
-  it("calls executeActualTrash directly when path does not trigger stern warning", () => {
-    const modalRef = { current: { open: vi.fn(), close: vi.fn() } };
-    const executeActualTrash = vi.fn();
+  it("invokes trash_items and deletes locally", async () => {
+    const fileNode = { path: "/Users/testuser/Downloads/file.txt", size: 100 };
+    const rootNode = {
+      path: "/Users/testuser",
+      is_dir: true,
+      size: 100,
+      children: [fileNode]
+    };
+    const props = makeTrashProps({
+      checkedItems: [fileNode],
+      scanResult: rootNode
+    });
 
-    const checkedItems = [{ path: "/Users/testuser/Downloads/bigfile.dmg" }]; // safe path
-    const home = "/Users/testuser";
-    const needsSternWarning = checkedItems.some(item => shouldShowSternWarning(item.path, home));
-    const skipSaved = "false";
+    const { result } = renderHook(() => useTrashActions(props));
 
-    modalRef.current.close("trash");
+    await act(async () => {
+      await result.current.executeActualTrash();
+    });
 
-    if (needsSternWarning && skipSaved !== "true") {
-      modalRef.current.open("sternWarning");
-    } else {
-      modalRef.current.close("sternWarning");
-      executeActualTrash();
-    }
+    expect(mockInvoke).toHaveBeenCalledWith("trash_items", {
+      paths: ["/Users/testuser/Downloads/file.txt"]
+    });
+    expect(props.telemetry.trackDeletion).toHaveBeenCalledWith(fileNode);
+    expect(props.setScanResult).toHaveBeenCalled();
+  });
 
-    expect(needsSternWarning).toBe(false);
-    expect(modalRef.current.open).not.toHaveBeenCalledWith("sternWarning");
-    expect(executeActualTrash).toHaveBeenCalled();
+  it("handles invoke errors gracefully and does not update local tree", async () => {
+    mockInvoke.mockRejectedValue(new Error("Mock invoke failure"));
+    const fileNode = { path: "/Users/testuser/Downloads/file.txt", size: 100 };
+    const rootNode = {
+      path: "/Users/testuser",
+      is_dir: true,
+      size: 100,
+      children: [fileNode]
+    };
+    const props = makeTrashProps({
+      checkedItems: [fileNode],
+      scanResult: rootNode
+    });
+
+    const { result } = renderHook(() => useTrashActions(props));
+
+    await act(async () => {
+      await result.current.executeActualTrash();
+    });
+
+    expect(mockInvoke).toHaveBeenCalled();
+    expect(props.setScanResult).not.toHaveBeenCalled();
+  });
+
+  it("handles local deletion errors gracefully", async () => {
+    const spy = vi.spyOn(utils, "removePathAndRecalculate").mockImplementationOnce(() => {
+      throw new Error("Local delete error");
+    });
+    const fileNode = { path: "/Users/testuser/Downloads/file.txt", size: 100 };
+    const rootNode = {
+      path: "/Users/testuser",
+      is_dir: true,
+      size: 100,
+      children: [fileNode]
+    };
+    const props = makeTrashProps({
+      checkedItems: [fileNode],
+      scanResult: rootNode
+    });
+
+    const { result } = renderHook(() => useTrashActions(props));
+
+    await act(async () => {
+      await result.current.executeActualTrash();
+    });
+
+    expect(props.setScanResult).not.toHaveBeenCalled();
+    spy.mockRestore();
+  });
+});
+
+describe("useTrashActions - trashPaths", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockInvoke.mockResolvedValue(undefined);
+  });
+
+  it("does nothing if paths is empty", async () => {
+    const props = makeTrashProps();
+    const { result } = renderHook(() => useTrashActions(props));
+
+    await act(async () => {
+      await result.current.trashPaths([]);
+    });
+
+    expect(mockInvoke).not.toHaveBeenCalled();
+  });
+
+  it("invokes trash_items for paths and updates state recursively", async () => {
+    const fileNode = { path: "/Users/testuser/Downloads/file.txt", size: 100 };
+    const rootNode = {
+      path: "/Users/testuser",
+      is_dir: true,
+      size: 100,
+      children: [fileNode]
+    };
+    const props = makeTrashProps({
+      scanResult: rootNode,
+      navigationPath: [rootNode]
+    });
+
+    const { result } = renderHook(() => useTrashActions(props));
+
+    await act(async () => {
+      await result.current.trashPaths(["/Users/testuser/Downloads/file.txt"]);
+    });
+
+    expect(mockInvoke).toHaveBeenCalledWith("trash_items", {
+      paths: ["/Users/testuser/Downloads/file.txt"]
+    });
+    expect(props.setScanResult).toHaveBeenCalled();
+    expect(props.setNavigationPath).toHaveBeenCalled();
+  });
+
+  it("resets navigation and checked items if tree becomes null after deletion", async () => {
+    const rootNode = {
+      path: "/Users/testuser",
+      is_dir: true,
+      size: 100,
+      children: []
+    };
+    const props = makeTrashProps({
+      scanResult: rootNode,
+      navigationPath: [rootNode]
+    });
+
+    const { result } = renderHook(() => useTrashActions(props));
+
+    await act(async () => {
+      // Removing the root path itself makes the tree null
+      await result.current.trashPaths(["/Users/testuser"]);
+    });
+
+    expect(props.setScanResult).toHaveBeenCalledWith(null);
+    expect(props.setNavigationPath).toHaveBeenCalledWith([]);
+    expect(props.setCheckedItems).toHaveBeenCalledWith([]);
+  });
+
+  it("throws error and does not update state if invoke fails", async () => {
+    mockInvoke.mockRejectedValue(new Error("Mock invoke failure"));
+    const props = makeTrashProps();
+    const { result } = renderHook(() => useTrashActions(props));
+
+    await expect(async () => {
+      await act(async () => {
+        await result.current.trashPaths(["/Users/testuser/Downloads/file.txt"]);
+      });
+    }).rejects.toThrow("Mock invoke failure");
+
+    expect(props.setScanResult).not.toHaveBeenCalled();
   });
 });

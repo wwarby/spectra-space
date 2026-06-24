@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import * as Sentry from "@sentry/react";
 import { t, setLanguage } from "../i18n";
 
 /**
@@ -21,9 +22,7 @@ export default function usePreferences({
     if (telemetry) {
       telemetry.telemetryInfoRef.current.language = activeLanguage;
     }
-    import("@sentry/react").then((Sentry) => {
-      Sentry.setTag("language", activeLanguage);
-    });
+    Sentry.setTag("language", activeLanguage);
   }, [activeLanguage, telemetry]);
 
   return {
@@ -45,14 +44,13 @@ export default function usePreferences({
     },
 
     trackUpgradeInterest: () => {
-      import("@sentry/react").then((Sentry) => {
-        Sentry.metrics.count("pro_purchase_interest", 1, {
-          attributes: {
-            nudge_trigger: nudgeTriggerSourceRef.current,
-            ...(telemetry ? telemetry.telemetryInfoRef.current : {})
-          }
-        });
+      Sentry.metrics.count("pro_purchase_interest", 1, {
+        attributes: {
+          nudge_trigger: nudgeTriggerSourceRef.current,
+          ...(telemetry ? telemetry.telemetryInfoRef.current : {})
+        }
       });
+      return Promise.resolve();
     }
   };
 }

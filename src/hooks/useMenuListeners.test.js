@@ -177,4 +177,224 @@ describe("useMenuListeners — menu event dispatch", () => {
     triggerMenu("menu-move-to-trash");
     expect(appState.handle.triggerTrash).toHaveBeenCalledWith([item]);
   });
+
+  it("menu-select-all delegates to focused element if it is input or textarea", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    const selectSpy = vi.fn();
+    const mockInput = {
+      tagName: "INPUT",
+      select: selectSpy
+    };
+    vi.spyOn(document, "activeElement", "get").mockReturnValue(mockInput);
+
+    triggerMenu("menu-select-all");
+    expect(selectSpy).toHaveBeenCalled();
+    expect(appState.handle.selectAllInActiveColumn).not.toHaveBeenCalled();
+  });
+
+  it("menu-move-to-trash reveals in Finder if single item is undeletable", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const item = { path: "/System/Library" };
+    appState.scanStateRef.current = "results";
+    appState.checkedItemsRef.current = [item];
+    appState.isSandboxedRef.current = false;
+    
+    const { isPathUndeletable, invoke } = await import("../utils");
+    vi.mocked(isPathUndeletable).mockReturnValue(true);
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-move-to-trash");
+    expect(invoke).toHaveBeenCalledWith("quicklook_item", { paths: ["/System/Library"] });
+    expect(appState.handle.triggerTrash).not.toHaveBeenCalled();
+
+    vi.mocked(isPathUndeletable).mockReturnValue(false);
+  });
+
+  it("menu-move-to-trash does nothing if selection has undeletable in multi-selection", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const item1 = { path: "/System/Library" };
+    const item2 = { path: "/Users/test/file.txt" };
+    appState.scanStateRef.current = "results";
+    appState.checkedItemsRef.current = [item1, item2];
+    appState.isSandboxedRef.current = false;
+
+    const { isPathUndeletable } = await import("../utils");
+    vi.mocked(isPathUndeletable).mockReturnValue(true);
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-move-to-trash");
+    expect(appState.handle.triggerTrash).not.toHaveBeenCalled();
+    vi.mocked(isPathUndeletable).mockReturnValue(false); // Restore
+  });
+
+  it("menu-move-to-trash does nothing if selection contains the root node", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const rootItem = { path: "/Users/test" };
+    appState.scanStateRef.current = "results";
+    appState.checkedItemsRef.current = [rootItem];
+    appState.scanResultRef.current = rootItem;
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-move-to-trash");
+    expect(appState.handle.triggerTrash).not.toHaveBeenCalled();
+  });
+
+  it("menu-move-to-trash triggers __triggerDuplicateClean when in duplicate-finder state", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    appState.scanStateRef.current = "duplicate-finder";
+    appState.checkedItemsRef.current = [{ path: "/Users/test/file.txt" }];
+
+    const triggerSpy = vi.fn();
+    window.__triggerDuplicateClean = triggerSpy;
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-move-to-trash");
+    expect(triggerSpy).toHaveBeenCalled();
+    delete window.__triggerDuplicateClean;
+  });
+
+  it("menu-open invokes open_item when in results state and single item is selected", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const item = { path: "/Users/test/file.txt" };
+    appState.scanStateRef.current = "results";
+    appState.checkedItemsRef.current = [item];
+
+    const { invoke } = await import("../utils");
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-open");
+    expect(invoke).toHaveBeenCalledWith("open_item", { path: "/Users/test/file.txt" });
+  });
+
+  it("menu-reveal invokes quicklook_item with paths when in results state and single item is selected", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const item = { path: "/Users/test/file.txt" };
+    appState.scanStateRef.current = "results";
+    appState.checkedItemsRef.current = [item];
+
+    const { invoke } = await import("../utils");
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-reveal");
+    expect(invoke).toHaveBeenCalledWith("quicklook_item", { paths: ["/Users/test/file.txt"] });
+  });
+
+  it("menu-quick-view invokes quicklook_preview when in results state and single item is selected", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const item = { path: "/Users/test/file.txt" };
+    appState.scanStateRef.current = "results";
+    appState.checkedItemsRef.current = [item];
+
+    const { invoke } = await import("../utils");
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-quick-view");
+    expect(invoke).toHaveBeenCalledWith("quicklook_preview", { path: "/Users/test/file.txt" });
+  });
+
+  it("menu-copy-path copies path to clipboard when in results state and single item is selected", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const item = { path: "/Users/test/file.txt" };
+    appState.scanStateRef.current = "results";
+    appState.checkedItemsRef.current = [item];
+
+    const writeTextSpy = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: writeTextSpy },
+      configurable: true,
+      writable: true
+    });
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-copy-path");
+    expect(writeTextSpy).toHaveBeenCalledWith("/Users/test/file.txt");
+  });
+
+  it("menu-trigger-js-error throws a TypeError", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    expect(() => triggerMenu("menu-trigger-js-error")).toThrow();
+  });
+
+  it("menu-trigger-comms-error captures exception to Sentry or shows dev error overlay", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const { invoke } = await import("../utils");
+    const { showDevErrorOverlay } = await import("../utils/devErrorOverlay");
+    const Sentry = await import("@sentry/react");
+
+    vi.mocked(invoke).mockImplementation(async (cmd) => {
+      if (cmd === "non_existent_command_to_trigger_comms_failure") {
+        throw new Error("Comms failed");
+      }
+      return undefined;
+    });
+
+    vi.mocked(Sentry.getClient).mockReturnValue(null); // No client -> devErrorOverlay
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-trigger-comms-error");
+    // Allow promise to reject
+    await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
+
+    expect(showDevErrorOverlay).toHaveBeenCalledWith(expect.any(Error));
+  });
+
+  it("menu-trigger-rust-error captures exception to Sentry if client exists", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const { invoke } = await import("../utils");
+    const Sentry = await import("@sentry/react");
+
+    vi.mocked(invoke).mockImplementation(async (cmd) => {
+      if (cmd === "trigger_rust_error") {
+        throw new Error("Rust failed");
+      }
+      return undefined;
+    });
+
+    vi.mocked(Sentry.getClient).mockReturnValue({}); // Client exists -> Sentry
+
+    renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    triggerMenu("menu-trigger-rust-error");
+    await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
+
+    expect(Sentry.captureException).toHaveBeenCalledWith(expect.any(Error));
+  });
+
+  it("cleans up listeners on unmount", async () => {
+    const { modal, appState, proStatus, demoData } = makeContext();
+    const { listen } = await import("../utils");
+    const mockUnlisten = vi.fn();
+    vi.mocked(listen).mockResolvedValue(mockUnlisten);
+
+    const { unmount } = renderHook(() => useMenuListeners({ appState, proStatus, modal, demoData }));
+    await act(async () => { await Promise.resolve(); });
+
+    unmount();
+    expect(mockUnlisten).toHaveBeenCalled();
+  });
 });

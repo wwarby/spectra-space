@@ -223,6 +223,149 @@ describe("useKeyboardShortcuts — Space key (QuickLook)", () => {
   });
 });
 
+describe("useKeyboardShortcuts — additional cases", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("does NOT invoke quicklook_preview if path is [System Overhead]", () => {
+    const file = { path: "/[System Overhead]", is_dir: false };
+    const appState = makeAppState({
+      scanState: "results",
+      checkedItems: [file]
+    });
+
+    hookWith(() => useKeyboardShortcuts({ appState }));
+    dispatchKey(" ");
+
+    expect(mockInvoke).not.toHaveBeenCalled();
+  });
+
+  it("invokes quicklook_item (reveal in Finder) if path is undeletable and single-selected", () => {
+    mockIsPathUndeletable.mockReturnValue(true);
+    const file = { path: "/System/Library/file", is_dir: false };
+    const appState = makeAppState({
+      scanState: "results",
+      checkedItems: [file]
+    });
+
+    hookWith(() => useKeyboardShortcuts({ appState }));
+    dispatchKey("Delete");
+
+    expect(mockInvoke).toHaveBeenCalledWith("quicklook_item", { paths: [file.path] });
+    expect(appState.handle.triggerTrash).not.toHaveBeenCalled();
+  });
+
+  it("does nothing on Delete if there are undeletable paths in a multi-selection", () => {
+    mockIsPathUndeletable.mockImplementation((path) => path.startsWith("/System"));
+    const file1 = { path: "/System/file1", is_dir: false };
+    const file2 = { path: "/Users/file2", is_dir: false };
+    const appState = makeAppState({
+      scanState: "results",
+      checkedItems: [file1, file2]
+    });
+
+    hookWith(() => useKeyboardShortcuts({ appState }));
+    dispatchKey("Delete");
+
+    expect(appState.handle.triggerTrash).not.toHaveBeenCalled();
+    expect(mockInvoke).not.toHaveBeenCalledWith("quicklook_item", expect.any(Object));
+  });
+
+  it("triggers duplicate cleanup Clean trigger when Backspace is pressed in duplicate-finder", () => {
+    const cleanSpy = vi.fn();
+    window.__triggerDuplicateClean = cleanSpy;
+
+    const file = { path: "/Users/test/file", is_dir: false };
+    const appState = makeAppState({
+      scanState: "duplicate-finder",
+      checkedItems: [file]
+    });
+
+    hookWith(() => useKeyboardShortcuts({ appState }));
+    dispatchKey("Backspace");
+
+    expect(cleanSpy).toHaveBeenCalled();
+    delete window.__triggerDuplicateClean;
+  });
+});
+
+describe("useKeyboardShortcuts — Arrow Key Navigation in Column View", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  function makeColumnAppState(overrides = {}) {
+    const root = { path: "/root", is_dir: true };
+    const grandchild1 = { path: "/root/child1/grandchild1", is_dir: false };
+    const grandchild2 = { path: "/root/child1/grandchild2", is_dir: false };
+    const child1 = { path: "/root/child1", is_dir: true, children: [grandchild1, grandchild2] };
+    const child2 = { path: "/root/child2", is_dir: false };
+    root.children = [child1, child2];
+
+    return makeAppState({
+      viewMode: "column",
+      scanState: "results",
+      navigationPath: [root, child1], // child1 is active node
+      ...overrides
+    });
+  }
+
+  it("navigates ArrowUp and cycles from top to bottom", () => {
+    const appState = makeColumnAppState();
+    hookWith(() => useKeyboardShortcuts({ appState }));
+
+    dispatchKey("ArrowUp");
+
+    expect(appState.handle.columnSelect).toHaveBeenCalledWith(1, expect.objectContaining({ path: "/root/child1/grandchild2" }));
+  });
+
+  it("navigates ArrowDown and cycles from bottom to top", () => {
+    const appState = makeColumnAppState();
+    hookWith(() => useKeyboardShortcuts({ appState }));
+
+    dispatchKey("ArrowDown");
+
+    expect(appState.handle.columnSelect).toHaveBeenCalledWith(1, expect.objectContaining({ path: "/root/child1/grandchild1" }));
+  });
+
+  it("navigates ArrowLeft back to parent depth", () => {
+    const root = { path: "/root", is_dir: true };
+    const grandchild = { path: "/root/child1/grandchild1", is_dir: false };
+    const child1 = { path: "/root/child1", is_dir: true, children: [grandchild] };
+    root.children = [child1];
+
+    const deepAppState = makeAppState({
+      viewMode: "column",
+      scanState: "results",
+      navigationPath: [root, child1, grandchild]
+    });
+
+    hookWith(() => useKeyboardShortcuts({ appState: deepAppState }));
+    dispatchKey("ArrowLeft");
+
+    expect(deepAppState.handle.navigateToDepth).toHaveBeenCalledWith(0);
+  });
+
+  it("navigates ArrowRight drills down into selected directory", () => {
+    const root = { path: "/root", is_dir: true };
+    const grandchild = { path: "/root/child1/grandchild", is_dir: false };
+    const child1 = { path: "/root/child1", is_dir: true, children: [grandchild] };
+    root.children = [child1];
+
+    const appState = makeAppState({
+      viewMode: "column",
+      scanState: "results",
+      navigationPath: [root, child1]
+    });
+
+    hookWith(() => useKeyboardShortcuts({ appState }));
+    dispatchKey("ArrowRight");
+
+    expect(appState.handle.columnSelect).toHaveBeenCalledWith(1, grandchild);
+  });
+});
+
 describe("useKeyboardShortcuts — cleanup", () => {
   it("removes keydown event listener on unmount", () => {
     const removeListener = vi.spyOn(window, "removeEventListener");

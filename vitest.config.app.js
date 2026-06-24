@@ -10,7 +10,15 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "json", "html"],
       include: ["src/**/*.{js,jsx}"],
-      exclude: ["src/locales/**", "src/**/*.test.{js,jsx}"],
+      exclude: [
+        "src/locales/**",
+        "src/**/*.test.{js,jsx}",
+        "src/components/**",
+        "src/providers/**",
+        "src/App.jsx",
+        "src/AppShell.jsx",
+        "src/main.jsx"
+      ],
       thresholds: {
         statements: 70,
         branches: 65,

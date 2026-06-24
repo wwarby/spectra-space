@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import * as Sentry from "@sentry/react";
 import { invoke } from "../utils";
 import { getActiveLanguage } from "../i18n";
 
@@ -55,23 +56,19 @@ function useTelemetry(activeLanguage) {
           language
         };
 
-        import("@sentry/react").then((Sentry) => {
-          Sentry.setTag("os_version", os_version);
-          Sentry.setTag("device", device);
-          Sentry.setTag("screen_size", screen_size);
-          Sentry.setTag("country", country);
-          Sentry.setTag("language", language);
-        });
+        Sentry.setTag("os_version", os_version);
+        Sentry.setTag("device", device);
+        Sentry.setTag("screen_size", screen_size);
+        Sentry.setTag("country", country);
+        Sentry.setTag("language", language);
       })
       .catch((err) => {
         console.error("Failed to fetch system telemetry:", err);
-        import("@sentry/react").then((Sentry) => {
-          Sentry.setTag("os_version", "macOS Unknown");
-          Sentry.setTag("device", "Mac");
-          Sentry.setTag("screen_size", screen_size);
-          Sentry.setTag("country", country);
-          Sentry.setTag("language", language);
-        });
+        Sentry.setTag("os_version", "macOS Unknown");
+        Sentry.setTag("device", "Mac");
+        Sentry.setTag("screen_size", screen_size);
+        Sentry.setTag("country", country);
+        Sentry.setTag("language", language);
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -79,9 +76,7 @@ function useTelemetry(activeLanguage) {
   // Sync language changes to telemetry info and Sentry
   useEffect(() => {
     telemetryInfoRef.current.language = activeLanguage;
-    import("@sentry/react").then((Sentry) => {
-      Sentry.setTag("language", activeLanguage);
-    });
+    Sentry.setTag("language", activeLanguage);
   }, [activeLanguage]);
 
   function sendTelemetrySessionEvent(outcome, { isPro, scanType, triggerSource } = {}) {
@@ -104,21 +99,19 @@ function useTelemetry(activeLanguage) {
       tier: isPro ? "pro" : "free"
     };
 
-    import("@sentry/react").then((Sentry) => {
-      const attributes = {
-        tier: payload.tier,
-        scan_outcome: payload.outcome,
-        scan_type: payload.scanType,
-        scan_trigger: payload.triggerSource,
-        ...telemetryInfoRef.current
-      };
+    const attributes = {
+      tier: payload.tier,
+      scan_outcome: payload.outcome,
+      scan_type: payload.scanType,
+      scan_trigger: payload.triggerSource,
+      ...telemetryInfoRef.current
+    };
 
-      Sentry.metrics.count("scan_sessions_total", 1, { attributes });
-      Sentry.metrics.distribution("scan_session_duration_ms", payload.durationMs, { attributes, unit: "millisecond" });
-      Sentry.metrics.distribution("scan_session_deleted_files", payload.deletedFiles, { attributes, unit: "none" });
-      Sentry.metrics.distribution("scan_session_deleted_folders", payload.deletedFolders, { attributes, unit: "none" });
-      Sentry.metrics.distribution("scan_session_deleted_bytes", payload.deletedBytes, { attributes, unit: "byte" });
-    });
+    Sentry.metrics.count("scan_sessions_total", 1, { attributes });
+    Sentry.metrics.distribution("scan_session_duration_ms", payload.durationMs, { attributes, unit: "millisecond" });
+    Sentry.metrics.distribution("scan_session_deleted_files", payload.deletedFiles, { attributes, unit: "none" });
+    Sentry.metrics.distribution("scan_session_deleted_folders", payload.deletedFolders, { attributes, unit: "none" });
+    Sentry.metrics.distribution("scan_session_deleted_bytes", payload.deletedBytes, { attributes, unit: "byte" });
 
     deletedFilesCountRef.current = 0;
     deletedFoldersCountRef.current = 0;

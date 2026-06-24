@@ -132,12 +132,12 @@ export default function useKeyboardShortcuts({ appState }) {
         } else if (e.key === "ArrowRight") {
           e.preventDefault();
           if (
-            selectedChild &&
-            selectedChild.is_dir &&
-            selectedChild.children &&
-            selectedChild.children.length > 0
+            currentActiveNode &&
+            currentActiveNode.is_dir &&
+            currentActiveNode.children &&
+            currentActiveNode.children.length > 0
           ) {
-            handle.columnSelect(targetColIdx + 1, selectedChild.children[0]);
+            handle.columnSelect(targetColIdx, currentActiveNode.children[0]);
           }
         }
       }
