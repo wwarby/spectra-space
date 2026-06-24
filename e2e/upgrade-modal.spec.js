@@ -179,9 +179,9 @@ test.describe('Upgrade Modal', () => {
   });
 
   // -----------------------------------------------------------------------
-  // Scenario 4: UpgradeSuccessModal — transactionId, copy, open settings
+  // Scenario 4: UpgradeSuccessModal — direct claim button, open settings
   // -----------------------------------------------------------------------
-  test('UpgradeSuccessModal shows transaction ID, copy button works, and Learn more opens settings', async ({ page }) => {
+  test('UpgradeSuccessModal shows direct claim button, opens correct URL, and Learn more opens settings', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-mock-sandboxed', 'true');
@@ -192,6 +192,10 @@ test.describe('Upgrade Modal', () => {
 
     // Trigger via native pro-purchased-success event
     await page.evaluate(() => {
+      window.__lastOpenedUrl = null;
+      if (!window.__mockInvokes) window.__mockInvokes = {};
+      window.__mockInvokes['open_url'] = (args) => { window.__lastOpenedUrl = args.url; return Promise.resolve(); };
+
       if (window.__mockEventListeners?.['pro-purchased-success']) {
         window.__mockEventListeners['pro-purchased-success'].forEach(h => h({ payload: 'MOCK_TXN_ID_9999' }));
       }
@@ -201,15 +205,15 @@ test.describe('Upgrade Modal', () => {
     const successModalTitle = page.locator('h2[class*="title"]:has-text("Welcome to Pro!")');
     await expect(successModalTitle).toBeVisible({ timeout: 5000 });
 
-    // Transaction ID visible
-    const claimCodeBox = page.locator('div:has-text("MOCK_TXN_ID_9999")').first();
-    await expect(claimCodeBox).toBeVisible({ timeout: 2000 });
+    // Claim button visible
+    const claimBtn = page.locator('button:has-text("Claim Free Direct License")');
+    await expect(claimBtn).toBeVisible({ timeout: 5000 });
 
-    // Copy button
-    await page.locator('button:has-text("Copy")').click();
+    // Click claim button
+    await claimBtn.click();
     await page.waitForTimeout(200);
-    const lastCopied = await page.evaluate(() => window.__lastCopiedPath);
-    expect(lastCopied).toBe('MOCK_TXN_ID_9999');
+    const lastOpenedUrl = await page.evaluate(() => window.__lastOpenedUrl);
+    expect(lastOpenedUrl).toBe('http://localhost:3000/claim?txn=MOCK_TXN_ID_9999');
 
     // Learn more opens settings
     await page.locator('button:has-text("Learn more")').click();

@@ -287,7 +287,7 @@
   "nav_changelog": "Log ng Pagbabago",
   "changelog_title": "Kasaysayan ng Bersyon",
   "changelog_subtitle": "Mga tala sa paglabas at update ng SpectraSpace.",
-  "changelog_badge": "Bug Fix",
+  "changelog_badge": "Pag-aayos ng Bug",
   "changelog_version_title": "v2026.6.5 — Pag-aayos sa Claim ng Lisensya",
   "changelog_version_date": "Hunyo 24, 2026",
   "changelog_version_desc": "Nilulutas ng update na ito ang isang kritikal na bug sa proseso ng pag-claim ng lisensya at pinapabuti ang pagpapanumbalik ng transaksyon sa StoreKit.",
