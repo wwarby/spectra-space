@@ -64,7 +64,7 @@ export default function HomePage({ lang, dict }) {
           <p className={styles['hero-subtitle']}>{t('hero_subtitle')}</p>
           <div className={styles['hero-actions']}>
             <MacAppStoreButton lang={lang} height={44} dict={dict} />
-            <Button href={DMG_DOWNLOAD_URL} variant="secondary" target="_blank" rel="noopener noreferrer">
+            <Button href={DMG_DOWNLOAD_URL} variant="direct" target="_blank" rel="noopener noreferrer">
               <HardDrive size={16} aria-hidden="true" />
               {t('btn_download_dmg')}
             </Button>

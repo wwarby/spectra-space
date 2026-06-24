@@ -1,13 +1,21 @@
 import React from "react";
-import { t } from "../../../i18n";
+import { t, getSupportedLanguages } from "../../../i18n";
 import { formatBytes } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
 import styles from "./Header.module.css";
 
 export default function Header() {
-  const { scanState, scanResult } = useAppStateContext();
+  const { scanState, scanResult, activeLanguage, handle } = useAppStateContext();
 
-  if (scanState === "welcome") return null;
+  const getLanguageName = (code) => {
+    try {
+      const displayNames = new Intl.DisplayNames([code], { type: "language" });
+      const name = displayNames.of(code);
+      return name.charAt(0).toUpperCase() + name.slice(1);
+    } catch {
+      return code.toUpperCase();
+    }
+  };
 
   return (
     <header className={styles.appHeader}>
@@ -19,14 +27,31 @@ export default function Header() {
         <span className={styles.logoText}>SpectraSpace</span>
       </div>
 
-      {scanState === "results" && scanResult && (
-        <div className={styles.scanSummary}>
-          <span>{t("scanned_folder")}</span>
-          <span className={styles.path} title={scanResult.path}>{scanResult.path}</span>
-          <span>{t("total_size")}:</span>
-          <strong>{formatBytes(scanResult.size)}</strong>
+      <div className={styles.rightSection}>
+        {scanState === "results" && scanResult && (
+          <div className={styles.scanSummary}>
+            <span>{t("scanned_folder")}</span>
+            <span className={styles.path} title={scanResult.path}>{scanResult.path}</span>
+            <span>{t("total_size")}:</span>
+            <strong>{formatBytes(scanResult.size)}</strong>
+          </div>
+        )}
+
+        <div className={styles.languagePicker}>
+          <select
+            value={activeLanguage}
+            onChange={(e) => handle.changeLanguage(e.target.value)}
+            className={styles.languageSelect}
+            aria-label="Select Language"
+          >
+            {getSupportedLanguages().map((lang) => (
+              <option key={lang} value={lang}>
+                {getLanguageName(lang)}
+              </option>
+            ))}
+          </select>
         </div>
-      )}
+      </div>
     </header>
   );
 }

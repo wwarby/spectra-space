@@ -287,7 +287,7 @@
   "nav_changelog": "Log ng Pagbabago",
   "changelog_title": "Kasaysayan ng Bersyon",
   "changelog_subtitle": "Mga tala sa paglabas at update ng SpectraSpace.",
-  "changelog_badge": "Stability Update",
+  "changelog_badge": "Update sa Katatagan",
   "changelog_version_title": "v2026.6.6 — App Store Pro Persistence at Pag-aayos sa Claim ng Success Modal",
   "changelog_version_date": "Hunyo 24, 2026",
   "changelog_version_desc": "Nilulutas ng update na ito ang isang kritikal na isyu sa persistence ng Pro status sa TestFlight relaunch at pinapalitan ang manu-manong kopyahang transaction ID ng direktang claim button sa upgrade success modal.",

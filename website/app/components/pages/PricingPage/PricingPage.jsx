@@ -139,7 +139,7 @@ export default function PricingPage({ lang = 'en', dict }) {
           <h3 className={styles['card-title']}>{t('pricing_card_direct_free_title')}</h3>
           <p className={styles['card-body']}>{t('pricing_card_direct_free_body')}</p>
           <div className={styles['card-cta']}>
-            <Button href={DMG_DOWNLOAD_URL} variant="secondary" size="md" target="_blank" rel="noopener noreferrer">
+            <Button href={DMG_DOWNLOAD_URL} variant="direct" size="md" target="_blank" rel="noopener noreferrer">
               {t('btn_download_dmg')}
             </Button>
           </div>

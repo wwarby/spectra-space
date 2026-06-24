@@ -36,6 +36,20 @@
   transform: translateY(-2px);
 }
 
+.btn-direct {
+  background: linear-gradient(135deg, var(--accent-indigo) 0%, var(--accent-cyan) 100%);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 10%);
+  box-shadow: 0 4px 15px rgb(6 182 212 / 25%);
+}
+
+.btn-direct:hover {
+  background: linear-gradient(135deg, var(--accent-indigo) 20%, var(--accent-cyan) 80%);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgb(6 182 212 / 45%);
+}
+
 .btn-sm {
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
