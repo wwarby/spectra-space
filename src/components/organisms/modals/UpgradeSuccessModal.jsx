@@ -1,24 +1,19 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Copy, Check } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import Modal from "../../atoms/Modal/Modal";
 import styles from "../../atoms/Modal/Modal.module.css";
 import { t } from "../../../i18n";
 import useProStatus from "../../../providers/useProStatus";
 import useModal from "../../../providers/useModal";
-import { invoke } from "../../../utils";
+import { invoke, getWebsiteUrl } from "../../../utils";
 
 export default function UpgradeSuccessModal({ isOpen, onClose }) {
   const { isSandboxed, transactionId } = useProStatus();
   const modal = useModal();
 
-  const [claimCodeCopied, setClaimCodeCopied] = useState(false);
-
-  const handleCopyClaimCode = () => {
+  const handleOpenClaimPage = () => {
     if (!transactionId) return;
-    navigator.clipboard.writeText(transactionId).then(() => {
-      setClaimCodeCopied(true);
-      setTimeout(() => setClaimCodeCopied(false), 2000);
-    });
+    invoke("open_url", { url: getWebsiteUrl(`/claim?txn=${transactionId}`) }).catch(console.error);
   };
 
   const handleOpenSettings = () => {
@@ -62,56 +57,38 @@ export default function UpgradeSuccessModal({ isOpen, onClose }) {
           </p>
 
           {transactionId ? (
-            <>
-              <div style={{ display: "flex", gap: "8px", alignItems: "center", marginBottom: "8px" }}>
-                <div style={{
-                  flex: 1,
-                  padding: "9px 12px",
-                  background: "rgba(0,0,0,0.25)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  borderRadius: "8px",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.88rem",
-                  fontWeight: "700",
-                  color: "var(--accent-cyan, #22d3ee)",
-                  letterSpacing: "1.5px",
-                  userSelect: "all",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap"
-                }}>
-                  {transactionId || "—"}
-                </div>
-                <button
-                  onClick={handleCopyClaimCode}
-                  disabled={!transactionId}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "5px",
-                    padding: "8px 12px",
-                    background: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    borderRadius: "8px",
-                    color: claimCodeCopied ? "#22c55e" : "var(--text-secondary)",
-                    fontSize: "0.78rem",
-                    fontWeight: "600",
-                    cursor: !transactionId ? "not-allowed" : "pointer",
-                    opacity: !transactionId ? 0.5 : 1,
-                    flexShrink: 0,
-                    transition: "all 0.15s ease"
-                  }}
-                >
-                  {claimCodeCopied
-                    ? <><Check size={13} aria-hidden="true" /> {t("settings_copied")}</>
-                    : <><Copy size={13} aria-hidden="true" /> {t("settings_copy_code")}</>
-                  }
-                </button>
-              </div>
-              <p style={{ fontSize: "0.73rem", color: "var(--text-secondary)", margin: "0 0 8px 0" }}>
-                {t("migration_code_instructions")}
-              </p>
-            </>
+            <button
+              onClick={handleOpenClaimPage}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "6px",
+                width: "100%",
+                padding: "10px 16px",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.12)",
+                borderRadius: "8px",
+                color: "var(--text-primary)",
+                fontSize: "0.85rem",
+                fontWeight: "600",
+                cursor: "pointer",
+                transition: "all 0.15s ease",
+                marginTop: "10px",
+                marginBottom: "12px"
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(255, 255, 255, 0.09)";
+                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.18)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)";
+                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.12)";
+              }}
+            >
+              {t("settings_claim_license_btn")}
+              <ExternalLink size={13} aria-hidden="true" />
+            </button>
           ) : null}
 
           <button

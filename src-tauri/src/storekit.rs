@@ -11,6 +11,40 @@ extern "C" {
 
 pub static mut APP_HANDLE: Option<AppHandle> = None;
 
+fn get_appstore_purchase_file_path() -> Option<std::path::PathBuf> {
+    let mut path = dirs::data_dir()?;
+    path.push("com.wwarby.spectraspace");
+    let _ = std::fs::create_dir_all(&path);
+    path.push("appstore_purchase.txt");
+    Some(path)
+}
+
+fn load_appstore_purchase() -> Option<String> {
+    if let Some(path) = get_appstore_purchase_file_path() {
+        if path.exists() {
+            if let Ok(tx_id) = std::fs::read_to_string(path) {
+                let trimmed = tx_id.trim().to_string();
+                if !trimmed.is_empty() {
+                    return Some(trimmed);
+                }
+            }
+        }
+    }
+
+    let entry = keyring::Entry::new("com.wwarby.spectraspace", "appstore_purchase").ok()?;
+    entry.get_password().ok()
+}
+
+fn save_appstore_purchase(tx_id: &str) {
+    if let Ok(entry) = keyring::Entry::new("com.wwarby.spectraspace", "appstore_purchase") {
+        let _ = entry.set_password(tx_id);
+    }
+
+    if let Some(path) = get_appstore_purchase_file_path() {
+        let _ = std::fs::write(path, tx_id);
+    }
+}
+
 #[cfg(target_os = "macos")]
 pub extern "C" fn rust_storekit_callback(event: *const c_char, payload: *const c_char) {
     unsafe {
@@ -19,6 +53,7 @@ pub extern "C" fn rust_storekit_callback(event: *const c_char, payload: *const c
             let payload_str = CStr::from_ptr(payload).to_string_lossy().into_owned();
             println!("SpectraSpace StoreKit Callback: event={}, payload={}", event_str, payload_str);
             if event_str == "purchased" || event_str == "restored" {
+                save_appstore_purchase(&payload_str);
                 let _ = handle.emit("pro-purchased-success", payload_str);
             } else if event_str == "failed" || event_str == "restore_failed" {
                 let _ = handle.emit("pro-purchased-failed", payload_str);
@@ -65,6 +100,7 @@ pub fn fetch_pro_price() {
 
 #[tauri::command]
 pub fn get_appstore_purchase() -> Option<String> {
-    None
+    load_appstore_purchase()
 }
+
 
