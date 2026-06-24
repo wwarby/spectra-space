@@ -42,3 +42,8 @@ scratch/
 reports/
 
 .vercel
+
+# Playwright
+e2e-report/
+e2e-results.json
+test-results/
