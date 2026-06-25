@@ -21,7 +21,8 @@ export default function DuplicateFinderScreen() {
     setScanState,
     setCheckedItems,
     handle: appHandle,
-    demoData
+    demoData,
+    isSandboxed
   } = useAppStateContext();
   const isDemoMode = demoData.useDemoData;
   const getDemoDuplicates = demoData.getDemoDuplicates;
@@ -52,7 +53,8 @@ export default function DuplicateFinderScreen() {
     onSaveDuplicateResults: setDuplicateResults,
     onTrashPaths: appHandle.trashPaths,
     getDemoDuplicates,
-    useDemoData: isDemoMode
+    useDemoData: isDemoMode,
+    isSandboxed
   });
 
   const [expandedPaths, setExpandedPaths] = React.useState(new Set());

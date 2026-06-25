@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import * as Sentry from "@sentry/react";
-import { invoke } from "../utils";
+import { invoke, isPathUndeletable } from "../utils";
 import { t } from "../i18n";
 
 export const SIZE_STEPS = [
@@ -30,7 +30,8 @@ export default function useDuplicateFinder({
   onSaveDuplicateResults,
   onTrashPaths,
   getDemoDuplicates,
-  useDemoData
+  useDemoData,
+  isSandboxed
 }) {
   const [scanPath, setScanPath] = useState(initialScanPath || "");
   const [rawGroups, setRawGroups] = useState([]);
@@ -63,12 +64,14 @@ export default function useDuplicateFinder({
       const initialSelected = new Set(prev);
       groupList.forEach(group => {
         group.files.slice(1).forEach(file => {
-          initialSelected.add(file.path);
+          if (!isPathUndeletable(file.path, isSandboxed)) {
+            initialSelected.add(file.path);
+          }
         });
       });
       return initialSelected;
     });
-  }, []);
+  }, [isSandboxed]);
 
   const loadDuplicates = useCallback(async (path = scanPath) => {
     setLoading(true);
@@ -208,21 +211,28 @@ export default function useDuplicateFinder({
       if (next.has(path)) {
         next.delete(path);
       } else {
-        next.add(path);
+        if (!isPathUndeletable(path, isSandboxed)) {
+          next.add(path);
+        }
       }
       setSelectedPaths(next);
     },
 
     toggleGroup: (group) => {
       setWarningMsg("");
-      const groupPaths = group.files.map(f => f.path);
-      const allSelected = groupPaths.every(p => selectedPaths.has(p));
+      const deletablePaths = group.files
+        .filter(f => !isPathUndeletable(f.path, isSandboxed))
+        .map(f => f.path);
+
+      if (deletablePaths.length === 0) return;
+
+      const allDeletableSelected = deletablePaths.every(p => selectedPaths.has(p));
 
       const next = new Set(selectedPaths);
-      if (allSelected) {
-        groupPaths.forEach(p => next.delete(p));
+      if (allDeletableSelected) {
+        deletablePaths.forEach(p => next.delete(p));
       } else {
-        groupPaths.forEach(p => next.add(p));
+        deletablePaths.forEach(p => next.add(p));
       }
       setSelectedPaths(next);
     },

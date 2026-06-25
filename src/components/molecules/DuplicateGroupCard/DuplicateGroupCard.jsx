@@ -91,7 +91,7 @@ export default function DuplicateGroupCard({
   group,
   selectedPaths,
   onToggleFile,
-  onToggleGroup: _onToggleGroup,
+  onToggleGroup,
   expandedPaths,
   onToggleExpandPath,
   onContextMenu,
@@ -99,22 +99,15 @@ export default function DuplicateGroupCard({
 }) {
   const { isSandboxed } = useAppStateContext();
   const representative = group.files[0];
-  const allChecked = group.files.every(f => selectedPaths.has(f.path) || isPathUndeletable(f.path, isSandboxed));
+  const deletableFiles = group.files.filter(f => !isPathUndeletable(f.path, isSandboxed));
+  const isGroupDisabled = deletableFiles.length === 0;
+  const allChecked = !isGroupDisabled && deletableFiles.every(f => selectedPaths.has(f.path));
   const groupWasted = group.size * (group.files.length - 1);
 
   const handle = {
     groupClick() {
-      // Toggle only files in group that are deletable
-      const deletableFiles = group.files.filter(f => !isPathUndeletable(f.path, isSandboxed));
-      if (deletableFiles.length === 0) return;
-      const allDeletableChecked = deletableFiles.every(f => selectedPaths.has(f.path));
-      deletableFiles.forEach(f => {
-        if (allDeletableChecked && selectedPaths.has(f.path)) {
-          onToggleFile(f.path);
-        } else if (!allDeletableChecked && !selectedPaths.has(f.path)) {
-          onToggleFile(f.path);
-        }
-      });
+      if (isGroupDisabled) return;
+      onToggleGroup(group);
     },
     fileClick(path) {
       if (isPathUndeletable(path, isSandboxed)) return;
@@ -192,7 +185,7 @@ export default function DuplicateGroupCard({
   return (
     <div className={styles.groupCard} style={style}>
       <div className={styles.groupHeader} onClick={handle.groupClick}>
-        <div className={styles.groupHeaderCheckbox}>
+        <div className={`${styles.groupHeaderCheckbox} ${isGroupDisabled ? styles.disabledCheckbox : ""}`}>
           {allChecked ? (
             <CheckSquare size={16} className={styles.checkboxIconChecked} />
           ) : (
