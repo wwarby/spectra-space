@@ -142,6 +142,13 @@ export default function useNavigation({
 
     viewPathsRef.current[viewMode] = navigationPath;
 
+    // Sync treemap and sunburst paths
+    if (viewMode === "treemap" || viewMode === "sunburst") {
+      const sharedPath = viewPathsRef.current[viewMode];
+      viewPathsRef.current.treemap = sharedPath;
+      viewPathsRef.current.sunburst = sharedPath;
+    }
+
     let savedPath = viewPathsRef.current[newMode] && viewPathsRef.current[newMode].length > 0
       ? viewPathsRef.current[newMode]
       : (scanResult ? [scanResult] : []);

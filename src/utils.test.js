@@ -250,6 +250,11 @@ describe("isPathUndeletable", () => {
   it("returns true for system paths under sandbox", () => {
     expect(isPathUndeletable("/System/Library/Fonts", true)).toBe(true);
     expect(isPathUndeletable("/library", true)).toBe(true);
+    expect(isPathUndeletable("/private/tmp/some-file", true)).toBe(true);
+    expect(isPathUndeletable("/applications/chrome.app", true)).toBe(true);
+    expect(isPathUndeletable("/volumes/external", true)).toBe(true);
+    expect(isPathUndeletable("/opt/homebrew/bin/node", true)).toBe(true);
+    expect(isPathUndeletable("/users/shared/file.txt", true)).toBe(true);
   });
 
   it("returns true for cloud storage paths under sandbox", () => {

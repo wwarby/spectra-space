@@ -204,5 +204,6 @@
   "aria_license_key": "Clé de licence",
   "duplicate_click_show_path": "Cliquez pour afficher le chemin complet",
   "aria_settings_sections": "Sections des paramètres",
-  "upgrade_desc_sandbox_bypass": "Dans la version gratuite, vous pouvez uniquement sélectionner votre dossier de départ ou les dossiers qu'il contient. Passez à la version Pro pour analyser n'importe quel dossier personnalisé, lecteur externe ou l'intégralité du disque dur."
+  "upgrade_desc_sandbox_bypass": "Dans la version gratuite, vous pouvez uniquement sélectionner votre dossier de départ ou les dossiers qu'il contient. Passez à la version Pro pour analyser n'importe quel dossier personnalisé, lecteur externe ou l'intégralité du disque dur.",
+  "err_deleting_items": "Échec de la suppression des fichiers doublons."
 }

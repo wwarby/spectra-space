@@ -204,5 +204,6 @@
   "aria_license_key": "Licensnyckel",
   "duplicate_click_show_path": "Klicka för att visa hela sökvägen",
   "aria_settings_sections": "Inställningssektioner",
-  "upgrade_desc_sandbox_bypass": "I gratisversionen kan du bara välja din hemmapp eller mappar i den. Uppgradera till Pro för att skanna valfri anpassad mapp, extern enhet eller hela hårddisken."
+  "upgrade_desc_sandbox_bypass": "I gratisversionen kan du bara välja din hemmapp eller mappar i den. Uppgradera till Pro för att skanna valfri anpassad mapp, extern enhet eller hela hårddisken.",
+  "err_deleting_items": "Misslyckades med att ta bort dubblettfiler."
 }

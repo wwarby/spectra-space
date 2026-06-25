@@ -204,5 +204,6 @@
   "aria_license_key": "Licenčni ključ",
   "duplicate_click_show_path": "Kliknite za prikaz celotne poti",
   "aria_settings_sections": "Razdelki nastavitev",
-  "upgrade_desc_sandbox_bypass": "V brezplačni različici lahko izberete le svojo domačo mapo ali mape v njej. Nadgradite na različico Pro za optično branje katere koli mape po meri, zunanjega pogona ali celotnega trdega diska."
+  "upgrade_desc_sandbox_bypass": "V brezplačni različici lahko izberete le svojo domačo mapo ali mape v njej. Nadgradite na različico Pro za optično branje katere koli mape po meri, zunanjega pogona ali celotnega trdega diska.",
+  "err_deleting_items": "Dvojnih datotek ni bilo mogoče izbrisati."
 }

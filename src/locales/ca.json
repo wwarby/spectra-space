@@ -204,5 +204,6 @@
   "aria_license_key": "Clau de llicència",
   "duplicate_click_show_path": "Fes clic per veure la ruta completa",
   "aria_settings_sections": "Seccions de configuració",
-  "upgrade_desc_sandbox_bypass": "A la versió gratuïta, només podeu seleccionar la vostra carpeta d'inici o carpetas a dins. Actualitzeu a Pro per escanejar qualsevol carpeta personalitzada, unitat externa o tot el disc dur."
+  "upgrade_desc_sandbox_bypass": "A la versió gratuïta, només podeu seleccionar la vostra carpeta d'inici o carpetas a dins. Actualitzeu a Pro per escanejar qualsevol carpeta personalitzada, unitat externa o tot el disc dur.",
+  "err_deleting_items": "Error en suprimir els fitxers duplicats."
 }

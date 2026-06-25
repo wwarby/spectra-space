@@ -204,5 +204,6 @@
   "aria_license_key": "Lizenzschlüssel",
   "duplicate_click_show_path": "Klickt fir de komplette Wee ze weisen",
   "aria_settings_sections": "Astellungs-Sektiounen",
-  "upgrade_desc_sandbox_bypass": "An der gratis Versioun kënnt Dir nëmmen Ären Heem-Dossier oder Dossieren dobannen auswielen. Upgrade op Pro fir all personaliséierten Dossier, externe Drive oder de ganze Festplack ze scannen."
+  "upgrade_desc_sandbox_bypass": "An der gratis Versioun kënnt Dir nëmmen Ären Heem-Dossier oder Dossieren dobannen auswielen. Upgrade op Pro fir all personaliséierten Dossier, externe Drive oder de ganze Festplack ze scannen.",
+  "err_deleting_items": "Fehler beim Läschen vun den duebele Fichieren."
 }

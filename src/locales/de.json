@@ -204,5 +204,6 @@
   "aria_license_key": "Lizenzschlüssel",
   "duplicate_click_show_path": "Klicken, um den vollständigen Pfad anzuzeigen",
   "aria_settings_sections": "Einstellungsbereiche",
-  "upgrade_desc_sandbox_bypass": "In der kostenlosen Version können Sie nur Ihren Benutzerordner oder Ordner darin auswählen. Aktualisieren Sie auf Pro, um beliebige benutzerdefinierte Ordner, externe Laufwerke oder die gesamte Festplatte zu scannen."
+  "upgrade_desc_sandbox_bypass": "In der kostenlosen Version können Sie nur Ihren Benutzerordner oder Ordner darin auswählen. Aktualisieren Sie auf Pro, um beliebige benutzerdefinierte Ordner, externe Laufwerke oder die gesamte Festplatte zu scannen.",
+  "err_deleting_items": "Fehler beim Löschen doppelter Dateien."
 }

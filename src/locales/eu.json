@@ -204,5 +204,6 @@
   "aria_license_key": "Lizentzia-gakoa",
   "duplicate_click_show_path": "Egin klik bide osoa ikusteko",
   "aria_settings_sections": "Ezarpenen atalak",
-  "upgrade_desc_sandbox_bypass": "Doako bertsioan, zure karpeta nagusia edo barruko karpetak bakarrik hauta ditzakezu. Bertsio-berritu Pro-ra pertsonalizatutako edozein karpeta, kanpoko disko edo disko gogor osoa eskaneatzeko."
+  "upgrade_desc_sandbox_bypass": "Doako bertsioan, zure karpeta nagusia edo barruko karpetak bakarrik hauta ditzakezu. Bertsio-berritu Pro-ra pertsonalizatutako edozein karpeta, kanpoko disko edo disko gogor osoa eskaneatzeko.",
+  "err_deleting_items": "Huts egin du bikoiztutako fitxategiak ezabatzean."
 }

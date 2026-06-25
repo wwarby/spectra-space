@@ -204,5 +204,6 @@
   "aria_license_key": "Klucz licencyjny",
   "duplicate_click_show_path": "Kliknij, aby pokazać pełną ścieżkę",
   "aria_settings_sections": "Sekcje ustawień",
-  "upgrade_desc_sandbox_bypass": "W wersji darmowej możesz wybrać tylko swój folder domowy lub foldery w nim zawarte. Uaktualnij do wersji Pro, aby skanować dowolny folder niestandardowy, dysk zewnętrzny lub cały dysk twardy."
+  "upgrade_desc_sandbox_bypass": "W wersji darmowej możesz wybrać tylko swój folder domowy lub foldery w nim zawarte. Uaktualnij do wersji Pro, aby skanować dowolny folder niestandardowy, dysk zewnętrzny lub cały dysk twardy.",
+  "err_deleting_items": "Nie udało się usunąć zduplikowanych plików."
 }

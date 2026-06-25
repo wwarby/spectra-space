@@ -204,5 +204,6 @@
   "aria_license_key": "许可密钥",
   "duplicate_click_show_path": "点击显示完整路径",
   "aria_settings_sections": "设置部分",
-  "upgrade_desc_sandbox_bypass": "在免费版本中，您只能选择您的个人主文件夹或其内部的文件夹。升级至专业版即可扫描任何自定义文件夹、外部驱动器或整个硬盘。"
+  "upgrade_desc_sandbox_bypass": "在免费版本中，您只能选择您的个人主文件夹或其内部的文件夹。升级至专业版即可扫描任何自定义文件夹、外部驱动器或整个硬盘。",
+  "err_deleting_items": "删除重复文件失败。"
 }

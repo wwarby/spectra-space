@@ -204,5 +204,6 @@
   "aria_license_key": "Clave de licenza",
   "duplicate_click_show_path": "Fai clic para mostrar a ruta completa",
   "aria_settings_sections": "Seccións de configuración",
-  "upgrade_desc_sandbox_bypass": "Na versión gratuíta, só podes seleccionar a túa carpeta persoal ou carpetas dentro dela. Actualiza a Pro para escanear calquera carpeta personalizada, unidade externa ou todo o disco ríxido."
+  "upgrade_desc_sandbox_bypass": "Na versión gratuíta, só podes seleccionar a túa carpeta persoal ou carpetas dentro dela. Actualiza a Pro para escanear calquera carpeta personalizada, unidade externa ou todo o disco ríxido.",
+  "err_deleting_items": "Erro ao eliminar os ficheiros duplicados."
 }

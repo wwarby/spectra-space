@@ -204,5 +204,6 @@
   "aria_license_key": "Lisensnøkkel",
   "duplicate_click_show_path": "Klikk for å vise full bane",
   "aria_settings_sections": "Innstillingsseksjoner",
-  "upgrade_desc_sandbox_bypass": "I gratisversjonen kan du bare velge hjemmemappen din eller mapper i den. Oppgrader til Pro for å skanne en egendefinert mappe, ekstern stasjon eller hele harddisken."
+  "upgrade_desc_sandbox_bypass": "I gratisversjonen kan du bare velge hjemmemappen din eller mapper i den. Oppgrader til Pro for å skanne en egendefinert mappe, ekstern stasjon eller hele harddisken.",
+  "err_deleting_items": "Kunne ikke slette dupliserte filer."
 }

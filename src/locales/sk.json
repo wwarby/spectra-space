@@ -204,5 +204,6 @@
   "aria_license_key": "Licenčný kľúč",
   "duplicate_click_show_path": "Kliknutím zobrazíte úplnú cestu",
   "aria_settings_sections": "Sekcie nastavení",
-  "upgrade_desc_sandbox_bypass": "V bezplatnej verzii môžete vybrať iba svoj domovský priečinok alebo priečinky v ňom. Aktualizujte na verziu Pro a skenujte akýkoľvek vlastný priečinok, externý disk alebo celý pevný disk."
+  "upgrade_desc_sandbox_bypass": "V bezplatnej verzii môžete vybrať iba svoj domovský priečinok alebo priečinky v ňom. Aktualizujte na verziu Pro a skenujte akýkoľvek vlastný priečinok, externý disk alebo celý pevný disk.",
+  "err_deleting_items": "Odstránenie duplicitných súborov zlyhalo."
 }

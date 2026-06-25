@@ -204,5 +204,6 @@
   "aria_license_key": "Licenckulcs",
   "duplicate_click_show_path": "Kattintson a teljes útvonal megjelenítéséhez",
   "aria_settings_sections": "Beállítási szakaszok",
-  "upgrade_desc_sandbox_bypass": "Ingyenes verzióban csak a Saját mappa vagy a benne lévő mappák választohatók ki. Frissítsen Pro verzióra bármely egyéni mappa, külső meghajtó vagy a teljes merevlemez beolvasásához."
+  "upgrade_desc_sandbox_bypass": "Ingyenes verzióban csak a Saját mappa vagy a benne lévő mappák választohatók ki. Frissítsen Pro verzióra bármely egyéni mappa, külső meghajtó vagy a teljes merevlemez beolvasásához.",
+  "err_deleting_items": "Nem sikerült törölni a másolt fájlokat."
 }
