@@ -204,5 +204,6 @@
   "aria_license_key": "Licencijos raktas",
   "duplicate_click_show_path": "Spustelėkite, kad parodytumėte pilną kelią",
   "aria_settings_sections": "Nustatymų skiltys",
-  "upgrade_desc_sandbox_bypass": "Nemokamoje versijoje galite pasirinkti tik savo namų aplanką arba aplankus jame. Naujovinkite į „Pro“, kad nuskaitytumėte bet kurį pasirinktinį aplanką, išorinį diską arba visą kietąjį diską."
+  "upgrade_desc_sandbox_bypass": "Nemokamoje versijoje galite pasirinkti tik savo namų aplanką arba aplankus jame. Naujovinkite į „Pro“, kad nuskaitytumėte bet kurį pasirinktinį aplanką, išorinį diską arba visą kietąjį diską.",
+  "err_deleting_items": "Nepavyko ištrinti pasikartojančių failų."
 }

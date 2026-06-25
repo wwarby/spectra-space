@@ -204,5 +204,6 @@
   "aria_license_key": "License key",
   "duplicate_click_show_path": "Click to show full path",
   "aria_settings_sections": "Settings sections",
-  "upgrade_desc_sandbox_bypass": "In the free version, you can only select your Home folder or folders inside it. Upgrade to Pro to scan any custom folder, external drive, or the entire hard drive."
+  "upgrade_desc_sandbox_bypass": "In the free version, you can only select your Home folder or folders inside it. Upgrade to Pro to scan any custom folder, external drive, or the entire hard drive.",
+  "err_deleting_items": "Failed to delete duplicate files."
 }

@@ -189,6 +189,31 @@ describe("handleViewModeChange()", () => {
     expect(props.setNavigationPath).toHaveBeenCalledWith([root, treemapDeep]);
   });
 
+  it("shares drilldown state between treemap and sunburst modes", () => {
+    const root = { path: "/root", is_dir: true, children: [] };
+    const folderA = { path: "/root/folderA", is_dir: true, children: [] };
+
+    const props = makeNavProps({
+      navigationPath: [root, folderA],
+      viewMode: "sunburst",
+      scanResult: root,
+      viewPaths: {
+        column: [root],
+        list: [root],
+        treemap: [root],
+        sunburst: [root, folderA]
+      }
+    });
+
+    const { result } = renderHook(() => useNavigation(props));
+
+    act(() => {
+      result.current.handleViewModeChange("treemap");
+    });
+
+    expect(props.setNavigationPath).toHaveBeenCalledWith([root, folderA]);
+  });
+
   it("calls setViewMode with the new mode", () => {
     const root = { path: "/root", is_dir: true, children: [] };
     const props = makeNavProps({

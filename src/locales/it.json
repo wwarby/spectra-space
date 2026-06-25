@@ -204,5 +204,6 @@
   "aria_license_key": "Chiave di licenza",
   "duplicate_click_show_path": "Fai clic per mostrare il percorso completo",
   "aria_settings_sections": "Sezioni delle impostazioni",
-  "upgrade_desc_sandbox_bypass": "Nella versione gratuita puoi selezionare solo la tua cartella Inizio o le cartelle al suo interno. Passa a Pro per scansionare qualsiasi cartella personalizzata, unità esterna o l'intero disco rigido."
+  "upgrade_desc_sandbox_bypass": "Nella versione gratuita puoi selezionare solo la tua cartella Inizio o le cartelle al suo interno. Passa a Pro per scansionare qualsiasi cartella personalizzata, unità esterna o l'intero disco rigido.",
+  "err_deleting_items": "Impossibile eliminare i file duplicati."
 }

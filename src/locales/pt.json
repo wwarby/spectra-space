@@ -204,5 +204,6 @@
   "aria_license_key": "Chave de licença",
   "duplicate_click_show_path": "Clique para mostrar o caminho completo",
   "aria_settings_sections": "Secções das definições",
-  "upgrade_desc_sandbox_bypass": "Na versão gratuita, você só pode selecionar sua pasta Pessoal ou pastas dentro dela. Atualize para o Pro para verificar qualquer pasta personalizada, unidade externa ou todo o disco rígido."
+  "upgrade_desc_sandbox_bypass": "Na versão gratuita, você só pode selecionar sua pasta Pessoal ou pastas dentro dela. Atualize para o Pro para verificar qualquer pasta personalizada, unidade externa ou todo o disco rígido.",
+  "err_deleting_items": "Falha ao excluir arquivos duplicados."
 }

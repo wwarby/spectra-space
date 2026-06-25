@@ -204,5 +204,6 @@
   "aria_license_key": "Allwedd drwydded",
   "duplicate_click_show_path": "Cliciwch i ddangos y llwybr llawn",
   "aria_settings_sections": "Adrannau gosodiadau",
-  "upgrade_desc_sandbox_bypass": "Yn y fersiwn rhad ac am ddim, dim ond eich ffolder Cartref neu ffolderi ynddo y gallwch eu dewis. Uwchraddio i Pro i sganio unrhyw ffolder arferol, gyriant allanol, neu'r disg caled cyfan."
+  "upgrade_desc_sandbox_bypass": "Yn y fersiwn rhad ac am ddim, dim ond eich ffolder Cartref neu ffolderi ynddo y gallwch eu dewis. Uwchraddio i Pro i sganio unrhyw ffolder arferol, gyriant allanol, neu'r disg caled cyfan.",
+  "err_deleting_items": "Methu â dileu ffeiliau dyblyg."
 }

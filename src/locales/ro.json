@@ -204,5 +204,6 @@
   "aria_license_key": "Cheie de licență",
   "duplicate_click_show_path": "Faceți clic pentru a afișa calea completă",
   "aria_settings_sections": "Secțiuni de setări",
-  "upgrade_desc_sandbox_bypass": "În versiunea gratuită, puteți selecta doar folderul Acasă sau folderele din interiorul acestuia. Faceți upgrade la Pro pentru a scana orice folder personalizat, unitate externă sau întregul hard disk."
+  "upgrade_desc_sandbox_bypass": "În versiunea gratuită, puteți selecta doar folderul Acasă sau folderele din interiorul acestuia. Faceți upgrade la Pro pentru a scana orice folder personalizat, unitate externă sau întregul hard disk.",
+  "err_deleting_items": "Nu s-au putut șterge fișierele duplicate."
 }

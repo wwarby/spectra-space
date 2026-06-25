@@ -253,9 +253,16 @@ export function isPathUndeletable(path, isSandboxed) {
   if (lower.startsWith("/system") ||
       lower.startsWith("/library") ||
       lower.startsWith("/usr") ||
-      lower.startsWith("/opt/homebrew") ||
+      lower.startsWith("/opt") ||
       lower.startsWith("/bin") ||
-      lower.startsWith("/sbin")) {
+      lower.startsWith("/sbin") ||
+      lower.startsWith("/private") ||
+      lower.startsWith("/var") ||
+      lower.startsWith("/tmp") ||
+      lower.startsWith("/etc") ||
+      lower.startsWith("/applications") ||
+      lower.startsWith("/volumes") ||
+      lower.startsWith("/users/shared")) {
     return true;
   }
 

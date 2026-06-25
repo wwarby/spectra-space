@@ -204,5 +204,6 @@
   "aria_license_key": "Çelësi i licencës",
   "duplicate_click_show_path": "Klikoni për të shfaqur rrugën e plotë",
   "aria_settings_sections": "Seksionet e cilësimeve",
-  "upgrade_desc_sandbox_bypass": "Në versionin falas, mund të zgjidhni vetëm dosjen tuaj Shtëpi ose dosjet brenda saj. Kaloni në Pro për to skanuar çdo dosje të personalizuar, disk të jashtëm ose të gjithë diskun e ngurtë."
+  "upgrade_desc_sandbox_bypass": "Në versionin falas, mund të zgjidhni vetëm dosjen tuaj Shtëpi ose dosjet brenda saj. Kaloni në Pro për to skanuar çdo dosje të personalizuar, disk të jashtëm ose të gjithë diskun e ngurtë.",
+  "err_deleting_items": "Dështoi fshirja e skedarëve të dyfishtë."
 }

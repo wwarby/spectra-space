@@ -204,5 +204,6 @@
   "aria_license_key": "Licences atslēga",
   "duplicate_click_show_path": "Noklikšķiniet, lai parādītu pilno ceļu",
   "aria_settings_sections": "Iestatījumu sadaļas",
-  "upgrade_desc_sandbox_bypass": "Bezmaksas versijā varat izvēlēties tikai savu mājas mapi vai mapes tajā. Jauniniet uz Pro, lai skenētu jebkuru pielāgotu mapi, ārējo disku vai visu cieto disku."
+  "upgrade_desc_sandbox_bypass": "Bezmaksas versijā varat izvēlēties tikai savu mājas mapi vai mapes tajā. Jauniniet uz Pro, lai skenētu jebkuru pielāgotu mapi, ārējo disku vai visu cieto disku.",
+  "err_deleting_items": "Neizdevās izdzēst dublētos failus."
 }

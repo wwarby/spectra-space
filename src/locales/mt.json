@@ -204,5 +204,6 @@
   "aria_license_key": "Ċavetta tal-liċenzja",
   "duplicate_click_show_path": "Ikklikkja biex turi l-passaġġ sħiħ",
   "aria_settings_sections": "Sezzjonijiet tas-settjar",
-  "upgrade_desc_sandbox_bypass": "Fil-verżjoni b'xejn, tista' tagħżel biss il-fowlder tad-Dar tiegħek u fowlders ġewwa fih. Aġġorna għal Pro biex tiskannja kwalunkwe fowlder personalizzat, drive estern, u l-hard drive kollu."
+  "upgrade_desc_sandbox_bypass": "Fil-verżjoni b'xejn, tista' tagħżel biss il-fowlder tad-Dar tiegħek u fowlders ġewwa fih. Aġġorna għal Pro biex tiskannja kwalunkwe fowlder personalizzat, drive estern, u l-hard drive kollu.",
+  "err_deleting_items": "Naqset milli tħassar fajls duplikati."
 }

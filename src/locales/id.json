@@ -204,5 +204,6 @@
   "aria_license_key": "Kunci lisensi",
   "duplicate_click_show_path": "Klik untuk menampilkan jalur lengkap",
   "aria_settings_sections": "Bagian pengaturan",
-  "upgrade_desc_sandbox_bypass": "Dalam versi gratis, Anda hanya dapat memilih folder Beranda Anda atau folder di dalamnya. Tingkatkan ke Pro untuk memindai folder khusus, drive eksternal, atau seluruh hard drive."
+  "upgrade_desc_sandbox_bypass": "Dalam versi gratis, Anda hanya dapat memilih folder Beranda Anda atau folder di dalamnya. Tingkatkan ke Pro untuk memindai folder khusus, drive eksternal, atau seluruh hard drive.",
+  "err_deleting_items": "Gagal menghapus file duplikat."
 }

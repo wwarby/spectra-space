@@ -204,5 +204,6 @@
   "aria_license_key": "Lisans anahtarı",
   "duplicate_click_show_path": "Tam yolu göstermek için tıklayın",
   "aria_settings_sections": "Ayarlar bölümleri",
-  "upgrade_desc_sandbox_bypass": "Ücretsiz sürümde yalnızca Ana klasörünüzü veya içindeki klasörleri seçebilirsiniz. Herhangi bir özel klasörü, harici sürücüyü veya tüm sabit sürücüyü taramak için Pro'ya yükseltin."
+  "upgrade_desc_sandbox_bypass": "Ücretsiz sürümde yalnızca Ana klasörünüzü veya içindeki klasörleri seçebilirsiniz. Herhangi bir özel klasörü, harici sürücüyü veya tüm sabit sürücüyü taramak için Pro'ya yükseltin.",
+  "err_deleting_items": "Yinelenen dosyalar silinemedi."
 }

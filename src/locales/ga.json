@@ -204,5 +204,6 @@
   "aria_license_key": "Eochair cheadúnais",
   "duplicate_click_show_path": "Cliceáil chun an chonair iomlán a thaispeáint",
   "aria_settings_sections": "Rannóga socruithe",
-  "upgrade_desc_sandbox_bypass": "Sa leagan saor in aisce, ní féidir leat ach d'fhillteán Baile nó fillteáin laistigh de a roghnú. Uasghrádaigh go Pro chun aon fhillteán saincheaptha, tiomántán seachtrach, nó an tiomántán crua iomlán a scanadh."
+  "upgrade_desc_sandbox_bypass": "Sa leagan saor in aisce, ní féidir leat ach d'fhillteán Baile nó fillteáin laistigh de a roghnú. Uasghrádaigh go Pro chun aon fhillteán saincheaptha, tiomántán seachtrach, nó an tiomántán crua iomlán a scanadh.",
+  "err_deleting_items": "Theip ar scriosadh comhad dúblach."
 }

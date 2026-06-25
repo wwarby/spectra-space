@@ -204,5 +204,6 @@
   "aria_license_key": "Licensnøgle",
   "duplicate_click_show_path": "Klik for at vise den fulde sti",
   "aria_settings_sections": "Indstillingsafsnit",
-  "upgrade_desc_sandbox_bypass": "I den gratis version kan du kun vælge din hjemmemappe eller mapper i den. Opgrader til Pro for at scanne enhver brugerdefineret mappe, eksternt drev eller hele harddisken."
+  "upgrade_desc_sandbox_bypass": "I den gratis version kan du kun vælge din hjemmemappe eller mapper i den. Opgrader til Pro for at scanne enhver brugerdefineret mappe, eksternt drev eller hele harddisken.",
+  "err_deleting_items": "Kunne ikke slette dubletfiler."
 }

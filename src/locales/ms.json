@@ -204,5 +204,6 @@
   "aria_license_key": "Kunci lesen",
   "duplicate_click_show_path": "Klik untuk menunjukkan laluan penuh",
   "aria_settings_sections": "Seksyen tetapan",
-  "upgrade_desc_sandbox_bypass": "Dalam versi percuma, anda hanya boleh memilih folder Utama anda atau folder di dalamnya. Naik taraf ke Pro untuk mengimbas mana-mana folder tersuai, pemacu luaran, atau keseluruhan cakera keras."
+  "upgrade_desc_sandbox_bypass": "Dalam versi percuma, anda hanya boleh memilih folder Utama anda atau folder di dalamnya. Naik taraf ke Pro untuk mengimbas mana-mana folder tersuai, pemacu luaran, atau keseluruhan cakera keras.",
+  "err_deleting_items": "Gagal memadamkan fail pendua."
 }

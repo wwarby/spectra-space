@@ -204,5 +204,6 @@
   "aria_license_key": "Leyfislykill",
   "duplicate_click_show_path": "Smelltu til að sýna fulla slóð",
   "aria_settings_sections": "Stillingahlutar",
-  "upgrade_desc_sandbox_bypass": "Í ókeypis útgáfunni geturðu aðeins valið heimamöppuna þína eða möppur í henni. Uppfærðu í Pro til að skanna hvaða sérsniðnu möppu sem er, ytri drif eða allan harða diskinn."
+  "upgrade_desc_sandbox_bypass": "Í ókeypis útgáfunni geturðu aðeins valið heimamöppuna þína eða möppur í henni. Uppfærðu í Pro til að skanna hvaða sérsniðnu möppu sem er, ytri drif eða allan harða diskinn.",
+  "err_deleting_items": "Ekki tókst að eyða tvíteknum skrám."
 }

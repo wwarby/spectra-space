@@ -204,5 +204,6 @@
   "aria_license_key": "Licentiesleutel",
   "duplicate_click_show_path": "Klik om het volledige pad te tonen",
   "aria_settings_sections": "Instellingen secties",
-  "upgrade_desc_sandbox_bypass": "In de gratis versie kunt u alleen uw thuismap of mappen daarin selecteren. Upgrade naar Pro om een aangepaste map, externe schijf of de hele harde schijf te scannen."
+  "upgrade_desc_sandbox_bypass": "In de gratis versie kunt u alleen uw thuismap of mappen daarin selecteren. Upgrade naar Pro om een aangepaste map, externe schijf of de hele harde schijf te scannen.",
+  "err_deleting_items": "Kan dubbele bestanden niet verwijderen."
 }

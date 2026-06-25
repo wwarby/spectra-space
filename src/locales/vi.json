@@ -204,5 +204,6 @@
   "aria_license_key": "Khóa bản quyền",
   "duplicate_click_show_path": "Nhấp để hiển thị đường dẫn đầy đủ",
   "aria_settings_sections": "Các phần cài đặt",
-  "upgrade_desc_sandbox_bypass": "Trong phiên bản miễn phí, bạn chỉ có thể chọn thư mục Cá nhân của mình hoặc các thư mục bên trong nó. Nâng cấp lên Pro để quét bất kỳ thư mục tùy chỉnh, ổ đĩa ngoài hoặc toàn bộ ổ cứng nào."
+  "upgrade_desc_sandbox_bypass": "Trong phiên bản miễn phí, bạn chỉ có thể chọn thư mục Cá nhân của mình hoặc các thư mục bên trong nó. Nâng cấp lên Pro để quét bất kỳ thư mục tùy chỉnh, ổ đĩa ngoài hoặc toàn bộ ổ cứng nào.",
+  "err_deleting_items": "Không thể xóa các tệp trùng lặp."
 }

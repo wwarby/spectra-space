@@ -115,9 +115,16 @@ pub fn trash_items_internal(
             if p_lower.starts_with("/system")
                 || p_lower.starts_with("/library")
                 || p_lower.starts_with("/usr")
-                || p_lower.starts_with("/opt/homebrew")
+                || p_lower.starts_with("/opt")
                 || p_lower.starts_with("/bin")
                 || p_lower.starts_with("/sbin")
+                || p_lower.starts_with("/private")
+                || p_lower.starts_with("/var")
+                || p_lower.starts_with("/tmp")
+                || p_lower.starts_with("/etc")
+                || p_lower.starts_with("/applications")
+                || p_lower.starts_with("/volumes")
+                || p_lower.starts_with("/users/shared")
                 || p_lower.contains("/library/cloudstorage")
                 || p_lower.contains("/library/mobile documents")
             {
@@ -920,5 +927,53 @@ mod tests {
 
         // Clean up
         let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn test_trash_items_sandboxed_simulation() {
+        use crate::SIMULATED_SANDBOX;
+        use std::sync::atomic::Ordering;
+
+        // Enable simulated sandbox
+        SIMULATED_SANDBOX.store(true, Ordering::Relaxed);
+
+        let mut mock_tree = None;
+        
+        // System paths should be blocked
+        let res = trash_items_internal(vec!["/System/Library/Fonts".to_string()], &mut mock_tree, "");
+        assert!(res.is_err());
+        assert!(res.unwrap_err().contains("Permission denied"));
+
+        // Private paths should be blocked
+        let res = trash_items_internal(vec!["/private/tmp/test_file".to_string()], &mut mock_tree, "");
+        assert!(res.is_err());
+        assert!(res.unwrap_err().contains("Permission denied"));
+
+        // Applications paths should be blocked
+        let res = trash_items_internal(vec!["/Applications/Chrome.app".to_string()], &mut mock_tree, "");
+        assert!(res.is_err());
+        assert!(res.unwrap_err().contains("Permission denied"));
+
+        // Volumes paths should be blocked
+        let res = trash_items_internal(vec!["/Volumes/Drive".to_string()], &mut mock_tree, "");
+        assert!(res.is_err());
+        assert!(res.unwrap_err().contains("Permission denied"));
+
+        // Opt paths should be blocked
+        let res = trash_items_internal(vec!["/opt/homebrew/bin/node".to_string()], &mut mock_tree, "");
+        assert!(res.is_err());
+        assert!(res.unwrap_err().contains("Permission denied"));
+
+        // Users Shared paths should be blocked
+        let res = trash_items_internal(vec!["/Users/shared/file.txt".to_string()], &mut mock_tree, "");
+        assert!(res.is_err());
+        assert!(res.unwrap_err().contains("Permission denied"));
+
+        // Normal paths should not be blocked by the sandbox safety filter (they might fail to trash if they don't exist, but won't hit the sandbox filter)
+        let res = trash_items_internal(vec!["/Users/mock-user/file.txt".to_string()], &mut mock_tree, "");
+        assert!(res.is_ok());
+
+        // Restore sandbox state
+        SIMULATED_SANDBOX.store(false, Ordering::Relaxed);
     }
 }

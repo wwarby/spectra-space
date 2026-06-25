@@ -204,5 +204,6 @@
   "aria_license_key": "Litsentsivõti",
   "duplicate_click_show_path": "Klõpsake täieliku tee kuvamiseks",
   "aria_settings_sections": "Seadete jaotised",
-  "upgrade_desc_sandbox_bypass": "Tasuta versioonis saate valida ainult oma kodukausta või selle sees olevaid kaustu. Täiendage Pro versioonile, et skannida mis tahes kohandatud kausta, välist draivi või kogu kõvaketast."
+  "upgrade_desc_sandbox_bypass": "Tasuta versioonis saate valida ainult oma kodukausta või selle sees olevaid kaustu. Täiendage Pro versioonile, et skannida mis tahes kohandatud kausta, välist draivi või kogu kõvaketast.",
+  "err_deleting_items": "Duplikaatfailide kustutamine ebaõnnestus."
 }

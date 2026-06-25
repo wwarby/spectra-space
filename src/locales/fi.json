@@ -204,5 +204,6 @@
   "aria_license_key": "Lisenssiavain",
   "duplicate_click_show_path": "Napsauta näyttääksesi koko polun",
   "aria_settings_sections": "Asetukset-osiot",
-  "upgrade_desc_sandbox_bypass": "Ilmaisversiossa voit valita vain kotikansion tai sen sisällä olevia kansioita. Päivitä Pro-versioon skannataksesi minkä tahansa mukautetun kansion, ulkoisen aseman tai koko kiintolevyn."
+  "upgrade_desc_sandbox_bypass": "Ilmaisversiossa voit valita vain kotikansion tai sen sisällä olevia kansioita. Päivitä Pro-versioon skannataksesi minkä tahansa mukautetun kansion, ulkoisen aseman tai koko kiintolevyn.",
+  "err_deleting_items": "Kaksoiskappaletiedostojen poistaminen epäonnistui."
 }

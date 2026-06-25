@@ -204,5 +204,6 @@
   "aria_license_key": "Ključ licence",
   "duplicate_click_show_path": "Kliknite za prikaz pune putanje",
   "aria_settings_sections": "Odjeljci postavki",
-  "upgrade_desc_sandbox_bypass": "U besplatnoj verziji možete odabrati samo svoju početnu mapu ili mape unutar nje. Nadogradite na Pro za skeniranje bilo koje prilagođene mape, vanjskog pogona ili cijelog tvrdog diska."
+  "upgrade_desc_sandbox_bypass": "U besplatnoj verziji možete odabrati samo svoju početnu mapu ili mape unutar nje. Nadogradite na Pro za skeniranje bilo koje prilagođene mape, vanjskog pogona ili cijelog tvrdog diska.",
+  "err_deleting_items": "Brisanje dupliciranih datoteka nije uspjelo."
 }

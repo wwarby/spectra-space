@@ -204,5 +204,6 @@
   "aria_license_key": "Lisensiesleutel",
   "duplicate_click_show_path": "Klik om die volledige pad te wys",
   "aria_settings_sections": "Instellingsafdelings",
-  "upgrade_desc_sandbox_bypass": "In die gratis weergawe kan jy net jou Tuisgids of gidse daarin kies. Gradeer op na Pro om enige pasgemaakte gids, eksterne skyf of die hele hardeskyf te skandeer."
+  "upgrade_desc_sandbox_bypass": "In die gratis weergawe kan jy net jou Tuisgids of gidse daarin kies. Gradeer op na Pro om enige pasgemaakte gids, eksterne skyf of die hele hardeskyf te skandeer.",
+  "err_deleting_items": "Kon nie duplikaatlêers uitvee nie."
 }

@@ -204,5 +204,6 @@
   "aria_license_key": "Ufunguo wa leseni",
   "duplicate_click_show_path": "Bofya ili kuonyesha njia kamili",
   "aria_settings_sections": "Sehemu za mipangilio",
-  "upgrade_desc_sandbox_bypass": "Katika toleo la bure, unaweza kuchagua tu folda yako ya Nyumbani au folda zilizo ndani yake. Pata Pro ili kukagua folda yoyote maalum, gari la nje, au diski kuu yote."
+  "upgrade_desc_sandbox_bypass": "Katika toleo la bure, unaweza kuchagua tu folda yako ya Nyumbani au folda zilizo ndani yake. Pata Pro ili kukagua folda yoyote maalum, gari la nje, au diski kuu yote.",
+  "err_deleting_items": "Imeshindwa kufuta faili rudufu."
 }
