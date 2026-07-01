@@ -183,6 +183,8 @@ def cmd_apply(args):
             with open(changelog_page_path, "r") as f:
                 content = f.read()
                 
+            updated = False
+            
             pattern = r"const PREVIOUS_VERSIONS = \[(.*?)\];"
             match = re.search(pattern, content)
             if match:
@@ -193,13 +195,33 @@ def cmd_apply(args):
                     existing_items.insert(0, old_user)
                     
                 new_items_str = ", ".join([f'"{item}"' for item in existing_items])
-                new_content = re.sub(pattern, f"const PREVIOUS_VERSIONS = [{new_items_str}];", content)
-                
-                with open(changelog_page_path, "w") as f:
-                    f.write(new_content)
+                content = re.sub(pattern, f"const PREVIOUS_VERSIONS = [{new_items_str}];", content)
+                updated = True
                 print("✓ Updated PREVIOUS_VERSIONS in ChangelogPage.jsx")
             else:
                 print("⚠️ Warning: Could not find PREVIOUS_VERSIONS array in ChangelogPage.jsx")
+                
+            # Update VERSIONS_WITH_DMG in ChangelogPage.jsx
+            if target in ["direct", "both"]:
+                dmg_pattern = r"const VERSIONS_WITH_DMG = \[(.*?)\];"
+                dmg_match = re.search(dmg_pattern, content)
+                if dmg_match:
+                    dmg_items_str = dmg_match.group(1).strip()
+                    existing_dmg_items = [item.strip().strip('"').strip("'") for item in dmg_items_str.split(',') if item.strip()]
+                    
+                    if version not in existing_dmg_items:
+                        existing_dmg_items.insert(0, version)
+                        
+                    new_dmg_items_str = ", ".join([f'"{item}"' for item in existing_dmg_items])
+                    content = re.sub(dmg_pattern, f"const VERSIONS_WITH_DMG = [{new_dmg_items_str}];", content)
+                    updated = True
+                    print("✓ Updated VERSIONS_WITH_DMG in ChangelogPage.jsx")
+                else:
+                    print("⚠️ Warning: Could not find VERSIONS_WITH_DMG array in ChangelogPage.jsx")
+            
+            if updated:
+                with open(changelog_page_path, "w") as f:
+                    f.write(content)
         else:
             print("⚠️ Warning: ChangelogPage.jsx not found")
             

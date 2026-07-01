@@ -1,11 +1,28 @@
 #![allow(unexpected_cfgs)]
 #![allow(unused_imports)]
 
+#[macro_export]
+macro_rules! safe_eprintln {
+    ($($arg:tt)*) => {{
+        use std::io::Write;
+        let _ = writeln!(std::io::stderr(), $($arg)*);
+    }};
+}
+
+#[macro_export]
+macro_rules! safe_println {
+    ($($arg:tt)*) => {{
+        use std::io::Write;
+        let _ = writeln!(std::io::stdout(), $($arg)*);
+    }};
+}
+
 pub mod storekit;
 pub mod telemetry;
 pub mod menu;
 pub mod scanner;
 pub mod licensing;
+
 
 use tauri::{AppHandle, Manager, Emitter};
 use tauri::menu::{Menu, MenuItem, Submenu, PredefinedMenuItem, CheckMenuItem, CheckMenuItemBuilder};
@@ -387,7 +404,7 @@ pub fn run() {
                             cmd.env_remove("APP_SANDBOX_CONTAINER_ID");
                         }
                         if let Err(e) = cmd.spawn() {
-                            eprintln!("Failed to relaunch app: {}", e);
+                            safe_eprintln!("Failed to relaunch app: {}", e);
                         }
                         std::process::exit(0);
                     }

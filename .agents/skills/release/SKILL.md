@@ -80,10 +80,12 @@ Adjust the next version string based on whether it is a beta:
 > Ensure all 60 language keys matching the filenames in `website/src/locales/` are present in `changelog`. If any are missing, the script will fall back to English.
 
 ## Step 5: Apply the Release Configuration
-Run the apply script to bump configuration files, update the website's `ChangelogPage.jsx` previous versions array, archive previous translations, insert the new changelogs, and update the lockfile:
+Run the apply script to bump configuration files, update the website's `ChangelogPage.jsx` version history and DMG availability arrays, archive previous translations, insert the new changelogs, and update the lockfile:
 ```bash
 ./scripts/prepare_release.py apply
 ```
+> [!NOTE]
+> The apply script automatically reads the `target` parameter from your `release_draft.json`. If target is `direct` or `both`, it automatically adds the version to `VERSIONS_WITH_DMG` in `ChangelogPage.jsx` so that direct download links are shown. If the target is `appstore`, it will exclude the version from `VERSIONS_WITH_DMG`, ensuring no broken download links are displayed.
 
 ## Step 6: User Approval & Shipping
 1. Present the file diffs or a summary of changes to the user in the chat thread.

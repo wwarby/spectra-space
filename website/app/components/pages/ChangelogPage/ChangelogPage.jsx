@@ -8,6 +8,9 @@ import styles from './ChangelogPage.module.css';
 // This array is updated automatically by the release script
 const PREVIOUS_VERSIONS = ["2026.6.9", "2026.6.8", "2026.6.7", "2026.6.6", "2026.6.5", "2026.6.4", "2026.6.3-beta", "2026.6.2-beta", "2026.6.1-beta", "0.1.45"];
 
+// This array is updated automatically by the release script to track versions that have a Direct DMG build
+const VERSIONS_WITH_DMG = ["2026.6.10-beta", "2026.6.3-beta", "2026.6.2-beta", "2026.6.1-beta", "0.1.45"];
+
 function getDownloadUrl(ver) {
   return `https://download.spectraspace.app/releases/v${ver}/SpectraSpace.dmg`;
 }
@@ -40,16 +43,18 @@ export default function ChangelogPage({ dict, currentVersion }) {
           {t('changelog_version_bullet_3') && <li>{t('changelog_version_bullet_3')}</li>}
           {t('changelog_version_bullet_4') && <li>{t('changelog_version_bullet_4')}</li>}
         </ul>
-        <div className={styles['version-actions']}>
-          <a
-            href={getDownloadUrl(userVersion)}
-            className={styles['download-btn']}
-            title={t('btn_download_dmg')}
-          >
-            <Download size={15} aria-hidden="true" />
-            <span>{t('btn_download_dmg')}</span>
-          </a>
-        </div>
+        {VERSIONS_WITH_DMG.includes(userVersion) && (
+          <div className={styles['version-actions']}>
+            <a
+              href={getDownloadUrl(userVersion)}
+              className={styles['download-btn']}
+              title={t('btn_download_dmg')}
+            >
+              <Download size={15} aria-hidden="true" />
+              <span>{t('btn_download_dmg')}</span>
+            </a>
+          </div>
+        )}
       </div>
 
       <div className={styles['divider']} />
@@ -86,16 +91,18 @@ export default function ChangelogPage({ dict, currentVersion }) {
                   {b3 && <li>{b3}</li>}
                   {b4 && <li>{b4}</li>}
                 </ul>
-                <div className={styles['version-actions']}>
-                  <a
-                    href={getDownloadUrl(ver)}
-                    className={styles['download-btn']}
-                    title={t('btn_download_dmg')}
-                  >
-                    <Download size={15} aria-hidden="true" />
-                    <span>{t('btn_download_dmg')}</span>
-                  </a>
-                </div>
+                {VERSIONS_WITH_DMG.includes(ver) && (
+                  <div className={styles['version-actions']}>
+                    <a
+                      href={getDownloadUrl(ver)}
+                      className={styles['download-btn']}
+                      title={t('btn_download_dmg')}
+                    >
+                      <Download size={15} aria-hidden="true" />
+                      <span>{t('btn_download_dmg')}</span>
+                    </a>
+                  </div>
+                )}
               </div>
             );
           })

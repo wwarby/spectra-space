@@ -3,29 +3,46 @@ import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { listen as tauriListen } from "@tauri-apps/api/event";
 
 export async function listen(event, handler) {
-  if (typeof window !== "undefined" && (!window.__TAURI_INTERNALS__ || !window.__TAURI_INTERNALS__.transformCallback || window.__mockEventListeners)) {
+  const hasTauri = typeof window !== "undefined" && window.__TAURI_INTERNALS__ && typeof window.__TAURI_INTERNALS__.transformCallback === "function";
+  if (typeof window !== "undefined" && (!hasTauri || window.__mockEventListeners)) {
     console.log(`[Mock Event Listen] Registered listener for: ${event}`);
     if (!window.__mockEventListeners) window.__mockEventListeners = {};
     if (!window.__mockEventListeners[event]) window.__mockEventListeners[event] = [];
     window.__mockEventListeners[event].push(handler);
+    let called = false;
     return () => {
+      if (called) return;
+      called = true;
       console.log(`[Mock Event Unlisten] Unsubscribed from: ${event}`);
       if (window.__mockEventListeners[event]) {
         window.__mockEventListeners[event] = window.__mockEventListeners[event].filter(h => h !== handler);
       }
     };
   }
-  const unlisten = await tauriListen(event, handler);
-  return () => {
-    try {
-      const res = unlisten();
-      if (res instanceof Promise) {
-        res.catch((err) => console.warn(`Failed to unlisten event ${event}:`, err));
+
+  if (typeof tauriListen !== "function") {
+    return () => {};
+  }
+
+  try {
+    const unlisten = await tauriListen(event, handler);
+    let called = false;
+    return () => {
+      if (called) return;
+      called = true;
+      try {
+        const res = unlisten();
+        if (res instanceof Promise) {
+          res.catch((err) => console.warn(`Failed to unlisten event ${event}:`, err));
+        }
+      } catch (err) {
+        console.warn(`Failed to unlisten event ${event}:`, err);
       }
-    } catch (err) {
-      console.warn(`Failed to unlisten event ${event}:`, err);
-    }
-  };
+    };
+  } catch (err) {
+    console.error(`Failed to setup event listener for ${event}:`, err);
+    return () => {};
+  }
 }
 
 export async function invoke(cmd, args) {
@@ -35,9 +52,9 @@ export async function invoke(cmd, args) {
     if (window.__mockInvokes && window.__mockInvokes[cmd]) {
       return window.__mockInvokes[cmd](args);
     }
-    const hasTauri = window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke;
+    const hasTauri = window.__TAURI_INTERNALS__ && typeof window.__TAURI_INTERNALS__.invoke === "function";
     const isTest = typeof process !== "undefined" && process.env && process.env.NODE_ENV === "test";
-    if (!hasTauri && !isTest) {
+    if (!hasTauri && (!isTest || typeof tauriInvoke !== "function")) {
       console.warn(`[Mock Invoke] ${cmd} called in browser mode without Tauri backend.`);
       if (cmd === "check_app_sandboxed") return true;
       if (cmd === "get_home_dir") return "/Users/mock-user";
@@ -54,6 +71,9 @@ export async function invoke(cmd, args) {
       if (cmd === "get_transaction_id") return "MOCK-TXN-00001";
       return Promise.resolve();
     }
+  }
+  if (typeof tauriInvoke !== "function") {
+    return Promise.resolve();
   }
   return tauriInvoke(cmd, args);
 }

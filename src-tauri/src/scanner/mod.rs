@@ -106,7 +106,7 @@ pub fn trash_items_internal(
     tree: &mut Option<InMemoryNode>,
     root_path_str: &str,
 ) -> Result<(), String> {
-    eprintln!("DEBUG: trash_items called with paths: {:?}", paths);
+    crate::safe_eprintln!("DEBUG: trash_items called with paths: {:?}", paths);
 
     // Simulate macOS sandbox permission failure for system-protected and cloud-synced paths
     if crate::is_sandboxed() {
@@ -137,20 +137,20 @@ pub fn trash_items_internal(
     for p in &paths {
         let pb = PathBuf::from(p);
         if pb.exists() {
-            eprintln!("DEBUG: path exists: {:?}", pb);
+            crate::safe_eprintln!("DEBUG: path exists: {:?}", pb);
             path_bufs.push(pb.clone());
         } else {
-            eprintln!("DEBUG: path DOES NOT exist: {:?}", pb);
+            crate::safe_eprintln!("DEBUG: path DOES NOT exist: {:?}", pb);
         }
     }
     
     if !path_bufs.is_empty() {
-        eprintln!("DEBUG: trashing paths: {:?}", path_bufs);
+        crate::safe_eprintln!("DEBUG: trashing paths: {:?}", path_bufs);
         let res = trash::delete_all(&path_bufs);
-        eprintln!("DEBUG: trash::delete_all result: {:?}", res);
+        crate::safe_eprintln!("DEBUG: trash::delete_all result: {:?}", res);
         res.map_err(|e| format!("Failed to move to Trash: {}", e))?;
     } else {
-        eprintln!("DEBUG: no paths to trash");
+        crate::safe_eprintln!("DEBUG: no paths to trash");
     }
 
     // Update the stored Rust in-memory tree
@@ -748,9 +748,9 @@ pub fn get_duplicate_files_internal(
     if let Some(target_path_str) = path {
         if !target_path_str.is_empty() {
             let target_path = PathBuf::from(&target_path_str);
-            eprintln!("get_duplicate_files: Scanning filesystem target: {:?}", target_path);
+            crate::safe_eprintln!("get_duplicate_files: Scanning filesystem target: {:?}", target_path);
             all_files = collect_files_from_filesystem(&target_path, true);
-            eprintln!("get_duplicate_files: Found {} files under {:?}", all_files.len(), target_path);
+            crate::safe_eprintln!("get_duplicate_files: Found {} files under {:?}", all_files.len(), target_path);
         }
     } else {
         if let Some(ref root) = *tree {
@@ -845,9 +845,15 @@ pub async fn get_duplicate_files(
     scan_state: tauri::State<'_, ScanResultState>,
     path: Option<String>,
 ) -> Result<Vec<DuplicateGroup>, String> {
-    let guard = scan_state.tree.lock().unwrap();
-    let root_path_str = scan_state.root_path.lock().unwrap().clone();
-    get_duplicate_files_internal(&*guard, &root_path_str, path)
+    let tree_clone = {
+        let guard = scan_state.tree.lock().unwrap_or_else(|e| e.into_inner());
+        guard.clone()
+    };
+    let root_path_str = {
+        let guard = scan_state.root_path.lock().unwrap_or_else(|e| e.into_inner());
+        guard.clone()
+    };
+    get_duplicate_files_internal(&tree_clone, &root_path_str, path)
 }
 
 
