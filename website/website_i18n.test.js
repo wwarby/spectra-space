@@ -63,6 +63,11 @@ describe("Website translation validation unit test", () => {
       const lang = path.basename(file, ".json");
 
       for (const key of englishKeys) {
+        // Skip dynamic version-specific changelog keys from leak check
+        if (key.startsWith("changelog_badge") || key.startsWith("changelog_version_")) {
+          continue;
+        }
+
         const enVal = enContent[key];
         const langVal = content[key];
 

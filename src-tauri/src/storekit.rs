@@ -1,5 +1,6 @@
 use std::ffi::{c_char, CStr};
 use tauri::{AppHandle, Emitter};
+use crate::safe_println;
 
 #[cfg(target_os = "macos")]
 extern "C" {
@@ -51,7 +52,7 @@ pub extern "C" fn rust_storekit_callback(event: *const c_char, payload: *const c
         if let Some(ref handle) = APP_HANDLE {
             let event_str = CStr::from_ptr(event).to_string_lossy().into_owned();
             let payload_str = CStr::from_ptr(payload).to_string_lossy().into_owned();
-            println!("SpectraSpace StoreKit Callback: event={}, payload={}", event_str, payload_str);
+            safe_println!("SpectraSpace StoreKit Callback: event={}, payload={}", event_str, payload_str);
             if event_str == "purchased" || event_str == "restored" {
                 save_appstore_purchase(&payload_str);
                 let _ = handle.emit("pro-purchased-success", payload_str);

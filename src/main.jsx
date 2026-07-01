@@ -14,6 +14,57 @@ const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN;
 const isDev = import.meta.env.DEV;
 const appVersion = import.meta.env.VITE_APP_VERSION || "0.0.0";
 
+function shouldReportError(event) {
+  try {
+    if (typeof window === "undefined" || typeof localStorage === "undefined") {
+      return true;
+    }
+    const value = event.exception?.values?.[0]?.value || event.message || "";
+    const type = event.exception?.values?.[0]?.type || "Error";
+    const key = `${type}:${value}`;
+    if (!value) return true;
+
+    const storageKey = "spectra-space-reported-errors";
+    let reported = {};
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (stored) {
+        reported = JSON.parse(stored);
+      }
+    } catch {
+      reported = {};
+    }
+
+    // If we already reported this error signature in this version, don't report it again
+    if (reported[key] && reported[key].version === appVersion) {
+      return false;
+    }
+
+    // Mark as reported
+    reported[key] = {
+      version: appVersion,
+      timestamp: Date.now()
+    };
+
+    // Clean up old entries to prevent memory leaks/bloat
+    const cleanReported = {};
+    for (const [k, v] of Object.entries(reported)) {
+      if (v && v.version === appVersion) {
+        cleanReported[k] = v;
+      }
+    }
+
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(cleanReported));
+    } catch {
+      return true;
+    }
+  } catch {
+    return true;
+  }
+  return true;
+}
+
 if (isDev) {
   // Always initialize Sentry in dev mode, using placeholder if DSN is missing
   Sentry.init({
@@ -42,6 +93,10 @@ if (isDev) {
         dsn: SENTRY_DSN,
         environment: env,
         release: `spectra-space@${appVersion}`,
+        beforeSend(event) {
+          if (!shouldReportError(event)) return null;
+          return event;
+        },
       });
     }).catch((err) => {
       console.error("Failed to retrieve Sentry environment:", err);
@@ -49,6 +104,10 @@ if (isDev) {
         dsn: SENTRY_DSN,
         environment: "production",
         release: `spectra-space@${appVersion}`,
+        beforeSend(event) {
+          if (!shouldReportError(event)) return null;
+          return event;
+        },
       });
     });
   }).catch((err) => {
@@ -57,6 +116,10 @@ if (isDev) {
       dsn: SENTRY_DSN,
       environment: "production",
       release: `spectra-space@${appVersion}`,
+      beforeSend(event) {
+        if (!shouldReportError(event)) return null;
+        return event;
+      },
     });
   });
 }
