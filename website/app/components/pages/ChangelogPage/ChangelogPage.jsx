@@ -6,10 +6,10 @@ import InfoPageLayout from '../../organisms/InfoPageLayout/InfoPageLayout';
 import styles from './ChangelogPage.module.css';
 
 // This array is updated automatically by the release script
-const PREVIOUS_VERSIONS = ["2026.6.9", "2026.6.8", "2026.6.7", "2026.6.6", "2026.6.5", "2026.6.4", "2026.6.3-beta", "2026.6.2-beta", "2026.6.1-beta", "0.1.45"];
+const PREVIOUS_VERSIONS = ["2026.6.10-beta", "2026.6.9", "2026.6.8", "2026.6.7", "2026.6.6", "2026.6.5", "2026.6.4", "2026.6.3-beta", "2026.6.2-beta", "2026.6.1-beta", "0.1.45"];
 
 // This array is updated automatically by the release script to track versions that have a Direct DMG build
-const VERSIONS_WITH_DMG = ["2026.6.10-beta", "2026.6.3-beta", "2026.6.2-beta", "2026.6.1-beta", "0.1.45"];
+const VERSIONS_WITH_DMG = ["2026.7.1-beta", "2026.6.10-beta", "2026.6.3-beta", "2026.6.2-beta", "2026.6.1-beta", "0.1.45"];
 
 function getDownloadUrl(ver) {
   return `https://download.spectraspace.app/releases/v${ver}/SpectraSpace.dmg`;
