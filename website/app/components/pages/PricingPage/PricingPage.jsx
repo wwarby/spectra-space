@@ -83,7 +83,7 @@ export default function PricingPage({ lang = 'en', dict }) {
   ];
 
   const renderCell = (val) => {
-    if (val === true) return <span className={styles['cell-check']} aria-label="Included"><Check size={16} /></span>;
+    if (val === true) return <span className={styles['cell-check']} aria-label={t("aria_included")}><Check size={16} /></span>;
     if (val === false) return <span className={styles['cell-minus']} aria-label={t("aria_not_included")}><Minus size={14} /></span>;
     return <span className={styles['cell-label']}>{val}</span>;
   };
@@ -255,8 +255,8 @@ export default function PricingPage({ lang = 'en', dict }) {
                 <thead>
                   <tr>
                     <th className={styles['col-feature']}>{t('table_header_feature')}</th>
-                    <th className={styles['col-edition']}>App Store</th>
-                    <th className={`${styles['col-edition']} ${styles['col-featured']}`}>Direct ⭐</th>
+                    <th className={styles['col-edition']}>{t('table_header_app_store')}</th>
+                    <th className={`${styles['col-edition']} ${styles['col-featured']}`}>{t('table_header_direct')} ⭐</th>
                   </tr>
                 </thead>
                 <tbody>

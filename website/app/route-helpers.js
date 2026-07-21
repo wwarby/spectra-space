@@ -33,7 +33,7 @@ export function makeGenerateMetadata({ path, titleKey, descKey, fallbackTitle, n
     return {
       title,
       description,
-      keywords: "disk space, storage, visualizer, mac clean, speed up macOS, folder size",
+      keywords: dict.seo_keywords || "disk space, storage, visualizer, mac clean, speed up macOS, folder size",
       metadataBase: new URL('https://spectraspace.app'),
       alternates: {
         canonical: canonicalUrl,
@@ -79,7 +79,7 @@ export function makeLayoutMetadata() {
     return {
       title,
       description,
-      keywords: "disk space, storage, visualizer, mac clean, speed up macOS, folder size",
+      keywords: dict.seo_keywords || "disk space, storage, visualizer, mac clean, speed up macOS, folder size",
       metadataBase: new URL('https://spectraspace.app'),
       alternates: {
         canonical: canonicalUrl,
@@ -231,7 +231,7 @@ export function getSoftwareApplicationSchema({ lang, dict }) {
   };
 }
 
-export function getBreadcrumbSchema({ lang, path, pageName }) {
+export function getBreadcrumbSchema({ lang, path, pageName, dict }) {
   const base = "https://spectraspace.app";
   const homeUrl = lang === 'en' ? `${base}` : `${base}/${lang}`;
   const targetUrl = lang === 'en' ? `${base}/${path}` : `${base}/${lang}/${path}`;
@@ -244,7 +244,7 @@ export function getBreadcrumbSchema({ lang, path, pageName }) {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
+        "name": (dict && dict.nav_home) || "Home",
         "item": homeUrl
       },
       {

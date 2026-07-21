@@ -156,7 +156,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
   // ── Four-column comparison table ──────────────────────────────────────
   // cols: [App Store Free, App Store Pro, Direct Free, Direct Pro]
   const renderCell = (val) => {
-    if (val === true) return <span className={styles['cell-check']} aria-label="Included"><Check size={15} /></span>;
+    if (val === true) return <span className={styles['cell-check']} aria-label={t("aria_included")}><Check size={15} /></span>;
     if (val === false) return <span className={styles['cell-minus']} aria-label={t("aria_not_included")}><Minus size={13} /></span>;
     return <span className={styles['cell-label']}>{val}</span>;
   };
@@ -224,8 +224,8 @@ export default function FeaturesPage({ lang = 'en', dict }) {
             />
           </div>
           <div className={styles['header-text']}>
-            <h1 className={styles['features-title']}>{t('features_page_title') || "Features"}</h1>
-            <p className={styles['features-subtitle']}>{t('features_page_subtitle') || "Explore the capabilities of SpectraSpace"}</p>
+            <h1 className={styles['features-title']}>{t('features_page_title')}</h1>
+            <p className={styles['features-subtitle']}>{t('features_page_subtitle')}</p>
           </div>
         </div>
         <div className={styles['header-right']}>
@@ -330,7 +330,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
             >
               <div className={styles['card-header']}>
                 <Badge variant="featured">{slide.badge}</Badge>
-                {slide.isPro && <span className={styles['pro-badge-label']}>Pro</span>}
+                {slide.isPro && <span className={styles['pro-badge-label']}>{t('feat_pro')}</span>}
               </div>
               <h2 className={styles['slide-title']}>{slide.title}</h2>
               <p className={styles['slide-description']}>{slide.desc}</p>
@@ -349,7 +349,7 @@ export default function FeaturesPage({ lang = 'en', dict }) {
                         {hasPro ? (
                           <>
                             {parts[0]}
-                            <span className={styles['pro-badge-label']}>Pro</span>
+                            <span className={styles['pro-badge-label']}>{t('feat_pro')}</span>
                             {parts[1]}
                           </>
                         ) : (
@@ -475,8 +475,8 @@ export default function FeaturesPage({ lang = 'en', dict }) {
                 <thead>
                   <tr className={styles['table-header-row']}>
                     <th style={{ textAlign: 'left' }}>{t('table_header_feature')}</th>
-                    <th className={styles['text-center']}>App Store</th>
-                    <th className={`${styles['text-center']} ${styles['col-pro']}`}>Direct ⭐</th>
+                    <th className={styles['text-center']}>{t('table_header_app_store')}</th>
+                    <th className={`${styles['text-center']} ${styles['col-pro']}`}>{t('table_header_direct')} ⭐</th>
                   </tr>
                 </thead>
                 <tbody>

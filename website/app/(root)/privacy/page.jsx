@@ -11,7 +11,7 @@ export const generateMetadata = makeGenerateMetadata({
 
 export default function Privacy() {
   const { lang, dict } = getPageProps();
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'privacy', pageName: dict.privacy_title || 'Privacy Policy' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'privacy', pageName: dict.privacy_title || 'Privacy Policy' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

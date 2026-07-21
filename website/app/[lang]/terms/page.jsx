@@ -12,7 +12,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default async function TermsRoute({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'terms', pageName: dict.terms_title || 'Terms of Service' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'terms', pageName: dict.terms_title || 'Terms of Service' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

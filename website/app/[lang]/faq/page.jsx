@@ -13,7 +13,7 @@ export default async function FAQ({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
   const faqSchema = getFAQSchema({ dict, lang });
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'faq', pageName: dict.faq_title || 'FAQ' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'faq', pageName: dict.faq_title || 'FAQ' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

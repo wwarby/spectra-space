@@ -12,7 +12,7 @@ export const generateMetadata = makeGenerateMetadata({
 
 export default function Changelog() {
   const { lang, dict } = getPageProps();
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'changelog', pageName: dict.changelog_title || 'Version History' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'changelog', pageName: dict.changelog_title || 'Version History' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

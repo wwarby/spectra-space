@@ -12,7 +12,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default async function PrivacyRoute({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'privacy', pageName: dict.privacy_title || 'Privacy Policy' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'privacy', pageName: dict.privacy_title || 'Privacy Policy' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

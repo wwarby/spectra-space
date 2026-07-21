@@ -12,7 +12,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default async function Pricing({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'pricing', pageName: dict.pricing_page_title || 'Get SpectraSpace' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'pricing', pageName: dict.pricing_page_title || 'Get SpectraSpace' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

@@ -16,7 +16,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default async function Claim({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'claim', pageName: dict.claim_title || 'Claim Your License' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'claim', pageName: dict.claim_title || 'Claim Your License' });
   const t = (key) => dict?.[key] || key;
 
   return (

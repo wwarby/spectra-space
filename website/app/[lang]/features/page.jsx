@@ -13,7 +13,7 @@ export default async function Features({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
   const appSchema = getSoftwareApplicationSchema({ lang, dict });
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'features', pageName: dict.nav_features || 'Features' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'features', pageName: dict.nav_features || 'Features' });
 
   return (
     <PageLayout lang={lang} dict={dict}>
