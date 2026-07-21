@@ -111,7 +111,7 @@ export default function PricingPage({ lang = 'en', dict }) {
           <div className={styles['card-badge-row']}>
             <span className={styles['price-badge']}>{t('table_price_free')}</span>
           </div>
-          <h3 className={styles['card-title']}>{t('pricing_card_as_free_title')}</h3>
+          <h2 className={styles['card-title']}>{t('pricing_card_as_free_title')}</h2>
           <p className={styles['card-body']}>{t('pricing_card_as_free_body')}</p>
           <div className={styles['card-cta']}>
             <MacAppStoreButton lang={lang} height={44} dict={dict} />
@@ -124,7 +124,7 @@ export default function PricingPage({ lang = 'en', dict }) {
             <span className={styles['price-badge']}>{price} {t('terms_sec_2_title') ? '' : t('pricing_one_time')}</span>
             <span className={styles['iap-badge']}>{t('table_cell_unlock_in_app')}</span>
           </div>
-          <h3 className={styles['card-title']}>{t('pricing_card_as_pro_title')}</h3>
+          <h2 className={styles['card-title']}>{t('pricing_card_as_pro_title')}</h2>
           <p className={styles['card-body']}>{t('pricing_card_as_pro_body')}</p>
           <p className={styles['card-note']}>{t('pricing_card_as_pro_note')}</p>
           <div className={styles['card-cta']}>
@@ -137,7 +137,7 @@ export default function PricingPage({ lang = 'en', dict }) {
           <div className={styles['card-badge-row']}>
             <span className={styles['price-badge']}>{t('table_price_free')}</span>
           </div>
-          <h3 className={styles['card-title']}>{t('pricing_card_direct_free_title')}</h3>
+          <h2 className={styles['card-title']}>{t('pricing_card_direct_free_title')}</h2>
           <p className={styles['card-body']}>{t('pricing_card_direct_free_body')}</p>
           <div className={styles['card-cta']}>
             <Button href={DMG_DOWNLOAD_URL} variant="direct" size="md" target="_blank" rel="noopener noreferrer">
@@ -152,7 +152,7 @@ export default function PricingPage({ lang = 'en', dict }) {
             <span className={styles['price-badge']}>{price}</span>
             <span className={styles['recommended-badge']}>{t('pricing_recommended_badge')}</span>
           </div>
-          <h3 className={styles['card-title']}>{t('pricing_card_direct_pro_title')}</h3>
+          <h2 className={styles['card-title']}>{t('pricing_card_direct_pro_title')}</h2>
           <p className={styles['card-body']}>{t('pricing_card_direct_pro_body')}</p>
           <div className={styles['card-cta']}>
             <Button href={STORE_URL} variant="primary" size="md" target="_blank" rel="noopener noreferrer nofollow">
@@ -211,7 +211,7 @@ export default function PricingPage({ lang = 'en', dict }) {
       <div className={styles['mobile-tables-container']}>
         {/* Table 1: Free vs Pro */}
         <div className={styles['mobile-table-card']}>
-          <h4 className={styles['mobile-table-heading']}>{t('table_group_core')} & {t('table_group_pro')}</h4>
+          <h3 className={styles['mobile-table-heading']}>{t('table_group_core')} & {t('table_group_pro')}</h3>
           <div className={styles['table-wrapper']}>
             <table className={styles['comparison-table']}>
               <thead>
@@ -249,7 +249,7 @@ export default function PricingPage({ lang = 'en', dict }) {
         {/* Table 2: App Store vs Direct Purchase */}
         {tableGroups[3] && (
           <div className={styles['mobile-table-card']}>
-            <h4 className={styles['mobile-table-heading']}>{t('table_group_advantages')}</h4>
+            <h3 className={styles['mobile-table-heading']}>{t('table_group_advantages')}</h3>
             <div className={styles['table-wrapper']}>
               <table className={styles['comparison-table']}>
                 <thead>
@@ -275,12 +275,12 @@ export default function PricingPage({ lang = 'en', dict }) {
       </div>
 
       {/* ── Which edition? ── */}
-      <h3 className={styles['section-title']}>{t('pricing_choose_title')}</h3>
+      <h2 className={styles['section-title']}>{t('pricing_choose_title')}</h2>
       <div className={styles['choose-grid']}>
         <div className={styles['choose-card']}>
           <div className={styles['choose-header']}>
             <span className={styles['choose-icon']}><Shield size={20} /></span>
-            <h4>{t('pricing_choose_store_title')}</h4>
+            <h3>{t('pricing_choose_store_title')}</h3>
           </div>
           <p>{t('pricing_choose_store_body')}</p>
           <div className={styles['choose-cta']}>
@@ -290,7 +290,7 @@ export default function PricingPage({ lang = 'en', dict }) {
         <div className={`${styles['choose-card']} ${styles['choose-card--featured']}`}>
           <div className={styles['choose-header']}>
             <span className={styles['choose-icon']}><Zap size={20} /></span>
-            <h4>{t('pricing_choose_direct_title')}</h4>
+            <h3>{t('pricing_choose_direct_title')}</h3>
           </div>
           <p>{t('pricing_choose_direct_body')}</p>
           <div className={styles['choose-cta']}>
@@ -306,7 +306,7 @@ export default function PricingPage({ lang = 'en', dict }) {
       <div className={styles['claim-banner']}>
         <div className={styles['claim-header']}>
           <Key size={20} className={styles['claim-icon']} aria-hidden="true" />
-          <h4>{t('pricing_claim_title')}</h4>
+          <h3>{t('pricing_claim_title')}</h3>
         </div>
         <p className={styles['claim-body']}>{t('pricing_claim_body')}</p>
         <div className={styles['claim-cta']}>

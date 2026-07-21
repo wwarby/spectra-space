@@ -36,12 +36,15 @@ export function middleware(request) {
 
   let response;
 
-  // 1. Redirect '/en' or '/en/xxx' to canonical root (no '/en') permanently for caching
-  if (pathname === '/en') {
-    request.nextUrl.pathname = '/';
-    response = NextResponse.redirect(request.nextUrl, 308);
-  } else if (pathname.startsWith('/en/')) {
-    request.nextUrl.pathname = pathname.substring(3);
+  // 1. Redirect '/en' or '/en/xxx' — negotiate locale in one hop to avoid chains
+  if (pathname === '/en' || pathname.startsWith('/en/')) {
+    const stripped = pathname === '/en' ? '/' : pathname.substring(3);
+    const locale = getLocale(request);
+    if (locale !== 'en') {
+      request.nextUrl.pathname = `/${locale}${stripped === '/' ? '' : stripped}`;
+    } else {
+      request.nextUrl.pathname = stripped;
+    }
     response = NextResponse.redirect(request.nextUrl, 308);
   } else {
     // 2. Check if pathname has a non-English locale prefix

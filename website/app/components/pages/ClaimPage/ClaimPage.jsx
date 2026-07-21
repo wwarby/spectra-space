@@ -97,9 +97,9 @@ export default function ClaimPage({ dict }) {
             backdropFilter: 'blur(5px)',
             textAlign: 'left'
           }}>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: '700', margin: 0, color: 'var(--text-primary)' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: '700', margin: 0, color: 'var(--text-primary)' }}>
               {t('claim_instructions_title')}
-            </h3>
+            </h2>
             
             <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', margin: 0, lineHeight: '1.6' }}>
               {t('claim_instructions_subtitle')}
@@ -200,9 +200,9 @@ export default function ClaimPage({ dict }) {
                 to { transform: rotate(360deg); }
               }
             `}</style>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: '700' }}>
+            <h2 style={{ fontSize: '1.15rem', fontWeight: '700' }}>
               {t('claim_validating_purchase')}
-            </h3>
+            </h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
               {t('claim_validating_purchase_sub')}
             </p>
@@ -216,9 +216,9 @@ export default function ClaimPage({ dict }) {
             padding: '24px',
             textAlign: 'center'
           }}>
-            <h3 style={{ color: '#22c55e', fontSize: '1.25rem', fontWeight: '700', marginBottom: '10px' }}>
+            <h2 style={{ color: '#22c55e', fontSize: '1.25rem', fontWeight: '700', marginBottom: '10px' }}>
               {t('claim_success_title')}
-            </h3>
+            </h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
               {t('claim_success_body')}
             </p>
@@ -280,9 +280,9 @@ export default function ClaimPage({ dict }) {
               padding: '16px',
               marginBottom: '24px'
             }}>
-              <h4 style={{ fontSize: '0.9rem', fontWeight: '700', marginBottom: '12px', color: 'var(--text-primary)' }}>
+              <h3 style={{ fontSize: '0.9rem', fontWeight: '700', marginBottom: '12px', color: 'var(--text-primary)' }}>
                 {t('claim_success_instructions_title')}
-              </h4>
+              </h3>
               <ol style={{
                 margin: 0,
                 paddingLeft: '20px',

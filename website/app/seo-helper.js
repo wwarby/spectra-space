@@ -56,6 +56,8 @@ export function getOpenGraphLocale(lang) {
     or: 'or_IN',
     lb: 'lb_LU',
     cy: 'cy_GB',
+    tl: 'tl_PH',
+    sw: 'sw_KE',
   };
   return overrides[lang] || `${lang}_${lang.toUpperCase()}`;
 }
@@ -78,18 +80,18 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
       type: 'website',
       images: [
         {
-          url: 'https://spectraspace.app/icon-512.png',
-          width: 512,
-          height: 512,
+          url: 'https://spectraspace.app/screenshots/homepage.png',
+          width: 1200,
+          height: 800,
           alt: resolvedDict.og_image_alt || 'SpectraSpace - Blazing Fast Disk Space Visualizer for macOS',
         }
       ],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description,
-      images: ['https://spectraspace.app/icon-512.png'],
+      images: ['https://spectraspace.app/screenshots/homepage.png'],
     },
     robots: {
       index: true,

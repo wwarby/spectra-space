@@ -11,10 +11,11 @@ import fs from "fs";
  */
 function getExpectedSitemapCount() {
   // Detect routes the same way sitemap.js does at build time
-  const rootDir = path.join(process.cwd(), "website/app/(root)");
+  const rootDir = path.join(process.cwd(), "app/(root)");
+  const excludeFromSitemap = ['thank-you', 'claim'];
   const subpages = fs.readdirSync(rootDir).filter(file => {
     const fullPath = path.join(rootDir, file);
-    return fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, "page.jsx"));
+    return !excludeFromSitemap.includes(file) && fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, "page.jsx"));
   });
   const routes = ["", ...subpages]; // root + all subpages
 
@@ -70,7 +71,6 @@ describe("Website Sitemap Generator", () => {
     expect(frUrls.map(e => e.url)).toEqual([
       "https://spectraspace.app/fr",
       "https://spectraspace.app/fr/changelog",
-      "https://spectraspace.app/fr/claim",
       "https://spectraspace.app/fr/faq",
       "https://spectraspace.app/fr/features",
       "https://spectraspace.app/fr/license",
@@ -78,7 +78,6 @@ describe("Website Sitemap Generator", () => {
       "https://spectraspace.app/fr/privacy",
       "https://spectraspace.app/fr/support",
       "https://spectraspace.app/fr/terms",
-      "https://spectraspace.app/fr/thank-you"
     ]);
   });
 

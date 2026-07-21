@@ -61,7 +61,7 @@ export default function ChangelogPage({ dict, currentVersion }) {
 
       {/* Previous Versions */}
       <div className={styles['previous-versions-section']}>
-        <h3>{t('changelog_prev_versions_title')}</h3>
+        <h2>{t('changelog_prev_versions_title')}</h2>
         {PREVIOUS_VERSIONS.length === 0 ? (
           <p className={styles['no-previous-text']}>{t('changelog_no_previous')}</p>
         ) : (
@@ -78,7 +78,7 @@ export default function ChangelogPage({ dict, currentVersion }) {
               <div key={ver} className={styles['changelog-item']} style={{ marginTop: idx > 0 ? '2rem' : '0' }}>
                 {idx > 0 && <div className={styles['divider']} style={{ marginBottom: '2rem' }} />}
                 <div className={styles['version-header']}>
-                  <h2 className={styles['version-number']}>{`v${ver}`}</h2>
+                  <h3 className={styles['version-number']}>{`v${ver}`}</h3>
                   <span className={styles['version-date']}>{date}</span>
                 </div>
                 <p className={styles['version-intro']}>{desc}</p>
