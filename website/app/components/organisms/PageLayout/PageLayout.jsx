@@ -1,5 +1,3 @@
-"use client";
-
 import Header from '../Header/Header';
 import Footer from '../Footer/Footer';
 import styles from './PageLayout.module.css';
@@ -12,9 +10,6 @@ import styles from './PageLayout.module.css';
  *   navigation distractions reduce conversion rate.
  */
 export default function PageLayout({ children, lang, dict, noNav = false }) {
-  const t = (key) => dict?.[key] || key;
-  const homeHref = lang === 'en' ? '/' : `/${lang}`;
-
   return (
     <div className={styles['app-container']}>
       <div className={styles['glow-wrapper']}>
@@ -23,13 +18,13 @@ export default function PageLayout({ children, lang, dict, noNav = false }) {
         <div className={`${styles.glow} ${styles['glow-3']}`}></div>
       </div>
 
-      {!noNav && <Header lang={lang} t={t} />}
+      {!noNav && <Header lang={lang} dict={dict} />}
 
       <main className={styles['main-content']}>
         {children}
       </main>
 
-      {!noNav && <Footer lang={lang} t={t} />}
+      {!noNav && <Footer lang={lang} dict={dict} />}
     </div>
   );
 }

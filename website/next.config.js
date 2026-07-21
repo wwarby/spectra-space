@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ['lucide-react'],
+  experimental: {
+    optimizePackageImports: ['lucide-react'],
+  },
   outputFileTracingRoot: __dirname,
   webpack: (config, { isServer }) => {
     if (!isServer) {

@@ -4,7 +4,8 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import styles from './Footer.module.css';
 
-export default function Footer({ lang, t }) {
+export default function Footer({ lang, dict }) {
+  const t = (key) => dict?.[key] || key;
   const [showDevMenu, setShowDevMenu] = useState(false);
   const devMenuRef = useRef(null);
 

@@ -9,7 +9,8 @@ import Button from '../../atoms/Button/Button';
 import LanguageSwitcher from '../../molecules/LanguageSwitcher/LanguageSwitcher';
 import styles from './Header.module.css';
 
-export default function Header({ lang, t }) {
+export default function Header({ lang, dict }) {
+  const t = (key) => dict?.[key] || key;
   const router = useRouter();
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
