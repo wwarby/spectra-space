@@ -334,7 +334,7 @@
   flex-shrink: 0;
 }
 
-.choose-card h4 {
+.choose-card h3 {
   font-size: 1rem;
   font-weight: 700;
   color: var(--text-main);
@@ -386,7 +386,7 @@
   flex-shrink: 0;
 }
 
-.claim-header h4 {
+.claim-header h3 {
   font-size: 1rem;
   font-weight: 700;
   color: var(--text-main);

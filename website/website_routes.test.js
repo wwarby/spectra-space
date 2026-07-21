@@ -42,8 +42,8 @@ describe("Website SEO and Route Helpers", () => {
       // Current locale should not appear in alternates
       expect(alternateLocale).not.toContain("fr_FR");
       expect(meta.openGraph.url).toBe("https://spectraspace.app/test");
-      expect(meta.openGraph.images[0].url).toBe("https://spectraspace.app/icon-512.png");
-      expect(meta.twitter.card).toBe("summary");
+      expect(meta.openGraph.images[0].url).toBe("https://spectraspace.app/screenshots/homepage.png");
+      expect(meta.twitter.card).toBe("summary_large_image");
       expect(meta.robots.index).toBe(true);
       expect(meta.robots.googleBot.index).toBe(true);
     });

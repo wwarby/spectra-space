@@ -58,7 +58,7 @@ function shouldReportError(event) {
 }
 
 Sentry.init({
-  dsn: SENTRY_DSN || "https://placeholder@sentry.io/123456",
+  dsn: SENTRY_DSN,
   environment: process.env.NODE_ENV || "development",
   beforeSend(event, hint) {
     if (isDev) {

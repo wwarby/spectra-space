@@ -5,15 +5,18 @@ import path from 'path';
 export default async function sitemap() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://spectraspace.app';
   const locales = Object.keys(translations);
+  const buildDate = new Date().toISOString().split('T')[0];
 
   // Dynamically detect all subpages by scanning the app/(root) directory at build time
   let rootDir = path.join(process.cwd(), 'app/(root)');
   if (!fs.existsSync(rootDir)) {
     rootDir = path.join(process.cwd(), 'website/app/(root)');
   }
+  // Pages marked noindex should not appear in the sitemap
+  const excludeFromSitemap = ['thank-you', 'claim'];
   const subpages = fs.readdirSync(rootDir).filter(file => {
     const fullPath = path.join(rootDir, file);
-    return fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, 'page.jsx'));
+    return !excludeFromSitemap.includes(file) && fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, 'page.jsx'));
   });
 
   const routes = ['', ...subpages];
@@ -32,7 +35,7 @@ export default async function sitemap() {
     const routePath = route ? `/${route}` : '';
     const entry = {
       url: `${baseUrl}${routePath}`,
-      lastModified: new Date().toISOString(),
+      lastModified: buildDate,
       changeFrequency: 'weekly',
       priority: route === '' ? 1.0 : 0.8,
     };
@@ -51,7 +54,7 @@ export default async function sitemap() {
       const routePath = route ? `/${route}` : '';
       const entry = {
         url: `${baseUrl}/${locale}${routePath}`,
-        lastModified: new Date().toISOString(),
+        lastModified: buildDate,
         changeFrequency: 'weekly',
         priority: route === '' ? 0.9 : 0.7,
       };
