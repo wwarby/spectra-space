@@ -12,7 +12,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default function Features() {
   const { lang, dict } = getPageProps();
   const appSchema = getSoftwareApplicationSchema({ lang, dict });
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'features', pageName: dict.nav_features || 'Features' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'features', pageName: dict.nav_features || 'Features' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

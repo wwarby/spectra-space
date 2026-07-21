@@ -12,7 +12,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default async function SupportRoute({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'support', pageName: dict.support_title || 'Support' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'support', pageName: dict.support_title || 'Support' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

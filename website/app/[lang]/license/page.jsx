@@ -12,7 +12,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default async function LicenseRoute({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'license', pageName: dict.nav_license || 'License' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'license', pageName: dict.nav_license || 'License' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

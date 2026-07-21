@@ -12,7 +12,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default async function ThankYou({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'thank-you', pageName: dict.thank_you_title || 'Thank You' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'thank-you', pageName: dict.thank_you_title || 'Thank You' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

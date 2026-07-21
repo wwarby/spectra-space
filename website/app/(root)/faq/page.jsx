@@ -12,7 +12,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default function FAQ() {
   const { lang, dict } = getPageProps();
   const faqSchema = getFAQSchema({ dict, lang });
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'faq', pageName: dict.faq_title || 'FAQ' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'faq', pageName: dict.faq_title || 'FAQ' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

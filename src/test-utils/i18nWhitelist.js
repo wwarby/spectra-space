@@ -66,7 +66,8 @@ export const ALLOWED_IDENTICAL_BY_KEY = {
   system: ["da", "de", "lb", "nl", "no", "pl", "sv"],
   document: ["nl", "fr"],
   about_website_link: ["da", "de", "nl", "no", "pt", "sv"],
-  folder: ["ms", "pl"]
+  folder: ["ms", "pl"],
+  table_header_direct: ["fr", "nl", "ro"]
 };
 
 export function isAllowedIdentical(value, key, lang) {

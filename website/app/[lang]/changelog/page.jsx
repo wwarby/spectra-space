@@ -13,7 +13,7 @@ export const generateMetadata = makeGenerateMetadata({
 export default async function Changelog({ params }) {
   const resolvedParams = await params;
   const { lang, dict } = getPageProps(resolvedParams);
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'changelog', pageName: dict.changelog_title || 'Version History' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'changelog', pageName: dict.changelog_title || 'Version History' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

@@ -11,7 +11,7 @@ export const generateMetadata = makeGenerateMetadata({
 
 export default function Support() {
   const { lang, dict } = getPageProps();
-  const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'support', pageName: dict.support_title || 'Support' });
+  const breadcrumbSchema = getBreadcrumbSchema({ lang, dict, path: 'support', pageName: dict.support_title || 'Support' });
 
   return (
     <PageLayout lang={lang} dict={dict}>

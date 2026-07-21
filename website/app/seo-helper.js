@@ -81,7 +81,7 @@ export function getBaseMetadata({ title, description, url, locale = 'en', dict }
           url: 'https://spectraspace.app/icon-512.png',
           width: 512,
           height: 512,
-          alt: 'SpectraSpace - Blazing Fast Disk Space Visualizer for macOS',
+          alt: resolvedDict.og_image_alt || 'SpectraSpace - Blazing Fast Disk Space Visualizer for macOS',
         }
       ],
     },
