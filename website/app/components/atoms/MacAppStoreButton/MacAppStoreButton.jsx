@@ -1,6 +1,3 @@
-"use client";
-
-import React from 'react';
 import styles from './MacAppStoreButton.module.css';
 
 export default function MacAppStoreButton({ lang = 'en', className = '', height = 40, dict, ...props }) {
@@ -20,6 +17,8 @@ export default function MacAppStoreButton({ lang = 'en', className = '', height 
       <img
         src={badgeUrl}
         alt={label}
+        width={Math.round(height * 3.9)}
+        height={height}
         style={{ height: '100%', width: 'auto', display: 'block' }}
       />
     </a>

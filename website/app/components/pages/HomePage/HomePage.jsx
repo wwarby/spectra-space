@@ -1,41 +1,13 @@
-"use client";
-
-import React, { useState, useEffect } from 'react';
 import { FolderOpen, Columns, List, LayoutGrid, PieChart, Copy, HardDrive } from 'lucide-react';
 import Badge from '../../atoms/Badge/Badge';
 import Button from '../../atoms/Button/Button';
 import MacAppStoreButton from '../../atoms/MacAppStoreButton/MacAppStoreButton';
+import HeroPricing from './HeroPricing';
 import { DMG_DOWNLOAD_URL } from '../../../constants';
 import styles from './HomePage.module.css';
 
 export default function HomePage({ lang, dict }) {
   const t = (key) => dict?.[key] || key;
-  const [price, setPrice] = useState('$9.99');
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const mockCountry = params.get('mockCountry');
-    const cacheKey = `ss_price_cache_${lang}_${mockCountry || ''}`;
-    const cached = sessionStorage.getItem(cacheKey);
-    if (cached) {
-      setPrice(cached);
-      return;
-    }
-    const fetchUrl = `/api/detect-price?lang=${lang}` + (mockCountry ? `&mockCountry=${mockCountry}` : '');
-    fetch(fetchUrl)
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.price) {
-          setPrice(data.price);
-          sessionStorage.setItem(cacheKey, data.price);
-        }
-      })
-      .catch(() => {});
-  }, [lang]);
-  const getLocalizedLink = (targetTab) => {
-    let path = targetTab === 'home' ? '' : `/${targetTab}`;
-    return lang === 'en' ? (path || '/') : `/${lang}${path}`;
-  };
 
   const renderPhilosophyText = (text) => {
     if (!text) return null;
@@ -69,13 +41,7 @@ export default function HomePage({ lang, dict }) {
               {t('btn_download_dmg')}
             </Button>
           </div>
-          <p className={styles['hero-microcopy']}>
-            {t('hero_free_note').replace('{price}', price)}
-            {' '}
-            <a href={getLocalizedLink('pricing')} className={styles['hero-pricing-link']}>
-              {t('btn_see_pricing')}
-            </a>
-          </p>
+          <HeroPricing lang={lang} dict={dict} />
         </div>
 
         <div className={styles['hero-visual']} data-nosnippet>
