@@ -54,7 +54,7 @@
   "terms_sec_2_title": "Purchases & Billing",
   "terms_sec_2_body": "SpectraSpace Pro is available as a one-time purchase through the Apple Mac App Store or directly from our website via Lemon Squeezy. All Mac App Store transactions are processed by Apple. Website purchases are processed by Lemon Squeezy as our Merchant of Record.",
   "terms_sec_3_title": "3. Refund Policy",
-  "terms_sec_3_body": "For website purchases, we offer a 30-day no-questions-asked refund policy. Contact support@spectraspace.app to request a refund. For Mac App Store purchases, refunds are handled by Apple. Visit reportaproblem.apple.com to request a refund.",
+  "terms_sec_3_body": "For website purchases, we offer a 30-day no-questions-asked refund policy. Please use our {contact_link} to request a refund. For Mac App Store purchases, refunds are handled by Apple. Visit reportaproblem.apple.com to request a refund.",
   "terms_sec_4_title": "4. Disclaimer & Liability",
   "terms_sec_4_body": "The software is provided \"AS IS\", without warranty of any kind. Reclaiming storage space moves files to the macOS Trash directory. SpectraSpace is not liable for accidental data loss or deletions resulting from user action.",
   "license_title": "License Agreement",
@@ -213,7 +213,7 @@
   "faq_q12_title": "What is your refund policy?",
   "faq_q12_body": "We offer a 30-day no-questions-asked refund policy for purchases made through our website. For Mac App Store purchases, refunds are handled by Apple at reportaproblem.apple.com.",
   "faq_q13_title": "Can I use SpectraSpace on multiple Macs?",
-  "faq_q13_body": "License keys purchased from our website can be activated on up to 10 Macs. If you need more, just email support@spectraspace.app and we'll increase your limit. You can also deactivate a license from one machine and activate it on another at any time.",
+  "faq_q13_body": "License keys purchased from our website can be activated on up to 10 Macs. If you need more, just contact us through our {contact_link} and we'll increase your limit. You can also deactivate a license from one machine and activate it on another at any time.",
   "faq_q14_title": "I bought SpectraSpace Pro on the App Store. Can I switch to the direct download version?",
   "faq_q14_body": "Yes! If you've purchased Pro on the Mac App Store, you can claim a free license key for the direct download edition. Visit spectraspace.app/claim to get started.",
   "btn_buy_direct": "Buy Direct — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Duplicate Finder Sandbox Compliance: The Duplicate Finder now fully respects macOS sandbox delete restrictions; undeletable system and cloud-synced files cannot be ticked, and group checkboxes are automatically disabled when all containing files are undeletable.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Enhanced Group Controls: Group-level checkboxes now selectively check and uncheck only the enabled (deletable) files in each duplicate group.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Deployment Infrastructure Improvements: Updated the deployment pipeline configuration to optimize Vercel preview environments.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "contact form"
 }

@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Achats et facturation",
   "terms_sec_2_body": "SpectraSpace Pro est disponible sous forme d'achat unique sur l'Apple Mac App Store ou directement sur notre site web via Lemon Squeezy. Toutes les transactions du Mac App Store sont traitées par Apple. Les achats sur le site web sont traités par Lemon Squeezy en tant que notre marchand officiel (Merchant of Record).",
   "terms_sec_3_title": "3. Politique de remboursement",
-  "terms_sec_3_body": "Pour les achats sur notre site web, nous proposons une politique de remboursement de 30 jours sans poser de questions. Contactez support@spectraspace.app pour demander un remboursement. Pour les achats sur le Mac App Store, les remboursements sont gérés par Apple. Visitez reportaproblem.apple.com pour demander un remboursement.",
+  "terms_sec_3_body": "Pour les achats sur notre site web, nous proposons une politique de remboursement de 30 jours sans poser de questions. Veuillez utiliser notre {contact_link} pour demander un remboursement. Pour les achats sur le Mac App Store, les remboursements sont gérés par Apple. Visitez reportaproblem.apple.com pour demander un remboursement.",
   "terms_sec_4_title": "4. Exclusion de responsabilité et responsabilité",
   "terms_sec_4_body": "Le logiciel est fourni « EN L'ÉTAT » (\"AS IS\"), sans garantie d'aucune sorte. La récupération d'espace de stockage déplace les fichiers vers la corbeille (Trash) de macOS. SpectraSpace n'est pas responsable de la perte accidentelle de données ou des suppressions résultant de l'action de l'utilisateur.",
   "license_title": "Contrat de licence",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Quelle est votre politique de remboursement ?",
   "faq_q12_body": "Nous offrons une politique de remboursement de 30 jours sans poser de questions pour les achats effectués sur notre site web. Pour les achats sur le Mac App Store, les remboursements sont gérés par Apple sur reportaproblem.apple.com.",
   "faq_q13_title": "Puis-je utiliser SpectraSpace sur plusieurs Mac ?",
-  "faq_q13_body": "Les clés de licence achetées sur notre site web peuvent être activées sur jusqu'à 10 Mac. Si vous en avez besoin de plus, envoyez un e-mail à support@spectraspace.app et nous augmenterons votre limite. Vous pouvez également désactiver une licence sur une machine et l'activer sur une autre à tout moment.",
+  "faq_q13_body": "Les clés de licence achetées sur notre site web peuvent être activées sur jusqu'à 10 Mac. Si vous en avez besoin de plus, contactez-nous via notre {contact_link} et nous augmenterons votre limite. Vous pouvez également désactiver une licence sur une machine et l'activer sur une autre à tout moment.",
   "faq_q14_title": "J'ai acheté SpectraSpace Pro sur l'App Store. Puis-je passer à la version en téléchargement direct ?",
   "faq_q14_body": "Oui ! Si vous avez acheté Pro sur le Mac App Store, vous pouvez réclamer une clé de licence gratuite pour l'édition en téléchargement direct. Visitez spectraspace.app/claim pour commencer.",
   "btn_buy_direct": "Acheter en direct — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Conformité de la recherche de doublons avec la sandbox : La recherche de doublons respecte désormais pleinement les restrictions de suppression de la sandbox macOS ; les fichiers système et synchronisés sur le cloud non supprimables ne peuvent pas être cochés, et les cases à cocher de groupe sont automatiquement désactivées lorsque tous les fichiers contenus sont non supprimables.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Contrôles de groupe améliorés : Les cases à cocher au niveau du groupe sélectionnent et désélectionnent désormais de manière sélective uniquement les fichiers activés (supprimables) dans chaque groupe de doublons.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Améliorations de l'infrastructure de déploiement : Mise à jour de la configuration du pipeline de déploiement pour optimiser les environnements d'aperçu Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "formulaire de contact"
 }

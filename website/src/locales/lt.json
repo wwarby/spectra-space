@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Pirkimai ir atsiskaitymas",
   "terms_sec_2_body": "SpectraSpace Pro galima įsigyti kaip vienkartinį pirkimą per Apple Mac App Store arba tiesiogiai iš mūsų svetainės per Lemon Squeezy. Visus Mac App Store sandorius apdoroja Apple. Svetainės pirkimus apdoroja Lemon Squeezy kaip mūsų įgaliotasis prekybininkas (Merchant of Record).",
   "terms_sec_3_title": "3. Pinigų grąžinimo politika",
-  "terms_sec_3_body": "Svetainėje atliktiems pirkimams siūlome 30 dienų pinigų grąžinimo politiką be jokių klausimų. Susisiekite support@spectraspace.app, kad paprašytumėte grąžinimo. Mac App Store pirkimams grąžinimus tvarko Apple. Apsilankykite reportaproblem.apple.com, kad pateiktumėte prašymą dėl grąžinimo.",
+  "terms_sec_3_body": "Svetainėje atliktiems pirkimams siūlome 30 dienų pinigų grąžinimo politiką be jokių klausimų. Grąžinimo prašymui pateikti naudokite mūsų {contact_link}. Mac App Store pirkimams grąžinimus tvarko Apple. Apsilankykite reportaproblem.apple.com, kad pateiktumėte prašymą dėl grąžinimo.",
   "terms_sec_4_title": "4. Atsakomybės atsisakymas ir ribojimas",
   "terms_sec_4_body": "Programinė įranga teikiama tokia, kokia yra („AS IS“), be jokios garantijos. Atlaisvinant saugyklos vietą, failai perkeliami į „macOS“ šiukšliadėžės (Trash) katalogą. „SpectraSpace“ neatsako už atsitiktinį duomenų praradimą ar failų ištrynimą dėl vartotojo veiksmų.",
   "license_title": "Licencinė sutartis",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Kokia yra jūsų pinigų grąžinimo politika?",
   "faq_q12_body": "Mes siūlome 30 dienų pinigų grąžinimo politiką be jokių klausimų už pirkinius, įsigytus per mūsų svetainę. Mac App Store pirkimams grąžinimus tvarko Apple svetainėje reportaproblem.apple.com.",
   "faq_q13_title": "Ar galiu naudoti SpectraSpace keliuose Mac kompiuteriuose?",
-  "faq_q13_body": "Licencijos raktus, įsigytus iš mūsų svetainės, galima aktyvuoti iki 10 Mac kompiuterių. Jei jums reikia daugiau, tiesiog parašykite el. laišką support@spectraspace.app ir mes padidinsime jūsų limitą. Taip pat bet kada galite deaktyvuoti licenciją viename kompiuteryje ir aktyvuoti ją kitame.",
+  "faq_q13_body": "Licencijos raktus, įsigytus iš mūsų svetainės, galima aktyvuoti iki 10 Mac kompiuterių. Jei jums reikia daugiau, tiesiog susisiekite su mumis per {contact_link} ir mes padidinsime jūsų limitą. Taip pat bet kada galite deaktyvuoti licenciją viename kompiuteryje ir aktyvuoti ją kitame.",
   "faq_q14_title": "Aš nusipirkau SpectraSpace Pro App Store. Ar galiu persijungti į tiesioginio atsisiuntimo versiją?",
   "faq_q14_body": "Taip! Jei įsigijote Pro versiją Mac App Store, galite gauti nemokamą licencijos raktą tiesioginio atsisiuntimo versijai. Apsilankykite spectraspace.app/claim, kad pradėtumėte.",
   "btn_buy_direct": "Pirkti tiesiogiai — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Dublikatų ieškiklio suderinamumas su smėlio dėže: Dublikatų ieškiklis dabar visiškai laikosi macOS smėlio dėžės trynimo apribojimų; neištrinamų sistemos ir debesies sinchronizuotų failų negalima pažymėti, o grupių žymimieji langeliai automatiškai išjungiami, kai visi failai grupėje yra neištrinami.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Patobulinti grupių valdikliai: Grupės lygio žymimieji langeliai dabar atrankiniu būdu pažymi ir atžymi tik įjungtus (ištrinamus) failus kiekvienoje dublikatų grupėje.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Diegimo infrastruktūros patobulinimai: Atnaujinta diegimo dujotiekio konfigūracija, siekiant optimizuoti „Vercel“ peržiūros aplinką.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "kontaktinę formą"
 }

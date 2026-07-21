@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Compras e facturación",
   "terms_sec_2_body": "SpectraSpace Pro está dispoñible como compra única na Apple Mac App Store ou directamente na nosa web a través de Lemon Squeezy. Todas as transaccións da Mac App Store son procesadas por Apple. As compras na web son procesadas por Lemon Squeezy como o noso distribuidor autorizado (Merchant of Record).",
   "terms_sec_3_title": "3. Política de reembolso",
-  "terms_sec_3_body": "Para as compras na nosa web, ofrecemos unha política de reembolso de 30 dias sen preguntas. Contacta con support@spectraspace.app para solicitar un reembolso. Para as compras na Mac App Store, os reembolsos son xestionados por Apple. Visita reportaproblem.apple.com para solicitar o teu reembolso.",
+  "terms_sec_3_body": "Para as compras na nosa web, ofrecemos unha política de reembolso de 30 dias sen preguntas. Usa o noso {contact_link} para solicitar un reembolso. Para as compras na Mac App Store, os reembolsos son xestionados por Apple. Visita reportaproblem.apple.com para solicitar o teu reembolso.",
   "terms_sec_4_title": "4. Exención de responsabilidade e responsabilidade",
   "terms_sec_4_body": "O software proporciónase \"TAL CAL\", sen garantía de ningún tipo. A recuperación de espazo de almacenamento move os ficheiros á Papelera de macOS. SpectraSpace no se fai responsable da perda accidental de datos nin das eliminacións resultantes de accións do usuario.",
   "license_title": "Contrato de licenza",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Cal é a vosa política de reembolso?",
   "faq_q12_body": "Ofrecemos unha política de reembolso de 30 días sen preguntas para as compras realizadas a través da nosa web. Para as compras na Mac App Store, os reembolsos son xestionados por Apple en reportaproblem.apple.com.",
   "faq_q13_title": "Podo usar SpectraSpace en varios Macs?",
-  "faq_q13_body": "As claves de licenza compradas na nosa web pódense activar en ata 10 Macs. Se necesitas máis, envía un correo a support@spectraspace.app e aumentaremos o teu límite. Tamén podes desactivar unha licenza dun ordenador e activala noutro en calquera momento.",
+  "faq_q13_body": "As claves de licenza compradas na nosa web pódense activar en ata 10 Macs. Se necesitas máis, ponte en contacto connosco a través do noso {contact_link} e aumentaremos o teu límite. Tamén podes desactivar unha licenza dun ordenador e activala noutro en calquera momento.",
   "faq_q14_title": "Comprei SpectraSpace Pro na App Store. Podo cambiar á versión de descarga directa?",
   "faq_q14_body": "Si! Se compraches Pro na Mac App Store, podes solicitar unha clave de licenza gratuíta para a edición de descarga directa. Visita spectraspace.app/claim para comezar.",
   "btn_buy_direct": "Comprar directamente — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Conformidade co sandbox do Procurador de duplicados: O Procurador de duplicados agora respecta totalmente as restricións de eliminación do sandbox de macOS; os ficheiros do sistema e os sincronizados na nube que non se poden eliminar non se poden marcar, e as caixas de selección de grupo desactívanse automaticamente cando todos os ficheiros contidos non se poden eliminar.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Controis de grupo mellorados: As caixas de selección a nivel de grupo agora marcan e desmarcan de xeito selectivo só os ficheiros habilitados (eliminables) en cada grupo de duplicados.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Melloras na infraestrutura de implantación: Actualizouse a configuração do fluxo de implantación para optimizar os contornos de vista previa de Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "formulario de contacto"
 }

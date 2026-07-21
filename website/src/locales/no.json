@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Kjøp og fakturering",
   "terms_sec_2_body": "SpectraSpace Pro er tilgjengelig som et engangskjøp via Apple Mac App Store or direkte fra nettstedet vårt via Lemon Squeezy. Alle Mac App Store-transaksjoner behandles av Apple. Kjøp på nettstedet behandles av Lemon Squeezy som vår registrerte forhandler (Merchant of Record).",
   "terms_sec_3_title": "3. Refusjonsregler",
-  "terms_sec_3_body": "For kjøp på nettstedet tilbyr vi en 30-dagers pengene-tilbake-garanti uten spørsmål. Kontakt support@spectraspace.app for å be om refusjon. For Mac App Store-kjøp håndteres refusjoner av Apple. Gå til reportaproblem.apple.com for å be om refusjon.",
+  "terms_sec_3_body": "For kjøp på nettstedet tilbyr vi en 30-dagers pengene-tilbake-garanti uten spørsmål. Vennligst bruk {contact_link} vårt for å be om refusjon. For Mac App Store-kjøp håndteres refusjoner av Apple. Gå til reportaproblem.apple.com for å be om refusjon.",
   "terms_sec_4_title": "4. Ansvarsfraskrivelse",
   "terms_sec_4_body": "Programvaren leveres \"SOM DEN ER\" (AS IS), uten noen form for garanti. Frigjøring av lagringsplass flytter filer til macOS-papirkurven (Trash). SpectraSpace er ikke ansvarlig for utilsiktet tap av data eller slettinger som følge av brukerhandlinger.",
   "license_title": "Lisensavtale",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Hva er refusjonsreglene deres?",
   "faq_q12_body": "Vi tilbyr en 30-dagers pengene-tilbake-garanti uten spørsmål for kjøp gjort via nettstedet vårt. For kjøp i Mac App Store håndteres refusjoner av Apple på reportaproblem.apple.com.",
   "faq_q13_title": "Kan jeg bruke SpectraSpace på flere Mac-er?",
-  "faq_q13_body": "Lisensnøkler kjøpt fra nettstedet vårt kan aktiveres på opptil 10 Mac-er. Hvis du trenger mer, kan du sende en e-post til support@spectraspace.app så øker vi grensen din. Du kan også deaktivere en lisens fra én maskin og aktivere den på en annen når som helst.",
+  "faq_q13_body": "Lisensnøkler kjøpt fra nettstedet vårt kan aktiveres på opptil 10 Mac-er. Hvis du trenger mer, bare kontakt oss via {contact_link} vårt så øker vi grensen din. Du kan også deaktivere en lisens fra én maskin og aktivere den på en annen når som helst.",
   "faq_q14_title": "Jeg kjøpte SpectraSpace Pro i App Store. Kan jeg bytte til versjonen for direkte nedlasting?",
   "faq_q14_body": "Ja! Hvis du har kjøpt Pro på Mac App Store, kan du kreve en gratis lisensnøkkel for den direkte nedlastingsversjonen. Gå til spectraspace.app/claim for å komme i gang.",
   "btn_buy_direct": "Kjøp direkte — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Sandbox-samsvar for Duplikatsøkeren: Duplikatsøkeren respekterer nå macOS sandbox-slettingsrestriksjoner fullt ut; systemfiler og skysynkroniserte filer som ikke kan slettes kan ikke merkes, og gruppekryssbokser deaktiveres automatisk når alle inneholdte filer ikke kan slettes.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Forbedrede gruppekontroller: Avkryssingsbokser på gruppenivå markerer og avmarkerer nå selektivt kun de aktiverede (slettbare) filene i hver duplikatgruppe.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Forbedringer av distribusjonsinfrastrukturen: Oppdaterte konfigurasjonen for distribusjonspipelinen for å optimalisere Vercel-forhåndsvisningsmiljøer.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "kontaktskjemaet"
 }

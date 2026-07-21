@@ -11,6 +11,7 @@ export default function ThankYouPage({ dict }) {
       visual={<CheckCircle style={{ color: '#22c55e' }} size={48} aria-hidden="true" />}
       title={t('thank_you_title')}
       subtitle={t('thank_you_body')}
+      hideFrameOnMobile={true}
     >
       <div style={{ textAlign: 'center', padding: '20px 0' }}>
         <p style={{ fontSize: '1.1rem', marginBottom: '24px', lineHeight: '1.6', color: 'var(--text-secondary)' }}>

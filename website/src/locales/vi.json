@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Mua hàng & Thanh toán",
   "terms_sec_2_body": "SpectraSpace Pro có sẵn dưới dạng mua một lần thông qua Apple Mac App Store hoặc trực tiếp từ trang web của chúng tôi qua Lemon Squeezy. Mọi giao dịch trên Mac App Store được xử lý bởi Apple. Các giao dịch mua trên trang web được xử lý bởi Lemon Squeezy với tư cách là Đại lý ủy quyền (Merchant of Record) của chúng tôi.",
   "terms_sec_3_title": "3. Chính sách Hoàn tiền",
-  "terms_sec_3_body": "Đối với các giao dịch mua trên trang web, chúng tôi cung cấp chính sách hoàn tiền trong vòng 30 ngày không cần lý do. Liên hệ support@spectraspace.app để yêu cầu hoàn tiền. Đối với các giao dịch mua trên Mac App Store, việc hoàn tiền do Apple xử lý. Truy cập reportaproblem.apple.com để yêu cầu hoàn tiền.",
+  "terms_sec_3_body": "Đối với mua hàng qua trang web, chúng tôi cung cấp chính sách hoàn tiền trong vòng 30 ngày không cần lý do. Vui lòng sử dụng {contact_link} của chúng tôi để yêu cầu hoàn tiền. Đối với mua hàng qua Mac App Store, việc hoàn tiền được xử lý bởi Apple. Truy cập reportaproblem.apple.com để yêu cầu hoàn tiền.",
   "terms_sec_4_title": "4. Tuyên bố từ chối & Giới hạn Trách nhiệm",
   "terms_sec_4_body": "Phần mềm được cung cấp trên cơ sở \"NGUYÊN TRẠNG\" (AS IS), không có bất kỳ hình thức bảo hành nào. Việc giải phóng dung lượng lưu trữ sẽ di chuyển các tệp vào thư mục Thùng rác của macOS (Trash). SpectraSpace không chịu trách nhiệm đối với việc mất dữ liệu ngoài ý muốn hoặc việc xóa tệp do hành động của người dùng gây ra.",
   "license_title": "Thỏa thuận Cấp phép",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Chính sách hoàn tiền của bạn là gì?",
   "faq_q12_body": "Chúng tôi cung cấp chính sách hoàn tiền trong vòng 30 ngày không cần lý do cho các giao dịch mua qua trang web của chúng tôi. Đối với các giao dịch mua trên Mac App Store, việc hoàn tiền do Apple xử lý tại reportaproblem.apple.com.",
   "faq_q13_title": "Tôi có thể sử dụng SpectraSpace trên nhiều máy Mac không?",
-  "faq_q13_body": "Các mã bản quyền mua từ trang web của chúng tôi có thể được kích hoạt trên tối đa 10 máy Mac. Nếu cần nhiều hơn, chỉ cần gửi email tới support@spectraspace.app và chúng tôi sẽ tăng giới hạn cho bạn. Bạn cũng có thể hủy kích hoạt bản quyền từ máy này và kích hoạt nó trên máy khác bất kỳ lúc nào.",
+  "faq_q13_body": "Mã bản quyền được mua từ trang web của chúng tôi có thể được kích hoạt trên tối đa 10 máy Mac. Nếu bạn cần nhiều hơn, chỉ cần liên hệ với chúng tôi qua {contact_link} và chúng tôi sẽ tăng giới hạn cho bạn. Bạn cũng có thể hủy kích hoạt bản quyền từ một máy và kích hoạt trên máy khác bất kỳ lúc nào.",
   "faq_q14_title": "Tôi đã mua SpectraSpace Pro trên App Store. Tôi có thể chuyển sang phiên bản tải trực tiếp không?",
   "faq_q14_body": "Có! Nếu bạn đã mua Pro trên Mac App Store, bạn có thể nhận mã bản quyền miễn phí cho phiên bản tải trực tiếp. Truy cập spectraspace.app/claim để bắt đầu.",
   "btn_buy_direct": "Mua trực tiếp — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Tuân thủ hộp cát của Tìm tệp trùng lặp: Tìm tệp trùng lặp hiện tuân thủ đầy đủ các hạn chế xóa hộp cát của macOS; các tệp hệ thống và tệp đồng bộ hóa đám mây không thể xóa sẽ không thể chọn được, và các hộp kiểm nhóm sẽ tự động bị vô hiệu hóa khi tất cả các tệp bên trong không thể xóa.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Kiểm soát nhóm nâng cao: Hộp kiểm cấp nhóm hiện chọn và bỏ chọn một cách có chọn lọc chỉ các tệp được bật (có thể xóa) trong mỗi nhóm trùng lặp.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Cải tiến cơ sở hạ tầng triển khai: Cập nhật cấu hình quy trình triển khai để tối ưu hóa môi trường xem trước Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "biểu mẫu liên hệ"
 }

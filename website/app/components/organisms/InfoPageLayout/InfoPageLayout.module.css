@@ -1,6 +1,8 @@
 .info-page-section {
   max-width: 800px;
   margin: 0 auto;
+  width: 100%;
+  min-width: 0;
 }
 
 .info-page-header {
@@ -42,6 +44,8 @@
 
 .info-page-body {
   line-height: 1.65;
+  width: 100%;
+  min-width: 0;
 }
 
 .info-page-body h3,
@@ -79,7 +83,7 @@
   }
 
   .glass-panel {
-    padding: 1.75rem;
+    padding: 1.25rem 1rem;
   }
 
   .glass-panel.hide-frame-mobile {
@@ -109,4 +113,6 @@
 
 .info-page-body-noframe {
   line-height: 1.65;
+  width: 100%;
+  min-width: 0;
 }

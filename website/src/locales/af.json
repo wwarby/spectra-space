@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Aankope en fakturering",
   "terms_sec_2_body": "SpectraSpace Pro is beskikbaar as 'n eenmalige aankoop deur die Apple Mac App Store of direk vanaf ons webwerf via Lemon Squeezy. Alle Mac App Store-transaksies word deur Apple verwerk. Webwerfaankope word deur Lemon Squeezy verwerk as ons rekordhandelaar (Merchant of Record).",
   "terms_sec_3_title": "3. Terugbetalingsbeleid",
-  "terms_sec_3_body": "Vir webwerfaankope bied ons 'n 30-dae-geld-terugwaarborg sonder enige vrae. Kontak support@spectraspace.app om 'n terugbetaling te versoek. Vir Mac App Store-aankope word terugbetalings deur Apple hanteer. Besoek reportaproblem.apple.com om 'n terugbetaling te versoek.",
+  "terms_sec_3_body": "Vir webwerfaankope bied ons 'n 30-dae-geld-terugwaarborg sonder enige vrae. Gebruik asseblief ons {contact_link} om 'n terugbetaling te versoek. Vir Mac App Store-aankope word terugbetalings deur Apple hanteer. Besoek reportaproblem.apple.com om 'n terugbetaling te versoek.",
   "terms_sec_4_title": "4. Vrywaring en aanspreeklikheid",
   "terms_sec_4_body": "Die sagteware word verskaf \"VOETSTOOTS\" (\"AS IS\"), sonder enige waarborg. Die herwinning van stoorplek skuif lêers na die macOS-gemorsposlêer (Trash). SpectraSpace is nie aanspreeklik vir toevallige dataverlies of skrappings wat voortspruit uit gebruikersaksie nie.",
   "license_title": "Lisensie-ooreenkoms",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Wat is jou terugbetalingsbeleid?",
   "faq_q12_body": "Ons bied 'n 30-dae-geld-terugwaarborg sonder enige vrae vir aankope wat deur ons webwerf gemaak is. Vir Mac App Store-aankope word terugbetalings deur Apple hanteer by reportaproblem.apple.com.",
   "faq_q13_title": "Kan ek SpectraSpace op verskeie Mac's gebruik?",
-  "faq_q13_body": "Lisensiesleutels wat vanaf ons webwerf gekoop is, kan op tot 10 Mac's geaktiveer word. As jy meer benodig, stuur net 'n e-pos na support@spectraspace.app en ons sal jou limiet verhoog. Jy kan ook enige tyd 'n lisensie op een masjien deaktiveer en op 'n ander aktiveer.",
+  "faq_q13_body": "Lisensiesleutels wat vanaf ons webwerf gekoop is, kan op tot 10 Mac's geaktiveer word. As jy meer benodig, kontak ons bloot via ons {contact_link} en ons sal jou limiet verhoog. Jy kan ook enige tyd 'n lisensie op een masjien deaktiveer en op 'n ander aktiveer.",
   "faq_q14_title": "Ek het SpectraSpace Pro op die App Store gekoop. Kan ek oorskakel na die direkte aflaai-weergawe?",
   "faq_q14_body": "Ja! As jy Pro op die Mac App Store gekoop het, kan jy 'n gratis lisensiesleutel vir die direkte aflaai-weergawe eis. Besoek spectraspace.app/claim om te begin.",
   "btn_buy_direct": "Koop direk — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Sandkas-voldoening van Duplikaatsoeker: Die Duplikaatsoeker respekteer nou macOS sandkas-skrapbeperkings ten volle; onskrapbare stelsel- en wolkgesinchroniseerde lêers kan nie gekies word nie, en groepmerkboksies word outomaties gedeaktiveer wanneer alle lêers daarin onskrapbaar is.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Verbeterde Groepkontroles: Groepvlak-merkboksies kies en ontkies nou selektief slegs die geaktiveerde (skrapbare) lêers in elke duplikaatgroep.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Ontplooiingsinfrastruktuur-verbeterings: Die ontplooiingspyplynkofigurasie is bygewerk om Vercel-voorskou-omgewings te optimeer.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "kontakvorm"
 }

@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Satın Almalar ve Faturalandırma",
   "terms_sec_2_body": "SpectraSpace Pro, Apple Mac App Store aracılığıyla veya Lemon Squeezy aracılığıyla doğrudan web sitemizden tek seferlik satın alma olarak sunulmaktadır. Tüm Mac App Store işlemleri Apple tarafından işlenir. Web sitesi satın alımları, Yetkili Satıcımız (Merchant of Record) olarak Lemon Squeezy tarafından işlenmektedir.",
   "terms_sec_3_title": "3. İade Politikası",
-  "terms_sec_3_body": "Web sitesi satın alımları için 30 günlük koşulsuz şartsız para iade garantisi sunuyoruz. İade talebinde bulunmak için support@spectraspace.app adresiyle iletişime geçin. Mac App Store satın alımları için iadeler Apple tarafından yönetilir. İade talebi için reportaproblem.apple.com adresini ziyaret edin.",
+  "terms_sec_3_body": "Web sitesi satın alımları için 30 günlük koşulsuz iade politikası sunuyoruz. İade talebinde bulunmak için lütfen {contact_link} kullanın. Mac App Store satın alımlarında iadeler Apple tarafından yönetilir. İade talebinde bulunmak için reportaproblem.apple.com adresini ziyaret edin.",
   "terms_sec_4_title": "4. Sorumluluk Reddi ve Sınırı",
   "terms_sec_4_body": "Yazılım, herhangi bir garanti verilmeksizin \"OLDUĞU GİBİ\" (AS IS) sunulmaktadır. Depolama alanını geri kazanmak, dosyaları macOS Çöp Sepeti (Trash) dizinine taşır. SpectraSpace, kullanıcı eylemlerinden kaynaklanan kazara veri kayıplarından veya silinmelerden sorumlu değildir.",
   "license_title": "Lisans Sözleşmesi",
@@ -213,7 +213,7 @@
   "faq_q12_title": "İade politikanız nedir?",
   "faq_q12_body": "Web sitemiz üzerinden yapılan satın alımlarda 30 günlük koşulsuz şartsız para iade politikası sunuyoruz. Mac App Store satın alımlarında iadeler reportaproblem.apple.com adresinde Apple tarafından gerçekleştirilir.",
   "faq_q13_title": "SpectraSpace'i birden fazla Mac'te kullanabilir miyim?",
-  "faq_q13_body": "Web sitemizden satın alınan lisans anahtarları en fazla 10 Mac'te etkinleştirilebilir. Daha fazlasına ihtiyacınız varsa support@spectraspace.app adresine e-posta gönderin, limitinizi artıralım. Ayrıca lisansı istediğiniz zaman bir makinede devre dışı bırakıp başka bir makinede etkinleştirebilirsiniz.",
+  "faq_q13_body": "Web sitemizden satın alınan lisans anahtarları en fazla 10 Mac'te etkinleştirilebilir. Daha fazlasına ihtiyacınız varsa bizimle {contact_link} üzerinden iletişime geçin, limitinizi artıralım. Ayrıca bir lisansı istediğiniz zaman bir makinede devre dışı bırakıp başka bir makinede etkinleştirebilirsiniz.",
   "faq_q14_title": "SpectraSpace Pro'yu App Store'dan satın aldım. Doğrudan indirme sürümüne geçebilir miyim?",
   "faq_q14_body": "Evet! Mac App Store'da Pro satın aldıysanız doğrudan indirme sürümü için ücretsiz bir lisans anahtarı talep edebilirsiniz. Başlamak için spectraspace.app/claim adresini ziyaret edin.",
   "btn_buy_direct": "Doğrudan Satın Al — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Kopya Bulucu Korumalı Alan Uyumluluğu: Kopya Bulucu artık macOS korumalı alan silme kısıtlamalarına tamamen uymaktadır; silinemeyen sistem ve bulutla senkronize edilen dosyalar seçilemez ve tüm içerilen dosyalar silinemez olduğunda grup onay kutuları otomatik olarak devre dışı bırakılır.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Gelişmiş Grup Kontrolleri: Grup düzeyindeki onay kutuları artık her kopya grubunda yalnızca etkinleştirilmiş (silinebilir) dosyaları seçmeli olarak işaretler veya işaretlerini kaldırır.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Dağıtım Altyapısı İyileştirmeleri: Vercel önizleme ortamlarını optimize etmek için dağıtım hattı yapılandırması güncellendi.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "iletişim formumuzu"
 }

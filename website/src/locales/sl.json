@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Nakupi in obračunavanje",
   "terms_sec_2_body": "SpectraSpace Pro je na voljo kot enkraten nakup prek trgovine Apple Mac App Store ali neposredno z naše spletne strani prek storitve Lemon Squeezy. Vse transakcije v trgovini Mac App Store izvaja podjetje Apple. Nakupe na spletnem mestu obdeluje podjetje Lemon Squeezy kot naš uradni trgovec (Merchant of Record).",
   "terms_sec_3_title": "3. Politika vračil",
-  "terms_sec_3_body": "Za nakupe na spletni strani ponujamo 30-dnevno politiko vračila denarja brez vprašanj. Če želite zahtevati vračilo, se obrnite na support@spectraspace.app. Za nakupe v trgovini Mac App Store vračila upravlja podjetje Apple. Za zahtevo za vračilo obiščite reportaproblem.apple.com.",
+  "terms_sec_3_body": "Za nakup na spletni strani ponujamo 30-dnevno garancijo vračila denarja brez vprašanj. Prosimo, uporabite naš {contact_link} za zahtevo za vračilo. Za nakupe v trgovini Mac App Store vračila ureja Apple. Obiščite reportaproblem.apple.com za zahtevo za vračilo.",
   "terms_sec_4_title": "4. Zavrnitev odgovornosti in omejitev odgovornosti",
   "terms_sec_4_body": "Programska oprema je na voljo v stanju, v kakršnem je (»AS IS«), brez kakršnih koli jamstev. Sproščanje pomnilniškega prostora premakne datoteke v smetnjak macOS (Trash). SpectraSpace ne odgovarja za nenamerno izgubo podatkov ali brisanja, ki so posledica dejanj uporabnika.",
   "license_title": "Licenčna pogodba",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Kakšna je vaša politika vračil?",
   "faq_q12_body": "Za nakupe prek naše spletne strani ponujamo 30-dnevno politiko vračila denarja brez vprašanj. Za nakupe v trgovini Mac App Store vračila obravnava podjetje Apple na naslovu reportaproblem.apple.com.",
   "faq_q13_title": "Ali lahko uporabljam SpectraSpace na več računalnikih Mac?",
-  "faq_q13_body": "Licenčne ključe, kupljene na naši spletni strani, je mogoče aktivirati na največ 10 računalnikih Mac. Če potrebujete več, pišite na support@spectraspace.app in povečali bomo vašo omejitev. Licenco lahko tudi kadar koli deaktivirate na enem računalniku in jo aktivirate na drugem.",
+  "faq_q13_body": "Licenčne ključe, kupljene na naši spletni strani, je mogoče aktivirati na največ 10 računalnikih Mac. Če potrebujete več, nas preprosto kontaktirajte prek našega {contact_link} in povečali bomo vašo omejitev. Licenco lahko tudi kadar koli deaktivirate na enem računalniku in jo aktivirate na drugem.",
   "faq_q14_title": "Kupil sem SpectraSpace Pro v trgovini App Store. Ali lahko preklopim na različico za neposredni prenos?",
   "faq_q14_body": "Da! Če ste kupili različico Pro v trgovini Mac App Store, lahko zahtevate brezplačen licenčni ključ za različico za neposredni prenos. Za začetek obiščite spectraspace.app/claim.",
   "btn_buy_direct": "Kupi neposredno — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Skladnost Iskalnika duplikatov s peskovnikom: Iskalnik duplikatov zdaj v celoti spoštuje omejitve brisanja v peskovniku macOS; sistemskih datotek in datotek, sinhroniziranih z oblakom, ki jih ni mogoče izbrisati, ni mogoče označiti, potrditvena polja skupine pa se samodejno onemogočijo, ko vseh datotek v skupini ni mogoče izbrisati.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Izboljšan nadzor nad skupinami: Potrditvena polja na ravni skupine zdaj selektivno označijo in odznačijo samo omogočene (izbrisljive) datoteke v vsaki skupini duplikatov.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Izboljšave infrastrukture za uvajanje: Posodobljena konfiguracija cevovoda za uvajanje za optimizacijo predoglednih okolij Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "kontaktni obrazec"
 }

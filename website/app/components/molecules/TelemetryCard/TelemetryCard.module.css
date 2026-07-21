@@ -41,16 +41,37 @@
 .telemetry-row {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
   font-size: 0.8rem;
 }
 
 .telemetry-label {
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .telemetry-value {
   font-family: monospace;
   font-weight: 600;
+  text-align: right;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.header-icon {
+  color: #10b981;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.guarantee-icon {
+  color: #10b981;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
 }
 
 .security-guarantee {
@@ -64,4 +85,14 @@
   padding: 1rem;
   border-radius: 10px;
   line-height: 1.4;
+}
+
+@media (width <= 800px) {
+  .glass-panel {
+    padding: 1.25rem 1rem;
+  }
+
+  .telemetry-info-card {
+    gap: 1rem;
+  }
 }

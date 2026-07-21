@@ -14,7 +14,7 @@ export default function Pricing() {
   const breadcrumbSchema = getBreadcrumbSchema({ lang, path: 'pricing', pageName: dict.pricing_page_title || 'Get SpectraSpace' });
 
   return (
-    <PageLayout lang={lang} dict={dict} noNav>
+    <PageLayout lang={lang} dict={dict}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

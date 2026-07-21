@@ -23,7 +23,7 @@ export default async function LocaleLayout({ children, params }) {
   const schemaGraph = getSchemaGraph({ lang, dict });
 
   return (
-    <html lang={lang} className={`${plusJakartaSans.className} ${plusJakartaSans.variable}`}>
+    <html lang={lang} className={`${plusJakartaSans.className} ${plusJakartaSans.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -32,7 +32,7 @@ export default async function LocaleLayout({ children, params }) {
           }}
         />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <DevErrorBoundary>
           {children}
         </DevErrorBoundary>

@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Ostokset ja laskutus",
   "terms_sec_2_body": "SpectraSpace Pro on saatavilla kertaostoksena Apple Mac App Storen kautta tai suoraan verkkosivustoltamme Lemon Squeezy-verkkokaupan kautta. Kaikki Mac App Store -tapahtumat käsittelee Apple. Verkkosivusto-ostokset käsittelee Lemon Squeezy virallisena kauppiaanamme.",
   "terms_sec_3_title": "3. Palautusehdot",
-  "terms_sec_3_body": "Verkkosivusto-ostoksille tarjoamme 30 päivän tyytyväisyystakuun (rahat takaisin ilman kysymyksiä). Ota yhteyttä osoitteeseen support@spectraspace.app hyvityksen pyytämiseksi. Mac App Store -ostoksissa hyvitykset hoitaa Apple. Hae hyvitystä osoitteessa reportaproblem.apple.com.",
+  "terms_sec_3_body": "Verkkosivusto-ostoksille tarjoamme 30 päivän tyytyväisyystakuun (rahat takaisin ilman kysymyksiä). Käytäthän {contact_link} hyvityksen pyytämiseksi. Mac App Store -ostoksissa hyvitykset hoitaa Apple. Hae hyvitystä osoitteessa reportaproblem.apple.com.",
   "terms_sec_4_title": "4. Vastuuvapauslauseke ja vastuu",
   "terms_sec_4_body": "Ohjelmisto toimitetaan ”SELLAISENAAN” (\"AS IS\"), ilman minkäänlaisia takuita. Tallennustilan vapauttaminen siirtää tiedostot macOS:n roskakoriin (Trash). SpectraSpace ei ole vastuussa käyttäjän toimista johtuvista tahattomista tietojen menetyksistä tai poistoista.",
   "license_title": "Lisenssisopimus",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Mikä on hyvityskäytäntönne?",
   "faq_q12_body": "Tarjoamme 30 päivän tyytyväisyystakuun ilman kysymyksiä verkkosivustomme kautta tehdyille ostoksille. Mac App Store -ostoksissa hyvitykset käsittelee Apple osoitteessa reportaproblem.apple.com.",
   "faq_q13_title": "Voinko käyttää SpectraSpacea useammalla kuin yhdellä Macilla?",
-  "faq_q13_body": "Verkkosivustoltamme ostetut lisenssiavaimet voidaan aktivoida jopa 10 Macilla. Jos tarvitset enemmän, lähetä sähköpostia osoitteeseen support@spectraspace.app, niin nostamme rajaasi. Voit myös poistaa lisenssin käytöstä yhdeltä koneelta ja aktivoida sen toisella milloin tahansa.",
+  "faq_q13_body": "Verkkosivustoltamme ostetut lisenssiavaimet voidaan aktivoida jopa 10 Macilla. Jos tarvitset enemmän, ota meihin yhteyttä {contact_link} kautta ja nostamme rajaasi. Voit myös poistaa lisenssin käytöstä yhdeltä koneelta ja aktivoida sen toisella milloin tahansa.",
   "faq_q14_title": "Ostin SpectraSpace Pron App Storesta. Voinko siirtyä suoraan latausversioon?",
   "faq_q14_body": "Kyllä! Jos olet ostanut Pron Mac App Storesta, voit lunastaa ilmaisen lisenssiavaimen suoraan ladattavaan versioon. Siirry osoitteeseen spectraspace.app/claim aloittaaksesi.",
   "btn_buy_direct": "Osta suoraan — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Kaksoiskappaleiden etsimen hiekkalaatikkoyhteensopivuus: Kaksoiskappaleiden etsin noudattaa nyt täysin macOS-hiekkalaatikon poistorajoituksia; järjestelmätiedostoja ja pilvisynkronoituja tiedostoja, joita ei voi poistaa, ei voi valita, ja ryhmävalintaruudut poistetaan automaattisesti käytöstä, kun kaikki ryhmän tiedostot ovat poistokelvottomia.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Parannetut ryhmäohjaimet: Ryhmätason valintaruudut valitsevat ja poistavat valinnan nyt valikoiden vain käytössä olevat (poistettavissa olevat) tiedostot kussakin kaksoiskappaleryhmässä.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Käyttöönottoinfrastruktuurin parannukset: Päivitetty käyttöönottoputken konfiguraatio Vercel-esikatseluympäristöjen optimoimiseksi.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "yhteydenottolomakettamme"
 }

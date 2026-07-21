@@ -11,6 +11,7 @@ export default function LicensePage({ dict }) {
       visual={<FileText className={styles['icon-purple']} size={48} aria-hidden="true" />}
       title={t('license_title')}
       subtitle={t('license_last_updated')}
+      hideFrameOnMobile={true}
     >
       <h2>{t('license_sec_1_title')}</h2>
       <p>{t('license_sec_1_body')}</p>

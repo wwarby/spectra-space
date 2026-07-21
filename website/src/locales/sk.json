@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Nákupy a fakturácia",
   "terms_sec_2_body": "SpectraSpace Pro je k dispozícii ako jednorazový nákup prostredníctvom obchodu Apple Mac App Store alebo priamo z nášho webu cez Lemon Squeezy. Všetky transakcie v Mac App Store spracováva spoločnosť Apple. Nákupy na webe spracováva Lemon Squeezy ako náš oficiálny predajca (Merchant of Record).",
   "terms_sec_3_title": "3. Zásady vrátenia peňazí",
-  "terms_sec_3_body": "Pri nákupoch na webe ponúkame 30-dňovú lehotu na vrátenie peňazí bez akýchkoľvek otázok. Pre vrátenie peňazí kontaktujte support@spectraspace.app. Pri nákupoch v obchode Mac App Store rieši vrátenie peňazí spoločnosť Apple. Pre vrátenie peňazí navštívte reportaproblem.apple.com.",
+  "terms_sec_3_body": "Pri nákupoch na webe ponúkame 30-dňovú lehotu na vrátenie peňazí bez akýchkoľvek otázok. Na vrátenie peňazí použite náš {contact_link}. Pri nákupoch v obchode Mac App Store rieši vrátenie peňazí spoločnosť Apple. Pre vrátenie peňazí navštívte reportaproblem.apple.com.",
   "terms_sec_4_title": "4. Odmietnutie zodpovednosti a jej obmedzenie",
   "terms_sec_4_body": "Softvér sa poskytuje „TAK AKO JE“ (AS IS), bez akejkoľvek záruky. Uvoľnenie úložného priestoru presunie súbory do Koša (Trash) v macOS. SpectraSpace nezodpovedá za náhodnú stratu alebo vymazanie údajov v dôsledku konania používateľa.",
   "license_title": "Licenčná zmluva",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Aké sú vaše pravidlá vrátenia peňazí?",
   "faq_q12_body": "Na nákupy uskutočnené prostrednívom nášho webu ponúkame 30-dňovú lehotu na vrátenie peňazí bez akýchkoľvek otázok. Pri nákupoch v obchode Mac App Store rieši vrátenie peňazí spoločnosť Apple na adrese reportaproblem.apple.com.",
   "faq_q13_title": "Môžem SpectraSpace používať na viacerých počítačoch Mac?",
-  "faq_q13_body": "Licenčné kľúče zakúpené na našom webe môžu byť aktivované až na 10 počítačoch Mac. Ak potrebujete viac, stačí poslať e-mail na support@spectraspace.app a my váš limit zvýšime. Licenciu môžete tiež kedykoľvek deaktivovať na jednom počítači a aktivovať na inom.",
+  "faq_q13_body": "Licenčné kľúče zakúpené na našom webe môžu byť aktivované až na 10 počítačoch Mac. Ak potrebujete viac, kontaktujte nás prostredníctvom nášho {contact_link} a my váš limit zvýšime. Licenciu môžete tiež kedykoľvek deaktivovať na jednom počítači a aktivovať na inom.",
   "faq_q14_title": "Kúpil som si SpectraSpace Pro v obchode App Store. Môžem prejsť na verziu na priame stiahnutie?",
   "faq_q14_body": "Áno! Ak ste si zakúpili verziu Pro v Mac App Store, môžete získať bezplatný licenčný kľúč pre verziu na priame stiahnutie. Pre začiatok navštívte spectraspace.app/claim.",
   "btn_buy_direct": "Kúpiť priamo — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Súlad Vyhľadávača duplicít so sandboxom: Vyhľadávač duplicít teraz plne rešpektuje obmedzenia mazania v sandboxe macOS; nemazateľné systémové a cloudom synchronizované súbory nemožno zaškrtnúť a skupinové začiarkavacie políčka sa automaticky deaktivujú, ak sú všetky obsiahnuté súbory nemazateľné.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Vylepšené ovládanie skupín: Začiarkavacie políčka na úrovni skupín teraz selektívne začiarkavajú a odčiarkujú iba povolené (zmazateľné) súbory v každej skupine duplicít.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Vylepšenia infraštruktúry nasadenia: Aktualizovaná konfigurácia kanála nasadenia s cieľom optimalizovať náhľadové prostredia Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "kontaktný formulár"
 }

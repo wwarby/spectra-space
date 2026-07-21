@@ -13,13 +13,14 @@ export default function MacAppStoreButton({ lang = 'en', className = '', height 
       target="_blank"
       rel="noopener noreferrer"
       className={`${styles.appStoreLink} ${className}`.trim()}
+      style={{ height: `${height}px` }}
       aria-label={label}
       {...props}
     >
       <img
         src={badgeUrl}
         alt={label}
-        style={{ height: `${height}px`, width: 'auto', display: 'block' }}
+        style={{ height: '100%', width: 'auto', display: 'block' }}
       />
     </a>
   );

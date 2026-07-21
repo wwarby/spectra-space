@@ -63,7 +63,7 @@ export default function TelemetryCard({ t, onTelemetryReady }) {
   return (
     <div className={`${styles['telemetry-info-card']} ${styles['glass-panel']}`} data-nosnippet>
       <div className={styles['card-header']}>
-        <ShieldCheck size={24} color="#10b981" aria-hidden="true" />
+        <ShieldCheck size={28} className={styles['header-icon']} aria-hidden="true" />
         <h2>{t('telemetry_title')}</h2>
       </div>
       <p>{t('telemetry_desc')}</p>
@@ -88,7 +88,7 @@ export default function TelemetryCard({ t, onTelemetryReady }) {
       </div>
 
       <div className={styles['security-guarantee']}>
-        <Lock size={16} aria-hidden="true" />
+        <Lock size={20} className={styles['guarantee-icon']} aria-hidden="true" />
         <span><strong>{t('telemetry_guarantee_title')}</strong> {t('telemetry_guarantee_body')}</span>
       </div>
     </div>

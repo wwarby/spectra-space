@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Pembelian & Pembilan",
   "terms_sec_2_body": "SpectraSpace Pro tersedia sebagai pembelian sekali sahaja melalui Apple Mac App Store atau terus dari laman web kami melalui Lemon Squeezy. Semua transaksi Mac App Store diproses oleh Apple. Pembelian laman web diproses oleh Lemon Squeezy sebagai Merchant of Record kami.",
   "terms_sec_3_title": "3. Dasar Bayaran Balik",
-  "terms_sec_3_body": "Untuk pembelian laman web, kami menawarkan polisi bayaran balik 30 hari tanpa soalan. Hubungi support@spectraspace.app untuk meminta bayaran balik. Untuk pembelian Mac App Store, bayaran balik dikendalikan oleh Apple. Layari reportaproblem.apple.com untuk meminta bayaran balik.",
+  "terms_sec_3_body": "Untuk pembelian laman web, kami menawarkan polisi bayaran balik 30 hari tanpa soalan. Sila gunakan {contact_link} kami untuk meminta bayaran balik. Untuk pembelian Mac App Store, bayaran balik dikendalikan oleh Apple. Layari reportaproblem.apple.com untuk meminta bayaran balik.",
   "terms_sec_4_title": "4. Penafian & Liabiliti",
   "terms_sec_4_body": "Perisian ini disediakan \"SEPERTI ADANYA\" (AS IS), tanpa sebarang jaminan. Tuntutan semula ruang storan akan memindahkan fail ke direktori Sampah (Trash) macOS. SpectraSpace tidak bertanggungjawab ke atas kehilangan data yang tidak disengajakan atau pemadaman akibat tindakan pengguna.",
   "license_title": "Perjanjian Lesen",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Apakah polisi bayaran balik anda?",
   "faq_q12_body": "Kami menawarkan polisi bayaran balik 30 hari tanpa sebarang soalan untuk pembelian yang dibuat melalui laman web kami. Untuk pembelian Mac App Store, bayaran balik dikendalikan oleh Apple di reportaproblem.apple.com.",
   "faq_q13_title": "Bolehkah saya menggunakan SpectraSpace pada beberapa Mac?",
-  "faq_q13_body": "Kunci lesen yang dibeli dari laman web kami boleh diaktifkan pada sehingga 10 Mac. Jika anda memerlukan lebih banyak, hantarkan e-mel kepada support@spectraspace.app dan kami akan meningkatkan had anda. Anda juga boleh menyahaktifkan lesen daripada satu mesin dan mengaktifkannya pada mesin yang lain pada bila-bila masa.",
+  "faq_q13_body": "Kunci lesen yang dibeli dari laman web kami boleh diaktifkan pada sehingga 10 Mac. Jika anda memerlukan lebih banyak, hubungi kami melalui {contact_link} kami dan kami akan meningkatkan had anda. Anda juga boleh menyahaktifkan lesen daripada satu mesin dan mengaktifkannya pada mesin yang lain pada bila-bila masa.",
   "faq_q14_title": "Saya membeli SpectraSpace Pro di App Store. Bolehkah saya bertukar ke versi muat turun terus?",
   "faq_q14_body": "Ya! Jika anda telah membeli Pro di Mac App Store, anda boleh menuntut kunci lesen percuma untuk edisi muat turun terus. Layari spectraspace.app/claim untuk bermula.",
   "btn_buy_direct": "Beli Terus — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Pematuhan Sandbox Pencari Pendua: Pencari Pendua kini mematuhi sepenuhnya sekatan pemadaman sandbox macOS; fail sistem dan fail dipadankan awan yang tidak boleh dipadam tidak boleh ditanda, dan kotak semak kumpulan dinyahaktifkan secara automatik apabila semua fail di dalamnya tidak boleh dipadam.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Kawalan Kumpulan Dipertingkat: Kotak semak peringkat kumpulan kini secara terpilih menanda dan menyahtanda hanya fail yang didayakan (boleh dipadam) dalam setiap kumpulan pendua.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Penambahbaikan Infrastruktur Pelaksanaan: Mengemas kini konfigurasi talian paip pelaksanaan untuk mengoptimumkan persekitaran pratonton Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "borang hubungi kami"
 }

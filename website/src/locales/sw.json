@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Ununuzi na Malipo",
   "terms_sec_2_body": "SpectraSpace Pro inapatikana kama ununuzi wa mara moja kupitia Apple Mac App Store au moja kwa moja kutoka kwenye tovuti yetu kupitia Lemon Squeezy. Transaksion zote za Mac App Store zinachakatwa na Apple. Ununuzi wa tovuti unachakatwa na Lemon Squeezy kama Muuzaji wetu wa Rekodi (Merchant of Record).",
   "terms_sec_3_title": "3. Sera ya Kurejesha Pesa",
-  "terms_sec_3_body": "Kwa ununuzi wa tovuti, tunatoa sera ya kurejesha pesa ya siku 30 bila maswali. Wasiliana na support@spectraspace.app ili kuomba kurejeshewa pesa. Kwa ununuzi wa Mac App Store, urejesheshaji wa pesa unashughulikiwa na Apple. Tembelea reportaproblem.apple.com ili kuomba kurejeshewa pesa.",
+  "terms_sec_3_body": "Kwa ununuzi wa tovuti, tunatoa sera ya kurejesha fedha ya siku 30 bila maswali. Tafadhali tumia {contact_link} kuomba kurejeshewa fedha. Kwa ununuzi wa Mac App Store, kurejesha fedha kunashughulikiwa na Apple. Tembelea reportaproblem.apple.com ili kuomba kurejeshewa fedha.",
   "terms_sec_4_title": "4. Kanusho la Wajibu na Dhima",
   "terms_sec_4_body": "Programu hii inatolewa \"KAMA ILIVYO\", bila udhamini wa aina yoyote. Kukomboa nafasi ya uhifadhi huhamisha faili kwenye saraka ya Jalala ya macOS (Trash). SpectraSpace haitawajibika kwa upotezaji wa data kwa bahati mbaya au ufutaji unaotokana na hatua ya mtumiaji.",
   "license_title": "Mkataba wa Leseni",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Sera yenu ya kurejesha pesa ni ipi?",
   "faq_q12_body": "Tunatoa sera ya kurejesha pesa ya siku 30 bila maswali kwa ununuzi unaofanywa kupitia tovuti yetu. Kwa ununuzi wa Mac App Store, urejesheshaji wa pesa unashughulikiwa na Apple kwenye reportaproblem.apple.com.",
   "faq_q13_title": "Je, ninaweza kutumia SpectraSpace kwenye Mac nyingi?",
-  "faq_q13_body": "Funguo za leseni zilizonunuliwa kutoka kwenye tovuti yetu zinaweza kuwashwa kwenye hadi Mac 10. Ikiwa unahitaji zaidi, tuma barua pepe tu kwa support@spectraspace.app na tutaongeza kikomo chako. Unaweza pia kuzima leseni kutoka kwenye mashine moja na kuiwasha kwenye nyingine wakati wowote.",
+  "faq_q13_body": "Funguo za leseni zilizonunuliwa kutoka kwa tovuti yetu zinaweza kuamilishwa kwenye hadi Mac 10. Ikiwa unahitaji zaidi, wasiliana nasi tu kupitia {contact_link} yetu na tutaongeza kikomo chako. Unaweza pia kuzima leseni kutoka kwa mashine moja na kuiwezesha kwa nyingine wakati wowote.",
   "faq_q14_title": "Nilinunua SpectraSpace Pro kwenye App Store. Je, ninaweza kuhamia toleo la kupakua moja kwa moja?",
   "faq_q14_body": "Ndiyo! Ikiwa umenunua Pro kwenye Mac App Store, unaweza kudai ufunguo wa leseni ya bure kwa toleo la kupakua moja kwa moja. Tembelea spectraspace.app/claim ili kuanza.",
   "btn_buy_direct": "Nunua Moja kwa Moja — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Utii wa Sandbox wa Kifuta Faili Rudufu: Kifuta Faili Rudufu sasa linaheshimu kikamilifu vikwazo vya kufuta vya sandbox ya macOS; faili za mfumo na za wingu zilizosawazishwa ambazo haziwezi kufutwa haziwezi kuteuliwa, na visanduku vya kuteua vya kikundi vinazimwa kiotomatiki wakati faili zote zilizomo hazitoweza kufutwa.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Udhibiti Ulioimarishwa wa Kikundi: Visanduku vya kuteua vya kiwango cha kikundi sasa vinachagua na kuondoa uteuzi kwa kuchagua tu faili zilizowezeshwa (zinazoweza kufutwa) katika kila kikundi cha faili rudufu.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Maboresho ya Miundombinu ya Uwekaji: Ilisasisha usanidi av bomba la uwekaji ili kuboresha mazingira ya uhakiki ya Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "fomu yetu ya mawasiliano"
 }

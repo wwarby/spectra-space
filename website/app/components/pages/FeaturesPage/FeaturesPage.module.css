@@ -361,18 +361,42 @@
   font-weight: 700;
   color: #fff;
   text-align: center;
-  margin-top: 4rem;
-  margin-bottom: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
   letter-spacing: -0.025em;
 }
 
 .table-wrapper {
-  margin-top: 1.5rem;
-  margin-bottom: 3rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
   overflow-x: auto;
   border-radius: 12px;
   border: 1px solid rgb(255 255 255 / 8%);
   background: rgb(255 255 255 / 1%);
+  width: 100%;
+  min-width: 0;
+}
+
+.desktop-table-container {
+  display: block;
+}
+
+.mobile-tables-container {
+  display: none;
+}
+
+.mobile-table-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-table-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .comparison-table {
@@ -388,6 +412,15 @@
   color: #fff;
   border-bottom: 1px solid rgb(255 255 255 / 8%);
   background: rgb(255 255 255 / 2%);
+}
+
+.col-pro {
+  color: #c084fc !important;
+  background: rgb(192 132 252 / 6%);
+}
+
+.cell-featured-col {
+  background: rgb(192 132 252 / 4%);
 }
 
 .table-row td, .table-row-last td {
@@ -415,14 +448,6 @@ td.icon-green {
   color: rgb(255 255 255 / 25%);
 }
 
-.desktop-label {
-  display: inline;
-}
-
-.mobile-label {
-  display: none;
-}
-
 .price-free-link, .price-pro-link {
   color: inherit;
   text-decoration: none;
@@ -430,17 +455,51 @@ td.icon-green {
 }
 
 .price-pro-link {
-  color: #8b5cf6;
+  color: #c084fc;
+  font-weight: 700;
 }
 
-.price-pro-link:hover {
-  text-decoration: underline;
+@media (width <= 800px) {
+  .desktop-table-container {
+    display: none;
+  }
+
+  .mobile-tables-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .table-header-row th {
+    padding: 0.85rem 0.65rem;
+    font-size: 0.825rem;
+  }
+
+  .table-row td, .table-row-last td {
+    padding: 0.75rem 0.65rem;
+    font-size: 0.825rem;
+  }
 }
 
 .bottom-btn-container {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   margin-top: 2rem;
+  width: 100%;
+}
+
+.bottom-btn-wrapper {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  width: auto;
 }
 
 /* Responsive Stacking */
@@ -453,10 +512,7 @@ td.icon-green {
 
   .header-right {
     width: 100%;
-  }
-
-  .header-right a {
-    width: 100%;
+    display: flex;
     justify-content: center;
   }
 
@@ -485,6 +541,82 @@ td.icon-green {
 
   .mobile-label {
     display: inline;
+  }
+}
+
+@media (width <= 600px) {
+  .custom-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .header-left {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .logo-frame {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+  }
+
+  .features-title {
+    font-size: 1.75rem;
+  }
+
+  .features-subtitle {
+    font-size: 0.95rem;
+    max-width: 290px;
+    margin: 0 auto;
+  }
+
+  .header-cta-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .header-cta-group a,
+  .header-cta-group button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .pro-upsell-banner {
+    padding: 1.25rem 1rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .upsell-text {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .upsell-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .bottom-btn-wrapper {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+    align-items: center;
   }
 }
 
@@ -591,15 +723,6 @@ td.icon-green {
   font-size: 0.75rem;
   color: var(--text-muted);
   white-space: nowrap;
-}
-
-/* ── Featured column (Direct Pro) ── */
-.col-direct-pro {
-  color: var(--accent-purple) !important;
-}
-
-.cell-featured-col {
-  background: rgb(139 92 246 / 4%);
 }
 
 /* ── Try free note ── */

@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Zakupy i rozliczenia",
   "terms_sec_2_body": "Program SpectraSpace Pro jest dostępny jako jednorazowy zakup w sklepie Apple Mac App Store lub bezpośrednio na naszej stronie internetowej za pośrednictwem platformy Lemon Squeezy. Wszystkie transakcje w sklepie Mac App Store są przetwarzane przez firmę Apple. Zakupy na stronie internetowej są przetwarzane przez Lemon Squeezy, który działa jako nasz Merchant of Record.",
   "terms_sec_3_title": "3. Polityka zwrotów",
-  "terms_sec_3_body": "W przypadku zakupów na stronie internetowej oferujemy 30-dniową politykę zwrotów bez zadawania pytań. Aby poprosić o zwrot pieniędzy, skontaktuj się z support@spectraspace.app. W przypadku zakupów w sklepie Mac App Store zwroty są obsługiwane przez Apple. Odwiedź reportaproblem.apple.com, aby poprosić o zwrot pieniędzy.",
+  "terms_sec_3_body": "W przypadku zakupów na stronie internetowej oferujemy 30-dniową politykę zwrotów bez zadawania pytań. Aby poprosić o zwrot pieniędzy, skorzystaj z naszego {contact_link}. W przypadku zakupów w sklepie Mac App Store zwroty są obsługiwane przez Apple. Odwiedź reportaproblem.apple.com, aby poprosić o zwrot pieniędzy.",
   "terms_sec_4_title": "4. Wyłączenie odpowiedzialności",
   "terms_sec_4_body": "Oprogramowanie jest dostarczane w stanie, w jakim się znajduje („AS IS”), bez jakichkolwiek gwarancji. Odzyskiwanie miejsca na dysku przenosi pliki do Kosza (Trash) systemu macOS. SpectraSpace nie ponosi odpowiedzialności za przypadkową utratę lub usunięcie danych w wyniku działań użytkownika.",
   "license_title": "Umowa licencyjna",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Jaka jest wasza polityka zwrotów?",
   "faq_q12_body": "Oferujemy 30-dniową gwarancję zwrotu pieniędzy bez zadawania pytań w przypadku zakupów dokonanych za pośrednictwem naszej strony internetowej. W przypadku zakupów w sklepie Mac App Store zwroty są obsługiwane przez firmę Apple pod adresem reportaproblem.apple.com.",
   "faq_q13_title": "Czy mogę używać SpectraSpace na wielu komputerach Mac?",
-  "faq_q13_body": "Klucze licencyjne zakupione na naszej stronie internetowej można aktywować na maksymalnie 10 komputerach Mac. Jeśli potrzebujesz więcej, wyślij e-mail na adres support@spectraspace.app, a zwiększymy Twój limit. W każdej chwili możesz też dezaktywować licencję na jednym komputerze i aktywować ją na innym.",
+  "faq_q13_body": "Klucze licencyjne zakupione na naszej stronie internetowej można aktywować na maksymalnie 10 komputerach Mac. Jeśli potrzebujesz więcej, skontaktuj się z nami za pośrednictwem {contact_link}, a zwiększymy Twój limit. W każdej chwili możesz też dezaktywować licencję na jednym komputerze i aktywować ją na innym.",
   "faq_q14_title": "Kupiłem SpectraSpace Pro w App Store. Czy mogę przejść na wersję do pobrania bezpośredniego?",
   "faq_q14_body": "Tak! Jeśli kupiłeś wersję Pro w Mac App Store, możesz otrzymać bezpłatny klucz licencyjny do edycji pobieranej bezpośrednio. Przejdź na stronę spectraspace.app/claim, aby rozpocząć.",
   "btn_buy_direct": "Kup bezpośrednio — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Zgodność Wyszukiwarki duplikatów z piaskownicą: Wyszukiwarka duplikatów w pełni respektuje teraz ograniczenia usuwania w piaskownicy macOS; nieusuwalne pliki systemowe i synchronizowane z chmurą nie mogą być zaznaczane, a grupowe pola wyboru są automatycznie wyłączane, gdy všechny zawarte pliki są nieusuwalne.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Ulepszone sterowanie grupami: Grupowe pola wyboru zaznaczają i odznaczają teraz wybiórczo tylko włączone (usuwalne) pliki w każdej grupie duplikatów.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Ulepszenia infrastruktury wdrożeniowej: Zaktualizowano konfigurację potoku wdrażania w celu optymalizacji środowisk podglądu Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "formularza kontaktowego"
 }

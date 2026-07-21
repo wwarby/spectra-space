@@ -16,9 +16,17 @@
   color: var(--text-muted);
 }
 
+.footer-copyright-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
 .footer-links {
   display: flex;
-  gap: 1.5rem;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
 }
 
 .footer-links a {
@@ -38,49 +46,81 @@
 @media (width <= 800px) {
   .footer-container {
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.25rem;
     text-align: center;
+    padding: 1.75rem 1rem;
+  }
+
+  .footer-copyright-area {
+    justify-content: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+    gap: 0.5rem 0.625rem;
+  }
+
+  .footer-links a {
+    background: rgb(255 255 255 / 4%);
+    border: 1px solid var(--border-light);
+    border-radius: 9999px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .footer-links a:hover,
+  .footer-links a:active {
+    background: rgb(255 255 255 / 10%);
+    border-color: rgb(255 255 255 / 20%);
+    color: var(--text-main);
   }
 }
 
 .dev-menu-wrapper {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
 }
 
 .dev-trigger-btn {
-  background: none;
-  border: none;
-  color: var(--text-muted);
+  background: rgb(239 68 68 / 12%);
+  border: 1px solid rgb(239 68 68 / 25%);
+  color: #fca5a5;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
   cursor: pointer;
   transition: var(--transition);
-  padding: 0;
+  line-height: 1;
 }
 
 .dev-trigger-btn:hover,
 .dev-trigger-btn[aria-expanded="true"] {
-  color: var(--text-main);
+  background: rgb(239 68 68 / 25%);
+  border-color: rgb(239 68 68 / 40%);
+  color: #fff;
 }
 
 .dev-flyout {
   position: absolute;
   bottom: 100%;
-  left: 0;
+  right: 0;
   margin-bottom: 8px;
-  background: rgb(15 15 25 / 85%);
+  background: rgb(15 15 25 / 95%);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 8px;
   padding: 6px 0;
   min-width: 180px;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 50%);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 60%);
   display: flex;
   flex-direction: column;
   z-index: 100;
-  transform-origin: bottom left;
+  transform-origin: bottom right;
   animation: flyout-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

@@ -20,7 +20,7 @@ export default async function TermsRoute({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <TermsPage dict={dict} />
+      <TermsPage dict={dict} lang={lang} />
     </PageLayout>
   );
 }

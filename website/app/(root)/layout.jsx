@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
   const schemaGraph = getSchemaGraph({ lang, dict });
 
   return (
-    <html lang={lang} className={`${plusJakartaSans.className} ${plusJakartaSans.variable}`}>
+    <html lang={lang} className={`${plusJakartaSans.className} ${plusJakartaSans.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <DevErrorBoundary>
           {children}
         </DevErrorBoundary>

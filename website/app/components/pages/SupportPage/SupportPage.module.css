@@ -180,8 +180,17 @@
 }
 
 @media (width <= 900px) {
+  .support-header {
+    margin-bottom: 1.75rem;
+  }
+
   .support-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .glass-panel {
+    padding: 1.25rem 1rem;
   }
 }
 

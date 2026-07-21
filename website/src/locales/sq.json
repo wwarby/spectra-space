@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Blerjet dhe Faturimi",
   "terms_sec_2_body": "SpectraSpace Pro është i disponueshëm si blerje me një pagesë përmes Apple Mac App Store ose direkt nga faqja jonë e internetit nëpërmjet Lemon Squeezy. Të gjitha transaksionet e Mac App Store përpunohen nga Apple. Blerjet në faqen e internetit përpunohen nga Lemon Squeezy si Merchant of Record ynë.",
   "terms_sec_3_title": "3. Politika e Rimbursimit",
-  "terms_sec_3_body": "Për blerjet në faqen e internetit, ne ofrojmë një politikë rimbursimi 30-ditore pa pyetje. Kontaktoni support@spectraspace.app për të kërkuar një rimbursim. Për blerjet në Mac App Store, rimbursimet menaxhohen nga Apple. Vizitoni reportaproblem.apple.com për të kërkuar një rimbursim.",
+  "terms_sec_3_body": "Për blerjet në faqen e internetit, ne ofrojmë një politikë rimbursimi 30-ditore pa pyetje. Ju lutemi përdorni {contact_link} tonë për të kërkuar një rimbursim. Për blerjet në Mac App Store, rimbursimet menaxhohen nga Apple. Vizitoni reportaproblem.apple.com për të kërkuar një rimbursim.",
   "terms_sec_4_title": "4. Mohimi i Përgjegjësisë & Detyrimet",
   "terms_sec_4_body": "Softueri ofrohet \"SIÇ ËSHTË\", pa asnjë lloj garancie. Lirimi i hapësirës së ruajtjes i zhvendos skedarët në direktorinë e Koshit të macOS (Trash). SpectraSpace nuk mban përgjegjësi për humbjen aksidentale të të dhënave ose fshirjet që rezultojnë nga veprimet e përdoruesit.",
   "license_title": "Marrëveshja e Licencës",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Cila është politika juaj e rimbursimit?",
   "faq_q12_body": "Ne ofrojmë një politikë rimbursimi 30-ditore pa pyetje për blerjet e bëra përmes faqes sonë të internetit. Për blerjet në Mac App Store, rimbursimet menaxhohen nga Apple në reportaproblem.apple.com.",
   "faq_q13_title": "A mund ta përdor SpectraSpace në shumë kompjuterë Mac?",
-  "faq_q13_body": "Çelësat e licencës të blerë nga faqja jonë e internetit mund të aktivizohen në deri në 10 kompjuterë Mac. Nëse keni nevojë për më shumë, thjesht dërgoni email në support@spectraspace.app dhe ne do të rrisim limitin tuaj. Gjithashtu mund të çaktivizoni një licencë nga një makinë dhe ta aktivizoni atë në një tjetër në çdo kohë.",
+  "faq_q13_body": "Çelësat e licencës të blerë nga faqja jonë e internetit mund të aktivizohen në deri në 10 Mac. Nëse keni nevojë për më shumë, thjesht na kontaktoni përmes {contact_link} tonë dhe ne do të rrisim limitin tuaj. Ju gjithashtu mund të çaktivizoni një licencë nga një makinë dhe ta aktivizoni atë në një tjetër në çdo kohë.",
   "faq_q14_title": "Unë bëra blerjen e SpectraSpace Pro në App Store. A mund të kaloj në versionin me shkarkim të drejtpërdrejtë?",
   "faq_q14_body": "Po! Nëse keni blerë versionin Pro në Mac App Store, mund të merrni një çelës licence falas për edicionin me shkarkim të drejtpërdrejtë. Vizitoni spectraspace.app/claim për të filluar.",
   "btn_buy_direct": "Bli Direkt — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Përputhshmëria e Gjetësit të Duplicateve me Sandbox: Gjetësi i Duplicateve tani respekton plotësisht kufizimet e fshirjes në sandbox të macOS; skedarët e sistemit dhe ata të sinkronizuar në cloud që nuk mund të fshihen nuk mund të shënohen, dhe kutitë e kontrollit të grupeve çaktivizohen automatikisht kur të gjithë skedarët e përfshirë janë të pafshirshëm.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Kontrolle të Përmirësuara të Grupeve: Kutitë e kontrollit në nivel grupi tani shënojnë dhe heqin shënimin në mënyrë selektive vetëm për skedarët e aktivizuar (të fshirshëm) në çdo grup duplikatesh.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Përmirësime të Infrastrukturës së Vendosjes: U përditësua konfigurimi i kanalit të vendosjes për të optimizuar mjediset e paraqitjes paraprake të Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "formularin e kontaktit"
 }

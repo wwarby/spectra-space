@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Vásárlások és számlázás",
   "terms_sec_2_body": "A SpectraSpace Pro egyszeri vásárlásként érhető el az Apple Mac App Store-on keresztül, vagy közvetlenül a weboldalunkról a Lemon Squeezy segítségével. Minden Mac App Store tranzakciót az Apple dolgoz fel. A weboldalas vásárlásokat a Lemon Squeezy dolgozza fel, mint bejegyzett kereskedőnk (Merchant of Record).",
   "terms_sec_3_title": "3. Visszatérítési szabályzat",
-  "terms_sec_3_body": "A weboldalas vásárlásokhoz 30 napos, kérdés nélküli visszatérítési szabályzatot kínálunk. Kapcsolat: support@spectraspace.app a visszatérítés igényléséhez. A Mac App Store vásárlások esetén a visszatérítéseket az Apple kezeli. Látogasson el a reportaproblem.apple.com oldalra a visszatérítés igényléséhez.",
+  "terms_sec_3_body": "A weboldalas vásárlásokhoz 30 napos, kérdés nélküli visszatérítési szabályzatot kínálunk. A visszatérítés igényléséhez kérjük, használja {contact_link}. A Mac App Store vásárlások esetén a visszatérítéseket az Apple kezeli. Látogasson el a reportaproblem.apple.com oldalra a visszatérítés igényléséhez.",
   "terms_sec_4_title": "4. Felelősségkizárás és felelősség korlátozása",
   "terms_sec_4_body": "A szoftvert \"ADOTT ÁLLAPOTBAN\" (AS IS) biztosítjuk, bármilyen kifejezett vagy hallgatólagos garancia nélkül. A tárhely felszabadítása a fájlokat a macOS Lomtárába (Trash) helyezi át. A SpectraSpace nem vállal felelősséget a felhasználói tevékenységből eredő véletlen adatvesztésért vagy törlésekért.",
   "license_title": "Licencszerződés",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Mi a visszatérítési szabályzatuk?",
   "faq_q12_body": "30 napos kérdés nélküli pénzvisszafizetési garanciát vállalunk a weboldalunkon keresztül történő vásárlásokra. A Mac App Store vásárlások visszatérítését az Apple kezeli a reportaproblem.apple.com címen.",
   "faq_q13_title": "Használhatom a SpectraSpace-t több Mac-en?",
-  "faq_q13_body": "A weboldalunkról vásárolt licenckulcsok legfeljebb 10 Mac-en aktiválhatók. Ha többre van szüksége, írjon a support@spectraspace.app címre, és növeljük a limitet. Bármikor deaktiválhatja is a licencet az egyik gépről, és aktiválhatja egy másikra.",
+  "faq_q13_body": "A weboldalunkról vásárolt licenckulcsok legfeljebb 10 Mac-en aktiválhatók. Ha többre van szüksége, vegye fel velünk a kapcsolatot {contact_link} keresztül, és növeljük a limitet. Bármikor deaktiválhatja is a licencet az egyik gépről, és aktiválhatja egy másikra.",
   "faq_q14_title": "A SpectraSpace Pro-t az App Store-ban vettem meg. Válthatok a közvetlen letöltési verzióra?",
   "faq_q14_body": "Igen! Ha megvásárolta a Pro-t a Mac App Store-ban, ingyenes licenckulcsot igényelhet a közvetlen letöltési kiadáshoz. A kezdéshez látogasson el a spectraspace.app/claim oldalra.",
   "btn_buy_direct": "Vásárlás közvetlenül — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Duplikátumkereső sandbox megfelelőség: A Duplikátumkereső mostantól teljes mértékben tiszteletben tartja a macOS sandbox törlési korlátozásait; a nem törölhető rendszer- és felhő-szinkronizált fájlok nem jelölhetők be, és a csoportos jelölőnégyzetek automatikusan letiltásra kerülnek, ha a benne lévő összes fájl nem törölhető.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Továbbfejlesztett csoportvezérlők: A csoportszintű jelölőnégyzetek mostantól szelektíven csak az engedélyezett (törölhető) fájlokat jelölik be és ki minden duplikátumcsoportban.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Telepítési infrastruktúra fejlesztései: Frissítettük a telepítési folyamat konfigurációját a Vercel előnézeti környezetek optimalizálása érdekében.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "kapcsolati űrlapunkat"
 }

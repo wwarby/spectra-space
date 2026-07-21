@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Achiziții și facturare",
   "terms_sec_2_body": "SpectraSpace Pro este disponibil ca achiziție unică prin Apple Mac App Store sau direct de pe site-ul nostru prin intermediul Lemon Squeezy. Toate tranzacțiile din Mac App Store sunt procesate de Apple. Achizițiile de pe site sunt procesate de Lemon Squeezy în calitate de Comerciant Oficial (Merchant of Record).",
   "terms_sec_3_title": "3. Politica de rambursare",
-  "terms_sec_3_body": "Pentru achizițiile de pe site, oferim o politică de rambursare de 30 de zile fără întrebări. Contactează support@spectraspace.app pentru a solicita o rambursare. Pentru achizițiile din Mac App Store, rambursările sunt gestionate de Apple. Vizitează reportaproblem.apple.com pentru a solicita o rambursare.",
+  "terms_sec_3_body": "Pentru achizițiile de pe site, oferim o politică de rambursare de 30 de zile fără întrebări. Vă rugăm să utilizați {contact_link} nostru pentru a solicita o rambursare. Pentru achizițiile din Mac App Store, rambursările sunt gestionate de Apple. Vizitați reportaproblem.apple.com pentru a solicita o rambursare.",
   "terms_sec_4_title": "4. Exonerare de răspundere și limitare a răspunderii",
   "terms_sec_4_body": "Software-ul este furnizat „CA ATARE” (AS IS), fără niciun fel de garanție. Recuperarea spațiului de stocare mută fișierele în Coșul de gunoi (Trash) din macOS. SpectraSpace nu este răspunzător pentru pierderea accidentală de date sau ștergerile rezultate din acțiunile utilizatorului.",
   "license_title": "Acord de licență",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Care este politica de rambursare?",
   "faq_q12_body": "Oferim o politică de rambursare de 30 de zile fără întrebări pentru achizițiile efectuate prin intermediul site-ului nostru. Pentru achizițiile din Mac App Store, rambursările sunt gestionate de Apple la adresa reportaproblem.apple.com.",
   "faq_q13_title": "Pot folosi SpectraSpace pe mai multe computere Mac?",
-  "faq_q13_body": "Cheile de licență achiziționate de pe site-ul nostru pot fi activate pe maximum 10 computere Mac. Dacă ai nevoie de mai multe, trimite un e-mail la support@spectraspace.app și îți vom mări limita. De asemenea, poți dezactiva o licență de pe un computer și o poți activa pe altul în orice moment.",
+  "faq_q13_body": "Cheile de licență achiziționate de pe site-ul nostru pot fi activate pe maximum 10 computere Mac. Dacă ai nevoie de mai multe, contactează-ne prin intermediul {contact_link} nostru și îți vom mări limita. De asemenea, poți dezactiva o licență de pe un computer și o poți activa pe altul în orice moment.",
   "faq_q14_title": "Am cumpărat SpectraSpace Pro din App Store. Pot trece la versiunea cu descărcare directă?",
   "faq_q14_body": "Da! Dacă ai achiziționat Pro în Mac App Store, poți solicita o cheie de licență gratuită pentru ediția cu descărcare directă. Vizitează spectraspace.app/claim pentru a începe.",
   "btn_buy_direct": "Cumpără Direct — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Conformitate sandbox pentru Căutătorul de duplicate: Căutătorul de duplicate respectă acum pe deplin restricțiile de ștergere ale sandbox-ului macOS; fișierele de sistem și cele sincronizate în cloud care nu pot fi șterse nu pot fi bifate, iar casetele de selectare de grup sunt dezactivate automat când toate fișierele conținute nu pot fi șterse.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Comenzi de grup îmbunătățite: Casetele de selectare la nivel de grup bifează și debifează acum selectiv doar fișierele activate (care pot fi șterse) din fiecare grup de duplicate.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Îmbunătățiri ale infrastructurii de implementare: S-a actualizat configurația fluxului de lucru de implementare pentru a optimiza mediile de previzualizare Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "formularul de contact"
 }

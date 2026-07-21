@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Ostud ja arveldus",
   "terms_sec_2_body": "SpectraSpace Pro on saadaval ühekordse ostuna Apple Mac App Store'i kaudu või otse meie veebisaidilt Lemon Squeezy kaudu. Kõiki Mac App Store'i tehinguid haldab Apple. Veebisaidi oste töödeldakse Lemon Squeezy kaudu kui meie ametlik maksete vahendaja (Merchant of Record).",
   "terms_sec_3_title": "3. Tagasimaksepoliitika",
-  "terms_sec_3_body": "Veebisaidi ostude puhul pakume 30-päevast küsimusteta tagasimaksepoliitikat. Tagasimakse taotlemiseks võtke ühendust aadressil support@spectraspace.app. Mac App Store'i ostude puhul tegeleb tagasimaksetega Apple. Tagasimakse taotlemiseks külastage aadressi reportaproblem.apple.com.",
+  "terms_sec_3_body": "Veebisaidi ostude puhul pakume 30-päevast küsimusteta tagasimaksepoliitikat. Tagasimakse taotlemiseks palun kasutage meie {contact_link}. Mac App Store'i ostude puhul tegeleb tagasimaksetega Apple. Tagasimakse taotlemiseks külastage aadressi reportaproblem.apple.com.",
   "terms_sec_4_title": "4. Lahtiütlus ja vastutus",
   "terms_sec_4_body": "Tarkvara tarnitakse kujul \"NAGU ON\" (\"AS IS\"), ilma igasuguse garantiita. Salvestusruumi vabastamine viib failid macOS-i prügikasti (Trash). SpectraSpace ei vastuta kasutaja tegevusest tingitud juhusliku andmekao või kustutamise eest.",
   "license_title": "Litsentsileping",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Millised on teie tagasimakse reeglid?",
   "faq_q12_body": "Pakume meie veebisaidi kaudu tehtud ostudele 30-päevast küsimusteta tagasimaksepoliitikat. Mac App Store'i ostude puhul haldab tagasimakseid Apple aadressil reportaproblem.apple.com.",
   "faq_q13_title": "Kas ma saan SpectraSpace'i kasutada mitmes Macis?",
-  "faq_q13_body": "Meie veebisaidilt ostetud litsentsivõtmeid saab aktiveerida kuni 10 Macis. Kui vajate rohkem, saatke meile e-kiri aadressile support@spectraspace.app ja me suurendame teie limiiti. Samuti saate litsentsi ühes masinas igal ajal deaktiveerida ja teises aktiveerida.",
+  "faq_q13_body": "Meie veebisaidilt ostetud litsentsivõtmeid saab aktiveerida kuni 10 Macis. Kui vajate rohkem, võtke meiega lihtsalt ühendust meie {contact_link} kaudu ja me suurendame teie limiiti. Samuti saate litsentsi ühes masinas igal ajal deaktiveerida ja teises aktiveerida.",
   "faq_q14_title": "Ostsin SpectraSpace Pro App Store'ist. Kas ma saan üle minna otse allalaaditavale versioonile?",
   "faq_q14_body": "Jah! Kui olete ostnud Pro Mac App Store'ist, saate taotleda otse allalaaditava versiooni jaoks tasuta litsentsivõtme. Alustamiseks külastage aadressi spectraspace.app/claim.",
   "btn_buy_direct": "Osta otse — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Duplikaadiotsija liivakasti ühilduvus: Duplikaadiotsija järgib nüüd täielikult macOS-i liivakasti kustutamispiiranguid; mittekustutatavaid süsteemi- ja pilvesünkroonitud faile ei saa märkida ning grupi märkeruudud keelatakse automaatselt, kui kaikki sisalduvad failid on mittekustutatavad.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Täiustatud grupikontrollid: Grupitaseme märkeruudud valivad ja tühistavad nüüd valikuliselt ainult lubatud (kustutatavad) failid igas duplikaadigrupis.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Juurutusinfrastruktuuri täiustused: Uuendati juurutustorustiku konfiguratsiooni Verceli eelvaatekeskkondade optimeerimiseks.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "kontaktvormi"
 }
