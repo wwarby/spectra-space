@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Xiri u Kontijiet",
   "terms_sec_2_body": "SpectraSpace Pro huwa disponibbli bħala xiri ta' darba mill-Apple Mac App Store jew direttament mill-websajt tagħna permezz ta' Lemon Squeezy. It-tranżazzjonijiet kollha tal-Mac App Store are pproċessati minn Apple. Ix-xiri mill-websajt huwa pproċessat minn Lemon Squeezy bħala l-Merkant tad-Ditta tagħna (Merchant of Record).",
   "terms_sec_3_title": "3. Politika ta' Rifużjoni",
-  "terms_sec_3_body": "Għal xiri mill-websajt, noffru politika ta' rifużjoni ta' 30 jum mingħajr mistoqsijiet. Ikkuntattja lil support@spectraspace.app biex titlob rifużjoni. Għal xiri mill-Mac App Store, ir-rifużjonijiet huma mmaniġġjati minn Apple. Żur reportaproblem.apple.com biex titlob rifużjoni.",
+  "terms_sec_3_body": "Għal xiri mill-websajt, noffru politika ta' rifużjoni ta' 30 jum mingħajr mistoqsijiet. Jekk jogħġbok uża l-{contact_link} tagħna biex titlob rifużjoni. Għal xiri mill-Mac App Store, ir-rifużjonijiet huma mmaniġġjati minn Apple. Żur reportaproblem.apple.com biex titlob rifużjoni.",
   "terms_sec_4_title": "4. Dikjarazzjoni ta' Ċaħda u Responsabbeltà",
   "terms_sec_4_body": "Is-softwer huwa pprovdut \"KIF INHU\" (AS IS), - mingħajr ebda garanzija ta' ebda tip. Ir-reklamazzjoni ta' spazju għall-ħażna tmexxi l-fajls lejn id-direttorju tal-Mibel (Trash) tal-macOS. SpectraSpace mhuwiex responsabbli għal telf aċċidentali ta' dejta jew tħassir li jirriżulta minn azzjoni tal-utent.",
   "license_title": "Ftehim ta' Liċenzja",
@@ -213,7 +213,7 @@
   "faq_q12_title": "X'inhi l-politika ta' rifużjoni tagħkom?",
   "faq_q12_body": "Noffru politika ta' rifużjoni ta' 30 jum mingħajr mistoqsijiet għal xiri magħmul permezz tal-websajt tagħna. Għal xiri mill-Mac App Store, ir-rifużjonijiet huma ġestiti minn Apple fuq reportaproblem.apple.com.",
   "faq_q13_title": "Nista' nuża SpectraSpace fuq diversi Macs?",
-  "faq_q13_body": "Ċwievet tal-liċenzja mixtrija mill-websajt tagħna jistgħu jiġu attivati fuq sa 10 Macs. Jekk għandek bżonn aktar, ibgħat email lil support@spectraspace.app u aħna nżidu l-limitu tiegħek. Tista' wkoll tiddiżattiva liċenzja minn kompjuter u tattivaha fuq ieħor fi kwalunkwe ħin.",
+  "faq_q13_body": "Ċwievet tal-liċenzja mixtrija mill-websajt tagħna jistgħu jiġu attivati fuq sa 10 Macs. Jekk għandek bżonn aktar, sempliċement ikkuntattjana permezz tal-{contact_link} tagħna u aħna nżidu l-limitu tiegħek. Tista' wkoll tiddiżattiva liċenzja minn kompjuter u tattivaha fuq ieħor fi kwalunkwe ħin.",
   "faq_q14_title": "Xtart SpectraSpace Pro fuq l-App Store. Nista' naqleb għall-verżjoni tat-tniżżil dirett?",
   "faq_q14_body": "Iva! Jekk xtrajt Pro fuq il-Mac App Store, tista' titlob ċavetta tal-liċenzja b'xejn għall-edizzjoni tat-tniżżil dirett. Żur spectraspace.app/claim biex tibda.",
   "btn_buy_direct": "Ixtri Dirett — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Konformità tas-Sandbox tad-Duplicate Finder: Id-Duplicate Finder issa jirrispetta bis-sħiħ ir-restrizzjonijiet tat-tħassir tas-sandbox tal-macOS; fajls tas-sistema u dawk sinkronizzati mal-cloud li ma jistgħux jitħassru ma jistgħux jiġu mmarkati, u l-kaxxi tal-għażla tal-grupp jiġu diżattivati awtomatikament meta l-fajls kollha li jinsabu fihom ma jkunux jistgħu jitħassru.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Kontrolli tal-Grupp Mtejba: Il-kaxxi tal-għażla fil-livell tal-grupp issa jimmarkaw u jneħħu l-marka b'mod selettiv biss għall-fajls attivati (li jistgħu jitħassru) f'kull grupp duplikat.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Titjib fl-Infrastruttura tal-Iskjerament: Aġġornata l-konfigurazzjoni tal-pipeline tal-iskjerament biex jiġu ottimizzati l-ambjenti tal-preview ta' Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "formola tal-kuntatt"
 }

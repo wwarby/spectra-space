@@ -28,12 +28,12 @@ export default function ChangelogPage({ dict, currentVersion }) {
       visual={<History className={styles['icon-changelog']} size={48} aria-hidden="true" />}
       title={t('changelog_title')}
       subtitle={t('changelog_subtitle')}
+      hideFrameOnMobile={true}
     >
       {/* Latest Version */}
       <div className={styles['changelog-item']}>
         <div className={styles['version-header']}>
-          <span className={styles['version-badge']}>{t('changelog_badge')}</span>
-          <h2 className={styles['version-number']}>{t('changelog_version_title')}</h2>
+          <h2 className={styles['version-number']}>{`v${userVersion}`}</h2>
           <span className={styles['version-date']}>{t('changelog_version_date')}</span>
         </div>
         <p className={styles['version-intro']}>{t('changelog_version_desc')}</p>
@@ -67,10 +67,8 @@ export default function ChangelogPage({ dict, currentVersion }) {
         ) : (
           PREVIOUS_VERSIONS.map((ver, idx) => {
             const verKey = ver.replace(/\./g, '_').replace(/-/g, '_');
-            const title = dict[`changelog_version_title_v${verKey}`] || `v${ver}`;
             const date = dict[`changelog_version_date_v${verKey}`] || "";
             const desc = dict[`changelog_version_desc_v${verKey}`] || "";
-            const badge = dict[`changelog_badge_v${verKey}`] || "Update";
             const b1 = dict[`changelog_version_bullet_1_v${verKey}`];
             const b2 = dict[`changelog_version_bullet_2_v${verKey}`];
             const b3 = dict[`changelog_version_bullet_3_v${verKey}`];
@@ -80,8 +78,7 @@ export default function ChangelogPage({ dict, currentVersion }) {
               <div key={ver} className={styles['changelog-item']} style={{ marginTop: idx > 0 ? '2rem' : '0' }}>
                 {idx > 0 && <div className={styles['divider']} style={{ marginBottom: '2rem' }} />}
                 <div className={styles['version-header']}>
-                  <span className={styles['version-badge']}>{badge}</span>
-                  <h2 className={styles['version-number']}>{title}</h2>
+                  <h2 className={styles['version-number']}>{`v${ver}`}</h2>
                   <span className={styles['version-date']}>{date}</span>
                 </div>
                 <p className={styles['version-intro']}>{desc}</p>

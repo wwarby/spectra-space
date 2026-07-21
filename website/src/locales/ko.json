@@ -52,7 +52,7 @@
   "terms_sec_2_title": "구매 및 청구",
   "terms_sec_2_body": "SpectraSpace Pro는 Apple Mac App Store 또는 Lemon Squeezy를 통해 당사 웹사이트에서 직접 일회성 구매로 제공됩니다. 모든 Mac App Store 거래는 Apple에서 처리합니다. 웹사이트 구매는 공식 판매 대행사(Merchant of Record)인 Lemon Squeezy에서 처리합니다.",
   "terms_sec_3_title": "3. 환불 정책",
-  "terms_sec_3_body": "웹사이트 구매의 경우, 30일 이내 무조건 환불 정책을 제공합니다. 환불을 요청하려면 support@spectraspace.app으로 문의해 주세요. Mac App Store 구매의 경우 환불은 Apple에서 처리합니다. reportaproblem.apple.com을 방문하여 환불을 요청하세요.",
+  "terms_sec_3_body": "웹사이트 구매의 경우, 30일 이내 무조건 환불 정책을 제공합니다. 환불을 요청하려면 저희 {contact_link}을 사용해 주세요. Mac App Store 구매의 경우 환불은 Apple에서 처리합니다. reportaproblem.apple.com을 방문하여 환불을 요청하세요.",
   "terms_sec_4_title": "4. 면책 사항 및 책임 제한",
   "terms_sec_4_body": "본 소프트웨어는 어떠한 종류의 보증도 없이 \"있는 그대로\"(AS IS) 제공됩니다. 저장 공간을 복구하면 파일이 macOS 휴지통(Trash) 디렉터리로 이동합니다. SpectraSpace는 사용자의 작업으로 인한 우발적인 데이터 손실이나 삭제에 대해 책임을 지지 않습니다.",
   "license_title": "라이선스 계약",
@@ -213,7 +213,7 @@
   "faq_q12_title": "환불 정책은 어떻게 되나요?",
   "faq_q12_body": "당사 웹사이트를 통해 구매한 제품에 대해 30일 이내 무조건 환불 정책을 제공합니다. Mac App Store 구매의 경우 reportaproblem.apple.com에서 Apple에 의해 환불이 처리됩니다.",
   "faq_q13_title": "여러 대의 Mac에서 SpectraSpace를 사용할 수 있나요?",
-  "faq_q13_body": "웹사이트에서 구매한 라이선스 키는 최대 10대의 Mac에서 활성화할 수 있습니다. 더 많은 장치가 필요한 경우 support@spectraspace.app으로 이메일을 보내주시면 한도를 늘려드립니다. 또한 언제든지 한 기기에서 라이선스를 비활성화하고 다른 기기에서 활성화할 수 있습니다.",
+  "faq_q13_body": "웹사이트에서 구매한 라이선스 키는 최대 10대의 Mac에서 활성화할 수 있습니다. 더 많은 장치가 필요한 경우 저희 {contact_link}을 통해 문의해 주시면 한도를 늘려드립니다. 또한 언제든지 한 기기에서 라이선스를 비활성화하고 다른 기기에서 활성화할 수 있습니다.",
   "faq_q14_title": "App Store에서 SpectraSpace Pro를 구매했습니다. 직접 다운로드 버전으로 전환할 수 있나요?",
   "faq_q14_body": "예! Mac App Store에서 Pro를 구매하셨다면 직접 다운로드 버전에 대한 무료 라이선스 키를 요청하실 수 있습니다. 시작하려면 spectraspace.app/claim을 방문하세요.",
   "btn_buy_direct": "직접 구매 — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "중복 파일 찾기 샌드박스 준수: 중복 파일 찾기가 이제 macOS 샌드박스 삭제 제한을 완전히 준수합니다. 삭제할 수 없는 시스템 및 클라우드 동기화 파일은 선택할 수 없으며, 포함된 모든 파일이 삭제 불가능할 경우 그룹 체크박스가 자동으로 비활성화됩니다.",
   "changelog_version_bullet_2_v2026_6_10_beta": "향상된 그룹 제어: 그룹 수준의 체크박스가 이제 각 중복 그룹에서 활성화된(삭제 가능한) 파일만 선택 및 선택 해제합니다.",
   "changelog_version_bullet_3_v2026_6_10_beta": "배포 인프라 개선: Vercel 프리뷰 환경을 최적화하기 위해 배포 파이프라인 구성을 업데이트했습니다.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "문의 양식"
 }

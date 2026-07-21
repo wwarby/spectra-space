@@ -19,7 +19,7 @@ export default function Terms() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <TermsPage dict={dict} />
+      <TermsPage dict={dict} lang={lang} />
     </PageLayout>
   );
 }

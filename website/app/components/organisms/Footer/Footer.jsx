@@ -37,8 +37,8 @@ export default function Footer({ lang, t }) {
   return (
     <footer className={styles['site-footer']}>
       <div className={styles['footer-container']} data-nosnippet>
-        <span>{t('footer_text')}</span>
-        <nav className={styles['footer-links']} aria-label={t('aria_footer_navigation')}>
+        <div className={styles['footer-copyright-area']}>
+          <span>{t('footer_text')}</span>
           {process.env.NODE_ENV === 'development' && (
             <div className={styles['dev-menu-wrapper']} ref={devMenuRef}>
               <button
@@ -47,7 +47,7 @@ export default function Footer({ lang, t }) {
                 aria-expanded={showDevMenu}
                 aria-haspopup="true"
               >
-                Dev
+                ⚡ Dev
               </button>
               {showDevMenu && (
                 <div className={styles['dev-flyout']}>
@@ -62,6 +62,8 @@ export default function Footer({ lang, t }) {
               )}
             </div>
           )}
+        </div>
+        <nav className={styles['footer-links']} aria-label={t('aria_footer_navigation')}>
           <Link href={getLocalizedLink('privacy')}>{t('nav_privacy')}</Link>
           <Link href={getLocalizedLink('terms')}>{t('nav_terms')}</Link>
           <Link href={getLocalizedLink('license')}>{t('nav_license')}</Link>

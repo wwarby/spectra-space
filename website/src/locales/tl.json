@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Mga Pagbili at Pagsingil",
   "terms_sec_2_body": "Ang SpectraSpace Pro ay available bilang isang beses na pagbili sa pamamagitan ng Apple Mac App Store or direkta mula sa aming website sa pamamagitan ng Lemon Squeezy. Ang lahat ng transaksyon sa Mac App Store ay pinoproseso ng Apple. Ang mga pagbili sa website ay pinoproseso ng Lemon Squeezy bilang aming Merchant of Record.",
   "terms_sec_3_title": "3. Patakaran sa Refund",
-  "terms_sec_3_body": "Para sa mga pagbili sa website, nag-aalok kami ng 30-araw na patakaran sa pagbabalik ng bayad nang walang tanong. Makipag-ugnayan sa support@spectraspace.app para humiling ng refund. Para sa mga pagbili sa Mac App Store, ang Apple ang humahawak ng refund. Bisitahin ang reportaproblem.apple.com para humiling ng refund.",
+  "terms_sec_3_body": "Para sa mga pagbili sa website, nag-aalok kami ng 30-araw na walang-tanong na patakaran sa refund. Pakigamit ang aming {contact_link} para humiling ng refund. Para sa mga pagbili sa Mac App Store, ang mga refund ay pinangangasiwaan ng Apple. Bisitahin ang reportaproblem.apple.com para humiling ng refund.",
   "terms_sec_4_title": "4. Disclaimer at Pananagutan",
   "terms_sec_4_body": "Ang software ay ibinibigay nang \"AS IS\", nang walang anumang uri ng warranty. Ang pagbawi ng storage space ay naglilipat ng mga file sa macOS Trash directory. Ang SpectraSpace ay walang pananagutan para sa aksidenteng pagkawala ng data o mga pagka-delete na dulot ng aksyon ng user.",
   "license_title": "Kasunduan sa Lisensya",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Ano ang inyong patakaran sa refund?",
   "faq_q12_body": "Nag-aalok kami ng 30-araw na patakaran sa pagbabalik ng bayad nang walang tanong para sa mga pagbiling ginawa sa aming website. Para sa mga pagbili sa Mac App Store, ang Apple ang humahawak ng refund sa reportaproblem.apple.com.",
   "faq_q13_title": "Maaari ko bang gamitin ang SpectraSpace sa maramihang Mac?",
-  "faq_q13_body": "Ang mga license key na binili mula sa aming website ay maaaring i-activate sa hanggang 10 Mac. Kung kailangan mo ng higit pa, mag-email lang sa support@spectraspace.app at daragdagan namin ang iyong limitasyon. Maaari mo ring i-deactivate ang lisensya mula sa isang machine at i-activate ito sa isa pa anumang oras.",
+  "faq_q13_body": "Ang mga license key na binili mula sa aming website ay maaaring i-activate sa hanggang 10 Mac. Kung kailangan mo ng higit pa, makipag-ugnayan lang sa amin sa pamamagitan ng aming {contact_link} at dadagdagan namin ang iyong limitasyon. Maaari mo ring i-deactivate ang lisensya mula sa isang machine at i-activate ito sa isa pa anumang oras.",
   "faq_q14_title": "Bumili ako ng SpectraSpace Pro sa App Store. Maaari ba akong lumipat sa direct download na bersyon?",
   "faq_q14_body": "Oo! Kung bumili ka ng Pro sa Mac App Store, maaari kang makakuha ng libreng license key para sa direct download na edisyon. Bisitahin ang spectraspace.app/claim para magsimula.",
   "btn_buy_direct": "Bumili ng Direkta — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Pagsunod sa Sandbox ng Duplicate Finder: Ganap nang iginagalang ng Duplicate Finder ang mga paghihigpit sa pagbura sa macOS sandbox; hindi maaaring markahan ang mga hindi mabuburang file ng system at cloud-synced, at awtomatikong pinapagana ang mga checkbox ng grupo kapag ang lahat ng naglalaman ng mga file ay hindi nabubura.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Pinahusay na mga Kontrol sa Grupo: Pinipili na lamang ng mga checkbox sa antas ng grupo ang pagsuri at pag-uncheck sa mga pinapaganang (mabuburang) file sa bawat duplicate na grupo.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Mga Pagpapabuti sa Infrastruktura ng Pag-deploy: In-update ang configuration ng pipeline ng pag-deploy upang ma-optimize ang mga kapaligiran ng preview sa Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "form ng pakikipag-ugnayan"
 }

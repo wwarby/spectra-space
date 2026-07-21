@@ -137,49 +137,49 @@ export default function HomePage({ lang, dict }) {
           <div className={styles['feature-card']}>
             <div className={styles['card-header-row']}>
               <Columns className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
+              <h3>{t('feat_col_title')}</h3>
               <span className={styles['free-badge']}>{t('feat_free')}</span>
             </div>
-            <h3>{t('feat_col_title')}</h3>
             <p>{t('feat_col_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
             <div className={styles['card-header-row']}>
               <List className={`${styles['feat-icon']} ${styles['icon-cyan']}`} size={32} />
+              <h3>{t('feat_list_title')}</h3>
               <span className={styles['free-badge']}>{t('feat_free')}</span>
             </div>
-            <h3>{t('feat_list_title')}</h3>
             <p>{t('feat_list_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
             <div className={styles['card-header-row']}>
               <LayoutGrid className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
+              <h3>{t('feat_tree_title')}</h3>
               <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <h3>{t('feat_tree_title')}</h3>
             <p>{t('feat_tree_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
             <div className={styles['card-header-row']}>
               <PieChart className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
+              <h3>{t('feat_sun_title')}</h3>
               <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <h3>{t('feat_sun_title')}</h3>
             <p>{t('feat_sun_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
             <div className={styles['card-header-row']}>
               <FolderOpen className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
+              <h3>{t('feat_custom_title')}</h3>
               <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <h3>{t('feat_custom_title')}</h3>
             <p>{t('feat_custom_desc')}</p>
           </div>
           <div className={styles['feature-card']}>
             <div className={styles['card-header-row']}>
               <Copy className={`${styles['feat-icon']} ${styles['icon-purple']}`} size={32} />
+              <h3>{t('feat_dup_title')}</h3>
               <span className={styles['pro-badge']}>{t('feat_pro')}</span>
             </div>
-            <h3>{t('feat_dup_title')}</h3>
             <p>{t('feat_dup_desc')}</p>
           </div>
         </div>

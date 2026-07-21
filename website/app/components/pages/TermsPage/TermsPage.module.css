@@ -1,3 +1,13 @@
 .icon-blue {
   color: var(--blue);
 }
+
+.link {
+  color: var(--blue);
+  text-decoration: underline;
+  transition: var(--transition);
+}
+
+.link:hover {
+  color: #58d0ff;
+}

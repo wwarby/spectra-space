@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Pembelian & Penagihan",
   "terms_sec_2_body": "SpectraSpace Pro tersedia sebagai pembelian sekali melalui Apple Mac App Store or langsung dari situs web kami via Lemon Squeezy. Semua transaksi Mac App Store diproses oleh Apple. Pembelian situs web diproses oleh Lemon Squeezy sebagai Merchant of Record kami.",
   "terms_sec_3_title": "3. Kebijakan Pengembalian Dana",
-  "terms_sec_3_body": "Untuk pembelian situs web, kami menawarkan kebijakan pengembalian dana 30 hari tanpa pertanyaan. Hubungi support@spectraspace.app untuk mengajukan pengembalian dana. Untuk pembelian Mac App Store, pengembalian dana ditangani oleh Apple. Kunjungi reportaproblem.apple.com untuk meminta pengembalian dana.",
+  "terms_sec_3_body": "Untuk pembelian situs web, kami menawarkan kebijakan pengembalian dana 30 hari tanpa pertanyaan. Silakan gunakan {contact_link} kami untuk mengajukan pengembalian dana. Untuk pembelian Mac App Store, pengembalian dana ditangani oleh Apple. Kunjungi reportaproblem.apple.com untuk meminta pengembalian dana.",
   "terms_sec_4_title": "4. Penafian & Batasan Tanggung Jawab",
   "terms_sec_4_body": "Perangkat lunak ini disediakan \"SEBAGAIMANA ADANYA\", tanpa jaminan apa pun. Memulihkan ruang penyimpanan akan memindahkan file ke direktori Tong Sampah (Trash) macOS. SpectraSpace tidak bertanggung jawab atas kehilangan data yang tidak disengaja atau penghapusan yang diakibatkan oleh tindakan pengguna.",
   "license_title": "Perjanjian Lisensi",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Bagaimana kebijakan pengembalian dana Anda?",
   "faq_q12_body": "Kami menawarkan kebijakan pengembalian dana 30 hari tanpa pertanyaan untuk pembelian yang dilakukan melalui situs web kami. Untuk pembelian Mac App Store, pengembalian dana ditangani oleh Apple di reportaproblem.apple.com.",
   "faq_q13_title": "Dapatkah saya menggunakan SpectraSpace di beberapa Mac?",
-  "faq_q13_body": "Kunci lisensi yang dibeli dari situs web kami dapat diaktifkan hingga pada 10 Mac. Jika Anda membutuhkan lebih banyak, silakan kirim email ke support@spectraspace.app dan kami akan meningkatkan batas Anda. Anda juga dapat menonaktifkan lisensi dari satu mesin dan mengaktifkannya di mesin lain kapan saja.",
+  "faq_q13_body": "Kunci lisensi yang dibeli dari situs web kami dapat diaktifkan hingga pada 10 Mac. Jika Anda membutuhkan lebih banyak, silakan hubungi kami melalui {contact_link} kami dan kami akan meningkatkan batas Anda. Anda juga dapat menonaktifkan lisensi dari satu mesin dan mengaktifkannya di mesin lain kapan saja.",
   "faq_q14_title": "Saya membeli SpectraSpace Pro di App Store. Bisakah saya beralih ke versi unduhan langsung?",
   "faq_q14_body": "Ya! Jika Anda telah membeli Pro di Mac App Store, Anda dapat mengklaim kunci lisensi gratis untuk edisi unduhan langsung. Kunjungi spectraspace.app/claim untuk memulai.",
   "btn_buy_direct": "Beli Langsung — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Kepatuhan Sandbox Pencari Duplikat: Pencari Duplikat sekarang sepenuhnya mematuhi pembatasan penghapusan sandbox macOS; file sistem dan file tersinkronisasi cloud yang tidak dapat dihapus tidak dapat dicentang, dan kotak centang grup secara otomatis dinonaktifkan ketika semua file di dalamnya tidak dapat dihapus.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Kontrol Grup yang Ditingkatkan: Kotak centang tingkat grup sekarang secara selektif mencentang dan menghapus centang hanya pada file yang diaktifkan (dapat dihapus) di setiap grup duplikat.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Peningkatan Infrastruktur Penerapan: Memperbarui konfigurasi alur penerapan untuk mengoptimalkan lingkungan pratinjau Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "formulir kontak"
 }

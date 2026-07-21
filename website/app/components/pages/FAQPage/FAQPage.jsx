@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { FileText } from 'lucide-react';
+import Link from 'next/link';
 import InfoPageLayout from '../../organisms/InfoPageLayout/InfoPageLayout';
 import styles from './FAQPage.module.css';
 
@@ -30,11 +31,31 @@ export default function FAQPage({ lang = 'en', dict }) {
       .catch(() => {});
   }, [lang]);
 
+  const renderFAQ13Body = () => {
+    const text = t('faq_q13_body');
+    const placeholder = '{contact_link}';
+    if (!text.includes(placeholder)) {
+      return text;
+    }
+    const parts = text.split(placeholder);
+    const supportUrl = lang === 'en' ? '/support' : `/${lang}/support`;
+    return (
+      <>
+        {parts[0]}
+        <Link href={supportUrl} className={styles['link']}>
+          {t('terms_contact_link_text')}
+        </Link>
+        {parts[1]}
+      </>
+    );
+  };
+
   return (
     <InfoPageLayout
       visual={<FileText className={styles['icon-blue']} size={48} aria-hidden="true" />}
       title={t('faq_title')}
       subtitle={t('faq_subtitle')}
+      hideFrameOnMobile={true}
     >
       <h2>{t('faq_q1_title')}</h2>
       <p>{t('faq_q1_body')}</p>
@@ -73,7 +94,7 @@ export default function FAQPage({ lang = 'en', dict }) {
       <p>{t('faq_q12_body')}</p>
 
       <h2>{t('faq_q13_title')}</h2>
-      <p>{t('faq_q13_body')}</p>
+      <p>{renderFAQ13Body()}</p>
 
       <h2>{t('faq_q14_title')}</h2>
       <p>{t('faq_q14_body')}</p>

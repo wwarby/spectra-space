@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Pirkumi un norēķini",
   "terms_sec_2_body": "SpectraSpace Pro ir pieejams kā vienreizējs pirkums Apple Mac App Store vai tieši no mūsu tīmekļa vietnes, izmantojot Lemon Squeezy. Visus Mac App Store darījumus apstrādā Apple. Tīmekļa vietnes pirkumus apstrādā Lemon Squeezy kā mūsu reģistrētais tirgotājs (Merchant of Record).",
   "terms_sec_3_title": "3. Atmaksas politika",
-  "terms_sec_3_body": "Tīmekļa vietnes pirkumiem mēs piedāvājam 30 dienu naudas atgriešanas politiku bez papildu jautājumiem. Sazinieties ar support@spectraspace.app lai pieprasītu naudas atgriešanu. Mac App Store pirkumiem naudas atgriešanu nodrošina Apple. Apmeklējiet reportaproblem.apple.com lai pieprasītu naudas atgriešanu.",
+  "terms_sec_3_body": "Tīmekļa vietnes pirkumiem mēs piedāvājam 30 dienu naudas atgriešanas politiku bez papildu jautājumiem. Lūdzu, izmantojiet mūsu {contact_link}, lai pieprasītu naudas atgriešanu. Mac App Store pirkumiem naudas atgriešanu nodrošina Apple. Apmeklējiet reportaproblem.apple.com lai pieprasītu naudas atgriešanu.",
   "terms_sec_4_title": "4. Atruna un atbildības ierobežojums",
   "terms_sec_4_body": "Programmatūra tiek nodrošināta \"TĀDA, KĀDA TĀ IR\" (AS IS), bez jebkāda veida garantijas. Krātuves vietas atbrīvošana pārvieto failus uz macOS miskasti (Trash). SpectraSpace neuzņemas atbildību par nejaušu datu zudumu vai dzēšanu lietotāja darbību rezultātā.",
   "license_title": "Licences līgums",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Kāda ir jūsu naudas atgriešanas politika?",
   "faq_q12_body": "Mēs piedāvājam 30 dienu naudas atgriešanas politiku bez papildu jautājumiem pirkumiem, kas veikti mūsu tīmekļa vietnē. Mac App Store pirkumiem naudas atgriešanu veic Apple vietnē reportaproblem.apple.com.",
   "faq_q13_title": "Vai varu izmantot SpectraSpace vairākos Mac datoros?",
-  "faq_q13_body": "Licences atslēgas, kas iegādātas mūsu vietnē, var aktivizēt līdz 10 Mac datoriem. Ja nepieciešams vairāk, rakstiet uz support@spectraspace.app un mēs palielināsim jūsu ierobežojumu. Varat arī jebkurā laikā deaktivizēt licenci vienā datorā un aktivizēt to citā.",
+  "faq_q13_body": "Licences atslēgas, kas iegādātas mūsu vietnē, var aktivizēt līdz 10 Mac datoriem. Ja nepieciešams vairāk, sazinieties ar mums, izmantojot mūsu {contact_link}, un mēs palielināsim jūsu ierobežojumu. Varat arī jebkurā laikā deaktivizēt licenci vienā datorā un aktivizēt to citā.",
   "faq_q14_title": "Es nopirku SpectraSpace Pro App Store. Vai es varu pāriet uz tiešās lejupielādes versiju?",
   "faq_q14_body": "Jā! Ja esat iegādājies Pro Mac App Store, varat saņemt bezmaksas licences atslēgu tiešās lejupielādes versijai. Apmeklējiet spectraspace.app/claim lai sāktu.",
   "btn_buy_direct": "Pirkt tieši — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Dublikātu meklētāja atbilstība smilškastei: Dublikātu meklētājs tagad pilnībā ievēro macOS smilškastes dzēšanas ierobežojumus; nedzēšamus sistēmas un mākoņsinhronizētos failus nevar atzīmēt, un grupu izvēles rūtiņas tiek automātiski atspējotas, ja visi tajā esošie faili ir nedzēšami.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Uzlabotas grupu vadīklas: Grupas līmeņa izvēles rūtiņas tagad selektīvi atzīmē un noņem atzīmi tikai iespējotajiem (dzēšamajiem) failiem katrā dublikātu grupā.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Izvietošanas infrastruktūras uzlabojumi: Atjaunināta izvietošanas cauruļvada konfigurācija, lai optimizētu Vercel priekšskatījuma vides.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "saziņas veidlapu"
 }

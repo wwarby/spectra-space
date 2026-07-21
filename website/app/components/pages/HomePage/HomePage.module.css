@@ -247,6 +247,7 @@
 }
 
 .feat-icon {
+  grid-area: icon;
   margin-bottom: 0;
 }
 
@@ -256,9 +257,10 @@
 .icon-blue { color: var(--blue); }
 
 .feature-card h3 {
+  grid-area: title;
   font-size: 1.15rem;
   font-weight: 700;
-  margin-bottom: 0.5rem;
+  margin: 0;
 }
 
 .feature-card p {
@@ -268,14 +270,20 @@
 }
 
 .card-header-row {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-areas:
+    "icon badge"
+    "title title";
+  grid-template-columns: auto 1fr;
+  row-gap: 1.25rem;
   align-items: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.5rem;
   width: 100%;
 }
 
 .free-badge {
+  grid-area: badge;
+  justify-self: end;
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
@@ -289,6 +297,8 @@
 }
 
 .pro-badge {
+  grid-area: badge;
+  justify-self: end;
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
@@ -389,6 +399,7 @@
 
   .hero-actions {
     justify-content: center;
+    flex-wrap: wrap;
   }
 
   .hero-title {
@@ -404,5 +415,50 @@
   .philosophy-left,
   .philosophy-right {
     text-align: center;
+  }
+}
+
+@media (width <= 600px) {
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .philosophy-title {
+    font-size: 1.75rem;
+  }
+
+  .feature-card {
+    padding: 1.5rem;
+  }
+
+  .card-header-row {
+    grid-template-areas: "icon title badge";
+    grid-template-columns: auto 1fr auto;
+    gap: 0 0.75rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.05rem;
+  }
+}
+
+@media (width <= 500px) {
+  .hero-title {
+    font-size: 1.85rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .philosophy-card {
+    padding: 2rem 1.25rem;
+  }
+
+  .philosophy-title {
+    font-size: 1.5rem;
   }
 }

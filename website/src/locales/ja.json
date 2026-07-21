@@ -52,7 +52,7 @@
   "terms_sec_2_title": "購入と請求",
   "terms_sec_2_body": "SpectraSpace Pro は、Apple Mac App Store、または Lemon Squeezy を通じて弊社ウェブサイトから直接買い切りで購入いただけます。Mac App Store での取引はすべて Apple によって処理されます。ウェブサイトでの購入は、弊社の公式販売代理店（Merchant of Record）である Lemon Squeezy によって処理されます。",
   "terms_sec_3_title": "3. 返金ポリシー",
-  "terms_sec_3_body": "ウェブサイトでの購入については、30日間の理由を問わない返金ポリシーを提供しています。返金をご希望の場合は support@spectraspace.app までご連絡ください。Mac App Store での購入については、返金は Apple によって処理されます。返金をリクエストするには reportaproblem.apple.com をご覧ください。",
+  "terms_sec_3_body": "ウェブサイトでの購入については、30日間の理由を問わない返金ポリシーを提供しています。返金をご希望の場合は、当社の{contact_link}をご利用ください。Mac App Store での購入については、返金は Apple によって処理されます。返金をリクエストするには reportaproblem.apple.com をご覧ください。",
   "terms_sec_4_title": "4. 免責事項および責任制限",
   "terms_sec_4_body": "本ソフトウェアは「現状有姿」で提供され、いかなる保証も行われません。ストレージ容量の回収により、ファイルはmacOSのゴミ箱（Trash）ディレクトリに移動されます。ユーザーの操作に起因する予期せぬデータの紛失や削除について、SpectraSpaceは一切の責任を負いません。",
   "license_title": "使用許諾契約",
@@ -213,7 +213,7 @@
   "faq_q12_title": "返金ポリシーはどのようになっていますか？",
   "faq_q12_body": "ウェブサイトを通じて購入された場合、30日間の理由を問わない返金ポリシーを提供しています。Mac App Store での購入については、Apple（reportaproblem.apple.com）にて返金が処理されます。",
   "faq_q13_title": "SpectraSpace を複数の Mac で使用できますか？",
-  "faq_q13_body": "ウェブサイトから購入されたライセンスキーは、最大10台の Mac で有効化できます。それ以上必要な場合は、support@spectraspace.app までメールでご連絡いただければ上限を増やします。また、いつでも1台のマシンからライセンスを無効化し、別のマシンで有効化することができます。",
+  "faq_q13_body": "ウェブサイトから購入されたライセンスキーは、最大10台の Mac で有効化できます。それ以上必要な場合は、当社の{contact_link}からご連絡いただければ上限を増やします。また、いつでも1台のマシンからライセンスを無効化し、別のマシンで有効化することができます。",
   "faq_q14_title": "App Store で SpectraSpace Pro を購入しました。直接ダウンロード版に切り替えることはできますか？",
   "faq_q14_body": "はい！Mac App Store で Pro を購入された場合は、直接ダウンロード版の無料ライセンスキーをご請求いただけます。開始するには spectraspace.app/claim にアクセスしてください。",
   "btn_buy_direct": "直接購入 — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "重複ファイルファインダーのサンドボックス準拠：重複ファイルファインダーが macOS サンドボックスの削除制限を完全に尊重するようになりました。削除不可能なシステムファイルやクラウド同期ファイルは選択できず、含まれるすべてのファイルが削除不可能な場合はグループのチェックボックスが自動的に無効になります。",
   "changelog_version_bullet_2_v2026_6_10_beta": "強化されたグループコントロール：グループ全体のチェックボックスにより、各重複グループ内の有効な（削除可能な）ファイルのみを選択・選択解除できるようになりました。",
   "changelog_version_bullet_3_v2026_6_10_beta": "デプロイインフラの改善：Vercel プレビュー環境を最適化するために、デプロイパイプラインの設定を更新しました。",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "お問い合わせフォーム"
 }

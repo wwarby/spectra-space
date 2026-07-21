@@ -11,6 +11,7 @@ export default function PrivacyPage({ dict }) {
       visual={<ShieldCheck className={styles['icon-purple']} size={48} aria-hidden="true" />}
       title={t('privacy_title')}
       subtitle={t('privacy_last_updated')}
+      hideFrameOnMobile={true}
     >
       <h2>{t('privacy_sec_1_title')}</h2>
       <p>{t('privacy_sec_1_body')}</p>

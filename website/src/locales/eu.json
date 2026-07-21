@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Erosketak eta Fakturazioa",
   "terms_sec_2_body": "SpectraSpace Pro behin erosita eskuragarri dago Apple Mac App Store bidez edo zuzenean gure webgunetik Lemon Squeezy-ren bidez. Mac App Store-ko transakzio guztiak Applek prozesatzen ditu. Webgunearen erosketak Lemon Squeezy-k prozesatzen ditu gure Erregistroko Saltzaile gisa.",
   "terms_sec_3_title": "3. Itzulketa-politika",
-  "terms_sec_3_body": "Webguneko erosketetarako, 30 eguneko galderarik gabeko itzulketa-politika eskaintzen dugu. Jarri harremanetan support@spectraspace.app helbidera itzulketa eskatzeko. Mac App Store-ko erosketetarako, itzulketak Applek kudeatzen ditu. Bisitatu reportaproblem.apple.com itzulketa eskatzeko.",
+  "terms_sec_3_body": "Webguneko erosketetarako, 30 eguneko galderarik gabeko itzulketa-politika eskaintzen dugu. Mesedez, erabili gure {contact_link} itzulketa eskatzeko. Mac App Store-ko erosketetarako, itzulketak Applek kudeatzen ditu. Bisitatu reportaproblem.apple.com itzulketa eskatzeko.",
   "terms_sec_4_title": "4. Erantzukizun-muga",
   "terms_sec_4_body": "Softwarea \"DAGOEN BEZALA\" (\"AS IS\") eskaintzen da, inolako bermerik gabe. Biltegiratze-espazioa berreskuratzeak fitxategiak macOSeko Zakarretara (Trash) eramaten ditu. SpectraSpace ez da erabiltzailearen ekintzen ondoriozko datu-galeren edo ezabaketen erantzule.",
   "license_title": "Lizentzia-kontratua",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Zein da zure itzulketa politika?",
   "faq_q12_body": "Gure webgunearen bidez egindako erosketetarako 30 eguneko galderarik gabeko itzulketa politika eskaintzen dugu. Mac App Store-ko erosketetarako, Applek kudeatzen ditu itzulketak reportaproblem.apple.com helbidean.",
   "faq_q13_title": "Erabili al dezaket SpectraSpace hainbat Mac-etan?",
-  "faq_q13_body": "Gure webgunetik erositako lizentzia-gakoak gehienez 10 Mac-etan aktiba daitezke. Gehiago behar badituzu, bidali mezu elektroniko bat support@spectraspace.app helbidera eta zure muga handituko dugu. Nahi duzunean gailu bateko lizentzia desaktibatu eta beste batean aktiba dezakezu.",
+  "faq_q13_body": "Gure webgunetik erositako lizentzia-gakoak gehienez 10 Mac-etan aktiba daitezke. Gehiago behar badituzu, jarri gurekin harremanetan gure {contact_link} bidez eta zure muga handituko dugu. Nahi duzunean gailu bateko lizentzia desaktibatu eta beste batean aktiba dezakezu.",
   "faq_q14_title": "SpectraSpace Pro erosi nuen App Store-n. Pasatu al naiteke zuzeneko deskargaren bertsiora?",
   "faq_q14_body": "Bai! Pro Mac App Store-n erosi baduzu, doako lizentzia-gako bat eska dezakezu zuzeneko deskarga-ediziorako. Bisitatu spectraspace.app/claim hasteko.",
   "btn_buy_direct": "Erosi zuzenean — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Kopia Bilatzailearen sandbox betetzea: Kopia Bilatzaileak erabat errespetatzen ditu orain macOS sandbox ezabatzeko murriztapenak; ezabatu ezin diren sistema edo hodeian sinkronizatutako fitxategiak ezin dira markatu, eta taldeko kontrol-laukia automatikoki desgaitzen da barruko fitxategi guztiak ezabatu ezinak direnean.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Taldeko kontrol hobetuak: Taldeko kontrol-laukiek orain modu selektiboan markatzen eta desmarkatzen dituzte talde bakoitzean gaitutako (ezabagarriak diren) fitxategiak soilik.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Inplementazio azpiegituraren hobekuntzak: Inplementazio hoditeriaren konfigurazioa eguneratu da Vercel aurrebista inguruneak optimizatzeko.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "harremanetarako inprimakia"
 }

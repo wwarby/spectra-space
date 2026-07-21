@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Pryniadau a Bilio",
   "terms_sec_2_body": "Mae SpectraSpace Pro ar gael fel pryniant un-amser trwy'r Apple Mac App Store neu'n uniongyrchol o'n gwefan trwy Lemon Squeezy. Mae pob trafodiad yn y Mac App Store yn cael ei brosesu gan Apple. Mae pryniadau gwefan yn cael eu prosesu gan Lemon Squeezy fel ein Masnachwr Record (Merchant of Record).",
   "terms_sec_3_title": "3. Polisi Ad-dalu",
-  "terms_sec_3_body": "Ar gyfer pryniadau gwefan, rydym yn cynnig polisi ad-daliad 30 diwrnod heb unrhyw gwestiynau. Cysylltwch â support@spectraspace.app i ofyn am ad-daliad. Ar gyfer pryniadau Mac App Store, ymdrinnir ag ad-daliadau gan Apple. Ewch i reportaproblem.apple.com i ofyn am ad-daliad.",
+  "terms_sec_3_body": "Ar gyfer pryniadau gwefan, rydym yn cynnig polisi ad-daliad 30 diwrnod heb unrhyw gwestiynau. Defnyddiwch ein {contact_link} i ofyn am ad-daliad. Ar gyfer pryniadau Mac App Store, ymdrinnir ag ad-daliadau gan Apple. Ewch i reportaproblem.apple.com i ofyn am ad-daliad.",
   "terms_sec_4_title": "4. Ymwadiad ac Atebolrwydd",
   "terms_sec_4_body": "Darperir y feddalwedd \"FEL Y MAE\" (\"AS IS\"), heb warant o unrhyw fath. Mae adhawlio gofod storio yn symud ffeiliau i gyfeiriadur Sbwriel (Trash) macOS. Nid yw SpectraSpace yn atebol am golli data ar ddamwain neu ddileu o ganlyniad i weithred gan ddefnyddiwr.",
   "license_title": "Cytundeb Trwyddedu",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Beth yw eich polisi ad-dalu?",
   "faq_q12_body": "Rydym yn cynnig polisi ad-daliad 30 diwrnod heb unrhyw gwestiynau ar gyfer pryniadau a wneir trwy ein gwefan. Ar gyfer pryniadau Mac App Store, ymdrinnir ag ad-daliadau gan Apple yn reportaproblem.apple.com.",
   "faq_q13_title": "A allaf ddefnyddio SpectraSpace ar sawl Mac?",
-  "faq_q13_body": "Gellir ysgogi allweddi trwydded a brynwyd o'n gwefan ar hyd at 10 Mac. Os oes angen mwy arnoch, anfonwch e-bost at support@spectraspace.app a byddwn yn cynyddu eich terfyn. Gallwch hefyd ddadysgogi trwydded o un peiriant a'i hysgogi ar un arall ar unrhyw adeg.",
+  "faq_q13_body": "Gellir ysgogi allweddi trwydded a brynwyd o'n gwefan ar hyd at 10 Mac. Os oes angen mwy arnoch, cysylltwch â ni trwy ein {contact_link} a byddwn yn cynyddu eich terfyn. Gallwch hefyd ddadysgogi trwydded o un peiriant a'i hysgogi ar un arall ar unrhyw adeg.",
   "faq_q14_title": "Fe brynais i SpectraSpace Pro ar yr App Store. A allaf newid i'r fersiwn lawrlwytho uniongyrchol?",
   "faq_q14_body": "Gallwch! Os ydych chi wedi prynu Pro ar y Mac App Store, gallwch hawlio allwedd drwydded am ddim ar gyfer y fersiwn lawrlwytho uniongyrchol. Ewch i spectraspace.app/claim i ddechrau.",
   "btn_buy_direct": "Prynu'n Uniongyrchol — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Cydymffurfiad Sandbox y Darganfyddwr Dyblygion: Mae'r Darganfyddwr Dyblygion bellach yn parchu cyfyngiadau dileu sandbox macOS yn llawn; ni ellir ticio ffeiliau system a ffeiliau cysoni cwmwl nad oes modd eu dileu, ac mae blychau ticio grŵp yn cael eu hanalluogi'n awtomatig pan fydd pob ffeil ynddynt yn anhylaw i'w dileu.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Rheolaethau Grŵp Gwell: Mae blychau ticio ar lefel grŵp bellach yn ticio ac yn dad-dicio'n ddewisol dim ond y ffeiliau galluog (y gellir eu dileu) ym mhob grŵp dyblyg.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Gwelliannau i'r Seilwaith Lleoli: Diweddarwyd cyfluniad y biblinell leoli i optimeiddio amgylcheddau rhagolwg Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "ffurflen gyswllt"
 }

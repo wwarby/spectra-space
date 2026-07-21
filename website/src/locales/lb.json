@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Akeef & Abrechnung",
   "terms_sec_2_body": "SpectraSpace Pro ass als eemolege Kaf iwwer den Apple Mac App Store oder direkt vun eiser Websäit iwwer Lemon Squeezy verfügbar. All Transaktiounen am Mac App Store ginn vun Apple veraarbecht. Akeef op der Websäit ginn vu Lemon Squeezy als eise Merchant of Record veraarbecht.",
   "terms_sec_3_title": "3. Remboursements-Politik",
-  "terms_sec_3_body": "Fir Akeef op der Websäit bidde mir eng 30-Deeg-Garantie fir d'Geld zréck ouni Froen. Kontaktéiert support@spectraspace.app fir eng Remboursement unzefroen. Fir Akeef am Mac App Store gi Remboursementer vun Apple geréiert. Besicht reportaproblem.apple.com fir eng Remboursement unzefroen.",
+  "terms_sec_3_body": "Fir Akeef op der Websäit bidde mir eng 30-Deeg-Garantie fir d'Geld zréck ouni Froen. Benotzt wgl. eist {contact_link} fir eng Remboursement unzefroen. Fir Akeef am Mac App Store gi Remboursementer vun Apple geréiert. Besicht reportaproblem.apple.com fir eng Remboursement unzefroen.",
   "terms_sec_4_title": "4. Haftungsausschloss & Haftung",
   "terms_sec_4_body": "D'Software gëtt geliwwert \"WÉI SE ASS\", ouni Garantie vun iergendenger Aart. D'Befreie vu Späicherplaz réckelt Fichieren an de macOS-Dreckskëscht-Verzeechnes (Trash). SpectraSpace ass net haftbar fir versehentleche Verloscht vun Donnéeën oder Läschungen duerch d'Aktioune vum Benotzer.",
   "license_title": "Lizenzvertrag",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Wat ass Är Remboursementpolitik?",
   "faq_q12_body": "Mir bidden eng 30-Deeg-Garantie fir d'Geld zréck ouni Froen fir Akeef, déi iwwer eis Websäit gemaach ginn. Fir Akeef am Mac App Store gi Remboursementer vun Apple op reportaproblem.apple.com geréiert.",
   "faq_q13_title": "Kann ech SpectraSpace op méi wéi engem Mac benotzen?",
-  "faq_q13_body": "Lizenzschlüsselen, déi vun eiser Websäit kaaft goufen, kënnen op bis zu 10 Macs aktivéiert ginn. Wann Dir méi braucht, schéckt einfach eng E-Mail un support@spectraspace.app an mir erhéijen Är Limit. Dir kënnt och eng Lizenz zu all Moment op engem Computer deaktivéieren an op engem aneren aktivéieren.",
+  "faq_q13_body": "Lizenzschlüsselen, déi vun eiser Websäit kaaft goufen, kënnen op bis zu 10 Macs aktivéiert ginn. Wann Dir méi braucht, kontaktéiert eis einfach iwwer eist {contact_link} an mir erhéijen Är Limit. Dir kënnt och eng Lizenz zu all Moment op engem Computer deaktivéieren an op engem aneren aktivéieren.",
   "faq_q14_title": "Ech hunn SpectraSpace Pro am App Store kaaft. Kann ech op d'Versioun fir direkten Download wiesselen?",
   "faq_q14_body": "Jo! Wann Dir Pro am Mac App Store kaaft hutt, kënnt Dir e gratis Lizenzschlüssel fir d'Versioun fir direkten Download ufroen. Besicht spectraspace.app/claim fir unzefänken.",
   "btn_buy_direct": "Direkt kafen — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Sandbox-Konformitéit vum Duplikat-Finder: Den Duplikat-Finder respektéiert elo voll d'macOS Sandbox-Läschbeschränkungen; net-läschbar System- a Cloud-synchroniséiert Fichiere kënnen net ausgewielt ginn, an d'Gruppekontrollkëschte ginn automatesch deaktivéiert, wann all enthale Fichiere net läschbar sinn.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Verbessert Gruppesteierung: Gruppekontrollkëschten aktivieren an deaktivéieren elo selektiv nëmmen déi freigegeben (läschbar) Fichieren an all Duplikatgrupp.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Verbesserunge vun der Deployment-Infrastruktur: D'Konfiguratioun vun der Deployment-Pipeline gouf aktualiséiert fir d'Vercel Preview-Ëmgebungen ze optimiséieren.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "Kontaktformular"
 }

@@ -93,6 +93,7 @@ export default function PricingPage({ lang = 'en', dict }) {
       visual={<Zap style={{ color: 'var(--accent-purple)' }} size={48} aria-hidden="true" />}
       title={t('pricing_page_title')}
       subtitle={t('pricing_page_subtitle')}
+      hideFrameOnMobile={true}
     >
 
       {/* ── Trust badges ── */}
@@ -162,79 +163,135 @@ export default function PricingPage({ lang = 'en', dict }) {
 
       </div>
 
-      {/* ── Four-column comparison table ── */}
-      <h3 className={styles['section-title']}>{t('pricing_editions_title')}</h3>
-      <div className={styles['table-wrapper']}>
-        <table className={styles['comparison-table']}>
-          <thead>
-            <tr>
-              <th className={styles['col-feature']}>{t('table_header_feature')}</th>
-              <th className={styles['col-edition']}>{t('table_header_as_free')}</th>
-              <th className={styles['col-edition']}>{t('table_header_as_pro')}</th>
-              <th className={styles['col-edition']}>{t('table_header_direct_free')}</th>
-              <th className={`${styles['col-edition']} ${styles['col-featured']}`}>{t('table_header_direct_pro')} ⭐</th>
-            </tr>
-          </thead>
-          <tbody>
-            {tableGroups.map((group) => (
-              <React.Fragment key={group.label}>
-                <tr className={styles['group-header-row']}>
-                  <td colSpan={5} className={styles['group-label']}>{group.label}</td>
-                </tr>
-                {group.rows.map((row, idx) => (
-                  <tr key={idx} className={styles['table-row']}>
-                    <td className={styles['feat-name']}>{row.name}</td>
-                    {row.cols.map((val, ci) => (
-                      <td key={ci} className={`${styles['feat-cell']} ${ci === 3 ? styles['cell-featured'] : ''}`}>
-                        {renderCell(val)}
-                      </td>
-                    ))}
+      {/* Desktop View: 4-Column Table */}
+      <div className={styles['desktop-table-container']}>
+        <div className={styles['table-wrapper']}>
+          <table className={styles['comparison-table']}>
+            <thead>
+              <tr>
+                <th className={styles['col-feature']}>{t('table_header_feature')}</th>
+                <th className={styles['col-edition']}>{t('table_header_as_free')}</th>
+                <th className={styles['col-edition']}>{t('table_header_as_pro')}</th>
+                <th className={styles['col-edition']}>{t('table_header_direct_free')}</th>
+                <th className={`${styles['col-edition']} ${styles['col-featured']}`}>{t('table_header_direct_pro')} ⭐</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tableGroups.map((group) => (
+                <React.Fragment key={group.label}>
+                  <tr className={styles['group-header-row']}>
+                    <td colSpan={5} className={styles['group-label']}>{group.label}</td>
                   </tr>
+                  {group.rows.map((row, idx) => (
+                    <tr key={idx} className={styles['table-row']}>
+                      <td className={styles['feat-name']}>{row.name}</td>
+                      {row.cols.map((val, ci) => (
+                        <td key={ci} className={`${styles['feat-cell']} ${ci === 3 ? styles['cell-featured'] : ''}`}>
+                          {renderCell(val)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </React.Fragment>
+              ))}
+              {/* Pricing row */}
+              <tr className={styles['pricing-row']}>
+                <td className={styles['feat-name']}>{t('table_feat_pricing')}</td>
+                <td className={styles['feat-cell']}>{t('table_price_free')}</td>
+                <td className={styles['feat-cell']}>{price}</td>
+                <td className={styles['feat-cell']}>{t('table_price_free')}</td>
+                <td className={`${styles['feat-cell']} ${styles['cell-featured']}`}>{price}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Mobile View: Two 2-Column Tables */}
+      <div className={styles['mobile-tables-container']}>
+        {/* Table 1: Free vs Pro */}
+        <div className={styles['mobile-table-card']}>
+          <h4 className={styles['mobile-table-heading']}>{t('table_group_core')} & {t('table_group_pro')}</h4>
+          <div className={styles['table-wrapper']}>
+            <table className={styles['comparison-table']}>
+              <thead>
+                <tr>
+                  <th className={styles['col-feature']}>{t('table_header_feature')}</th>
+                  <th className={styles['col-edition']}>{t('table_price_free')}</th>
+                  <th className={`${styles['col-edition']} ${styles['col-featured']}`}>{t('table_header_pro')} ⭐</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tableGroups.filter((_, gIdx) => gIdx !== 3).map((group) => (
+                  <React.Fragment key={group.label}>
+                    <tr className={styles['group-header-row']}>
+                      <td colSpan={3} className={styles['group-label']}>{group.label}</td>
+                    </tr>
+                    {group.rows.map((row, idx) => (
+                      <tr key={idx} className={styles['table-row']}>
+                        <td className={styles['feat-name']}>{row.name}</td>
+                        <td className={styles['feat-cell']}>{renderCell(row.cols[0])}</td>
+                        <td className={`${styles['feat-cell']} ${styles['cell-featured']}`}>{renderCell(row.cols[1])}</td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
                 ))}
-              </React.Fragment>
-            ))}
-            {/* Pricing row */}
-            <tr className={styles['pricing-row']}>
-              <td className={styles['feat-name']}>{t('table_feat_pricing')}</td>
-              <td className={styles['feat-cell']}>
-                <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className={styles['price-link-free']}>
-                  {t('table_price_free')}
-                </a>
-              </td>
-              <td className={styles['feat-cell']}>
-                <a href="https://apps.apple.com/app/id6779937344" target="_blank" rel="noopener noreferrer" className={styles['price-link-pro']}>
-                  {price}
-                </a>
-              </td>
-              <td className={styles['feat-cell']}>
-                <a href="https://store.spectraspace.app" target="_blank" rel="noopener noreferrer" className={styles['price-link-free']}>
-                  {t('table_price_free')}
-                </a>
-              </td>
-              <td className={`${styles['feat-cell']} ${styles['cell-featured']}`}>
-                <a href="https://store.spectraspace.app" target="_blank" rel="noopener noreferrer" className={styles['price-link-pro']}>
-                  {price}
-                </a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+                <tr className={styles['pricing-row']}>
+                  <td className={styles['feat-name']}>{t('table_feat_pricing')}</td>
+                  <td className={styles['feat-cell']}>{t('table_price_free')}</td>
+                  <td className={`${styles['feat-cell']} ${styles['cell-featured']}`}>{price}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Table 2: App Store vs Direct Purchase */}
+        {tableGroups[3] && (
+          <div className={styles['mobile-table-card']}>
+            <h4 className={styles['mobile-table-heading']}>{t('table_group_advantages')}</h4>
+            <div className={styles['table-wrapper']}>
+              <table className={styles['comparison-table']}>
+                <thead>
+                  <tr>
+                    <th className={styles['col-feature']}>{t('table_header_feature')}</th>
+                    <th className={styles['col-edition']}>App Store</th>
+                    <th className={`${styles['col-edition']} ${styles['col-featured']}`}>Direct ⭐</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tableGroups[3].rows.map((row, idx) => (
+                    <tr key={`adv-${idx}`} className={styles['table-row']}>
+                      <td className={styles['feat-name']}>{row.name}</td>
+                      <td className={styles['feat-cell']}>{renderCell(row.cols[1])}</td>
+                      <td className={`${styles['feat-cell']} ${styles['cell-featured']}`}>{renderCell(row.cols[3])}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* ── Which edition? ── */}
       <h3 className={styles['section-title']}>{t('pricing_choose_title')}</h3>
       <div className={styles['choose-grid']}>
         <div className={styles['choose-card']}>
-          <div className={styles['choose-icon']}><Shield size={24} /></div>
-          <h4>{t('pricing_choose_store_title')}</h4>
+          <div className={styles['choose-header']}>
+            <span className={styles['choose-icon']}><Shield size={20} /></span>
+            <h4>{t('pricing_choose_store_title')}</h4>
+          </div>
           <p>{t('pricing_choose_store_body')}</p>
           <div className={styles['choose-cta']}>
             <MacAppStoreButton lang={lang} height={44} dict={dict} />
           </div>
         </div>
         <div className={`${styles['choose-card']} ${styles['choose-card--featured']}`}>
-          <div className={styles['choose-icon']}><Zap size={24} /></div>
-          <h4>{t('pricing_choose_direct_title')}</h4>
+          <div className={styles['choose-header']}>
+            <span className={styles['choose-icon']}><Zap size={20} /></span>
+            <h4>{t('pricing_choose_direct_title')}</h4>
+          </div>
           <p>{t('pricing_choose_direct_body')}</p>
           <div className={styles['choose-cta']}>
             <Button href={STORE_URL} variant="primary" size="md" target="_blank" rel="noopener noreferrer nofollow">
@@ -247,15 +304,17 @@ export default function PricingPage({ lang = 'en', dict }) {
 
       {/* ── Claim banner ── */}
       <div className={styles['claim-banner']}>
-        <Key size={20} className={styles['claim-icon']} aria-hidden="true" />
-        <div className={styles['claim-text']}>
+        <div className={styles['claim-header']}>
+          <Key size={20} className={styles['claim-icon']} aria-hidden="true" />
           <h4>{t('pricing_claim_title')}</h4>
-          <p>{t('pricing_claim_body')}</p>
         </div>
-        <Button href="/claim" variant="secondary" size="md">
-          {t('pricing_claim_btn')}
-          <ArrowRight size={16} style={{ marginLeft: '6px' }} />
-        </Button>
+        <p className={styles['claim-body']}>{t('pricing_claim_body')}</p>
+        <div className={styles['claim-cta']}>
+          <Button href="/claim" variant="secondary" size="md">
+            {t('pricing_claim_btn')}
+            <ArrowRight size={16} style={{ marginLeft: '6px' }} />
+          </Button>
+        </div>
       </div>
 
     </InfoPageLayout>

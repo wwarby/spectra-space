@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Compres i facturació",
   "terms_sec_2_body": "SpectraSpace Pro està disponible com a compra única a través de l'Apple Mac App Store o directament des del nostre lloc web a través de Lemon Squeezy. Totes les transaccions de la Mac App Store són processades per Apple. Les compres del lloc web són processades per Lemon Squeezy com a Merchant of Record.",
   "terms_sec_3_title": "3. Política de reemborsament",
-  "terms_sec_3_body": "Per a les compres al lloc web, oferim una política de reemborsament de 30 dies sense preguntes. Poseu-vos en contacte amb support@spectraspace.app per sol·licitar un reemborsament. Per a les compres a la Mac App Store, els reemborsaments són gestionats per Apple. Visiteu reportaproblem.apple.com per sol·licitar un reemborsament.",
+  "terms_sec_3_body": "Per a les compres al lloc web, oferim una política de reemborsament de 30 dies sense preguntes. Utilitzeu el nostre {contact_link} per sol·licitar un reemborsament. Per a les compres a la Mac App Store, els reemborsaments són gestionats per Apple. Visiteu reportaproblem.apple.com per sol·licitar un reemborsament.",
   "terms_sec_4_title": "4. Exempció de responsabilitat i responsabilitat",
   "terms_sec_4_body": "El programari es proporciona \"TAL COM ESTÀ\" (\"AS IS\"), sense cap tipus de garantia. En recuperar espai d'emmagatzematge, els fitxers es mouen a la Paperera (Trash) de macOS. SpectraSpace no es fa responsable de la pèrdua accidental de dades o de les supressions derivades de les accions de l'usuari.",
   "license_title": "Acord de llicència",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Quina és la vostra política de reemborsament?",
   "faq_q12_body": "Oferim una política de reemborsament de 30 dies sense preguntes per a les compres realitzades a través del nostre lloc web. Per a les compres a la Mac App Store, els reemborsaments són gestionats per Apple a reportaproblem.apple.com.",
   "faq_q13_title": "Puc utilitzar SpectraSpace en diversos Macs?",
-  "faq_q13_body": "Les claus de llicència comprades al nostre lloc web es poden activar en un màxim de 10 Macs. Si en necessiteu més, envieu un correu electrònic a support@spectraspace.app i us augmentarem el límit. També podeu desactivar una llicència d'una màquina i activar-la en una altra en qualsevol moment.",
+  "faq_q13_body": "Les claus de llicència comprades al nostre lloc web es poden activar en un màxim de 10 Macs. Si en necessiteu més, poseu-vos en contacte amb nosaltres a través del nostre {contact_link} i us augmentarem el límit. Also podeu desactivar una llicència d'una màquina i activar-la en una altra en qualsevol moment.",
   "faq_q14_title": "He comprat SpectraSpace Pro a l'App Store. Puc canviar a la versió de descàrrega directa?",
   "faq_q14_body": "Sí! Si heu comprat Pro a la Mac App Store, podeu reclamar una clau de llicència gratuïta per a l'edició de descàrrega directa. Visiteu spectraspace.app/claim per començar.",
   "btn_buy_direct": "Comprar directe — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Conformitat de la sandbox del Cercador de duplicats: El Cercador de duplicats agora respecta totalment les restriccions de supressió de la sandbox de macOS; els fitxers de sistema i els sincronitzats al núvol que no es poden suprimir no es poden marcar, i les caselles de selecció de grup es desactiven automàticament quan tots els fitxers continguts no es poden suprimir.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Controls de grup millorats: Les caselles de selecció a nivell de grup ara marquen i desmarquen de manera selectiva només els fitxers habilitats (suprimibles) a cada grup de duplicats.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Millores en la infraestructura de desplegament: S'ha actualitzat la configuració del flux de treball de desplegament per optimitzar els entorns de vista prèvia de Vercel.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "formulari de contacte"
 }

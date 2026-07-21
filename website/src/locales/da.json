@@ -52,7 +52,7 @@
   "terms_sec_2_title": "Køb & fakturering",
   "terms_sec_2_body": "SpectraSpace Pro er tilgængelig som et engangskøb via Apple Mac App Store eller direkte fra vores hjemmeside via Lemon Squeezy. Alle Mac App Store-transaktioner behandles af Apple. Køb på hjemmesiden behandles af Lemon Squeezy som vores Merchant of Record.",
   "terms_sec_3_title": "3. Refunderingspolitik",
-  "terms_sec_3_body": "Ved køb på hjemmesiden tilbyder vi en 30-dages fuld returret uden spørgsmål. Kontakt support@spectraspace.app for at anmode om en refundering. For køb i Mac App Store håndteres refunderinger af Apple. Besøg reportaproblem.apple.com for at anmode om en refundering.",
+  "terms_sec_3_body": "Ved køb på hjemmesiden tilbyder vi en 30-dages fuld returret uden spørgsmål. Brug venligst vores {contact_link} til at anmode om en refundering. For køb i Mac App Store håndteres refunderinger af Apple. Besøg reportaproblem.apple.com for at anmode om en refundering.",
   "terms_sec_4_title": "4. Ansvarsfraskrivelse og ansvar",
   "terms_sec_4_body": "Softwaren leveres \"SOM DEN ER\" (\"AS IS\"), uden nogen form for garanti. Frigørelse af lagerplads flytter filer til macOS-papirkurven (Trash). SpectraSpace er ikke ansvarlig for utilsigtet datatab eller sletninger som følge af brugerhandlinger.",
   "license_title": "Licensaftale",
@@ -213,7 +213,7 @@
   "faq_q12_title": "Hvad er jeres refunderingspolitik?",
   "faq_q12_body": "Vi tilbyder en 30-dages fuld returret uden spørgsmål for køb foretaget via vores hjemmeside. For køb i Mac App Store håndteres refunderinger af Apple på reportaproblem.apple.com.",
   "faq_q13_title": "Kan jeg bruge SpectraSpace på flere Macs?",
-  "faq_q13_body": "Licensnøgler købt fra vores hjemmeside kan aktiveres på op til 10 Macs. Hvis du har brug for flere, skal du blot sende en e-mail til support@spectraspace.app, så forhøjer vi din grænse. Du kan også til enhver tid deaktivere en licens fra én maskine og aktivere den på en anden.",
+  "faq_q13_body": "Licensnøgler købt fra vores hjemmeside kan aktiveres på op til 10 Macs. Hvis du har brug for flere, skal du blot kontakte os via vores {contact_link}, så forhøjer vi din grænse. Du kan også til enhver tid deaktivere en licens fra én maskine og aktivere den på en anden.",
   "faq_q14_title": "Jeg købte SpectraSpace Pro i App Store. Kan jeg skifte til versionen til direkte download?",
   "faq_q14_body": "Ja! Hvis du har købt Pro i Mac App Store, du kan gøre krav på en gratis licensnøgle til den direkte download-udgave. Besøg spectraspace.app/claim for at komme i gang.",
   "btn_buy_direct": "Køb direkte — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "Sandbox-overholdelse i Dubletsøgeren: Dubletsøgeren respekterer nu fuldt ud macOS sandbox-sletningsrestriktioner; systemfiler og skysynkroniserede filer, der ikke kan slettes, kan ikke markeres, og gruppemarkeringsfelter deaktiveres automatisk, når alle indeholdte filer ikke kan slettes.",
   "changelog_version_bullet_2_v2026_6_10_beta": "Forbedrede gruppekontroller: Afkrydsningsfelter på gruppeniveau markerer og afmarkerer nu selektivt kun de aktiverede (sletbare) filer i hver dubletgruppe.",
   "changelog_version_bullet_3_v2026_6_10_beta": "Forbedringer af implementeringsinfrastruktur: Opdaterede konfigurationen af implementeringspipelinen for at optimere Vercel-eksempelmiljøer.",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "kontaktformular"
 }

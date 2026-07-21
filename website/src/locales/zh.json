@@ -52,7 +52,7 @@
   "terms_sec_2_title": "购买与账单",
   "terms_sec_2_body": "SpectraSpace 专业版可通过 Apple Mac App Store 一次性购买，或通过 Lemon Squeezy 直接在我们的网站购买。所有 Mac App Store 交易均由 Apple 处理。网站购买由 Lemon Squeezy 作为我们的名义商户 (Merchant of Record) 进行处理。",
   "terms_sec_3_title": "3. 退款政策",
-  "terms_sec_3_body": "对于网站购买，我们提供 30 天无理由退款政策。如需申请退款，请联系 support@spectraspace.app。对于 Mac App Store 购买，退款由 Apple 处理。请访问 reportaproblem.apple.com 申请退款。",
+  "terms_sec_3_body": "对于网站购买，我们提供30天无理由退款政策。请使用我们的{contact_link}申请退款。对于Mac App Store购买，退款由Apple处理。请访问 reportaproblem.apple.com 申请退款。",
   "terms_sec_4_title": "4. 免责声明与责任限制",
   "terms_sec_4_body": "本软件按“原样”（AS IS）提供，不提供任何形式的保证。收回存储空间会将文件移动到 macOS 废纸篓（Trash）目录。SpectraSpace 对因用户操作导致的意外数据丢失或删除不承担任何责任。",
   "license_title": "许可协议",
@@ -213,7 +213,7 @@
   "faq_q12_title": "你们的退款政策是什么？",
   "faq_q12_body": "我们为通过我们网站购买的用户提供 30 天无理由退款政策。对于 Mac App Store 购买，退款由 Apple 在 reportaproblem.apple.com 上处理。",
   "faq_q13_title": "我可以在多台 Mac 上使用 SpectraSpace 吗？",
-  "faq_q13_body": "从我们网站购买的许可密钥最多可在 10 台 Mac 上激活。如果您需要更多，只需发送电子邮件至 support@spectraspace.app，我们将为您提高限制。您也可以随时在一台机器上停用许可并在另一台机器上激活。",
+  "faq_q13_body": "从我们网站购买的授权许可密钥最多可在10台Mac上激活。如果您需要更多，只需通过我们的{contact_link}与我们联系，我们会为您增加限制。您也可以随时在一台机器上停用许可并在另一台机器上激活。",
   "faq_q14_title": "我在 App Store 上购买了 SpectraSpace 专业版。我可以切换到直接下载版本吗？",
   "faq_q14_body": "是的！如果您已在 Mac App Store 上购买了专业版，可以申请直接下载版本的免费许可密钥。请访问 spectraspace.app/claim 开始使用。",
   "btn_buy_direct": "直接购买 — {price}",
@@ -416,5 +416,6 @@
   "changelog_version_bullet_1_v2026_6_10_beta": "重复文件查找器沙盒合规：重复文件查找器现在完全遵守 macOS 沙盒删除限制；无法删除的系统文件和云同步文件将无法被勾选，并且当组内的所有文件都不可删除时，组复选框将自动禁用。",
   "changelog_version_bullet_2_v2026_6_10_beta": "增强的组控制：组级复选框现在可以有选择地仅勾选或取消勾选每个重复组中已启用（可删除）的文件。",
   "changelog_version_bullet_3_v2026_6_10_beta": "部署基础设施改进：更新了部署流水线配置，以优化 Vercel 预览环境。",
-  "changelog_version_bullet_4_v2026_6_10_beta": ""
+  "changelog_version_bullet_4_v2026_6_10_beta": "",
+  "terms_contact_link_text": "联系表单"
 }
