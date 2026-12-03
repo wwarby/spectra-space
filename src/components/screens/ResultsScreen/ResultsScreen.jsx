@@ -2,8 +2,6 @@ import React from "react";
 import { Columns, List, LayoutGrid, PieChart, RefreshCw, Plus } from "lucide-react";
 import { t } from "../../../i18n";
 import useAppStateContext from "../../../providers/useAppStateContext";
-import useProStatus from "../../../providers/useProStatus";
-import useModal from "../../../providers/useModal";
 import ColumnView from "../../organisms/ColumnView/ColumnView";
 import ListView from "../../organisms/ListView/ListView";
 import TreemapView from "../../organisms/TreemapView/TreemapView";
@@ -23,8 +21,6 @@ export default function ResultsScreen() {
     setCheckedItems,
     handle
   } = useAppStateContext();
-  const { isPro } = useProStatus();
-  const modal = useModal();
 
   if (!scanResult) return null;
 
@@ -45,8 +41,6 @@ export default function ResultsScreen() {
       <div className={styles.mainViewArea}>
         {/* View mode toggle */}
         <div className={styles.viewToggleBar}>
-
-
           <div className={styles.viewToggle}>
             <button
               className={`${styles.viewToggleBtn} ${viewMode === "column" ? styles.viewToggleActive : ""}`}
@@ -67,24 +61,22 @@ export default function ResultsScreen() {
               <span className={styles.viewToggleLabel}>{t("view_list")}</span>
             </button>
             <button
-              className={`${styles.viewToggleBtn} ${viewMode === "treemap" ? styles.viewToggleActive : ""} ${!isPro ? styles.proLockedBtn : ""}`}
-              onClick={() => isPro ? handle.handleViewModeChange("treemap") : modal.open("upgrade")}
+              className={`${styles.viewToggleBtn} ${viewMode === "treemap" ? styles.viewToggleActive : ""}`}
+              onClick={() => handle.handleViewModeChange("treemap")}
               title={t("view_treemap")}
               aria-pressed={viewMode === "treemap"}
             >
               <LayoutGrid size={14} aria-hidden="true" />
               <span className={styles.viewToggleLabel}>{t("view_treemap")}</span>
-              {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
             </button>
             <button
-              className={`${styles.viewToggleBtn} ${viewMode === "sunburst" ? styles.viewToggleActive : ""} ${!isPro ? styles.proLockedBtn : ""}`}
-              onClick={() => isPro ? handle.handleViewModeChange("sunburst") : modal.open("upgrade")}
+              className={`${styles.viewToggleBtn} ${viewMode === "sunburst" ? styles.viewToggleActive : ""}`}
+              onClick={() => handle.handleViewModeChange("sunburst")}
               title={t("view_sunburst")}
               aria-pressed={viewMode === "sunburst"}
             >
               <PieChart size={14} aria-hidden="true" />
               <span className={styles.viewToggleLabel}>{t("view_sunburst")}</span>
-              {!isPro && <span className={styles.proBadgeLabel}>{t("pro_badge")}</span>}
             </button>
           </div>
 

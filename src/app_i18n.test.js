@@ -89,7 +89,6 @@ describe("Shared i18n whitelist utility", () => {
   it("exports a SHARED_VALUES_WHITELIST Set with known brand names", () => {
     expect(SHARED_VALUES_WHITELIST).toBeInstanceOf(Set);
     expect(SHARED_VALUES_WHITELIST.has("SpectraSpace")).toBe(true);
-    expect(SHARED_VALUES_WHITELIST.has("Pro")).toBe(true);
   });
 
   it("exports ALLOWED_IDENTICAL_BY_KEY map with correct structure", () => {
@@ -99,7 +98,7 @@ describe("Shared i18n whitelist utility", () => {
 
   it("isAllowedIdentical allows whitelisted values", () => {
     expect(isAllowedIdentical("SpectraSpace", "some_key", "de")).toBe(true);
-    expect(isAllowedIdentical("Pro", "some_key", "fr")).toBe(true);
+    expect(isAllowedIdentical("macOS", "some_key", "fr")).toBe(true);
   });
 
   it("isAllowedIdentical allows key+lang specific exceptions", () => {

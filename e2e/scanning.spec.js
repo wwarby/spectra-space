@@ -11,7 +11,6 @@ test.describe('Scanning Screen', () => {
     await context.addInitScript(() => {
       if (!window.__mockInvokes) window.__mockInvokes = {};
       window.__mockInvokes['get_home_dir'] = () => Promise.resolve('/Users/mock-user');
-      window.__mockInvokes['check_directory_read_permission'] = () => Promise.resolve(true);
       window.__mockInvokes['get_disk_space'] = () => Promise.resolve({ available: 200000000000, total: 500000000000 });
       window.__mockInvokes['start_scan'] = () => new Promise(() => {}); // never resolves
       window.__mockInvokes['cancel_scan'] = () => {
@@ -38,7 +37,6 @@ test.describe('Scanning Screen', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'false');
-      localStorage.setItem('spectra-space-pro', 'false');
     });
     await page.reload();
     await page.waitForTimeout(1000);
@@ -95,7 +93,7 @@ test.describe('Scanning Screen', () => {
     expect(cancelCalled).toBe(true);
     expect(clearCalled).toBe(true);
 
-    await expect(page.locator('div[class*="proUpgradeNudgeBanner"]')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('div[class*="welcomeScreen"]')).toBeVisible({ timeout: 5000 });
   });
 
   // -----------------------------------------------------------------------
@@ -113,7 +111,6 @@ test.describe('Scanning Screen', () => {
       // Navigate to root before setting localStorage to avoid SecurityError
       await page.goto('/');
       await page.evaluate((mockPath) => {
-        localStorage.setItem('spectra-space-pro', 'true');
         localStorage.setItem('spectra-space-mock-select-dir', mockPath);
       }, testCase.path);
 

@@ -3,10 +3,8 @@ import { renderHook, act } from "@testing-library/react";
 import useDuplicateFinder, { SIZE_STEPS } from "./useDuplicateFinder";
 
 // Mock dependencies
-vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
 vi.mock("../utils", () => ({
-  invoke: vi.fn().mockResolvedValue([]),
-  isPathUndeletable: vi.fn().mockReturnValue(false)
+  invoke: vi.fn().mockResolvedValue([])
 }));
 vi.mock("../i18n", () => ({
   t: vi.fn((key) => key) // returns key name as translation

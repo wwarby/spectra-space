@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-import * as Sentry from "@sentry/react";
-import { invoke, isPathUndeletable } from "../utils";
+import { invoke } from "../utils";
 
 export default function useKeyboardShortcuts({ appState }) {
   const {
@@ -9,7 +8,6 @@ export default function useKeyboardShortcuts({ appState }) {
     navigationPath,
     scanResult,
     viewMode,
-    isSandboxed,
     handle,
   } = appState;
 
@@ -32,7 +30,6 @@ export default function useKeyboardShortcuts({ appState }) {
             invoke("quicklook_preview", { path: targetItem.path }).catch(
               (err) => {
                 console.error("Failed to run QuickLook:", err);
-                Sentry.captureException(err);
               }
             );
           }
@@ -45,24 +42,6 @@ export default function useKeyboardShortcuts({ appState }) {
         const items = checkedItems;
 
         if ((state === "results" || state === "duplicate-finder") && items.length > 0) {
-          const isMulti = items.length > 1;
-          const hasUndeletable = items.some((x) => isPathUndeletable(x.path, isSandboxed));
-          const isSingleUndeletable = !isMulti && isPathUndeletable(items[0].path, isSandboxed);
-
-          if (isSingleUndeletable) {
-            e.preventDefault();
-            invoke("quicklook_item", { paths: [items[0].path] }).catch((err) => {
-              console.error("Failed to reveal item in Finder:", err);
-              Sentry.captureException(err);
-            });
-            return;
-          }
-
-          if (hasUndeletable) {
-            e.preventDefault();
-            return;
-          }
-
           if (state === "results") {
             const hasBlockedNode = items.some(
               (x) =>
@@ -148,5 +127,5 @@ export default function useKeyboardShortcuts({ appState }) {
       window.removeEventListener("keydown", handleKeyDown);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scanState, checkedItems, navigationPath, scanResult, viewMode, isSandboxed]);
+  }, [scanState, checkedItems, navigationPath, scanResult, viewMode]);
 }

@@ -1,10 +1,7 @@
 import React, { useState, useRef, useLayoutEffect } from "react";
-import { CheckSquare, Square, Info, ExternalLink } from "lucide-react";
+import { CheckSquare, Square } from "lucide-react";
 import { t } from "../../../i18n";
-import { formatBytes, formatDate, isPathUndeletable, invoke } from "../../../utils";
-import useAppStateContext from "../../../providers/useAppStateContext";
-import Tooltip from "../../atoms/Tooltip/Tooltip";
-import tooltipStyles from "../../atoms/Tooltip/Tooltip.module.css";
+import { formatBytes, formatDate } from "../../../utils";
 import styles from "../../screens/DuplicateFinderScreen/DuplicateFinderScreen.module.css";
 
 function PathRenderer({ path, isExpanded, onToggleExpandPath }) {
@@ -97,31 +94,23 @@ export default function DuplicateGroupCard({
   onContextMenu,
   style
 }) {
-  const { isSandboxed } = useAppStateContext();
   const representative = group.files[0];
-  const deletableFiles = group.files.filter(f => !isPathUndeletable(f.path, isSandboxed));
-  const isGroupDisabled = deletableFiles.length === 0;
-  const allChecked = !isGroupDisabled && deletableFiles.every(f => selectedPaths.has(f.path));
+  const allChecked = group.files.every(f => selectedPaths.has(f.path));
   const groupWasted = group.size * (group.files.length - 1);
 
   const handle = {
     groupClick() {
-      if (isGroupDisabled) return;
       onToggleGroup(group);
     },
     fileClick(path) {
-      if (isPathUndeletable(path, isSandboxed)) return;
       onToggleFile(path);
     }
   };
-
-
 
   const fileRows = group.files.map((file, fIdx) => {
     const isSelected = selectedPaths.has(file.path);
     const isOriginal = fIdx === 0 && !isSelected;
     const isExpanded = expandedPaths && expandedPaths.has(file.path);
-    const undeletable = isPathUndeletable(file.path, isSandboxed);
     const rowClass = `${styles.fileRow} ${isSelected ? styles.fileRowSelected : ""} ${isOriginal ? styles.originalRow : ""} ${isExpanded ? styles.fileRowExpanded : ""}`;
 
     return (
@@ -135,7 +124,7 @@ export default function DuplicateGroupCard({
           onContextMenu && onContextMenu(file, group, e);
         }}
       >
-        <div className={`${styles.fileCheckbox} ${undeletable ? styles.disabledCheckbox : ""}`}>
+        <div className={styles.fileCheckbox}>
           {isSelected ? (
             <CheckSquare size={16} className={styles.checkboxIconChecked} />
           ) : (
@@ -153,29 +142,6 @@ export default function DuplicateGroupCard({
           {isOriginal && (
             <span className={styles.originalBadge}>{t("keep_original")}</span>
           )}
-          {undeletable && (
-            <Tooltip
-              content={
-                <div className={tooltipStyles.tooltipContentWithIcon}>
-                  <Info size={18} aria-hidden="true" />
-                  <span>{t("tooltip_undeletable_single", { thisItem: t("this_file_tooltip") })}</span>
-                </div>
-              }
-            >
-              <button
-                className={styles.revealDeleteBtn}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  invoke("quicklook_item", { paths: [file.path] }).catch(err => {
-                    console.error("Failed to reveal item:", err);
-                  });
-                }}
-              >
-                <ExternalLink size={12} aria-hidden="true" />
-                <span>{t("reveal_in_finder_to_delete")}</span>
-              </button>
-            </Tooltip>
-          )}
           <span className={styles.fileDate}>{formatDate(file.modified * 1000)}</span>
         </div>
       </div>
@@ -185,7 +151,7 @@ export default function DuplicateGroupCard({
   return (
     <div className={styles.groupCard} style={style}>
       <div className={styles.groupHeader} onClick={handle.groupClick}>
-        <div className={`${styles.groupHeaderCheckbox} ${isGroupDisabled ? styles.disabledCheckbox : ""}`}>
+        <div className={styles.groupHeaderCheckbox}>
           {allChecked ? (
             <CheckSquare size={16} className={styles.checkboxIconChecked} />
           ) : (

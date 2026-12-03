@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import { chromium } from '@playwright/test';
 import { execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
@@ -46,11 +46,10 @@ import path from 'path';
   console.log('Navigating to http://localhost:1420 ...');
   await page.goto('http://localhost:1420');
   
-  // Enable both demo data and PRO mode in localStorage
-  console.log('Enabling demo data and PRO mode...');
+  // Enable demo data
+  console.log('Enabling demo data...');
   await page.evaluate(() => {
     localStorage.setItem('spectra-space-demo-data', 'true');
-    localStorage.setItem('spectra-space-pro', 'true');
   });
   await page.reload();
   await page.waitForTimeout(1000);

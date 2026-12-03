@@ -3,9 +3,7 @@ import { renderHook, act } from "@testing-library/react";
 import useTrashActions, { syncPathWithTree } from "./useTrashActions";
 import * as utils from "../utils";
 
-// Mock Sentry and Tauri IPC
-vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
-
+// Mock Tauri IPC
 const { mockInvoke } = vi.hoisted(() => ({
   mockInvoke: vi.fn().mockResolvedValue(undefined)
 }));
@@ -57,9 +55,6 @@ function makeTrashProps(overrides = {}) {
   const demoData = {
     useDemoDataRef: { current: overrides.useDemoData ?? false }
   };
-  const telemetry = overrides.telemetry ?? {
-    trackDeletion: vi.fn()
-  };
 
   return {
     checkedItems,
@@ -74,8 +69,7 @@ function makeTrashProps(overrides = {}) {
     viewPathsRef,
     scanResultRef,
     navigationPathRef,
-    demoData,
-    telemetry
+    demoData
   };
 }
 
@@ -250,11 +244,11 @@ describe("useTrashActions - executeActualTrash", () => {
     expect(mockInvoke).toHaveBeenCalledWith("trash_items", {
       paths: ["/Users/testuser/Downloads/file.txt"]
     });
-    expect(props.telemetry.trackDeletion).toHaveBeenCalledWith(fileNode);
     expect(props.setScanResult).toHaveBeenCalled();
   });
 
   it("handles invoke errors gracefully and does not update local tree", async () => {
+    const alertSpy = vi.spyOn(window, "alert").mockImplementation(() => {});
     mockInvoke.mockRejectedValue(new Error("Mock invoke failure"));
     const fileNode = { path: "/Users/testuser/Downloads/file.txt", size: 100 };
     const rootNode = {
@@ -276,6 +270,7 @@ describe("useTrashActions - executeActualTrash", () => {
 
     expect(mockInvoke).toHaveBeenCalled();
     expect(props.setScanResult).not.toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalled();
   });
 
   it("handles local deletion errors gracefully", async () => {

@@ -1,10 +1,11 @@
 /* SpectraSpace Global Styles & Variables - Deep Cosmic Theme */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+@import url('@fontsource-variable/plus-jakarta-sans');
+@import url('@fontsource-variable/space-grotesk');
 
 :root {
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'Space Grotesk', monospace;
+  --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
+  --font-mono: 'Space Grotesk Variable', monospace;
 
   /* Colors */
   --bg-deep: #07070c;

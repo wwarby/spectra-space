@@ -1,14 +1,10 @@
 use std::sync::Mutex;
-use tauri::{AppHandle, Manager};
 use tauri::menu::{CheckMenuItem, MenuItem};
+use tauri::{AppHandle, Manager};
 
 pub struct AppMenuState {
     pub move_to_trash_item: Mutex<Option<MenuItem<tauri::Wry>>>,
-    pub select_folder_item: Mutex<Option<MenuItem<tauri::Wry>>>,
-    pub scan_whole_disk_item: Mutex<Option<MenuItem<tauri::Wry>>>,
-    pub pro_unlocked_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
     pub demo_data_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
-    pub sandbox_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
     pub open_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
     pub reveal_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
     pub quick_view_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
@@ -19,11 +15,7 @@ impl AppMenuState {
     pub fn new() -> Self {
         Self {
             move_to_trash_item: Mutex::new(None),
-            select_folder_item: Mutex::new(None),
-            scan_whole_disk_item: Mutex::new(None),
-            pro_unlocked_item: Mutex::new(None),
             demo_data_item: Mutex::new(None),
-            sandbox_item: Mutex::new(None),
             open_menu_item: Mutex::new(None),
             reveal_menu_item: Mutex::new(None),
             quick_view_menu_item: Mutex::new(None),
@@ -35,7 +27,7 @@ impl AppMenuState {
 #[tauri::command]
 pub fn update_menu_state(app: AppHandle, has_selection: bool, has_single_selection: bool) {
     let state = app.state::<AppMenuState>();
-    
+
     let trash_item = {
         let guard = state.move_to_trash_item.lock().unwrap();
         guard.clone()
@@ -74,34 +66,6 @@ pub fn update_menu_state(app: AppHandle, has_selection: bool, has_single_selecti
     };
     if let Some(item) = copy_path_item {
         let _ = item.set_enabled(has_single_selection);
-    }
-}
-
-#[tauri::command]
-pub fn update_pro_status(app: AppHandle, is_pro: bool) {
-    let state = app.state::<AppMenuState>();
-    let select_folder = {
-        let guard = state.select_folder_item.lock().unwrap();
-        guard.clone()
-    };
-    if let Some(item) = select_folder {
-        let _ = item.set_enabled(true);
-    }
-    let scan_disk = {
-        let guard = state.scan_whole_disk_item.lock().unwrap();
-        guard.clone()
-    };
-    if let Some(item) = scan_disk {
-        let _ = item.set_enabled(true);
-    }
-
-    // Update CheckMenuItem states
-    let pro_unlocked_item = {
-        let guard = state.pro_unlocked_item.lock().unwrap();
-        guard.clone()
-    };
-    if let Some(item) = pro_unlocked_item {
-        let _ = item.set_checked(is_pro);
     }
 }
 

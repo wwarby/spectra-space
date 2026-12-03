@@ -1,16 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook } from "@testing-library/react";
 
-vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
-
-const { mockInvoke, mockIsPathUndeletable } = vi.hoisted(() => ({
-  mockInvoke: vi.fn().mockResolvedValue(undefined),
-  mockIsPathUndeletable: vi.fn().mockReturnValue(false)
+const { mockInvoke } = vi.hoisted(() => ({
+  mockInvoke: vi.fn().mockResolvedValue(undefined)
 }));
 
 vi.mock("../utils", () => ({
-  invoke: mockInvoke,
-  isPathUndeletable: mockIsPathUndeletable
+  invoke: mockInvoke
 }));
 
 import useKeyboardShortcuts from "./useKeyboardShortcuts";
@@ -39,7 +35,6 @@ function makeAppState(overrides = {}) {
     navigationPath: overrides.navigationPath ?? [],
     scanResult: overrides.scanResult ?? null,
     viewMode: overrides.viewMode ?? "column",
-    isSandboxed: overrides.isSandboxed ?? false,
     handle: {
       triggerTrash: vi.fn(),
       selectAllInActiveColumn: vi.fn(),
@@ -64,7 +59,6 @@ function dispatchKey(key, options = {}) {
 describe("useKeyboardShortcuts — Delete/Backspace key", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockIsPathUndeletable.mockReturnValue(false);
   });
 
   it("calls triggerTrash when Delete is pressed in results state with non-root items", () => {
@@ -239,37 +233,6 @@ describe("useKeyboardShortcuts — additional cases", () => {
     dispatchKey(" ");
 
     expect(mockInvoke).not.toHaveBeenCalled();
-  });
-
-  it("invokes quicklook_item (reveal in Finder) if path is undeletable and single-selected", () => {
-    mockIsPathUndeletable.mockReturnValue(true);
-    const file = { path: "/System/Library/file", is_dir: false };
-    const appState = makeAppState({
-      scanState: "results",
-      checkedItems: [file]
-    });
-
-    hookWith(() => useKeyboardShortcuts({ appState }));
-    dispatchKey("Delete");
-
-    expect(mockInvoke).toHaveBeenCalledWith("quicklook_item", { paths: [file.path] });
-    expect(appState.handle.triggerTrash).not.toHaveBeenCalled();
-  });
-
-  it("does nothing on Delete if there are undeletable paths in a multi-selection", () => {
-    mockIsPathUndeletable.mockImplementation((path) => path.startsWith("/System"));
-    const file1 = { path: "/System/file1", is_dir: false };
-    const file2 = { path: "/Users/file2", is_dir: false };
-    const appState = makeAppState({
-      scanState: "results",
-      checkedItems: [file1, file2]
-    });
-
-    hookWith(() => useKeyboardShortcuts({ appState }));
-    dispatchKey("Delete");
-
-    expect(appState.handle.triggerTrash).not.toHaveBeenCalled();
-    expect(mockInvoke).not.toHaveBeenCalledWith("quicklook_item", expect.any(Object));
   });
 
   it("triggers duplicate cleanup Clean trigger when Backspace is pressed in duplicate-finder", () => {

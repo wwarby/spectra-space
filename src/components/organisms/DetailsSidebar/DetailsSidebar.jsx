@@ -1,27 +1,17 @@
 import React from "react";
-import { Folder, File, Trash2, HardDrive, Info } from "lucide-react";
+import { Folder, File, Trash2, HardDrive } from "lucide-react";
 import { t } from "../../../i18n";
-import { formatBytes, formatDate, deduplicateCheckedItems, invoke, isPathUndeletable } from "../../../utils";
-import useAppStateContext from "../../../providers/useAppStateContext";
+import { formatBytes, formatDate, deduplicateCheckedItems } from "../../../utils";
 import DistributionChart from "../../molecules/DistributionChart/DistributionChart";
-import Tooltip from "../../atoms/Tooltip/Tooltip";
 import styles from "./DetailsSidebar.module.css";
-import tooltipStyles from "../../atoms/Tooltip/Tooltip.module.css";
 
 
 export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTrash, hideDeleteBtn }) {
-  const { isSandboxed } = useAppStateContext();
-
   if (!checkedItems || checkedItems.length === 0) return null;
 
   const handle = {
     triggerTrash: () => {
       if (onTriggerTrash) onTriggerTrash(checkedItems);
-    },
-    revealInFinder: (path) => {
-      invoke("quicklook_item", { paths: [path] }).catch((err) => {
-        console.error("Failed to reveal item in Finder:", err);
-      });
     }
   };
 
@@ -32,13 +22,6 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
     : checkedItems[0].size;
 
   const isOverhead = !isMultiSelect && checkedItems[0].path === "/[System Overhead]";
-
-  const hasUndeletable = checkedItems.some(item => isPathUndeletable(item.path, isSandboxed));
-  const isSingleUndeletable = !isMultiSelect && isPathUndeletable(checkedItems[0].path, isSandboxed);
-
-  const thisItem = !isMultiSelect && checkedItems[0]
-    ? (checkedItems[0].is_dir ? t("this_folder_tooltip") : t("this_file_tooltip"))
-    : "";
 
   return (
     <div className={styles.detailsSidebar}>
@@ -164,46 +147,12 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
       {/* Delete button (block deleting root scan path or system overhead) */}
       {!hideDeleteBtn && checkedItems.every(x => x.path !== scanResult.path && x.path !== "/[System Overhead]" && !x.path.endsWith("/[Other]")) && (
         <div className={styles.actionButtons}>
-          {isSingleUndeletable ? (
-            <Tooltip
-              content={
-                <div className={tooltipStyles.tooltipContentWithIcon}>
-                  <Info size={18} aria-hidden="true" />
-                  <span>{t("tooltip_undeletable_single", { thisItem })}</span>
-                </div>
-              }
-            >
-              <button
-                className={styles.trashBtn}
-                onClick={() => handle.revealInFinder(checkedItems[0].path)}
-              >
-                <Trash2 size={16} aria-hidden="true" />
-                {t("reveal_in_finder_to_delete")}
-              </button>
-            </Tooltip>
-          ) : (
-            <Tooltip
-              content={
-                hasUndeletable ? (
-                  <div className={tooltipStyles.tooltipContentWithIcon}>
-                    <Info size={18} aria-hidden="true" />
-                    <span>{t("tooltip_undeletable_multiple")}</span>
-                  </div>
-                ) : null
-              }
-            >
-              <button
-                className={styles.trashBtn}
-                onClick={handle.triggerTrash}
-                disabled={hasUndeletable}
-              >
-                <Trash2 size={16} aria-hidden="true" />
-                {isMultiSelect 
-                  ? t("move_items_to_trash", { count: checkedItems.length }) 
-                  : t("move_to_trash")}
-              </button>
-            </Tooltip>
-          )}
+          <button className={styles.trashBtn} onClick={handle.triggerTrash}>
+            <Trash2 size={16} aria-hidden="true" />
+            {isMultiSelect
+              ? t("move_items_to_trash", { count: checkedItems.length })
+              : t("move_to_trash")}
+          </button>
         </div>
       )}
     </div>

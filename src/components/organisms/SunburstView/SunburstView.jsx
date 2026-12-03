@@ -117,7 +117,7 @@ export default function SunburstView({
     // Target displaying at least 12 items (or all items if total items < 12)
     const l1TargetCount = Math.min(sortedChildren.length, 12);
 
-    let l1Display = [];
+    let l1Display;
     if (l1Large.length >= l1TargetCount) {
       l1Display = l1Large.slice(0, 40);
     } else {
@@ -181,7 +181,7 @@ export default function SunburstView({
           const l2Large = l2Children.filter(c => c.size >= minL2Size);
           const l2TargetCount = Math.min(l2Children.length, 8);
 
-          let l2Display = [];
+          let l2Display;
           if (l2Large.length >= l2TargetCount) {
             l2Display = l2Large.slice(0, 25);
           } else {
@@ -286,7 +286,7 @@ export default function SunburstView({
 
     executeReveal: () => {
       if (!contextMenu) return;
-      invoke("quicklook_item", { path: contextMenu.item.path }).catch((err) => {
+      invoke("quicklook_item", { paths: [contextMenu.item.path] }).catch((err) => {
         console.error("Failed to reveal item in Finder:", err);
       });
       setContextMenu(null);
@@ -465,10 +465,10 @@ export default function SunburstView({
   });
 
   // Calculate info displayed in the center hole
-  let centerLabel = "";
-  let centerSize = formatBytes(currentNode.size);
-  let centerPercent = "";
-  let centerMeta = "";
+  let centerLabel;
+  let centerSize;
+  let centerPercent;
+  let centerMeta;
   let isDisplayingGoUp = false;
 
   if (isCenterHovered && canGoUp && parentNode) {
@@ -476,7 +476,7 @@ export default function SunburstView({
     centerLabel = t("back");
     centerSize = parentNode.path === "/[System Overhead]" ? t("unscanned_space") : parentNode.path?.endsWith("/[Other]") ? t("other") : parentNode.name;
     centerPercent = "";
-    centerMeta = t("reveal_in_finder");
+    centerMeta = "";
   } else if (hoveredNode) {
     centerLabel = hoveredNode.path === "/[System Overhead]" ? t("unscanned_space") : hoveredNode.path?.endsWith("/[Other]") ? t("other") : hoveredNode.name;
     const actualHoveredSize = hoveredNode.actualSize !== undefined ? hoveredNode.actualSize : hoveredNode.size;

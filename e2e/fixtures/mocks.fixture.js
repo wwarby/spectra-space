@@ -70,29 +70,9 @@ export const test = base.extend({
       window.__invokes = [];
       window.__mockEventListeners = {};
 
-      window.__mockInvokes['check_app_sandboxed'] = () => Promise.resolve(false);
       window.__mockInvokes['get_home_dir'] = () => Promise.resolve('/Users/mock-user');
-      window.__mockInvokes['check_directory_read_permission'] = () => Promise.resolve(true);
       window.__mockInvokes['get_disk_space'] = () => Promise.resolve({ available: 200000000000, total: 500000000000 });
-      window.__mockInvokes['update_pro_status'] = () => Promise.resolve();
       window.__mockInvokes['update_menu_state'] = () => Promise.resolve();
-      window.__mockInvokes['fetch_pro_price'] = () => Promise.resolve();
-      window.__mockInvokes['get_license_status'] = () => {
-        const isProVal = localStorage.getItem('spectra-space-pro') === 'true';
-        if (isProVal) {
-          return Promise.resolve({
-            key: 'SPECT-RAVAL-IDKEY-12345-67890',
-            status: 'active',
-            validated_at: Math.floor(Date.now() / 1000)
-          });
-        }
-        return Promise.resolve(null);
-      };
-      window.__mockInvokes['get_system_telemetry'] = () => Promise.resolve({
-        os_version: 'macOS 12.0',
-        device_model: 'MacBook Pro',
-        device_arch: 'arm64'
-      });
       window.__mockInvokes['plugin:app|version'] = () => Promise.resolve('0.1.45');
       window.__mockInvokes['plugin:event|listen'] = () => Promise.resolve(Math.floor(Math.random() * 1000000));
       window.__mockInvokes['plugin:event|unlisten'] = () => Promise.resolve();

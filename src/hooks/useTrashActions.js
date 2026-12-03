@@ -1,4 +1,4 @@
-import * as Sentry from "@sentry/react";
+import { t } from "../i18n";
 import { invoke } from "../utils";
 import { removePathAndRecalculate, deduplicateCheckedItems, isBlockedPath, shouldShowSternWarning } from "../utils";
 
@@ -35,13 +35,13 @@ export function syncPathWithTree(pathArr, newTree) {
 export default function useTrashActions({
   checkedItems, setCheckedItems,
   scanResult, setScanResult,
-  navigationPath, setNavigationPath,
+  setNavigationPath,
   viewMode,
   // Refs
   homePathRef, modalRef, viewPathsRef,
   scanResultRef, navigationPathRef,
   // External
-  demoData, telemetry
+  demoData
 }) {
   return {
     triggerTrash: (items = checkedItems) => {
@@ -86,32 +86,35 @@ export default function useTrashActions({
           for (const p of paths) {
             updatedTree = removePathAndRecalculate(updatedTree, p);
           }
-          setScanResult(updatedTree);
         }
-
-        if (updatedTree) {
-          const syncedNavPath = syncPathWithTree(navigationPathRef.current, updatedTree);
-          setNavigationPath(syncedNavPath);
-          setCheckedItems(syncedNavPath.length > 0 ? [syncedNavPath[syncedNavPath.length - 1]] : []);
-
-          viewPathsRef.current.column = syncPathWithTree(viewPathsRef.current.column, updatedTree);
-          viewPathsRef.current.list = syncPathWithTree(viewPathsRef.current.list, updatedTree);
-          viewPathsRef.current.treemap = syncPathWithTree(viewPathsRef.current.treemap, updatedTree);
-          viewPathsRef.current.sunburst = syncPathWithTree(viewPathsRef.current.sunburst, updatedTree);
-
-          viewPathsRef.current[viewMode] = syncedNavPath;
-        } else {
-          setNavigationPath([]);
-          setCheckedItems([]);
-          viewPathsRef.current = { column: [], list: [], treemap: [], sunburst: [] };
-        }
+        applyUpdatedTree(updatedTree);
       } catch (err) {
         console.error("Error trashing paths:", err);
-        Sentry.captureException(err);
         throw err;
       }
     }
   };
+
+  // Shows the tree left after a deletion and keeps every view's path pointing into it
+  function applyUpdatedTree(updatedTree) {
+    setScanResult(updatedTree);
+
+    if (!updatedTree) {
+      setNavigationPath([]);
+      setCheckedItems([]);
+      viewPathsRef.current = { column: [], list: [], treemap: [], sunburst: [] };
+      return;
+    }
+
+    const syncedNavPath = syncPathWithTree(navigationPathRef.current, updatedTree);
+    setNavigationPath(syncedNavPath);
+    setCheckedItems([syncedNavPath[syncedNavPath.length - 1]]);
+
+    for (const mode of ["column", "list", "treemap", "sunburst"]) {
+      viewPathsRef.current[mode] = syncPathWithTree(viewPathsRef.current[mode], updatedTree);
+    }
+    viewPathsRef.current[viewMode] = syncedNavPath;
+  }
 
   function performLocalDeletion(itemsToDelete) {
     try {
@@ -119,18 +122,11 @@ export default function useTrashActions({
 
       for (const item of itemsToDelete) {
         updatedTree = removePathAndRecalculate(updatedTree, item.path);
-        if (telemetry) telemetry.trackDeletion(item);
       }
 
-      setScanResult(updatedTree);
-
-      const syncedNavPath = syncPathWithTree(navigationPathRef.current || navigationPath, updatedTree);
-      setNavigationPath(syncedNavPath);
-      setCheckedItems(syncedNavPath.length > 0 ? [syncedNavPath[syncedNavPath.length - 1]] : []);
-
+      applyUpdatedTree(updatedTree);
     } catch (err) {
       console.error("Error updating tree after trash operation:", err);
-      Sentry.captureException(err);
     }
   }
 
@@ -145,7 +141,7 @@ export default function useTrashActions({
         await invoke("trash_items", { paths });
       } catch (err) {
         console.error("Failed to move items to Trash:", err);
-        Sentry.captureException(err);
+        alert(t("err_deleting_items"));
         return;
       }
     }

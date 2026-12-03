@@ -38,29 +38,6 @@
   text-align: left;
 }
 
-.settingsBtn {
-  margin-left: auto;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: rgb(255 255 255 / 4%);
-  border: 1px solid rgb(255 255 255 / 8%);
-  border-radius: 8px;
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.settingsBtn:hover {
-  background: rgb(255 255 255 / 9%);
-  border-color: rgb(99 102 241 / 40%);
-  color: var(--text-primary);
-}
-
 .welcomeLogoBox {
   display: flex;
   align-items: center;
@@ -180,40 +157,6 @@
   color: var(--text-secondary);
 }
 
-.emptyTrashBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: rgb(239 68 68 / 8%);
-  border: 1px solid rgb(239 68 68 / 20%);
-  border-radius: 8px;
-  color: #ef4444;
-  padding: 8px 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.emptyTrashBtn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  border-color: rgb(255 255 255 / 4%);
-  color: var(--text-secondary);
-  background: rgb(255 255 255 / 1%);
-}
-
-.emptyTrashBtn:hover:not(:disabled) {
-  background: rgb(239 68 68 / 16%);
-  border-color: rgb(239 68 68 / 40%);
-  transform: translateY(-1px);
-}
-
-.spinner {
-  animation: spin 1s linear infinite;
-}
-
 @keyframes spin {
   100% {
     transform: rotate(360deg);
@@ -227,10 +170,6 @@
   gap: 14px;
   width: 100%;
   margin-top: 8px;
-}
-
-.errorText {
-  color: var(--accent-pink) !important;
 }
 
 .selectBtn {
@@ -260,20 +199,6 @@
 
 .selectBtn:active {
   transform: scale(0.985);
-}
-
-.proLockedBtn {
-  background: rgb(255 255 255 / 2%) !important;
-  border: 1px solid rgb(255 255 255 / 5%) !important;
-  box-shadow: none !important;
-  color: var(--text-secondary) !important;
-}
-
-.proLockedBtn:hover {
-  background: rgb(255 255 255 / 5%) !important;
-  border-color: rgb(99 102 241 / 25%) !important;
-  color: var(--text-primary) !important;
-  transform: scale(1.01) !important;
 }
 
 .selectBtnMediumDark {
@@ -312,126 +237,6 @@
   box-shadow: 0 4px 20px rgb(6 182 212 / 20%);
 }
 
-.proBadgeLabel {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
-  padding: 2px 6px;
-  border-radius: 4px;
-  color: white;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgb(236 72 153 / 30%);
-}
-
-
-
-.proUpgradeNudgeBanner {
-  margin-top: 12px;
-  width: 100%;
-  padding: 14px 16px;
-  background: linear-gradient(135deg, rgb(139 92 246 / 8%), rgb(236 72 153 / 4%));
-  border: 1px solid rgb(139 92 246 / 25%);
-  border-radius: 14px;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  text-align: left;
-  box-sizing: border-box;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgb(0 0 0 / 15%);
-}
-
-.proUpgradeNudgeBanner::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 70% 30%, rgb(139 92 246 / 10%) 0%, transparent 60%);
-  pointer-events: none;
-  transition: transform 0.5s ease;
-}
-
-.proUpgradeNudgeBanner:hover {
-  background: linear-gradient(135deg, rgb(139 92 246 / 12%), rgb(236 72 153 / 6%));
-  border-color: rgb(139 92 246 / 50%);
-  box-shadow: 0 8px 30px rgb(139 92 246 / 16%), 0 0 0 1px rgb(139 92 246 / 35%);
-}
-
-.nudgeHeader {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-  position: relative;
-  z-index: 1;
-}
-
-.nudgeIcon {
-  color: var(--accent-pink);
-  filter: drop-shadow(0 0 4px rgb(236 72 153 / 40%));
-}
-
-.proUpgradeTitle {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 0.5px;
-}
-
-.nudgePill {
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding: 2px 8px;
-  border-radius: 100px;
-  background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
-  color: white;
-  margin-left: auto;
-  box-shadow: 0 2px 8px rgb(236 72 153 / 30%);
-}
-
-.nudgeBulletPoints {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px 16px;
-  position: relative;
-  z-index: 1;
-}
-
-.nudgeBulletPoints li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  transition: color 0.2s ease;
-}
-
-.proUpgradeNudgeBanner:hover .nudgeBulletPoints li {
-  color: var(--text-primary);
-}
-
-.bulletCheck {
-  color: var(--accent-cyan);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgb(34 211 238 / 10%);
-  padding: 4px;
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgb(34 211 238 / 15%);
-}
-
 .errorMessage {
   background: rgb(239 68 68 / 10%);
   border: 1px solid rgb(239 68 68 / 30%);
@@ -442,9 +247,4 @@
   width: 100%;
   box-sizing: border-box;
   text-align: left;
-}
-
-.selectBtnSingle {
-  grid-column: span 2;
-  justify-content: center;
 }

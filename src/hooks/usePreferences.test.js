@@ -3,20 +3,6 @@ import { renderHook, act } from "@testing-library/react";
 import usePreferences from "./usePreferences";
 import { setLanguage } from "../i18n";
 
-const { mockCount, mockSetTag } = vi.hoisted(() => ({
-  mockCount: vi.fn(),
-  mockSetTag: vi.fn()
-}));
-
-vi.mock("@sentry/react", () => {
-  return {
-    setTag: mockSetTag,
-    metrics: {
-      count: mockCount
-    }
-  };
-});
-
 vi.mock("../i18n", () => ({
   t: (key) => key,
   setLanguage: vi.fn()
@@ -42,7 +28,7 @@ describe("usePreferences", () => {
         for (const k in store) delete store[k];
       })
     };
-    global.localStorage = mockLocalStorage;
+    vi.stubGlobal("localStorage", mockLocalStorage);
 
     props = {
       activeLanguage: "en",
@@ -50,24 +36,14 @@ describe("usePreferences", () => {
       setCheckedItems: vi.fn().mockImplementation((fn) => {
         if (typeof fn === "function") fn([]);
       }),
-      setSkipSternWarning: vi.fn(),
-      nudgeTriggerSourceRef: { current: "test" },
-      telemetry: {
-        telemetryInfoRef: { current: { language: "en", appVersion: "1.0.0" } }
-      }
+      setSkipSternWarning: vi.fn()
     };
   });
 
-  it("syncs language to localStorage, telemetry, and Sentry on mount/change", async () => {
+  it("syncs language to localStorage on mount/change",  () => {
     renderHook(() => usePreferences(props));
 
     expect(mockLocalStorage.setItem).toHaveBeenCalledWith("spectra-space-language", "en");
-    expect(props.telemetry.telemetryInfoRef.current.language).toBe("en");
-    
-    await act(async () => {
-      await Promise.resolve();
-    });
-    expect(mockSetTag).toHaveBeenCalledWith("language", "en");
   });
 
   it("changeLanguage updates state, i18n and checkedItems", () => {
@@ -106,30 +82,5 @@ describe("usePreferences", () => {
 
     expect(props.setSkipSternWarning).toHaveBeenCalledWith(true);
     expect(mockLocalStorage.setItem).toHaveBeenCalledWith("spectraspace_skip_stern_warning", "true");
-  });
-
-  it("trackUpgradeInterest sends count metric to Sentry", async () => {
-    const { result } = renderHook(() => usePreferences(props));
-
-    let promise;
-    act(() => {
-      promise = result.current.trackUpgradeInterest();
-    });
-
-    await act(async () => {
-      await promise;
-    });
-
-    expect(mockCount).toHaveBeenCalledWith(
-      "pro_purchase_interest",
-      1,
-      {
-        attributes: {
-          nudge_trigger: "test",
-          language: "en",
-          appVersion: "1.0.0"
-        }
-      }
-    );
   });
 });

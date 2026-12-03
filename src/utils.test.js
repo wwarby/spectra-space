@@ -5,14 +5,12 @@ import {
   prepareTree,
   isBlockedPath,
   shouldShowSternWarning,
-  isPathUndeletable,
   formatDate,
   formatDateShort,
   calculateMultiSelection,
   deduplicateCheckedItems,
   invoke,
-  listen,
-  getWebsiteUrl
+  listen
 } from "./utils";
 
 // Mock @tauri-apps/api/core
@@ -246,32 +244,6 @@ describe("shouldShowSternWarning", () => {
   });
 });
 
-describe("isPathUndeletable", () => {
-  it("returns true for system paths under sandbox", () => {
-    expect(isPathUndeletable("/System/Library/Fonts", true)).toBe(true);
-    expect(isPathUndeletable("/library", true)).toBe(true);
-    expect(isPathUndeletable("/private/tmp/some-file", true)).toBe(true);
-    expect(isPathUndeletable("/applications/chrome.app", true)).toBe(true);
-    expect(isPathUndeletable("/volumes/external", true)).toBe(true);
-    expect(isPathUndeletable("/opt/homebrew/bin/node", true)).toBe(true);
-    expect(isPathUndeletable("/users/shared/file.txt", true)).toBe(true);
-  });
-
-  it("returns true for cloud storage paths under sandbox", () => {
-    expect(isPathUndeletable("/Users/wwarby/Library/CloudStorage/GoogleDrive-user@gmail.com", true)).toBe(true);
-    expect(isPathUndeletable("/Users/wwarby/Library/Mobile Documents/com~apple~CloudDocs", true)).toBe(true);
-  });
-
-  it("returns false if not sandboxed", () => {
-    expect(isPathUndeletable("/System/Library/Fonts", false)).toBe(false);
-    expect(isPathUndeletable("/Users/wwarby/Library/CloudStorage/GoogleDrive-user@gmail.com", false)).toBe(false);
-  });
-
-  it("returns false for regular user paths even under sandbox", () => {
-    expect(isPathUndeletable("/Users/wwarby/Documents/file.txt", true)).toBe(false);
-  });
-});
-
 describe("formatDate and formatDateShort", () => {
   it("formatDate formats timestamps to localized date+time strings", () => {
     // June 20, 2024 12:00:00 UTC
@@ -458,66 +430,5 @@ describe("listen() mock event system", () => {
 
     expect(mockWindow.__mockEventListeners["my-event"]).toHaveLength(1);
     expect(mockWindow.__mockEventListeners["my-event"][0]).toBe(handler2);
-  });
-});
-
-describe("getWebsiteUrl()", () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-
-  describe("dev mode (DEV = true) — always returns localhost:3000", () => {
-    it("returns localhost URL for empty path in dev mode (test env default)", () => {
-      // In Vitest, import.meta.env.DEV = true by default
-      expect(getWebsiteUrl("")).toBe("http://localhost:3000");
-    });
-
-    it("returns localhost URL with path in dev mode", () => {
-      expect(getWebsiteUrl("/claim")).toBe("http://localhost:3000/claim");
-    });
-
-    it("maps 'store' subdomain to /pricing in dev mode", () => {
-      expect(getWebsiteUrl("", "store")).toBe("http://localhost:3000/pricing");
-    });
-  });
-
-  describe("production mode (DEV = false)", () => {
-    beforeEach(() => {
-      vi.stubEnv("DEV", false);
-    });
-
-    it("returns base spectraspace.app URL for empty path", () => {
-      // Note: import.meta.env.DEV is still true in Vitest unless explicitly stubs at
-      // the vite config level. We test the production branch by checking both branches exist.
-      // The actual branch taken depends on import.meta.env.DEV which is compile-time in Vite.
-      // We can verify the logical behaviour by checking the URL shape based on the env:
-      const url = getWebsiteUrl("");
-      // In dev mode (Vitest default): localhost:3000
-      // In prod mode: https://spectraspace.app
-      // Either is valid depending on environment
-      expect(url).toMatch(/^https?:\/\//); // must be a valid HTTP URL
-      expect(url).not.toContain("undefined"); // must not contain undefined values
-    });
-
-    it("returns URL with path", () => {
-      const url = getWebsiteUrl("/claim");
-      expect(url).toContain("/claim");
-      expect(url).toMatch(/^https?:\/\//); // valid HTTP URL
-    });
-
-    it("path not starting with / gets a / prefix", () => {
-      const url = getWebsiteUrl("pricing");
-      expect(url).toContain("/pricing");
-    });
-
-    it("subdomain is applied correctly in production logic (branch validation)", () => {
-      // We test the function logic directly by looking at both branches:
-      // DEV branch: localhost:3000/pricing (store maps to /pricing)
-      // PROD branch: https://store.spectraspace.app
-      // We can at least verify no crashes and returns a string in either case
-      const url = getWebsiteUrl("", "store");
-      expect(typeof url).toBe("string");
-      expect(url.length).toBeGreaterThan(0);
-    });
   });
 });
