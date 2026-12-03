@@ -2,7 +2,7 @@
  * about.spec.js — migrated from scripts/tests_about.js
  *
  * Covers: About dialog content, version string, backdrop/Escape non-dismissal,
- * Website and Privacy Policy link URLs.
+ * GitHub link URL.
  */
 import { test, expect } from './fixtures/app.fixture.js';
 import fs from 'fs';
@@ -15,7 +15,6 @@ test.describe('About Dialog', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'true');
     });
     await page.reload();
     await page.waitForTimeout(1000);
@@ -23,7 +22,6 @@ test.describe('About Dialog', () => {
     await page.evaluate(() => {
       if (!window.__mockInvokes) window.__mockInvokes = {};
       window.__mockInvokes['get_home_dir'] = () => Promise.resolve('/Users/mock-user');
-      window.__mockInvokes['check_directory_read_permission'] = () => Promise.resolve(true);
       window.__mockInvokes['get_disk_space'] = () => Promise.resolve({ available: 200000000000, total: 500000000000 });
       window.__mockInvokes['open_url'] = (args) => {
         window.__lastOpenedUrl = args.url;
@@ -33,7 +31,7 @@ test.describe('About Dialog', () => {
     });
   });
 
-  test('About dialog shows correct version, telemetry text, and link URLs', async ({ page }) => {
+  test('About dialog shows correct version and link URL', async ({ page }) => {
     // Open About dialog via menu event
     await page.evaluate(() => {
       window.__triggerMenuEvent('menu-about');
@@ -47,9 +45,6 @@ test.describe('About Dialog', () => {
     const versionText = await versionSpan.textContent();
     expect(versionText.trim()).toBe(expectedVersion);
 
-    // Telemetry description
-    await expect(page.locator('p:has-text("Telemetry: We capture anonymous system information")')).toBeVisible({ timeout: 2000 });
-
     // Backdrop click does NOT close the modal
     const overlay = page.locator('div[class*="overlay"]');
     await overlay.click({ position: { x: 5, y: 5 } });
@@ -61,20 +56,10 @@ test.describe('About Dialog', () => {
     await page.waitForTimeout(500);
     expect(await aboutTitle.isVisible()).toBe(true);
 
-    // Website link
-    await page.click('a:has-text("Website")');
-    await page.waitForTimeout(200);
-    const openedWebsiteUrl = await page.evaluate(() => window.__lastOpenedUrl);
-    expect(openedWebsiteUrl).toBe('http://localhost:3000');
-
-    // Reset tracker
-    await page.evaluate(() => { window.__lastOpenedUrl = null; });
-
-    // Privacy Policy link
-    await page.click('a:has-text("Privacy Policy")');
-    await page.waitForTimeout(200);
-    const openedPrivacyUrl = await page.evaluate(() => window.__lastOpenedUrl);
-    expect(openedPrivacyUrl).toBe('https://wwarby.github.io/spectra-space/privacy.html');
+    // GitHub link
+    await page.click('a:has-text("GitHub")');
+    const openedUrl = await page.evaluate(() => window.__lastOpenedUrl);
+    expect(openedUrl).toBe('https://github.com/wwarby/spectra-space');
 
     // Close via Close button
     await page.click('button:has-text("Close")');

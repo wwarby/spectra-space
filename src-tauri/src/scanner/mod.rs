@@ -1,21 +1,24 @@
-pub mod node;
 pub mod core;
+pub mod node;
 
-use std::path::{Path, PathBuf};
+use compact_str::CompactString;
+use std::collections::HashMap;
+use std::ffi::{c_char, CStr, CString};
 use std::fs;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
-use std::sync::atomic::AtomicU64;
-use std::collections::{HashMap, HashSet};
-use tauri::{AppHandle, Emitter, Manager};
-use compact_str::CompactString;
+use tauri::{AppHandle, Emitter};
 
-use self::node::{FileNode, ScanResponse, DiskSpace, FileTypeSizes, InMemoryNode, ScanProgress, DirectoryData, FileType};
 pub use self::core::CANCEL;
 use self::core::{
-    scan_path, to_file_node, convert_children, get_relative_components,
-    find_node_by_components, remove_by_components, calculate_blocked_time,
-    VisitedDirs
+    calculate_blocked_time, convert_children, find_node_by_components, get_relative_components,
+    remove_by_components, scan_path, to_file_node, VisitedDirs,
+};
+use self::node::{
+    DirectoryData, DiskSpace, FileNode, FileType, FileTypeSizes, InMemoryNode, ScanProgress,
+    ScanResponse,
 };
 
 pub struct ScanResultState {
@@ -52,37 +55,16 @@ pub async fn get_directory_children(
 
 #[tauri::command]
 pub async fn select_directory(default_path: Option<String>) -> Option<String> {
-    let mut dialog = rfd::FileDialog::new()
-        .set_title("Select Folder to Scan");
-        
+    let mut dialog = rfd::FileDialog::new().set_title("Select Folder to Scan");
+
     if let Some(ref path_str) = default_path {
         if !path_str.is_empty() {
             dialog = dialog.set_directory(PathBuf::from(path_str));
         }
     }
-    
+
     let folder = dialog.pick_folder();
     folder.map(|p| p.to_string_lossy().into_owned())
-}
-
-#[tauri::command]
-pub fn check_directory_read_permission(path: String) -> bool {
-    if crate::is_sandboxed() {
-        let path_lower = path.to_lowercase();
-        // A sandboxed app only has direct read access to its container and system caches/temp paths.
-        // Any other directories (such as the main Home directory) will not have direct read access.
-        if path_lower.contains("/library/containers/") 
-            || path_lower.contains("/library/caches/") 
-            || path_lower.contains("/tmp/") 
-            || path_lower.contains("/var/folders/") 
-        {
-            std::fs::read_dir(path).is_ok()
-        } else {
-            false
-        }
-    } else {
-        std::fs::read_dir(path).is_ok()
-    }
 }
 
 #[tauri::command]
@@ -91,9 +73,7 @@ pub async fn cancel_scan() {
 }
 
 #[tauri::command]
-pub async fn clear_scan_state(
-    scan_state: tauri::State<'_, ScanResultState>,
-) -> Result<(), String> {
+pub async fn clear_scan_state(scan_state: tauri::State<'_, ScanResultState>) -> Result<(), String> {
     let mut guard = scan_state.tree.lock().unwrap();
     *guard = None;
     let mut rpath_guard = scan_state.root_path.lock().unwrap();
@@ -106,51 +86,13 @@ pub fn trash_items_internal(
     tree: &mut Option<InMemoryNode>,
     root_path_str: &str,
 ) -> Result<(), String> {
-    crate::safe_eprintln!("DEBUG: trash_items called with paths: {:?}", paths);
-
-    // Simulate macOS sandbox permission failure for system-protected and cloud-synced paths
-    if crate::is_sandboxed() {
-        for p in &paths {
-            let p_lower = p.to_lowercase();
-            if p_lower.starts_with("/system")
-                || p_lower.starts_with("/library")
-                || p_lower.starts_with("/usr")
-                || p_lower.starts_with("/opt")
-                || p_lower.starts_with("/bin")
-                || p_lower.starts_with("/sbin")
-                || p_lower.starts_with("/private")
-                || p_lower.starts_with("/var")
-                || p_lower.starts_with("/tmp")
-                || p_lower.starts_with("/etc")
-                || p_lower.starts_with("/applications")
-                || p_lower.starts_with("/volumes")
-                || p_lower.starts_with("/users/shared")
-                || p_lower.contains("/library/cloudstorage")
-                || p_lower.contains("/library/mobile documents")
-            {
-                return Err("Failed to move to Trash: Permission denied (OSStatus error -5000)".to_string());
-            }
-        }
-    }
-
-    let mut path_bufs = Vec::new();
-    for p in &paths {
-        let pb = PathBuf::from(p);
-        if pb.exists() {
-            crate::safe_eprintln!("DEBUG: path exists: {:?}", pb);
-            path_bufs.push(pb.clone());
-        } else {
-            crate::safe_eprintln!("DEBUG: path DOES NOT exist: {:?}", pb);
-        }
-    }
-    
-    if !path_bufs.is_empty() {
-        crate::safe_eprintln!("DEBUG: trashing paths: {:?}", path_bufs);
-        let res = trash::delete_all(&path_bufs);
-        crate::safe_eprintln!("DEBUG: trash::delete_all result: {:?}", res);
-        res.map_err(|e| format!("Failed to move to Trash: {}", e))?;
-    } else {
-        crate::safe_eprintln!("DEBUG: no paths to trash");
+    let existing: Vec<PathBuf> = paths
+        .iter()
+        .map(PathBuf::from)
+        .filter(|p| p.symlink_metadata().is_ok())
+        .collect();
+    if !existing.is_empty() {
+        trash::delete_all(&existing).map_err(|e| format!("Failed to move to Trash: {}", e))?;
     }
 
     // Update the stored Rust in-memory tree
@@ -174,7 +116,6 @@ pub async fn trash_items(
     let root_path_str = scan_state.root_path.lock().unwrap().clone();
     trash_items_internal(paths, &mut *guard, &root_path_str)
 }
-
 
 #[tauri::command]
 pub async fn start_scan(
@@ -202,8 +143,8 @@ pub async fn start_scan(
     let visited_dirs = Arc::new(VisitedDirs::new());
 
     // Read top level children
-    let entries = fs::read_dir(&root_path)
-        .map_err(|e| format!("Failed to read root directory: {}", e))?;
+    let entries =
+        fs::read_dir(&root_path).map_err(|e| format!("Failed to read root directory: {}", e))?;
 
     let mut top_level_paths = Vec::new();
     for entry in entries {
@@ -236,9 +177,10 @@ pub async fn start_scan(
     use rayon::prelude::*;
 
     // Scan in parallel using Rayon
-    let children: Vec<InMemoryNode> = top_level_paths.into_par_iter()
+    let children: Vec<InMemoryNode> = top_level_paths
+        .into_par_iter()
         .filter_map(|(p, meta)| {
-            scan_path(
+            let node = scan_path(
                 &p,
                 Some(meta),
                 1,
@@ -251,7 +193,9 @@ pub async fn start_scan(
                 &visited_dirs,
                 scan_start,
                 &blocked_intervals,
-            )
+            );
+            top_level_done.fetch_add(1, Ordering::Relaxed);
+            node
         })
         .collect();
 
@@ -293,9 +237,9 @@ pub async fn start_scan(
     if sorted_children.len() > max_children {
         let size_kept: u64 = sorted_children[..max_children].iter().map(|c| c.size).sum();
         let remaining_size = total_size.saturating_sub(size_kept);
-        
+
         sorted_children.truncate(max_children);
-        
+
         if remaining_size > 0 {
             sorted_children.push(InMemoryNode {
                 name: CompactString::new("[Other]"),
@@ -310,30 +254,39 @@ pub async fn start_scan(
     }
     sorted_children.shrink_to_fit();
 
-    let root_name_str = root_path.file_name()
+    let root_name_str = root_path
+        .file_name()
         .map(|s| s.to_string_lossy())
         .unwrap_or_else(|| root_path.to_string_lossy());
     let root_name = CompactString::new(&root_name_str);
 
     // Final emit
-    let _ = app_handle.emit("scan-progress", ScanProgress {
-        current_path: "Scan complete".to_string(),
-        files_scanned: progress_files.load(Ordering::Relaxed),
-        bytes_scanned: progress_bytes.load(Ordering::Relaxed),
-        top_level_total,
-        top_level_done: top_level_total,
-    });
+    let _ = app_handle.emit(
+        "scan-progress",
+        ScanProgress {
+            current_path: "Scan complete".to_string(),
+            files_scanned: progress_files.load(Ordering::Relaxed),
+            bytes_scanned: progress_bytes.load(Ordering::Relaxed),
+            top_level_total,
+            top_level_done: top_level_total,
+        },
+    );
 
     let mut intervals = blocked_intervals.lock().unwrap();
     let blocked_time_ms = calculate_blocked_time(&mut intervals);
 
-    let (root_created, root_modified) = fs::metadata(&root_path).ok()
+    let (root_created, root_modified) = fs::metadata(&root_path)
+        .ok()
         .map(|meta| {
-            let c = meta.created().ok()
+            let c = meta
+                .created()
+                .ok()
                 .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
                 .map(|d| d.as_secs() as u32)
                 .unwrap_or(0);
-            let m = meta.modified().ok()
+            let m = meta
+                .modified()
+                .ok()
                 .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
                 .map(|d| d.as_secs() as u32)
                 .unwrap_or(0);
@@ -388,15 +341,11 @@ pub async fn start_scan(
         })),
     };
 
-    // Store in state
-    {
-        let mut guard = scan_state.tree.lock().unwrap();
-        *guard = Some(full_tree.clone());
-        let mut rpath_guard = scan_state.root_path.lock().unwrap();
-        *rpath_guard = path.clone();
-    }
-
     let pruned_tree = to_file_node(&full_tree, &path);
+
+    // Store in state
+    *scan_state.tree.lock().unwrap() = Some(full_tree);
+    *scan_state.root_path.lock().unwrap() = path;
 
     Ok(ScanResponse {
         tree: Some(pruned_tree),
@@ -404,104 +353,29 @@ pub async fn start_scan(
     })
 }
 
+extern "C" {
+    fn get_macos_disk_space(path: *const c_char, total: *mut u64, available: *mut u64) -> bool;
+    fn get_macos_extension_kind(ext: *const c_char) -> *mut c_char;
+}
+
 #[tauri::command]
 pub async fn get_disk_space(path: String) -> Result<DiskSpace, String> {
-    #[cfg(target_os = "macos")]
-    {
-        use objc::{msg_send, sel, sel_impl};
-        use objc::runtime::Object;
-        use std::ffi::CString;
-        use std::mem;
+    let c_path = CString::new(path).map_err(|e| e.to_string())?;
+    let (mut total, mut available) = (0u64, 0u64);
+    // SAFETY: c_path is a valid C string and both out-pointers outlive the call.
+    let ok = unsafe { get_macos_disk_space(c_path.as_ptr(), &mut total, &mut available) };
 
-        let path_c = CString::new(path.clone()).map_err(|e| e.to_string())?;
-        unsafe {
-            let ns_url_class = objc::class!(NSURL);
-            let ns_string_class = objc::class!(NSString);
-            let ns_array_class = objc::class!(NSArray);
-
-            let ns_path: *mut Object = msg_send![ns_string_class, alloc];
-            let ns_path: *mut Object = msg_send![ns_path, initWithUTF8String: path_c.as_ptr()];
-            if ns_path.is_null() {
-                return Err("Failed to allocate NSString path".to_string());
-            }
-
-            let ns_url: *mut Object = msg_send![ns_url_class, fileURLWithPath: ns_path];
-            if ns_url.is_null() {
-                let _: () = msg_send![ns_path, release];
-                return Err("Failed to create NSURL".to_string());
-            }
-
-            let key_total_c = CString::new("NSURLVolumeTotalCapacityKey").unwrap();
-            let key_total: *mut Object = msg_send![ns_string_class, alloc];
-            let key_total: *mut Object = msg_send![key_total, initWithUTF8String: key_total_c.as_ptr()];
-
-            let key_avail_c = CString::new("NSURLVolumeAvailableCapacityForImportantUsageKey").unwrap();
-            let key_avail: *mut Object = msg_send![ns_string_class, alloc];
-            let key_avail: *mut Object = msg_send![key_avail, initWithUTF8String: key_avail_c.as_ptr()];
-
-            if key_total.is_null() || key_avail.is_null() {
-                let _: () = msg_send![ns_path, release];
-                if !key_total.is_null() { let _: () = msg_send![key_total, release]; }
-                if !key_avail.is_null() { let _: () = msg_send![key_avail, release]; }
-                return Err("Failed to allocate NSString keys".to_string());
-            }
-
-            let keys_arr: [*const Object; 2] = [key_total, key_avail];
-            let ns_keys: *mut Object = msg_send![ns_array_class, arrayWithObjects:keys_arr.as_ptr() count:2];
-
-            let error: *mut Object = std::ptr::null_mut();
-            let values_dict: *mut Object = msg_send![ns_url, resourceValuesForKeys:ns_keys error:&error];
-
-            let mut total: u64 = 0;
-            let mut available: u64 = 0;
-
-            if !values_dict.is_null() {
-                let total_val: *mut Object = msg_send![values_dict, objectForKey:key_total];
-                let avail_val: *mut Object = msg_send![values_dict, objectForKey:key_avail];
-
-                if !total_val.is_null() {
-                    total = msg_send![total_val, unsignedLongLongValue];
-                }
-                if !avail_val.is_null() {
-                    available = msg_send![avail_val, unsignedLongLongValue];
-                }
-            }
-
-            let _: () = msg_send![ns_path, release];
-            let _: () = msg_send![key_total, release];
-            let _: () = msg_send![key_avail, release];
-
-            if total == 0 || available == 0 {
-                let mut stats: libc::statvfs = mem::zeroed();
-                if libc::statvfs(path_c.as_ptr(), &mut stats) == 0 {
-                    total = stats.f_blocks as u64 * stats.f_frsize as u64;
-                    available = stats.f_bavail as u64 * stats.f_frsize as u64;
-                } else {
-                    return Err("Failed to query disk space via statvfs".to_string());
-                }
-            }
-
-            Ok(DiskSpace { total, available })
+    // Some volumes (network shares, for example) don't report "important usage" capacity.
+    if !ok || total == 0 || available == 0 {
+        // SAFETY: statvfs is plain old data and c_path is a valid C string.
+        let mut stats: libc::statvfs = unsafe { std::mem::zeroed() };
+        if unsafe { libc::statvfs(c_path.as_ptr(), &mut stats) } != 0 {
+            return Err("Failed to query disk space via statvfs".to_string());
         }
+        total = stats.f_blocks as u64 * stats.f_frsize as u64;
+        available = stats.f_bavail as u64 * stats.f_frsize as u64;
     }
-
-    #[cfg(not(target_os = "macos"))]
-    {
-        use std::ffi::CString;
-        use std::mem;
-
-        let c_path = CString::new(path).map_err(|e| e.to_string())?;
-        unsafe {
-            let mut stats: libc::statvfs = mem::zeroed();
-            if libc::statvfs(c_path.as_ptr(), &mut stats) == 0 {
-                let total = stats.f_blocks as u64 * stats.f_frsize as u64;
-                let available = stats.f_bavail as u64 * stats.f_frsize as u64;
-                Ok(DiskSpace { total, available })
-            } else {
-                Err("Failed to query disk space via statvfs".to_string())
-            }
-        }
-    }
+    Ok(DiskSpace { total, available })
 }
 
 #[tauri::command]
@@ -514,23 +388,21 @@ pub async fn open_item(path: String) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub async fn quicklook_item(paths: Vec<String>, _app: AppHandle) -> Result<(), String> {
-    #[cfg(target_os = "macos")]
-    {
-        use std::process::Command;
-        let mut cmd = Command::new("open");
-        cmd.arg("-R");
-        for p in paths {
-            cmd.arg(p);
-        }
-        cmd.spawn()
-            .map_err(|e| format!("Failed to reveal item in Finder: {}", e))?;
-        Ok(())
+pub fn open_url(url: String) -> Result<(), String> {
+    if !url.starts_with("https://") {
+        return Err("Only https URLs can be opened".to_string());
     }
-    #[cfg(not(target_os = "macos"))]
-    {
-        Err("Reveal in Finder is only supported on macOS".to_string())
-    }
+    open::that(url).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub async fn quicklook_item(paths: Vec<String>) -> Result<(), String> {
+    std::process::Command::new("open")
+        .arg("-R")
+        .args(paths)
+        .spawn()
+        .map_err(|e| format!("Failed to reveal item in Finder: {}", e))?;
+    Ok(())
 }
 
 #[tauri::command]
@@ -544,64 +416,30 @@ pub fn quicklook_preview(path: String) -> Result<(), String> {
     Ok(())
 }
 
-#[cfg(target_os = "macos")]
-fn get_real_home_dir() -> Option<String> {
-    use libc::{getpwuid, getuid};
-    use std::ffi::CStr;
-    unsafe {
-        let uid = getuid();
-        let passwd = getpwuid(uid);
-        if passwd.is_null() {
-            return None;
-        }
-        let home_dir_cstr = CStr::from_ptr((*passwd).pw_dir);
-        home_dir_cstr.to_str().ok().map(|s| s.to_string())
-    }
-}
-
 #[tauri::command]
 pub fn get_home_dir() -> Result<String, String> {
-    #[cfg(target_os = "macos")]
-    {
-        if let Some(real_home) = get_real_home_dir() {
-            return Ok(real_home);
-        }
-    }
-    dirs::home_dir()
+    std::env::home_dir()
         .map(|p| p.to_string_lossy().into_owned())
-        .ok_or_else(|| "Failed to resolve home directory".to_string())
+        .ok_or_else(|| "Could not resolve home directory".to_string())
 }
 
 #[tauri::command]
 pub fn get_extension_kind(ext: String) -> String {
-    #[cfg(target_os = "macos")]
-    {
-        use std::ffi::{CString, CStr};
-        
-        extern "C" {
-            fn get_macos_extension_kind(ext: *const libc::c_char) -> *mut libc::c_char;
-        }
-
-        if let Ok(c_ext) = CString::new(ext) {
-            unsafe {
-                let ptr = get_macos_extension_kind(c_ext.as_ptr());
-                if !ptr.is_null() {
-                    let kind = CStr::from_ptr(ptr).to_string_lossy().into_owned();
-                    libc::free(ptr as *mut libc::c_void);
-                    return kind;
-                }
+    if let Ok(c_ext) = CString::new(ext) {
+        // SAFETY: the returned pointer is either null or a malloc'd C string we own.
+        unsafe {
+            let ptr = get_macos_extension_kind(c_ext.as_ptr());
+            if !ptr.is_null() {
+                let kind = CStr::from_ptr(ptr).to_string_lossy().into_owned();
+                libc::free(ptr.cast());
+                return kind;
             }
         }
     }
     "Document".to_string()
 }
 
-
-fn find_all_files(
-    node: &InMemoryNode,
-    current_path: &Path,
-    files: &mut Vec<(PathBuf, u64, u32)>,
-) {
+fn find_all_files(node: &InMemoryNode, current_path: &Path, files: &mut Vec<(PathBuf, u64, u32)>) {
     let node_path = current_path.join(node.name.as_str());
     if node.is_dir {
         if let Some(ref dir_data) = node.dir_data {
@@ -665,14 +503,8 @@ fn collect_files_from_filesystem(dir: &Path, is_root: bool) -> Vec<(PathBuf, u64
             let is_excluded = name.starts_with('.')
                 || name == "node_modules"
                 || name == "target"
-                || name == "Library"
-                || name == "dev"
-                || name == "proc"
-                || name == "sys"
-                || name == "Volumes"
-                || name == "Network"
-                || name == "CloudStorage";
-            if is_excluded {
+                || name == "Library";
+            if is_excluded || self::core::is_virtual_dir(dir) {
                 return Vec::new();
             }
         }
@@ -694,7 +526,8 @@ fn collect_files_from_filesystem(dir: &Path, is_root: bool) -> Vec<(PathBuf, u64
         }
     }
 
-    paths.into_par_iter()
+    paths
+        .into_par_iter()
         .flat_map(|(path, meta): (PathBuf, fs::Metadata)| {
             if meta.is_dir() {
                 collect_files_from_filesystem(&path, false)
@@ -707,7 +540,8 @@ fn collect_files_from_filesystem(dir: &Path, is_root: bool) -> Vec<(PathBuf, u64
                             return Vec::new();
                         }
                     }
-                    let modified = meta.modified()
+                    let modified = meta
+                        .modified()
                         .ok()
                         .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
                         .map(|d| d.as_secs() as u32)
@@ -724,15 +558,15 @@ fn collect_files_from_filesystem(dir: &Path, is_root: bool) -> Vec<(PathBuf, u64
 }
 
 fn get_first_block_hash(path: &Path) -> std::io::Result<u64> {
-    use std::fs::File;
-    use std::io::Read;
     use std::collections::hash_map::DefaultHasher;
+    use std::fs::File;
     use std::hash::Hasher;
+    use std::io::Read;
 
     let mut f = File::open(path)?;
     let mut buf = [0; 4096];
     let n = f.read(&mut buf)?;
-    
+
     let mut hasher = DefaultHasher::new();
     hasher.write(&buf[..n]);
     Ok(hasher.finish())
@@ -744,13 +578,11 @@ pub fn get_duplicate_files_internal(
     path: Option<String>,
 ) -> Result<Vec<DuplicateGroup>, String> {
     let mut all_files = Vec::new();
-    
+
     if let Some(target_path_str) = path {
         if !target_path_str.is_empty() {
             let target_path = PathBuf::from(&target_path_str);
-            crate::safe_eprintln!("get_duplicate_files: Scanning filesystem target: {:?}", target_path);
             all_files = collect_files_from_filesystem(&target_path, true);
-            crate::safe_eprintln!("get_duplicate_files: Found {} files under {:?}", all_files.len(), target_path);
         }
     } else {
         if let Some(ref root) = *tree {
@@ -809,22 +641,23 @@ pub fn get_duplicate_files_internal(
 
             for subgroup in subgroups {
                 if subgroup.len() >= 2 {
-                    let files = subgroup.into_iter().map(|(path, modified)| {
-                        let name = path.file_name()
-                            .map(|n| n.to_string_lossy().into_owned())
-                            .unwrap_or_default();
-                        DuplicateFile {
-                            path: path.to_string_lossy().into_owned(),
-                            name,
-                            size,
-                            modified: modified as u64,
-                        }
-                    }).collect();
+                    let files = subgroup
+                        .into_iter()
+                        .map(|(path, modified)| {
+                            let name = path
+                                .file_name()
+                                .map(|n| n.to_string_lossy().into_owned())
+                                .unwrap_or_default();
+                            DuplicateFile {
+                                path: path.to_string_lossy().into_owned(),
+                                name,
+                                size,
+                                modified: modified as u64,
+                            }
+                        })
+                        .collect();
 
-                    duplicate_groups.push(DuplicateGroup {
-                        size,
-                        files,
-                    });
+                    duplicate_groups.push(DuplicateGroup { size, files });
                 }
             }
         }
@@ -850,14 +683,14 @@ pub async fn get_duplicate_files(
         guard.clone()
     };
     let root_path_str = {
-        let guard = scan_state.root_path.lock().unwrap_or_else(|e| e.into_inner());
+        let guard = scan_state
+            .root_path
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         guard.clone()
     };
     get_duplicate_files_internal(&tree_clone, &root_path_str, path)
 }
-
-
-// Trash measuring and emptying commands removed
 
 #[cfg(test)]
 mod tests {
@@ -872,8 +705,6 @@ mod tests {
         assert!(disk_space.available > 0);
         assert!(disk_space.total >= disk_space.available);
     }
-
-    // test_get_trash_size removed
 
     #[test]
     fn test_duplicate_trash_flow() {
@@ -905,13 +736,17 @@ mod tests {
         // 1. Find duplicates
         let tree = None;
         let root_path_str = "";
-        let res = get_duplicate_files_internal(&tree, root_path_str, Some(temp_dir.to_string_lossy().to_string()));
-        
+        let res = get_duplicate_files_internal(
+            &tree,
+            root_path_str,
+            Some(temp_dir.to_string_lossy().to_string()),
+        );
+
         assert!(res.is_ok());
         let groups = res.unwrap();
         assert_eq!(groups.len(), 1);
         assert_eq!(groups[0].files.len(), 2);
-        
+
         let path_to_trash = groups[0].files[1].path.clone();
         let path_to_keep = groups[0].files[0].path.clone();
 
@@ -925,61 +760,25 @@ mod tests {
         // 2. Trash one of the duplicate files
         let mut mock_tree = None;
         let trash_res = trash_items_internal(vec![path_to_trash.clone()], &mut mock_tree, "");
-        assert!(trash_res.is_ok(), "trash_items_internal returned error: {:?}", trash_res);
+        assert!(
+            trash_res.is_ok(),
+            "trash_items_internal returned error: {:?}",
+            trash_res
+        );
 
         // 3. Verify that the file was deleted/moved to trash
-        assert!(!PathBuf::from(&path_to_trash).exists(), "File was not removed: {:?}", path_to_trash);
-        assert!(PathBuf::from(&path_to_keep).exists(), "Keep file was mistakenly removed: {:?}", path_to_keep);
+        assert!(
+            !PathBuf::from(&path_to_trash).exists(),
+            "File was not removed: {:?}",
+            path_to_trash
+        );
+        assert!(
+            PathBuf::from(&path_to_keep).exists(),
+            "Keep file was mistakenly removed: {:?}",
+            path_to_keep
+        );
 
         // Clean up
         let _ = fs::remove_dir_all(&temp_dir);
-    }
-
-    #[test]
-    fn test_trash_items_sandboxed_simulation() {
-        use crate::SIMULATED_SANDBOX;
-        use std::sync::atomic::Ordering;
-
-        // Enable simulated sandbox
-        SIMULATED_SANDBOX.store(true, Ordering::Relaxed);
-
-        let mut mock_tree = None;
-        
-        // System paths should be blocked
-        let res = trash_items_internal(vec!["/System/Library/Fonts".to_string()], &mut mock_tree, "");
-        assert!(res.is_err());
-        assert!(res.unwrap_err().contains("Permission denied"));
-
-        // Private paths should be blocked
-        let res = trash_items_internal(vec!["/private/tmp/test_file".to_string()], &mut mock_tree, "");
-        assert!(res.is_err());
-        assert!(res.unwrap_err().contains("Permission denied"));
-
-        // Applications paths should be blocked
-        let res = trash_items_internal(vec!["/Applications/Chrome.app".to_string()], &mut mock_tree, "");
-        assert!(res.is_err());
-        assert!(res.unwrap_err().contains("Permission denied"));
-
-        // Volumes paths should be blocked
-        let res = trash_items_internal(vec!["/Volumes/Drive".to_string()], &mut mock_tree, "");
-        assert!(res.is_err());
-        assert!(res.unwrap_err().contains("Permission denied"));
-
-        // Opt paths should be blocked
-        let res = trash_items_internal(vec!["/opt/homebrew/bin/node".to_string()], &mut mock_tree, "");
-        assert!(res.is_err());
-        assert!(res.unwrap_err().contains("Permission denied"));
-
-        // Users Shared paths should be blocked
-        let res = trash_items_internal(vec!["/Users/shared/file.txt".to_string()], &mut mock_tree, "");
-        assert!(res.is_err());
-        assert!(res.unwrap_err().contains("Permission denied"));
-
-        // Normal paths should not be blocked by the sandbox safety filter (they might fail to trash if they don't exist, but won't hit the sandbox filter)
-        let res = trash_items_internal(vec!["/Users/mock-user/file.txt".to_string()], &mut mock_tree, "");
-        assert!(res.is_ok());
-
-        // Restore sandbox state
-        SIMULATED_SANDBOX.store(false, Ordering::Relaxed);
     }
 }

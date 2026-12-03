@@ -145,28 +145,5 @@
   letter-spacing: 0.2px;
 }
 
-.proBadgeLabel {
-  font-size: 0.55rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
-  color: white;
-  padding: 1px 4px;
-  border-radius: 3px;
-  margin-left: 5px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 1px 4px rgb(236 72 153 / 20%);
-  display: inline-block;
-  vertical-align: middle;
-}
-
-.proLockedBtn {
-  opacity: 0.85;
-}
-
-.proLockedBtn:hover {
-  border-color: var(--accent-pink) !important;
-  color: var(--text-primary) !important;
-}
-
 
 

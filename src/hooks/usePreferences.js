@@ -1,29 +1,20 @@
 import { useEffect } from "react";
-import * as Sentry from "@sentry/react";
 import { t, setLanguage } from "../i18n";
 
 /**
- * Language, warning preferences, and upgrade interest tracking.
+ * Language and warning preferences.
  *
  * Owns no state — receives atoms and setters from AppStateProvider.
  */
 export default function usePreferences({
   activeLanguage, setActiveLanguage,
   setCheckedItems,
-  setSkipSternWarning,
-  // Refs
-  nudgeTriggerSourceRef,
-  // External
-  telemetry
+  setSkipSternWarning
 }) {
   // --- Language sync ---
   useEffect(() => {
     localStorage.setItem("spectra-space-language", activeLanguage);
-    if (telemetry) {
-      telemetry.telemetryInfoRef.current.language = activeLanguage;
-    }
-    Sentry.setTag("language", activeLanguage);
-  }, [activeLanguage, telemetry]);
+  }, [activeLanguage]);
 
   return {
     changeLanguage: (langCode) => {
@@ -41,16 +32,6 @@ export default function usePreferences({
     handleSkipSternWarningChange: (checked) => {
       setSkipSternWarning(checked);
       localStorage.setItem("spectraspace_skip_stern_warning", checked ? "true" : "false");
-    },
-
-    trackUpgradeInterest: () => {
-      Sentry.metrics.count("pro_purchase_interest", 1, {
-        attributes: {
-          nudge_trigger: nudgeTriggerSourceRef.current,
-          ...(telemetry ? telemetry.telemetryInfoRef.current : {})
-        }
-      });
-      return Promise.resolve();
     }
   };
 }

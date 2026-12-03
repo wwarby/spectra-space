@@ -24,7 +24,7 @@ describe("useDemoData", () => {
         delete store[key];
       })
     };
-    global.localStorage = mockLocalStorage;
+    vi.stubGlobal("localStorage", mockLocalStorage);
   });
 
   it("initialises flag from localStorage and sets it in effect", () => {

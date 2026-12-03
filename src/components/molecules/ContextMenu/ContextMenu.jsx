@@ -1,51 +1,23 @@
-import React, { useEffect, useState, useRef } from "react";
-import { FolderOpen, ExternalLink, Eye, Copy, Trash2, Info } from "lucide-react";
+import React, { useEffect } from "react";
+import { FolderOpen, ExternalLink, Eye, Copy, Trash2 } from "lucide-react";
 import { t } from "../../../i18n";
 import useAppStateContext from "../../../providers/useAppStateContext";
-import { isPathUndeletable } from "../../../utils";
 import styles from "./ContextMenu.module.css";
-import tooltipStyles from "../../atoms/Tooltip/Tooltip.module.css";
 
 function ContextMenuItem({
   icon: Icon,
   label,
   disabled,
   onClick,
-  className = "",
-  tooltipContent
+  className = ""
 }) {
-  const [tooltipDir, setTooltipDir] = useState("right");
-  const itemRef = useRef(null);
-
-  const handleMouseEnter = () => {
-    if (itemRef.current) {
-      const rect = itemRef.current.getBoundingClientRect();
-      const spaceOnRight = window.innerWidth - rect.right;
-      if (spaceOnRight < 260) {
-        setTooltipDir("left");
-      } else {
-        setTooltipDir("right");
-      }
-    }
-  };
-
   return (
     <div
-      ref={itemRef}
       className={`${styles.contextMenuItem} ${className} ${disabled ? styles.disabledMenuItem : ""}`}
       onClick={disabled ? undefined : onClick}
-      onMouseEnter={handleMouseEnter}
     >
       {Icon && <Icon size={14} className={styles.menuItemIcon} aria-hidden="true" />}
       <span>{label}</span>
-      {tooltipContent && (
-        <div 
-          className={`${styles.menuItemTooltip} ${tooltipDir === "left" ? styles.tooltipLeft : styles.tooltipRight}`}
-          role="tooltip"
-        >
-          {tooltipContent}
-        </div>
-      )}
     </div>
   );
 }
@@ -63,7 +35,7 @@ export default function ContextMenu({
   disabledOptions = {},
   checkedItems: propCheckedItems
 }) {
-  const { isSandboxed, checkedItems: contextCheckedItems } = useAppStateContext();
+  const { checkedItems: contextCheckedItems } = useAppStateContext();
   const checkedItems = propCheckedItems && propCheckedItems.length > 0 ? propCheckedItems : (contextCheckedItems || []);
 
   // Handle document click or right click elsewhere to close context menu
@@ -97,39 +69,9 @@ export default function ContextMenu({
 
   const activeSelection = checkedItems && checkedItems.length > 0 ? checkedItems : [item];
   const isMulti = activeSelection.length > 1;
-  const hasUndeletable = activeSelection.some(x => isPathUndeletable(x.path, isSandboxed));
-  const isSingleUndeletable = !isMulti && isPathUndeletable(item.path, isSandboxed);
-
-  const thisItem = item.is_dir ? t("this_folder_tooltip") : t("this_file_tooltip");
-
-  // Determine delete label, icon, and disabled state
-  let deleteLabel = t("move_to_trash");
-  let deleteIcon = Trash2;
-  let isDeleteDisabled = disabledOptions.trash || hasUndeletable;
-  let deleteAction = () => { onTrash(item); onClose(); };
-  let deleteTooltip = null;
-
-  if (isSingleUndeletable) {
-    deleteLabel = t("reveal_in_finder_to_delete");
-    isDeleteDisabled = false;
-    deleteAction = () => { onReveal(item); onClose(); };
-    deleteTooltip = (
-      <div className={tooltipStyles.tooltipContentWithIcon}>
-        <Info size={18} aria-hidden="true" />
-        <span>{t("tooltip_undeletable_single", { thisItem })}</span>
-      </div>
-    );
-  } else if (isMulti && hasUndeletable) {
-    deleteLabel = t("move_items_to_trash", { count: activeSelection.length });
-    deleteTooltip = (
-      <div className={tooltipStyles.tooltipContentWithIcon}>
-        <Info size={18} aria-hidden="true" />
-        <span>{t("tooltip_undeletable_multiple")}</span>
-      </div>
-    );
-  } else if (isMulti) {
-    deleteLabel = t("move_items_to_trash", { count: activeSelection.length });
-  }
+  const deleteLabel = isMulti
+    ? t("move_items_to_trash", { count: activeSelection.length })
+    : t("move_to_trash");
 
   return (
     <div
@@ -163,12 +105,11 @@ export default function ContextMenu({
       />
       <div className={styles.contextMenuDivider} />
       <ContextMenuItem
-        icon={deleteIcon}
+        icon={Trash2}
         label={deleteLabel}
-        disabled={isDeleteDisabled}
-        onClick={deleteAction}
+        disabled={disabledOptions.trash}
+        onClick={() => { onTrash(item); onClose(); }}
         className={styles.deleteOption}
-        tooltipContent={deleteTooltip}
       />
     </div>
   );

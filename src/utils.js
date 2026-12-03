@@ -56,19 +56,12 @@ export async function invoke(cmd, args) {
     const isTest = typeof process !== "undefined" && process.env && process.env.NODE_ENV === "test";
     if (!hasTauri && (!isTest || typeof tauriInvoke !== "function")) {
       console.warn(`[Mock Invoke] ${cmd} called in browser mode without Tauri backend.`);
-      if (cmd === "check_app_sandboxed") return true;
       if (cmd === "get_home_dir") return "/Users/mock-user";
       if (cmd === "get_disk_space") return { available: 200000000000, total: 500000000000 };
-      if (cmd === "update_pro_status") return;
-      if (cmd === "get_license_status") return null;
-      if (cmd === "fetch_pro_price") return;
-      if (cmd === "get_system_telemetry") return { os_version: "macOS 12.0", device_model: "MacBook Pro", device_arch: "arm64" };
       if (cmd === "update_menu_state") return;
       if (cmd === "update_demo_data_status") return;
-      if (cmd === "check_directory_read_permission") return true;
       if (cmd === "cancel_scan") return;
       if (cmd === "clear_scan_state") return;
-      if (cmd === "get_transaction_id") return "MOCK-TXN-00001";
       return Promise.resolve();
     }
   }
@@ -96,7 +89,7 @@ export function formatBytes(bytes, locale = getActiveLanguage()) {
 
 // Pure helper to remove a path and update sizes up the tree
 export function removePathAndRecalculate(node, targetPath) {
-  if (node.path === targetPath) {
+  if (!node || node.path === targetPath) {
     return null;
   }
   if (node.is_dir && node.children) {
@@ -232,6 +225,9 @@ const SYSTEM_DIRECTORIES = [
   "/opt",
   "/bin",
   "/sbin",
+  "/private",
+  "/var",
+  "/etc",
 ];
 
 export function isBlockedPath(path, homePath) {
@@ -243,7 +239,6 @@ export function isBlockedPath(path, homePath) {
     ...SYSTEM_DIRECTORIES,
     "/users",
     "/applications",
-    "/private",
     "/volumes",
     "/system/library",
     "/users/shared",
@@ -259,35 +254,6 @@ export function isBlockedPath(path, homePath) {
   }
 
   if (cleanHome && cleanPath === cleanHome) {
-    return true;
-  }
-
-  return false;
-}
-
-export function isPathUndeletable(path, isSandboxed) {
-  if (!isSandboxed || !path) return false;
-  const lower = path.toLowerCase();
-  
-  // Core system directories
-  if (lower.startsWith("/system") ||
-      lower.startsWith("/library") ||
-      lower.startsWith("/usr") ||
-      lower.startsWith("/opt") ||
-      lower.startsWith("/bin") ||
-      lower.startsWith("/sbin") ||
-      lower.startsWith("/private") ||
-      lower.startsWith("/var") ||
-      lower.startsWith("/tmp") ||
-      lower.startsWith("/etc") ||
-      lower.startsWith("/applications") ||
-      lower.startsWith("/volumes") ||
-      lower.startsWith("/users/shared")) {
-    return true;
-  }
-
-  // Cloud-synced folders (which macOS sandbox prevents trashing directly)
-  if (lower.includes("/library/cloudstorage") || lower.includes("/library/mobile documents")) {
     return true;
   }
 
@@ -362,19 +328,3 @@ export function deduplicateCheckedItems(checkedItems) {
   }
   return result;
 }
-
-export function getWebsiteUrl(path = "", subdomain = "") {
-  if (import.meta.env.DEV) {
-    let cleanPath = path && !path.startsWith("/") ? `/${path}` : path;
-    if (subdomain === "store" && !path) {
-      cleanPath = "/pricing";
-    }
-    return `http://localhost:3000${cleanPath}`;
-  } else {
-    const domain = subdomain ? `${subdomain}.spectraspace.app` : "spectraspace.app";
-    const cleanPath = path && !path.startsWith("/") ? `/${path}` : path;
-    return `https://${domain}${cleanPath}`;
-  }
-}
-
-

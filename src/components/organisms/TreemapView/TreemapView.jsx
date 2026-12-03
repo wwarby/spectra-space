@@ -179,7 +179,7 @@ export default function TreemapView({
   // Target displaying at least 100 items (or all items if total items < 100)
   const targetCount = Math.min(sortedChildren.length, 100);
 
-  let displayItems = [];
+  let displayItems;
   if (largeItems.length >= targetCount) {
     // If we have enough large items, show them (up to 150 max)
     displayItems = largeItems.slice(0, 150);
@@ -274,7 +274,7 @@ export default function TreemapView({
 
     executeReveal: () => {
       if (!contextMenu) return;
-      invoke("quicklook_item", { path: contextMenu.item.path }).catch((err) => {
+      invoke("quicklook_item", { paths: [contextMenu.item.path] }).catch((err) => {
         console.error("Failed to reveal item in Finder:", err);
       });
       setContextMenu(null);

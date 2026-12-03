@@ -21,18 +21,6 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
 
-  projects: [
-    {
-      name: 'mock-data',
-      testMatch: /(?<!real-fs)\.spec\.js$/,
-    },
-    {
-      name: 'real-fs',
-      testMatch: /real-fs\.spec\.js$/,
-      workers: 1,
-    }
-  ],
-
   webServer: {
     command: 'npm run dev',
     url: 'http://localhost:1420',

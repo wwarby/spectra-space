@@ -1,5 +1,4 @@
-import { useEffect, useRef } from "react";
-import * as Sentry from "@sentry/react";
+import { useEffect } from "react";
 import { t } from "../i18n";
 import { invoke, listen } from "../utils";
 
@@ -14,26 +13,19 @@ export default function useScanEngine({
   setProgress, setErrorMsg, setDuplicateResults, setScanResult,
   setNavigationPath,
   // Refs
-  scanTypeRef, scanTriggerSourceRef, nudgeTriggerSourceRef,
-  targetCleanupModeRef, homePathRef, modalRef, viewPathsRef,
-  scanStateRef, scanResultRef, isSandboxedRef,
+  homePathRef, modalRef, viewPathsRef,
+  scanStateRef, scanResultRef, pendingLoadsRef,
   // External providers
-  proStatus, telemetry, demoData,
+  demoData,
   // From useNavigation
   nav
 }) {
-  const pendingLoadsRef = useRef(new Map());
-
   // --- Backend error mapping ---
   function mapBackendError(err) {
     const errMsg = err.toString();
     if (errMsg.includes("Directory not found or scan not initialized")) return t("err_dir_not_found_or_uninitialized");
     if (errMsg.includes("Path does not exist")) return t("err_path_not_exist");
-    if (errMsg.includes("Failed to allocate NSString path")) return t("err_nsstring_allocation_failed");
-    if (errMsg.includes("Failed to create NSURL")) return t("err_nsurl_creation_failed");
-    if (errMsg.includes("Failed to allocate NSString keys")) return t("err_nsstring_keys_failed");
     if (errMsg.includes("Failed to query disk space via statvfs")) return t("err_statvfs_query_failed");
-    if (errMsg.includes("Reveal in Finder is only supported on macOS")) return t("err_reveal_unsupported");
     if (errMsg.includes("Could not resolve home directory")) return t("err_resolve_home");
     return errMsg;
   }
@@ -49,7 +41,6 @@ export default function useScanEngine({
         setDiskStats(stats);
       } catch (e) {
         console.error("Failed to load initial disk stats", e);
-        Sentry.captureException(e);
       }
     }
     loadStats();
@@ -62,7 +53,6 @@ export default function useScanEngine({
       homePathRef.current = path;
     }).catch((err) => {
       console.error("Failed to get home dir on mount:", err);
-      Sentry.captureException(err);
     });
     if (typeof window !== "undefined") {
       window.__triggerBlockedModal = () => { if (modalRef.current) modalRef.current.open("blocked"); };
@@ -75,24 +65,16 @@ export default function useScanEngine({
   useEffect(() => {
     let active = true;
     let unlistenProgress;
-    let unlistenStarted;
 
     async function initListeners() {
       const uProgress = await listen("scan-progress", (event) => {
         if (active) setProgress(event.payload);
       });
-      const uStarted = await listen("scan-started", () => {
-        if (active && telemetry) {
-          telemetry.scanStartTimeRef.current = performance.now();
-        }
-      });
 
       if (!active) {
         uProgress();
-        uStarted();
       } else {
         unlistenProgress = uProgress;
-        unlistenStarted = uStarted;
       }
     }
 
@@ -101,7 +83,6 @@ export default function useScanEngine({
     return () => {
       active = false;
       if (unlistenProgress) unlistenProgress();
-      if (unlistenStarted) unlistenStarted();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -138,14 +119,6 @@ export default function useScanEngine({
   // --- Action handlers ---
   const actions = {
     startScanWithPath: (path) => {
-      if (telemetry && telemetry.activeSessionRef.current) {
-        telemetry.sendTelemetrySessionEvent("completed", {
-          isPro: proStatus.isPro,
-          scanType: scanTypeRef.current,
-          triggerSource: scanTriggerSourceRef.current
-        });
-      }
-
       pendingLoadsRef.current.clear();
       setScanPath(path);
       setScanState("scanning");
@@ -160,23 +133,12 @@ export default function useScanEngine({
         top_level_done: 0
       });
 
-      if (telemetry) {
-        telemetry.scanStartTimeRef.current = performance.now();
-        telemetry.scanBlockedTimeRef.current = 0;
-        telemetry.activeSessionRef.current = true;
-      }
-
       setTimeout(async () => {
         if (demoData.useDemoDataRef.current) {
           const sortedTree = demoData.getDemoScanTree();
           setDiskStats(demoData.getDemoDiskStats(sortedTree.size));
           nav.initScanResultState(sortedTree);
-          if (targetCleanupModeRef.current) {
-            setScanState(targetCleanupModeRef.current);
-            targetCleanupModeRef.current = null;
-          } else {
-            setScanState("results");
-          }
+          setScanState("results");
           return;
         }
 
@@ -192,16 +154,8 @@ export default function useScanEngine({
           const result = await invoke("start_scan", { path });
           if (demoData.useDemoDataRef.current) return;
           if (result && result.tree) {
-            if (telemetry) {
-              telemetry.scanBlockedTimeRef.current = result.blocked_time_ms || 0;
-            }
             nav.initScanResultState(result.tree);
-            if (targetCleanupModeRef.current) {
-              setScanState(targetCleanupModeRef.current);
-              targetCleanupModeRef.current = null;
-            } else {
-              setScanState("results");
-            }
+            setScanState("results");
             nav.eagerLoadChildrenOf(result.tree);
 
             try {
@@ -213,62 +167,31 @@ export default function useScanEngine({
             }
           } else {
             setScanState("welcome");
-            if (telemetry) telemetry.activeSessionRef.current = false;
           }
         } catch (err) {
           if (demoData.useDemoDataRef.current) return;
           setErrorMsg(mapBackendError(err));
           setScanState("welcome");
-          if (telemetry) telemetry.activeSessionRef.current = false;
         }
       }, 100);
     },
 
     scanHome: async () => {
       try {
-        scanTypeRef.current = "home";
         if (demoData.useDemoDataRef.current) {
           actions.startScanWithPath("/Users/demo-user");
           return;
         }
         const homePath = await invoke("get_home_dir");
-        if (homePath) {
-          const hasPermission = await invoke("check_directory_read_permission", { path: homePath });
-          if (hasPermission) {
-            actions.startScanWithPath(homePath);
-          } else {
-            const path = await invoke("select_directory", { defaultPath: homePath });
-            if (path) {
-              const cleanPath = path.replace(/\/$/, "").toLowerCase();
-              const cleanHome = homePath.replace(/\/$/, "").toLowerCase();
-              if (cleanPath === cleanHome || cleanPath.startsWith(cleanHome + "/")) {
-                actions.startScanWithPath(path);
-              } else {
-                if (!proStatus.isProRef.current) {
-                  nudgeTriggerSourceRef.current = "free_sandbox_home_bypass";
-                  if (modalRef.current) modalRef.current.open("upgrade");
-                } else {
-                  actions.startScanWithPath(path);
-                }
-              }
-            }
-          }
-        }
+        if (homePath) actions.startScanWithPath(homePath);
       } catch (err) {
         console.error("Error in scanHome:", err);
-        Sentry.captureException(err);
         setErrorMsg(t("err_resolve_home"));
       }
     },
 
     selectDirectory: async () => {
-      if (!proStatus.isProRef.current) {
-        nudgeTriggerSourceRef.current = scanTriggerSourceRef.current === "menu" ? "menu_select_folder" : "button_select_folder";
-        if (modalRef.current) modalRef.current.open("upgrade");
-        return;
-      }
       try {
-        scanTypeRef.current = "folder";
         if (demoData.useDemoDataRef.current) {
           actions.startScanWithPath("/Users/demo-user/Developer");
           return;
@@ -283,84 +206,43 @@ export default function useScanEngine({
     },
 
     scanWholeDisk: () => {
-      if (!proStatus.isProRef.current) {
-        nudgeTriggerSourceRef.current = scanTriggerSourceRef.current === "menu" ? "menu_scan_disk" : "button_scan_disk";
-        if (modalRef.current) modalRef.current.open("upgrade");
-        return;
-      }
-      scanTypeRef.current = "disk";
-      if (isSandboxedRef && isSandboxedRef.current) {
-        if (modalRef.current) modalRef.current.open("sandbox");
-      } else {
-        actions.startScanWithPath("/");
-      }
+      actions.startScanWithPath("/");
     },
 
     cancelScan: async () => {
       await invoke("cancel_scan");
-      if (telemetry) {
-        telemetry.sendTelemetrySessionEvent("aborted", {
-          isPro: proStatus.isPro,
-          scanType: scanTypeRef.current,
-          triggerSource: scanTriggerSourceRef.current
-        });
-      }
       nav.clearState();
       try {
         await invoke("clear_scan_state");
       } catch (err) {
         console.error("Failed to clear scan state:", err);
-        Sentry.captureException(err);
       }
     },
 
     reset: async () => {
-      if (telemetry) {
-        telemetry.sendTelemetrySessionEvent("completed", {
-          isPro: proStatus.isPro,
-          scanType: scanTypeRef.current,
-          triggerSource: scanTriggerSourceRef.current
-        });
-      }
       nav.clearState();
       try {
         await invoke("clear_scan_state");
       } catch (err) {
         console.error("Failed to clear scan state:", err);
-        Sentry.captureException(err);
       }
     },
 
     selectCleanup: async (mode) => {
-      if (mode === "duplicate-finder") {
-        if (!proStatus.isProRef.current) {
-          nudgeTriggerSourceRef.current = "button_duplicate_finder";
-          if (modalRef.current) modalRef.current.open("upgrade");
-          return;
-        }
-        if (demoData.useDemoDataRef.current) {
-          setScanPath("/Users/demo-user/Developer");
+      if (demoData.useDemoDataRef.current) {
+        setScanPath("/Users/demo-user/Developer");
+        setScanState(mode);
+        return;
+      }
+      try {
+        const path = await invoke("select_directory", { defaultPath: null });
+        if (path) {
+          setScanPath(path);
           setScanState(mode);
-          return;
         }
-        try {
-          const path = await invoke("select_directory", { defaultPath: null });
-          if (path) {
-            setScanPath(path);
-            setScanState(mode);
-          }
-        } catch (err) {
-          console.error("Failed to select folder for duplicate finder:", err);
-          Sentry.captureException(err);
-          setErrorMsg(t("err_open_picker"));
-        }
-      } else {
-        if (scanResultRef.current) {
-          setScanState(mode);
-        } else {
-          targetCleanupModeRef.current = mode;
-          actions.scanHome();
-        }
+      } catch (err) {
+        console.error("Failed to select folder for duplicate finder:", err);
+        setErrorMsg(t("err_open_picker"));
       }
     }
   };

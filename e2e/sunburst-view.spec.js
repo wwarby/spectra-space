@@ -4,7 +4,7 @@
  * Covers: navigation to sunburst, sector rendering, drill-down via SVG path
  * click, center readout back-navigation, breadcrumb, context menu actions
  * (Open/Reveal/QuickView/CopyPath/MoveToTrash), disabled actions for files,
- * Pro paywall gating.
+ * and tooltips.
  *
  * NOTE: SVG path elements cannot be reliably clicked by Playwright's standard
  * locator.click() due to hit-testing on irregular shapes. This spec uses a
@@ -57,13 +57,6 @@ test.describe('Sunburst View', () => {
         return Promise.resolve();
       };
       window.__mockInvokes['quicklook_preview'] = (args) => { window.__lastQuickLookItem = args.path; return Promise.resolve(); };
-      window.__mockInvokes['get_license_status'] = () => {
-        const isProVal = localStorage.getItem('spectra-space-pro') === 'true';
-        if (isProVal) {
-          return Promise.resolve({ key: 'SPECT-RAVAL-IDKEY-12345-67890', status: 'active', validated_at: Math.floor(Date.now() / 1000) });
-        }
-        return Promise.resolve(null);
-      };
       window.__lastOpenedItem = null;
       window.__lastRevealedItem = null;
       window.__lastQuickLookItem = null;
@@ -79,7 +72,6 @@ test.describe('Sunburst View', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'true');
       localStorage.setItem('spectra-space-view-mode', 'column');
     });
     await page.reload();
@@ -232,32 +224,5 @@ test.describe('Sunburst View', () => {
 
     await page.click('div[class*="resultsWorkspace"]', { position: { x: 5, y: 5 } });
     await expect(contextMenu).toBeHidden({ timeout: 5000 });
-  });
-
-  // -----------------------------------------------------------------------
-  // Scenario 5: Pro paywall gating
-  // -----------------------------------------------------------------------
-  test('Sunburst toggle shows UpgradeModal in Free mode', async ({ page }) => {
-    await page.goto('/');
-    await page.evaluate(() => {
-      localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'false');
-      localStorage.setItem('spectra-space-view-mode', 'column');
-    });
-    await page.reload();
-    await page.waitForTimeout(1000);
-
-    await page.click('button:has-text("Scan Home Directory")');
-    await page.locator('div[class*="resultsWorkspace"]').waitFor({ state: 'visible', timeout: 5000 });
-
-    const sunburstToggleBtn = page.locator('button[title*="Sunburst"], button[aria-pressed]:has([class*="PieChart"]), button:has-text("Sunburst")');
-    await sunburstToggleBtn.click();
-    await page.waitForTimeout(500);
-
-    const upgradeModalTitle = page.locator('h2[class*="title"]:has-text("Upgrade to Pro")');
-    await expect(upgradeModalTitle).toBeVisible({ timeout: 5000 });
-
-    await page.locator('div[role="dialog"] button:has-text("Cancel")').click();
-    await expect(upgradeModalTitle).toBeHidden({ timeout: 5000 });
   });
 });

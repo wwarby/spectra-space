@@ -17,7 +17,6 @@ test.describe('List View', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'true');
       // Force column view so the list-view toggle always has an effect
       localStorage.setItem('spectra-space-view-mode', 'column');
     });
@@ -27,7 +26,6 @@ test.describe('List View', () => {
     await page.evaluate(() => {
       if (!window.__mockInvokes) window.__mockInvokes = {};
       window.__mockInvokes['get_home_dir'] = () => Promise.resolve('/Users/mock-user');
-      window.__mockInvokes['check_directory_read_permission'] = () => Promise.resolve(true);
       window.__mockInvokes['get_disk_space'] = () => Promise.resolve({ available: 200000000000, total: 500000000000 });
       window.__mockInvokes['quicklook_preview'] = (args) => {
         window.__lastQuickLookPath = args.path;

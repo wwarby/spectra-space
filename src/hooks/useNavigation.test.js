@@ -8,7 +8,6 @@ import { renderHook, act } from "@testing-library/react";
  * to provide the React context.
  */
 
-vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
 vi.mock("../utils", () => ({
   invoke: vi.fn().mockResolvedValue(null)
 }));

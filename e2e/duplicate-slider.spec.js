@@ -23,7 +23,6 @@ test.describe('Duplicate Finder Slider & Screen', () => {
     await page.evaluate(() => {
       localStorage.clear();
       localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'true');
     });
     await page.reload();
     await page.waitForTimeout(1000);
@@ -100,7 +99,6 @@ test.describe('Duplicate Finder Slider & Screen', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'false');
-      localStorage.setItem('spectra-space-pro', 'true');
     });
     await page.reload();
     await page.waitForTimeout(500);
@@ -138,7 +136,6 @@ test.describe('Duplicate Finder Slider & Screen', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'false');
-      localStorage.setItem('spectra-space-pro', 'true');
     });
     await page.reload();
     await page.waitForTimeout(500);
@@ -163,7 +160,6 @@ test.describe('Duplicate Finder Slider & Screen', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'true');
     });
     await page.reload();
     await page.waitForTimeout(500);
@@ -188,7 +184,6 @@ test.describe('Duplicate Finder Slider & Screen', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'true');
     });
     await page.reload();
     await page.waitForTimeout(500);
@@ -251,7 +246,6 @@ test.describe('Duplicate Finder Slider & Screen', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'true');
-      localStorage.setItem('spectra-space-pro', 'true');
     });
     await page.reload();
     await page.waitForTimeout(500);
@@ -311,7 +305,6 @@ test.describe('Duplicate Finder Slider & Screen', () => {
     await page.goto('/');
     await page.evaluate(() => {
       localStorage.setItem('spectra-space-demo-data', 'false');
-      localStorage.setItem('spectra-space-pro', 'true');
     });
     await page.reload();
     await page.waitForTimeout(500);

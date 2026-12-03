@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import * as Sentry from "@sentry/react";
-import { invoke, isPathUndeletable } from "../utils";
+import { invoke } from "../utils";
 import { t } from "../i18n";
 
 export const SIZE_STEPS = [
@@ -30,8 +29,7 @@ export default function useDuplicateFinder({
   onSaveDuplicateResults,
   onTrashPaths,
   getDemoDuplicates,
-  useDemoData,
-  isSandboxed
+  useDemoData
 }) {
   const [scanPath, setScanPath] = useState(initialScanPath || "");
   const [rawGroups, setRawGroups] = useState([]);
@@ -64,16 +62,14 @@ export default function useDuplicateFinder({
       const initialSelected = new Set(prev);
       groupList.forEach(group => {
         group.files.slice(1).forEach(file => {
-          if (!isPathUndeletable(file.path, isSandboxed)) {
-            initialSelected.add(file.path);
-          }
+          initialSelected.add(file.path);
         });
       });
       return initialSelected;
     });
-  }, [isSandboxed]);
+  }, []);
 
-  const loadDuplicates = useCallback(async (path = scanPath) => {
+  const loadDuplicates = useCallback(async (path = scanPath, selectCopies = true) => {
     setLoading(true);
     setProgress(0);
 
@@ -110,11 +106,10 @@ export default function useDuplicateFinder({
       setTotalMatches(rawGroupsResult.length);
       const limited = rawGroupsResult.slice(0, 200);
       setRawGroups(limited);
-      autoSelect(limited);
+      if (selectCopies) autoSelect(limited);
     } catch (err) {
       clearInterval(interval);
       console.error("Failed to load duplicates:", err);
-      Sentry.captureException(err);
     } finally {
       setLoading(false);
     }
@@ -152,7 +147,7 @@ export default function useDuplicateFinder({
       if (typeof window !== "undefined" && window.__mockTrashInvoke) {
         try {
           await onTrashPaths(pathsToClean);
-        } catch (err) {
+        } catch {
           setWarningMsg(t("err_deleting_items") || "Failed to delete duplicate files.");
           return false;
         }
@@ -182,11 +177,11 @@ export default function useDuplicateFinder({
         pathsToClean.forEach(p => next.delete(p));
         return next;
       });
-      await loadDuplicates();
+      // Keep the user's own ticks rather than selecting every copy again
+      await loadDuplicates(scanPath, false);
       return true;
     } catch (err) {
       console.error("Duplicate cleanup failed:", err);
-      Sentry.captureException(err);
       setWarningMsg(t("err_deleting_items") || "Failed to delete duplicate files.");
       return false;
     }
@@ -201,7 +196,6 @@ export default function useDuplicateFinder({
         }
       } catch (err) {
         console.error("Failed to select folder:", err);
-        Sentry.captureException(err);
       }
     },
 
@@ -211,28 +205,21 @@ export default function useDuplicateFinder({
       if (next.has(path)) {
         next.delete(path);
       } else {
-        if (!isPathUndeletable(path, isSandboxed)) {
-          next.add(path);
-        }
+        next.add(path);
       }
       setSelectedPaths(next);
     },
 
     toggleGroup: (group) => {
       setWarningMsg("");
-      const deletablePaths = group.files
-        .filter(f => !isPathUndeletable(f.path, isSandboxed))
-        .map(f => f.path);
-
-      if (deletablePaths.length === 0) return;
-
-      const allDeletableSelected = deletablePaths.every(p => selectedPaths.has(p));
+      const paths = group.files.map(f => f.path);
+      const allSelected = paths.every(p => selectedPaths.has(p));
 
       const next = new Set(selectedPaths);
-      if (allDeletableSelected) {
-        deletablePaths.forEach(p => next.delete(p));
+      if (allSelected) {
+        paths.forEach(p => next.delete(p));
       } else {
-        deletablePaths.forEach(p => next.add(p));
+        paths.forEach(p => next.add(p));
       }
       setSelectedPaths(next);
     },
