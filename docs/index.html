@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpectraSpace · See what's filling your Mac</title>
+  <meta name="description" content="SpectraSpace is a free, open-source disk space visualiser for macOS, with four ways to explore your files and a duplicate finder.">
+  <meta name="theme-color" content="#07070c">
+  <link rel="canonical" href="https://spectraspace.wwarby.com/">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SpectraSpace · See what's filling your Mac">
+  <meta property="og:description" content="A free, open-source disk space visualiser for macOS.">
+  <meta property="og:image" content="https://spectraspace.wwarby.com/img/og.jpg">
+  <meta property="og:url" content="https://spectraspace.wwarby.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#views">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><img src="img/icon.png" alt="" width="34" height="34">SpectraSpace</a>
+      <nav aria-label="Sections">
+        <a href="#views">Views</a>
+        <a href="#duplicates">Duplicates</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/wwarby/spectra-space">GitHub</a>
+      </nav>
+      <a class="btn btn-sm btn-main" href="https://github.com/wwarby/spectra-space/releases/latest">Download</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="pill"><i></i>Free and open source</p>
+          <h1>See what's<br><span class="hl">filling your Mac.</span></h1>
+          <p class="lede">SpectraSpace scans your disk and turns it into a picture you can explore, so the biggest files and folders are easy to find and clear out.</p>
+          <div class="cta">
+            <a class="btn btn-main" href="https://github.com/wwarby/spectra-space/releases/latest">Download for Mac</a>
+            <a class="btn btn-ghost" href="https://github.com/wwarby/spectra-space">View the source</a>
+          </div>
+          <p class="note">For Apple silicon Macs running macOS 12 or later. MIT licence.</p>
+        </div>
+        <div class="demo">
+          <svg id="burst" viewBox="-210 -210 420 420" role="group" aria-label="Example sunburst chart of a disk. Select a folder to look inside."></svg>
+          <div class="readout" aria-live="polite">
+            <span id="r-name">Home</span><strong id="r-size">500 GB</strong><span id="r-hint">Pick a folder</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="views">
+      <div class="wrap">
+        <h2>Four views of the same disk</h2>
+        <p class="lede">Scan your home folder, any folder or the whole drive, then switch views without scanning again.</p>
+        <div class="tabs" role="tablist" aria-label="Views">
+          <button role="tab" id="t-sunburst" aria-controls="panel" aria-selected="true" data-img="sunburst" data-text="Rings show folders inside folders. Select a segment to centre the chart on it, and select the middle to go back.">Sunburst</button>
+          <button role="tab" id="t-treemap" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="treemap" data-text="Every file and folder is a rectangle sized by the space it takes. Select one to look inside.">Treemap</button>
+          <button role="tab" id="t-columns" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="columns" data-text="Browse as you would in Finder, with the largest items first in every column.">Columns</button>
+          <button role="tab" id="t-list" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="list" data-text="A sorted list of what's in each folder, with sizes and dates.">List</button>
+        </div>
+        <div class="panel" id="panel" role="tabpanel" aria-labelledby="t-sunburst">
+          <p id="panel-text">Rings show folders inside folders. Select a segment to centre the chart on it, and select the middle to go back.</p>
+          <img class="shot" id="panel-img" src="img/sunburst.webp" width="2040" height="1440" alt="SpectraSpace sunburst view">
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="duplicates">
+      <div class="wrap split">
+        <div>
+          <h2>Find the copies you forgot</h2>
+          <p class="lede">The duplicate finder compares files byte for byte, so it finds copies even when their names differ. It keeps one of each and lets you choose what goes.</p>
+          <ul class="ticks">
+            <li>Shows how much space each set wastes</li>
+            <li>Set the smallest file size to consider</li>
+            <li>Asks before moving anything to the Trash</li>
+          </ul>
+        </div>
+        <img class="shot" src="img/duplicates.webp" width="2040" height="1440" alt="SpectraSpace duplicate finder listing copies and wasted space" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2>The rest of it</h2>
+        <div class="cards">
+          <article><h3>Scanning written in Rust</h3><p>Folders are read in parallel, with live progress and a cancel button.</p></article>
+          <article><h3>Nothing leaves your Mac</h3><p>The app sends nothing over the network. No account, analytics or ads.</p></article>
+          <article><h3>File type breakdown</h3><p>See how much of any folder is video, images, audio, archives, documents or code.</p></article>
+          <article><h3>Careful with deletion</h3><p>Files go to the Trash. Key system folders are blocked, and risky ones get an extra warning.</p></article>
+          <article><h3>Finder actions</h3><p>Open, Quick Look, reveal in Finder or copy the path of anything you find.</p></article>
+          <article><h3>60 languages</h3><p>Switch language from the menu bar at any time.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="install">
+      <div class="wrap">
+        <h2>Install it</h2>
+        <ol class="steps">
+          <li><h3>Download</h3><p>Get the <a href="https://github.com/wwarby/spectra-space/releases/latest">DMG</a>, open it and drag SpectraSpace to Applications.</p></li>
+          <li><h3>Allow it once</h3><p>The app isn't notarised by Apple, so macOS blocks the first launch. Try to open it, then go to System Settings &gt; Privacy &amp; Security and click Open Anyway.</p></li>
+          <li><h3>Scan</h3><p>To include protected folders such as Mail, add SpectraSpace under Full Disk Access in the same settings.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section final">
+      <div class="wrap">
+        <img src="img/icon.png" alt="" width="96" height="96">
+        <h2>Free, and open source</h2>
+        <p class="lede">SpectraSpace is a hobby project under the MIT licence. Use it, read the code or change it.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="https://github.com/wwarby/spectra-space/releases/latest">Download for Mac</a>
+          <a class="btn btn-ghost" href="https://github.com/wwarby/spectra-space">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>SpectraSpace by <a href="https://wwarby.com">William Warby</a></span><a href="https://github.com/wwarby/spectra-space/issues">Report a problem</a></footer>
+  <script src="site.js" defer></script>
+</body>
+</html>
