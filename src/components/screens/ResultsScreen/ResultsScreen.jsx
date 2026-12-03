@@ -9,6 +9,7 @@ import SunburstView from "../../organisms/SunburstView/SunburstView";
 import DetailsSidebar from "../../organisms/DetailsSidebar/DetailsSidebar";
 import styles from "./ResultsScreen.module.css";
 
+/** Scan results in the chosen view, beside the details sidebar. */
 export default function ResultsScreen() {
   const {
     navigationPath,

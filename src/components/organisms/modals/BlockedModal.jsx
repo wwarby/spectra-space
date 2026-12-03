@@ -4,6 +4,7 @@ import Modal from "../../atoms/Modal/Modal";
 import styles from "../../atoms/Modal/Modal.module.css";
 import { t } from "../../../i18n";
 
+/** Explains that a protected path cannot be deleted. */
 export default function BlockedModal({ isOpen, onClose }) {
   return (
     <Modal isOpen={isOpen} onClose={onClose}>

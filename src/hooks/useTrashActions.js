@@ -77,7 +77,7 @@ export default function useTrashActions({
     trashPaths: async (paths) => {
       if (!paths || paths.length === 0) return;
       try {
-        if (!demoData.useDemoDataRef.current || window.__mockTrashInvoke) {
+        if (!demoData.useDemoDataRef.current || (import.meta.env.DEV && window.__mockTrashInvoke)) {
           await invoke("trash_items", { paths });
         }
 
@@ -135,7 +135,7 @@ export default function useTrashActions({
     const itemsToDelete = deduplicateCheckedItems(checkedItems);
     if (itemsToDelete.length === 0) return;
 
-    if (!demoData.useDemoDataRef.current || window.__mockTrashInvoke) {
+    if (!demoData.useDemoDataRef.current || (import.meta.env.DEV && window.__mockTrashInvoke)) {
       const paths = itemsToDelete.map(item => item.path);
       try {
         await invoke("trash_items", { paths });

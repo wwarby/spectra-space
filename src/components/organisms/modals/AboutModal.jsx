@@ -5,6 +5,7 @@ import { t } from "../../../i18n";
 import logoSquare from "../../../assets/logo_square.jpg";
 import { invoke } from "../../../utils";
 
+/** App version and a link to the source. */
 export default function AboutModal({ isOpen, onClose }) {
   const handle = {
     githubLinkClick: (e) => {

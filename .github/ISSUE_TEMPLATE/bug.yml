@@ -1,0 +1,23 @@
+name: Bug report
+description: Something isn't working as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public, so please leave out anything private, such as file names in screenshots.
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: SpectraSpace version
+      description: Shown in SpectraSpace > About SpectraSpace
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version

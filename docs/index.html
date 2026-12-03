@@ -28,6 +28,7 @@
         <a href="#duplicates">Duplicates</a>
         <a href="#features">Features</a>
         <a href="#install">Install</a>
+        <a href="#support">Support</a>
         <a href="https://github.com/wwarby/spectra-space">GitHub</a>
       </nav>
       <a class="btn btn-sm btn-main" href="https://github.com/wwarby/spectra-space/releases/latest">Download</a>
@@ -113,6 +114,27 @@
       </div>
     </section>
 
+    <section class="section" id="support">
+      <div class="wrap split">
+        <div>
+          <h2>Support</h2>
+          <p class="lede">Found a bug, or have an idea or a question? Write it here and carry on to GitHub to post it. You need a GitHub account, and issues are public.</p>
+        </div>
+        <form class="form" id="support-form" action="https://github.com/wwarby/spectra-space/issues/new" target="_blank">
+          <label>Type
+            <select name="template">
+              <option value="bug.yml">Bug</option>
+              <option value="idea.yml">Idea</option>
+              <option value="question.yml">Question</option>
+            </select>
+          </label>
+          <label>Summary <input name="title" required maxlength="120"></label>
+          <label>Details <textarea name="details" required rows="5" maxlength="4000"></textarea></label>
+          <button class="btn btn-main" type="submit">Continue on GitHub</button>
+        </form>
+      </div>
+    </section>
+
     <section class="section final">
       <div class="wrap">
         <img src="img/icon.png" alt="" width="96" height="96">
@@ -126,7 +148,7 @@
     </section>
   </main>
 
-  <footer class="wrap"><span>SpectraSpace by <a href="https://wwarby.com">William Warby</a></span><a href="https://github.com/wwarby/spectra-space/issues">Report a problem</a></footer>
+  <footer class="wrap"><span>SpectraSpace by <a href="https://wwarby.com">William Warby</a></span><a href="#support">Report a problem</a></footer>
   <script src="site.js" defer></script>
 </body>
 </html>

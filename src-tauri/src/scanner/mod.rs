@@ -1,29 +1,37 @@
+//! Commands the interface calls to scan, inspect and delete files.
+
 pub mod core;
 pub mod node;
 
 use compact_str::CompactString;
-use std::collections::HashMap;
+use rayon::prelude::*;
+use std::collections::{HashMap, HashSet};
 use std::ffi::{c_char, CStr, CString};
 use std::fs;
+use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
-use std::sync::{Arc, Mutex};
+use std::sync::Mutex;
 use tauri::{AppHandle, Emitter};
 
 pub use self::core::CANCEL;
 use self::core::{
-    calculate_blocked_time, convert_children, find_node_by_components, get_relative_components,
-    remove_by_components, scan_path, to_file_node, VisitedDirs,
+    build_directory, convert_children, find_node_by_components, get_relative_components,
+    placeholder, remove_by_components, scan_path, scannable_entries, timestamps, to_file_node,
+    ScanContext,
 };
-use self::node::{
-    DirectoryData, DiskSpace, FileNode, FileType, FileTypeSizes, InMemoryNode, ScanProgress,
-    ScanResponse,
-};
+use self::node::{DiskSpace, FileNode, FileType, InMemoryNode, ScanResponse};
 
+/// The last completed scan. Kept here so that folders can be sent to the interface on demand.
 pub struct ScanResultState {
     pub tree: Mutex<Option<InMemoryNode>>,
     pub root_path: Mutex<String>,
+}
+
+impl Default for ScanResultState {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl ScanResultState {
@@ -35,6 +43,7 @@ impl ScanResultState {
     }
 }
 
+/// Returns a scanned folder's children.
 #[tauri::command]
 pub async fn get_directory_children(
     path: String,
@@ -53,6 +62,7 @@ pub async fn get_directory_children(
     Err("Directory not found or scan not initialized".to_string())
 }
 
+/// Shows the folder picker. Returns `None` if it is cancelled.
 #[tauri::command]
 pub async fn select_directory(default_path: Option<String>) -> Option<String> {
     let mut dialog = rfd::FileDialog::new().set_title("Select Folder to Scan");
@@ -67,11 +77,13 @@ pub async fn select_directory(default_path: Option<String>) -> Option<String> {
     folder.map(|p| p.to_string_lossy().into_owned())
 }
 
+/// Stops the scan in progress.
 #[tauri::command]
 pub async fn cancel_scan() {
     CANCEL.store(true, Ordering::Relaxed);
 }
 
+/// Frees the last scan.
 #[tauri::command]
 pub async fn clear_scan_state(scan_state: tauri::State<'_, ScanResultState>) -> Result<(), String> {
     let mut guard = scan_state.tree.lock().unwrap();
@@ -81,6 +93,7 @@ pub async fn clear_scan_state(scan_state: tauri::State<'_, ScanResultState>) -> 
     Ok(())
 }
 
+/// Moves items to the Trash, then removes them from the scanned tree.
 pub fn trash_items_internal(
     paths: Vec<String>,
     tree: &mut Option<InMemoryNode>,
@@ -107,6 +120,7 @@ pub fn trash_items_internal(
     Ok(())
 }
 
+/// Moves items to the Trash.
 #[tauri::command]
 pub async fn trash_items(
     paths: Vec<String>,
@@ -114,9 +128,10 @@ pub async fn trash_items(
 ) -> Result<(), String> {
     let mut guard = scan_state.tree.lock().unwrap();
     let root_path_str = scan_state.root_path.lock().unwrap().clone();
-    trash_items_internal(paths, &mut *guard, &root_path_str)
+    trash_items_internal(paths, &mut guard, &root_path_str)
 }
 
+/// Scans a folder, emitting `scan-progress` events as it goes.
 #[tauri::command]
 pub async fn start_scan(
     path: String,
@@ -136,70 +151,28 @@ pub async fn start_scan(
         return Err("Path does not exist".to_string());
     }
 
-    let progress_bytes = Arc::new(AtomicU64::new(0));
-    let progress_files = Arc::new(AtomicU64::new(0));
-    let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
-    let top_level_done = Arc::new(AtomicU64::new(0));
-    let visited_dirs = Arc::new(VisitedDirs::new());
-
-    // Read top level children
     let entries =
         fs::read_dir(&root_path).map_err(|e| format!("Failed to read root directory: {}", e))?;
-
-    let mut top_level_paths = Vec::new();
-    for entry in entries {
-        if let Ok(entry) = entry {
-            if let Ok(meta) = entry.metadata() {
-                if meta.file_type().is_symlink() {
-                    continue;
-                }
-                top_level_paths.push((entry.path(), meta));
-            }
-        }
-    }
-
-    let top_level_total = top_level_paths.len();
+    let top_level = scannable_entries(entries);
 
     let _ = app_handle.emit("scan-started", ());
+    let ctx = ScanContext::new(app_handle, top_level.len());
 
-    // Mark the root folder itself as visited to avoid loops
+    // Mark the root itself as visited to avoid loops
     let root_meta = fs::symlink_metadata(&root_path).ok();
-    if let Some(m) = root_meta {
-        use std::os::unix::fs::MetadataExt;
-        let dev = m.dev();
-        let ino = m.ino();
-        visited_dirs.insert((dev, ino));
+    if let Some(ref meta) = root_meta {
+        ctx.visited_dirs.insert((meta.dev(), meta.ino()));
     }
 
-    let scan_start = std::time::Instant::now();
-    let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
-
-    use rayon::prelude::*;
-
-    // Scan in parallel using Rayon
-    let children: Vec<InMemoryNode> = top_level_paths
+    let mut children: Vec<InMemoryNode> = top_level
         .into_par_iter()
         .filter_map(|(p, meta)| {
-            let node = scan_path(
-                &p,
-                Some(meta),
-                1,
-                &progress_bytes,
-                &progress_files,
-                &app_handle,
-                &last_emit,
-                top_level_total,
-                &top_level_done,
-                &visited_dirs,
-                scan_start,
-                &blocked_intervals,
-            );
-            top_level_done.fetch_add(1, Ordering::Relaxed);
+            let node = scan_path(&p, Some(meta), 1, &ctx);
+            ctx.top_level_done.fetch_add(1, Ordering::Relaxed);
             node
         })
         .collect();
 
-    // Check if cancelled
     if CANCEL.load(Ordering::Relaxed) {
         return Ok(ScanResponse {
             tree: None,
@@ -207,139 +180,30 @@ pub async fn start_scan(
         });
     }
 
-    let mut total_size: u64 = children.iter().map(|c| c.size).sum();
-    let mut sorted_children = children;
-
-    // If scanning the root drive, account for other APFS volumes, local snapshots,
-    // and permission-denied directories as "System Overhead & Unscanned Space"
+    // A whole-disk scan can't see other APFS volumes, snapshots or protected folders,
+    // so show the difference from the disk's used space as one entry
     if path == "/" {
-        if let Ok(disk_space) = get_disk_space("/".to_string()).await {
-            let used_bytes = disk_space.total.saturating_sub(disk_space.available);
-            if used_bytes > total_size {
-                let unscanned_bytes = used_bytes - total_size;
-                sorted_children.push(InMemoryNode {
-                    name: CompactString::new("[System Overhead]"),
-                    is_dir: false,
-                    size: unscanned_bytes,
-                    file_type: FileType::System,
-                    created: 0,
-                    modified: 0,
-                    dir_data: None,
-                });
-                total_size = used_bytes;
+        if let Ok(disk) = get_disk_space("/".to_string()).await {
+            let used = disk.total.saturating_sub(disk.available);
+            let scanned: u64 = children.iter().map(|c| c.size).sum();
+            if used > scanned {
+                children.push(placeholder(
+                    "[System Overhead]",
+                    used - scanned,
+                    FileType::System,
+                ));
             }
         }
     }
 
-    sorted_children.sort_by(|a, b| b.size.cmp(&a.size));
+    ctx.emit_progress("Scan complete".to_string());
 
-    let max_children = 500;
-    if sorted_children.len() > max_children {
-        let size_kept: u64 = sorted_children[..max_children].iter().map(|c| c.size).sum();
-        let remaining_size = total_size.saturating_sub(size_kept);
-
-        sorted_children.truncate(max_children);
-
-        if remaining_size > 0 {
-            sorted_children.push(InMemoryNode {
-                name: CompactString::new("[Other]"),
-                is_dir: false,
-                size: remaining_size,
-                file_type: FileType::Other,
-                created: 0,
-                modified: 0,
-                dir_data: None,
-            });
-        }
-    }
-    sorted_children.shrink_to_fit();
-
-    let root_name_str = root_path
+    let root_name = root_path
         .file_name()
-        .map(|s| s.to_string_lossy())
-        .unwrap_or_else(|| root_path.to_string_lossy());
-    let root_name = CompactString::new(&root_name_str);
-
-    // Final emit
-    let _ = app_handle.emit(
-        "scan-progress",
-        ScanProgress {
-            current_path: "Scan complete".to_string(),
-            files_scanned: progress_files.load(Ordering::Relaxed),
-            bytes_scanned: progress_bytes.load(Ordering::Relaxed),
-            top_level_total,
-            top_level_done: top_level_total,
-        },
-    );
-
-    let mut intervals = blocked_intervals.lock().unwrap();
-    let blocked_time_ms = calculate_blocked_time(&mut intervals);
-
-    let (root_created, root_modified) = fs::metadata(&root_path)
-        .ok()
-        .map(|meta| {
-            let c = meta
-                .created()
-                .ok()
-                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-                .map(|d| d.as_secs() as u32)
-                .unwrap_or(0);
-            let m = meta
-                .modified()
-                .ok()
-                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-                .map(|d| d.as_secs() as u32)
-                .unwrap_or(0);
-            (c, m)
-        })
-        .unwrap_or((0, 0));
-
-    let mut type_sizes = FileTypeSizes::default();
-    let mut dir_count = 0;
-    let mut file_count = 0;
-    for child in &sorted_children {
-        if child.is_dir {
-            if let Some(ref d) = child.dir_data {
-                dir_count += d.dir_count + 1;
-                file_count += d.file_count;
-                type_sizes.audio += d.type_sizes.audio;
-                type_sizes.video += d.type_sizes.video;
-                type_sizes.image += d.type_sizes.image;
-                type_sizes.document += d.type_sizes.document;
-                type_sizes.archive += d.type_sizes.archive;
-                type_sizes.code += d.type_sizes.code;
-                type_sizes.system += d.type_sizes.system;
-                type_sizes.other += d.type_sizes.other;
-            }
-        } else {
-            file_count += 1;
-            match child.file_type {
-                FileType::Audio => type_sizes.audio += child.size,
-                FileType::Video => type_sizes.video += child.size,
-                FileType::Image => type_sizes.image += child.size,
-                FileType::Document => type_sizes.document += child.size,
-                FileType::Archive => type_sizes.archive += child.size,
-                FileType::Code => type_sizes.code += child.size,
-                FileType::System => type_sizes.system += child.size,
-                _ => type_sizes.other += child.size,
-            }
-        }
-    }
-
-    let full_tree = InMemoryNode {
-        name: root_name,
-        is_dir: true,
-        size: total_size,
-        file_type: FileType::Folder,
-        created: root_created,
-        modified: root_modified,
-        dir_data: Some(Box::new(DirectoryData {
-            children: sorted_children,
-            type_sizes,
-            dir_count,
-            file_count,
-        })),
-    };
+        .unwrap_or(root_path.as_os_str())
+        .to_string_lossy();
+    let times = fs::metadata(&root_path).map_or((0, 0), |meta| timestamps(&meta));
+    let full_tree = build_directory(CompactString::new(root_name), children, times);
 
     let pruned_tree = to_file_node(&full_tree, &path);
 
@@ -349,7 +213,7 @@ pub async fn start_scan(
 
     Ok(ScanResponse {
         tree: Some(pruned_tree),
-        blocked_time_ms,
+        blocked_time_ms: ctx.blocked_time_ms(),
     })
 }
 
@@ -358,6 +222,7 @@ extern "C" {
     fn get_macos_extension_kind(ext: *const c_char) -> *mut c_char;
 }
 
+/// Capacity and free space of the volume holding a path.
 #[tauri::command]
 pub async fn get_disk_space(path: String) -> Result<DiskSpace, String> {
     let c_path = CString::new(path).map_err(|e| e.to_string())?;
@@ -378,6 +243,7 @@ pub async fn get_disk_space(path: String) -> Result<DiskSpace, String> {
     Ok(DiskSpace { total, available })
 }
 
+/// Opens a file or folder with its default app.
 #[tauri::command]
 pub async fn open_item(path: String) -> Result<(), String> {
     let path_buf = PathBuf::from(&path);
@@ -387,6 +253,7 @@ pub async fn open_item(path: String) -> Result<(), String> {
     open::that(&path_buf).map_err(|e| format!("Failed to open item: {}", e))
 }
 
+/// Opens a web page in the default browser.
 #[tauri::command]
 pub fn open_url(url: String) -> Result<(), String> {
     if !url.starts_with("https://") {
@@ -395,6 +262,7 @@ pub fn open_url(url: String) -> Result<(), String> {
     open::that(url).map_err(|e| e.to_string())
 }
 
+/// Reveals items in Finder.
 #[tauri::command]
 pub async fn quicklook_item(paths: Vec<String>) -> Result<(), String> {
     std::process::Command::new("open")
@@ -405,6 +273,7 @@ pub async fn quicklook_item(paths: Vec<String>) -> Result<(), String> {
     Ok(())
 }
 
+/// Shows a Quick Look preview.
 #[tauri::command]
 pub fn quicklook_preview(path: String) -> Result<(), String> {
     use std::process::Command;
@@ -416,6 +285,7 @@ pub fn quicklook_preview(path: String) -> Result<(), String> {
     Ok(())
 }
 
+/// The user's home folder.
 #[tauri::command]
 pub fn get_home_dir() -> Result<String, String> {
     std::env::home_dir()
@@ -423,6 +293,7 @@ pub fn get_home_dir() -> Result<String, String> {
         .ok_or_else(|| "Could not resolve home directory".to_string())
 }
 
+/// Finder's description of a file extension, such as "PNG image".
 #[tauri::command]
 pub fn get_extension_kind(ext: String) -> String {
     if let Ok(c_ext) = CString::new(ext) {
@@ -439,21 +310,18 @@ pub fn get_extension_kind(ext: String) -> String {
     "Document".to_string()
 }
 
-fn find_all_files(node: &InMemoryNode, current_path: &Path, files: &mut Vec<(PathBuf, u64, u32)>) {
-    let node_path = current_path.join(node.name.as_str());
-    if node.is_dir {
-        if let Some(ref dir_data) = node.dir_data {
-            for child in &dir_data.children {
-                find_all_files(child, &node_path, files);
-            }
-        }
-    } else {
-        if node.size >= 1024 * 1024 {
-            files.push((node_path, node.size, node.modified));
-        }
-    }
+/// Files smaller than this are ignored when looking for duplicates.
+const MIN_DUPLICATE_SIZE: u64 = 1024 * 1024;
+
+/// A file that might have duplicates. `id` is its (device, inode) pair.
+struct Candidate {
+    path: PathBuf,
+    size: u64,
+    modified: u32,
+    id: (u64, u64),
 }
 
+/// Compares two files byte for byte.
 fn files_are_identical(path1: &Path, path2: &Path) -> std::io::Result<bool> {
     use std::fs::File;
     use std::io::Read;
@@ -480,6 +348,7 @@ fn files_are_identical(path1: &Path, path2: &Path) -> std::io::Result<bool> {
     }
 }
 
+/// One copy of a duplicated file.
 #[derive(serde::Serialize, Clone)]
 pub struct DuplicateFile {
     pub path: String,
@@ -488,16 +357,16 @@ pub struct DuplicateFile {
     pub modified: u64,
 }
 
+/// Files with identical contents.
 #[derive(serde::Serialize, Clone)]
 pub struct DuplicateGroup {
     pub size: u64,
     pub files: Vec<DuplicateFile>,
 }
 
-fn collect_files_from_filesystem(dir: &Path, is_root: bool) -> Vec<(PathBuf, u64, u32)> {
-    use rayon::prelude::*;
-
-    // Check if the directory name matches virtual, developer, or library directories to skip early
+/// Lists the files under `dir` that are large enough to consider, skipping hidden files and
+/// folders that belong to the system or to developer tools.
+fn collect_candidates(dir: &Path, is_root: bool) -> Vec<Candidate> {
     if !is_root {
         if let Some(name) = dir.file_name().and_then(|n| n.to_str()) {
             let is_excluded = name.starts_with('.')
@@ -510,186 +379,113 @@ fn collect_files_from_filesystem(dir: &Path, is_root: bool) -> Vec<(PathBuf, u64
         }
     }
 
-    let entries = match fs::read_dir(dir) {
-        Ok(e) => e,
-        Err(_) => return Vec::new(),
+    let Ok(entries) = fs::read_dir(dir) else {
+        return Vec::new();
     };
 
-    let mut paths = Vec::new();
-    for entry in entries.flatten() {
-        let path = entry.path();
-        if let Ok(meta) = fs::symlink_metadata(&path) {
-            if meta.is_symlink() {
-                continue;
-            }
-            paths.push((path, meta));
-        }
-    }
-
-    paths
+    scannable_entries(entries)
         .into_par_iter()
-        .flat_map(|(path, meta): (PathBuf, fs::Metadata)| {
+        .flat_map(|(path, meta)| {
             if meta.is_dir() {
-                collect_files_from_filesystem(&path, false)
-            } else if meta.is_file() {
-                let size = meta.len();
-                if size >= 1024 * 1024 {
-                    // Skip hidden files starting with .
-                    if let Some(name) = path.file_name().and_then(|n| n.to_str()) {
-                        if name.starts_with('.') {
-                            return Vec::new();
-                        }
-                    }
-                    let modified = meta
-                        .modified()
-                        .ok()
-                        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-                        .map(|d| d.as_secs() as u32)
-                        .unwrap_or(0);
-                    vec![(path, size, modified)]
-                } else {
-                    Vec::new()
-                }
-            } else {
-                Vec::new()
+                return collect_candidates(&path, false);
             }
+            let hidden = path
+                .file_name()
+                .is_some_and(|n| n.to_string_lossy().starts_with('.'));
+            if !meta.is_file() || meta.len() < MIN_DUPLICATE_SIZE || hidden {
+                return Vec::new();
+            }
+            vec![Candidate {
+                size: meta.len(),
+                modified: timestamps(&meta).1,
+                id: (meta.dev(), meta.ino()),
+                path,
+            }]
         })
         .collect()
 }
 
-fn get_first_block_hash(path: &Path) -> std::io::Result<u64> {
-    use std::collections::hash_map::DefaultHasher;
-    use std::fs::File;
+/// Hashes the start of a file, to rule out most differing files cheaply.
+fn first_block_hash(path: &Path) -> std::io::Result<u64> {
     use std::hash::Hasher;
     use std::io::Read;
 
-    let mut f = File::open(path)?;
     let mut buf = [0; 4096];
-    let n = f.read(&mut buf)?;
+    let n = fs::File::open(path)?.read(&mut buf)?;
 
-    let mut hasher = DefaultHasher::new();
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
     hasher.write(&buf[..n]);
     Ok(hasher.finish())
 }
 
-pub fn get_duplicate_files_internal(
-    tree: &Option<InMemoryNode>,
-    root_path_str: &str,
-    path: Option<String>,
-) -> Result<Vec<DuplicateGroup>, String> {
-    let mut all_files = Vec::new();
+/// Finds identical files under `path`: grouped by size, then by a hash of the first block,
+/// then confirmed byte for byte. Groups that waste the most space come first.
+pub fn find_duplicates(path: &Path) -> Vec<DuplicateGroup> {
+    let mut candidates = collect_candidates(path, true);
+    // Hard links share their storage, so deleting one would free nothing
+    let mut seen = HashSet::new();
+    candidates.retain(|c| seen.insert(c.id));
 
-    if let Some(target_path_str) = path {
-        if !target_path_str.is_empty() {
-            let target_path = PathBuf::from(&target_path_str);
-            all_files = collect_files_from_filesystem(&target_path, true);
+    let mut by_size: HashMap<u64, Vec<Candidate>> = HashMap::new();
+    for candidate in candidates {
+        by_size.entry(candidate.size).or_default().push(candidate);
+    }
+
+    let mut groups = Vec::new();
+    for (size, same_size) in by_size.into_iter().filter(|(_, c)| c.len() > 1) {
+        let mut by_hash: HashMap<u64, Vec<Candidate>> = HashMap::new();
+        for candidate in same_size {
+            if let Ok(hash) = first_block_hash(&candidate.path) {
+                by_hash.entry(hash).or_default().push(candidate);
+            }
         }
-    } else {
-        if let Some(ref root) = *tree {
-            let root_path = PathBuf::from(root_path_str);
-            let parent_path = root_path.parent().unwrap_or(&root_path);
-            find_all_files(root, parent_path, &mut all_files);
+
+        for same_hash in by_hash.into_values().filter(|c| c.len() > 1) {
+            let mut identical: Vec<Vec<Candidate>> = Vec::new();
+            for candidate in same_hash {
+                let group = identical
+                    .iter_mut()
+                    .find(|g| files_are_identical(&candidate.path, &g[0].path).unwrap_or(false));
+                match group {
+                    Some(group) => group.push(candidate),
+                    None => identical.push(vec![candidate]),
+                }
+            }
+            groups.extend(
+                identical
+                    .into_iter()
+                    .filter(|g| g.len() > 1)
+                    .map(|g| DuplicateGroup {
+                        size,
+                        files: g.into_iter().map(DuplicateFile::from).collect(),
+                    }),
+            );
         }
     }
 
-    // Group files by size (only consider files larger than 1 MB)
-    let mut size_groups: HashMap<u64, Vec<(PathBuf, u32)>> = HashMap::new();
-    for (path, size, modified) in all_files {
-        if size >= 1024 * 1024 {
-            size_groups.entry(size).or_default().push((path, modified));
-        }
-    }
-
-    let mut duplicate_groups = Vec::new();
-
-    // For each size group with size >= 2, check for identical files using first-block hashing
-    for (size, paths) in size_groups {
-        if paths.len() < 2 {
-            continue;
-        }
-
-        // Group files by their first-block hash
-        let mut hash_groups: HashMap<u64, Vec<(PathBuf, u32)>> = HashMap::new();
-        for (path, modified) in paths {
-            if let Ok(hash) = get_first_block_hash(&path) {
-                hash_groups.entry(hash).or_default().push((path, modified));
-            }
-        }
-
-        // For each hash group with >= 2 candidates, do a full comparison check
-        for (_hash, candidates) in hash_groups {
-            if candidates.len() < 2 {
-                continue;
-            }
-
-            let mut subgroups: Vec<Vec<(PathBuf, u32)>> = Vec::new();
-            for (path, modified) in candidates {
-                let mut matched = false;
-                for subgroup in &mut subgroups {
-                    if let Some((ref representative, _)) = subgroup.first() {
-                        if let Ok(true) = files_are_identical(&path, representative) {
-                            subgroup.push((path.clone(), modified));
-                            matched = true;
-                            break;
-                        }
-                    }
-                }
-                if !matched {
-                    subgroups.push(vec![(path, modified)]);
-                }
-            }
-
-            for subgroup in subgroups {
-                if subgroup.len() >= 2 {
-                    let files = subgroup
-                        .into_iter()
-                        .map(|(path, modified)| {
-                            let name = path
-                                .file_name()
-                                .map(|n| n.to_string_lossy().into_owned())
-                                .unwrap_or_default();
-                            DuplicateFile {
-                                path: path.to_string_lossy().into_owned(),
-                                name,
-                                size,
-                                modified: modified as u64,
-                            }
-                        })
-                        .collect();
-
-                    duplicate_groups.push(DuplicateGroup { size, files });
-                }
-            }
-        }
-    }
-
-    // Sort groups by wasted space (size * (num_files - 1)) descending
-    duplicate_groups.sort_by(|a, b| {
-        let wasted_a = a.size * (a.files.len() as u64 - 1);
-        let wasted_b = b.size * (b.files.len() as u64 - 1);
-        wasted_b.cmp(&wasted_a)
-    });
-
-    Ok(duplicate_groups)
+    groups.sort_by_key(|g| std::cmp::Reverse(g.size * (g.files.len() as u64 - 1)));
+    groups
 }
 
+impl From<Candidate> for DuplicateFile {
+    fn from(candidate: Candidate) -> Self {
+        Self {
+            name: candidate
+                .path
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+            path: candidate.path.to_string_lossy().into_owned(),
+            size: candidate.size,
+            modified: candidate.modified as u64,
+        }
+    }
+}
+
+/// Finds identical files in a folder.
 #[tauri::command]
-pub async fn get_duplicate_files(
-    scan_state: tauri::State<'_, ScanResultState>,
-    path: Option<String>,
-) -> Result<Vec<DuplicateGroup>, String> {
-    let tree_clone = {
-        let guard = scan_state.tree.lock().unwrap_or_else(|e| e.into_inner());
-        guard.clone()
-    };
-    let root_path_str = {
-        let guard = scan_state
-            .root_path
-            .lock()
-            .unwrap_or_else(|e| e.into_inner());
-        guard.clone()
-    };
-    get_duplicate_files_internal(&tree_clone, &root_path_str, path)
+pub async fn get_duplicate_files(path: String) -> Vec<DuplicateGroup> {
+    find_duplicates(Path::new(&path))
 }
 
 #[cfg(test)]
@@ -734,16 +530,7 @@ mod tests {
         drop(f2);
 
         // 1. Find duplicates
-        let tree = None;
-        let root_path_str = "";
-        let res = get_duplicate_files_internal(
-            &tree,
-            root_path_str,
-            Some(temp_dir.to_string_lossy().to_string()),
-        );
-
-        assert!(res.is_ok());
-        let groups = res.unwrap();
+        let groups = find_duplicates(&temp_dir);
         assert_eq!(groups.len(), 1);
         assert_eq!(groups[0].files.len(), 2);
 
@@ -780,5 +567,145 @@ mod tests {
 
         // Clean up
         let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    /// A temporary folder that is removed when the test ends.
+    struct TempDir(PathBuf);
+
+    impl TempDir {
+        fn new(name: &str) -> Self {
+            let id = std::process::id();
+            let dir = std::env::temp_dir().join(format!("spectra_{name}_{id}"));
+            fs::create_dir_all(&dir).unwrap();
+            Self(dir)
+        }
+
+        /// Writes a file large enough to be considered, starting with `start` and ending with `end`.
+        fn write(&self, name: &str, start: u8, end: u8) -> PathBuf {
+            let mut data = vec![0u8; MIN_DUPLICATE_SIZE as usize];
+            data[0] = start;
+            *data.last_mut().unwrap() = end;
+            let path = self.0.join(name);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(&path, data).unwrap();
+            path
+        }
+    }
+
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn files_differing_only_at_the_end_are_not_duplicates() {
+        let dir = TempDir::new("differ");
+        dir.write("a", 1, 1);
+        dir.write("b", 1, 2);
+        dir.write("c", 2, 1);
+        assert!(find_duplicates(&dir.0).is_empty());
+    }
+
+    #[test]
+    fn hard_links_are_not_duplicates() {
+        let dir = TempDir::new("hardlink");
+        let file = dir.write("a", 1, 1);
+        fs::hard_link(&file, dir.0.join("b")).unwrap();
+        assert!(find_duplicates(&dir.0).is_empty());
+    }
+
+    #[test]
+    fn symbolic_links_are_not_duplicates() {
+        let dir = TempDir::new("symlink");
+        let file = dir.write("a", 1, 1);
+        std::os::unix::fs::symlink(&file, dir.0.join("b")).unwrap();
+        assert!(find_duplicates(&dir.0).is_empty());
+    }
+
+    #[test]
+    fn small_hidden_and_tool_files_are_ignored() {
+        let dir = TempDir::new("ignored");
+        for name in [
+            ".hidden",
+            "node_modules/a",
+            "target/a",
+            "Library/a",
+            ".git/a",
+        ] {
+            dir.write(name, 1, 1);
+        }
+        for name in ["small1", "small2"] {
+            fs::write(dir.0.join(name), "same").unwrap();
+        }
+        assert!(find_duplicates(&dir.0).is_empty());
+    }
+
+    #[test]
+    fn the_most_wasteful_group_comes_first() {
+        let dir = TempDir::new("order");
+        for name in ["a1", "a2"] {
+            dir.write(name, 1, 1);
+        }
+        for name in ["b1", "sub/b2", "sub/b3"] {
+            dir.write(name, 2, 2);
+        }
+        let groups = find_duplicates(&dir.0);
+        let counts: Vec<usize> = groups.iter().map(|g| g.files.len()).collect();
+        assert_eq!(counts, [3, 2]);
+        assert!(groups[0]
+            .files
+            .iter()
+            .all(|f| f.modified > 0 && f.size == MIN_DUPLICATE_SIZE));
+    }
+
+    #[test]
+    fn a_missing_folder_has_no_duplicates() {
+        assert!(find_duplicates(Path::new("/nonexistent/folder")).is_empty());
+    }
+
+    #[test]
+    fn trashing_a_missing_file_still_updates_the_tree() {
+        let file = placeholder("gone.txt", 10, FileType::Document);
+        let root = build_directory(CompactString::new("root"), vec![file], (0, 0));
+        let mut tree = Some(root);
+        trash_items_internal(vec!["/root-x/gone.txt".into()], &mut tree, "/root-x").unwrap();
+        let root = tree.unwrap();
+        assert_eq!(root.size, 0);
+        assert!(root.dir_data.unwrap().children.is_empty());
+    }
+
+    #[test]
+    fn only_https_urls_are_opened() {
+        for url in [
+            "http://example.com",
+            "file:///etc/passwd",
+            "javascript:alert(1)",
+        ] {
+            assert!(open_url(url.to_string()).is_err());
+        }
+    }
+
+    #[test]
+    fn opening_a_missing_path_fails() {
+        let result = tauri::async_runtime::block_on(open_item("/nonexistent/file".into()));
+        assert_eq!(result.unwrap_err(), "Path does not exist");
+    }
+
+    #[test]
+    fn disk_space_of_an_invalid_path_is_an_error() {
+        let result = tauri::async_runtime::block_on(get_disk_space("bad\0path".into()));
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn extension_kinds_come_from_finder() {
+        assert!(!get_extension_kind("png".into()).is_empty());
+        assert_eq!(get_extension_kind("bad\0ext".into()), "Document");
+    }
+
+    #[test]
+    fn home_directory_exists() {
+        assert!(Path::new(&get_home_dir().unwrap()).is_dir());
     }
 }

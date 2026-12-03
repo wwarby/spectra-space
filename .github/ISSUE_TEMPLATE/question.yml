@@ -1,0 +1,11 @@
+name: Question
+description: Ask for help with SpectraSpace
+labels: [question]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like to know?
+      description: Issues are public, so please leave out anything private.
+    validations:
+      required: true

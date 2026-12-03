@@ -1,11 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Folder, File, ChevronRight, FolderOpen, ExternalLink, Eye, Trash2, Copy } from "lucide-react";
+import { Folder, File, ChevronRight } from "lucide-react";
 import { t } from "../../../i18n";
 import { formatBytes, formatDate, invoke } from "../../../utils";
 import { getNodeColor } from "../../../fileTypeColors";
+import ContextMenu from "../../molecules/ContextMenu/ContextMenu";
 import styles from "./TreemapView.module.css";
-
-
 
 // Squarified treemap layout algorithm
 function squarify(children, rect) {
@@ -110,6 +109,7 @@ function squarify(children, rect) {
   return layouts;
 }
 
+/** Treemap of the current folder, with tiles sized by disk use. */
 export default function TreemapView({
   currentNode,
   navigationPath,
@@ -142,18 +142,12 @@ export default function TreemapView({
     return () => observer.disconnect();
   }, []);
 
-  // Handle document click to close context menu
+  // A click outside the menu closes it and restores the earlier selection
   useEffect(() => {
-    const handleDocumentClick = (e) => {
-      if (contextMenu) {
-        // Revert selection if clicking outside
-        if (!e.target.closest(`.${styles.customContextMenu}`)) {
-          if (previousCheckedItemsRef.current) {
-            onCheckedChange(previousCheckedItemsRef.current);
-          }
-        }
-        setContextMenu(null);
-      }
+    const handleDocumentClick = () => {
+      if (!contextMenu) return;
+      if (previousCheckedItemsRef.current) onCheckedChange(previousCheckedItemsRef.current);
+      setContextMenu(null);
     };
     document.addEventListener("click", handleDocumentClick);
     return () => {
@@ -259,50 +253,30 @@ export default function TreemapView({
       });
     },
 
-    executeOpen: () => {
-      if (!contextMenu) return;
-      if (contextMenu.item.is_dir) {
-        const colIdx = navigationPath.length - 1;
-        onSelect(colIdx, contextMenu.item);
-      } else {
-        invoke("open_item", { path: contextMenu.item.path }).catch((err) => {
-          console.error("Failed to open item:", err);
-        });
-      }
-      setContextMenu(null);
+    executeOpen: (item) => {
+      onSelect(navigationPath.length - 1, item);
     },
 
-    executeReveal: () => {
-      if (!contextMenu) return;
-      invoke("quicklook_item", { paths: [contextMenu.item.path] }).catch((err) => {
+    executeReveal: (item) => {
+      invoke("quicklook_item", { paths: [item.path] }).catch((err) => {
         console.error("Failed to reveal item in Finder:", err);
       });
-      setContextMenu(null);
     },
 
-    executeQuickView: () => {
-      if (!contextMenu) return;
-      invoke("quicklook_preview", { path: contextMenu.item.path }).catch((err) => {
+    executeQuickView: (item) => {
+      invoke("quicklook_preview", { path: item.path }).catch((err) => {
         console.error("Failed to open QuickLook:", err);
       });
-      setContextMenu(null);
     },
 
-    executeCopyPath: () => {
-      if (!contextMenu) return;
-      navigator.clipboard.writeText(contextMenu.item.path)
-        .catch((err) => {
-          console.error("Failed to copy path to clipboard:", err);
-        });
-      setContextMenu(null);
+    executeCopyPath: (item) => {
+      navigator.clipboard.writeText(item.path).catch((err) => {
+        console.error("Failed to copy path to clipboard:", err);
+      });
     },
 
     executeTrash: () => {
-      if (!contextMenu) return;
-      if (onTriggerTrash) {
-        onTriggerTrash();
-      }
-      setContextMenu(null);
+      if (onTriggerTrash) onTriggerTrash();
     },
 
     rectMouseEnter: (item, layout, e) => {
@@ -490,47 +464,25 @@ export default function TreemapView({
           </div>
         )}
 
-        {/* Cosmic Context Menu */}
         {contextMenu && (
-          <div 
-            className={styles.customContextMenu}
-            style={{ top: contextMenu.y, left: contextMenu.x }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div 
-              className={`${styles.contextMenuItem} ${!contextMenu.item.is_dir ? styles.disabled : ""}`} 
-              onClick={contextMenu.item.is_dir ? handle.executeOpen : undefined}
-            >
-              <FolderOpen size={14} className={styles.menuItemIcon} aria-hidden="true" />
-              <span>{t("open")}</span>
-            </div>
-            <div 
-              className={`${styles.contextMenuItem} ${!contextMenu.item.is_dir ? styles.disabled : ""}`} 
-              onClick={contextMenu.item.is_dir ? handle.executeReveal : undefined}
-            >
-              <ExternalLink size={14} className={styles.menuItemIcon} aria-hidden="true" />
-              <span>{t("reveal_in_finder")}</span>
-            </div>
-            <div 
-              className={`${styles.contextMenuItem} ${!contextMenu.item.is_dir ? styles.disabled : ""}`} 
-              onClick={contextMenu.item.is_dir ? handle.executeQuickView : undefined}
-            >
-              <Eye size={14} className={styles.menuItemIcon} aria-hidden="true" />
-              <span>{t("quick_view")}</span>
-            </div>
-            <div 
-              className={`${styles.contextMenuItem} ${!contextMenu.item.is_dir ? styles.disabled : ""}`} 
-              onClick={contextMenu.item.is_dir ? handle.executeCopyPath : undefined}
-            >
-              <Copy size={14} className={styles.menuItemIcon} aria-hidden="true" />
-              <span>{t("copy_full_path")}</span>
-            </div>
-            <div className={styles.contextMenuDivider} />
-            <div className={`${styles.contextMenuItem} ${styles.deleteOption}`} onClick={handle.executeTrash}>
-              <Trash2 size={14} className={styles.menuItemIcon} aria-hidden="true" />
-              <span>{t("move_to_trash")}</span>
-            </div>
-          </div>
+          <ContextMenu
+            x={contextMenu.x}
+            y={contextMenu.y}
+            item={contextMenu.item}
+            checkedItems={[contextMenu.item]}
+            onClose={() => setContextMenu(null)}
+            onOpen={handle.executeOpen}
+            onReveal={handle.executeReveal}
+            onQuickView={handle.executeQuickView}
+            onCopyPath={handle.executeCopyPath}
+            onTrash={handle.executeTrash}
+            disabledOptions={{
+              open: !contextMenu.item.is_dir,
+              reveal: !contextMenu.item.is_dir,
+              quickView: !contextMenu.item.is_dir,
+              copyPath: !contextMenu.item.is_dir
+            }}
+          />
         )}
       </div>
     </div>

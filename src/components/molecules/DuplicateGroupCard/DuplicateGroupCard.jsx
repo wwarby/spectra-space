@@ -84,6 +84,7 @@ function PathRenderer({ path, isExpanded, onToggleExpandPath }) {
   );
 }
 
+/** One set of identical files, with a checkbox for each copy. */
 export default function DuplicateGroupCard({
   group,
   selectedPaths,

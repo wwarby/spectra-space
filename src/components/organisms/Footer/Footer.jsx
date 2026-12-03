@@ -4,6 +4,7 @@ import { formatBytes } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
 import styles from "./Footer.module.css";
 
+/** Free disk space and app version, shown with scan results. */
 export default function Footer() {
   const { scanState, diskStats } = useAppStateContext();
 

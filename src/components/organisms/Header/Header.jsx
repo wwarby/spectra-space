@@ -4,6 +4,7 @@ import { formatBytes } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
 import styles from "./Header.module.css";
 
+/** Logo and scan summary, hidden on the welcome screen. */
 export default function Header() {
   const { scanState, scanResult } = useAppStateContext();
 

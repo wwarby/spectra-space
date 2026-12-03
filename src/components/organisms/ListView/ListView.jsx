@@ -6,11 +6,10 @@ import { FLAT_TYPE_COLORS } from "../../../fileTypeColors";
 import ContextMenu from "../../molecules/ContextMenu/ContextMenu";
 import styles from "./ListView.module.css";
 
-
-
 const kindCache = new Map();
 kindCache.set("", "Document");
 
+/** List of a folder, largest first, with folders that expand in place. */
 export default function ListView({
   currentNode,
   navigationPath,

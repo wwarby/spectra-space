@@ -4,6 +4,7 @@ import Modal from "../../atoms/Modal/Modal";
 import styles from "../../atoms/Modal/Modal.module.css";
 import { t } from "../../../i18n";
 
+/** Second confirmation for items that macOS or apps may depend on. */
 export default function SternWarningModal({
   isOpen,
   onClose,

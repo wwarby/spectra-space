@@ -6,7 +6,7 @@ import useAppStateContext from "../../../providers/useAppStateContext";
 import logoSquare from "../../../assets/logo_square.jpg";
 import styles from "./WelcomeScreen.module.css";
 
-
+/** Start screen: disk space and a choice of what to scan. */
 export default function WelcomeScreen() {
   const {
     errorMsg,

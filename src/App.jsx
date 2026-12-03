@@ -11,6 +11,7 @@ import ScanningScreen from "./components/screens/ScanningScreen/ScanningScreen";
 import ResultsScreen from "./components/screens/ResultsScreen/ResultsScreen";
 import DuplicateFinderScreen from "./components/screens/DuplicateFinderScreen/DuplicateFinderScreen";
 
+/** Shows the screen for the current state. Keyed by language so a change redraws every string. */
 function App() {
   const { scanState, activeLanguage } = useAppStateContext();
 

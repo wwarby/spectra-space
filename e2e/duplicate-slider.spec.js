@@ -1,5 +1,5 @@
 /**
- * duplicate-slider.spec.js — migrated from scripts/tests_duplicate_slider.js
+ * duplicate-slider.spec.js
  *
  * Covers: slider default state, stat card math, checked state persistence
  * across slider changes, loading state, empty state, smart select/unselect,

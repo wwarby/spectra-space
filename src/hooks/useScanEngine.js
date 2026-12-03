@@ -54,7 +54,7 @@ export default function useScanEngine({
     }).catch((err) => {
       console.error("Failed to get home dir on mount:", err);
     });
-    if (typeof window !== "undefined") {
+    if (import.meta.env.DEV) {
       window.__triggerBlockedModal = () => { if (modalRef.current) modalRef.current.open("blocked"); };
       window.__triggerSternWarningModal = () => { if (modalRef.current) modalRef.current.open("sternWarning"); };
     }

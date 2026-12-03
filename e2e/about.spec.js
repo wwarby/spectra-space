@@ -1,5 +1,5 @@
 /**
- * about.spec.js — migrated from scripts/tests_about.js
+ * about.spec.js
  *
  * Covers: About dialog content, version string, backdrop/Escape non-dismissal,
  * GitHub link URL.

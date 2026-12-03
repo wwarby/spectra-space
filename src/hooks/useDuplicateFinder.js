@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { invoke } from "../utils";
 import { t } from "../i18n";
 
+// Positions of the minimum size slider
 export const SIZE_STEPS = [
   { label: "0 B", value: 0 },
   { label: "1 MB", value: 1000 * 1000 },
@@ -97,7 +98,7 @@ export default function useDuplicateFinder({
     }
 
     try {
-      const result = await invoke("get_duplicate_files", { path: path || null });
+      const result = await invoke("get_duplicate_files", { path });
       clearInterval(interval);
       setProgress(100);
       await new Promise((resolve) => setTimeout(resolve, 250));
@@ -114,7 +115,6 @@ export default function useDuplicateFinder({
       setLoading(false);
     }
   }, [scanPath, useDemoData, getDemoDuplicates, autoSelect]);
-
 
 
   // Restore cached results or load fresh
@@ -144,7 +144,7 @@ export default function useDuplicateFinder({
 
   const deletePaths = async (pathsToClean) => {
     if (useDemoData) {
-      if (typeof window !== "undefined" && window.__mockTrashInvoke) {
+      if (import.meta.env.DEV && window.__mockTrashInvoke) {
         try {
           await onTrashPaths(pathsToClean);
         } catch {

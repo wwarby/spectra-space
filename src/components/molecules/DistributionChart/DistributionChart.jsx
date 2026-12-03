@@ -4,8 +4,7 @@ import { formatBytes } from "../../../utils";
 import { FLAT_TYPE_COLORS } from "../../../fileTypeColors";
 import styles from "./DistributionChart.module.css";
 
-
-
+/** Stacked bar and legend of the selected items by file type. */
 export default function DistributionChart({ selectedItems }) {
   if (!selectedItems || selectedItems.length === 0) return null;
 

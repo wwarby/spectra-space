@@ -1,5 +1,5 @@
 /**
- * welcome.spec.js — migrated from scripts/tests_welcome.js
+ * welcome.spec.js
  *
  * Covers: disk space diagnostics, scan and cancel, backdrop navigation, scan error.
  */

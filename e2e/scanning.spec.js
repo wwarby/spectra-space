@@ -1,5 +1,5 @@
 /**
- * scanning.spec.js — migrated from scripts/tests_scanning_screen.js
+ * scanning.spec.js
  *
  * Covers: scan progress stats + cancel, cloud storage provider warnings.
  */

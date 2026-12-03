@@ -172,7 +172,7 @@ describe("prepareTree", () => {
 });
 
 describe("isBlockedPath", () => {
-  const homePath = "/Users/wwarby";
+  const homePath = "/Users/me";
 
   it("blocks top-level system paths case-insensitively", () => {
     expect(isBlockedPath("/System", homePath)).toBe(true);
@@ -196,25 +196,25 @@ describe("isBlockedPath", () => {
   });
 
   it("blocks user's own home directory path", () => {
-    expect(isBlockedPath("/Users/wwarby", homePath)).toBe(true);
-    expect(isBlockedPath("/users/wwarby/", homePath)).toBe(true);
+    expect(isBlockedPath("/Users/me", homePath)).toBe(true);
+    expect(isBlockedPath("/users/me/", homePath)).toBe(true);
   });
 
   it("blocks virtual other/small files node", () => {
-    expect(isBlockedPath("/Users/wwarby/[Other]", homePath)).toBe(true);
-    expect(isBlockedPath("/users/wwarby/documents/[other]/", homePath)).toBe(true);
+    expect(isBlockedPath("/Users/me/[Other]", homePath)).toBe(true);
+    expect(isBlockedPath("/users/me/documents/[other]/", homePath)).toBe(true);
   });
 
   it("allows safe paths", () => {
     expect(isBlockedPath("/System/Library/Fonts", homePath)).toBe(false);
-    expect(isBlockedPath("/Users/wwarby/Documents", homePath)).toBe(false);
+    expect(isBlockedPath("/Users/me/Documents", homePath)).toBe(false);
     expect(isBlockedPath("/Users/otheruser", homePath)).toBe(false);
     expect(isBlockedPath("/some/random/path", homePath)).toBe(false);
   });
 });
 
 describe("shouldShowSternWarning", () => {
-  const homePath = "/Users/wwarby";
+  const homePath = "/Users/me";
 
   it("triggers warning for paths inside system parents", () => {
     expect(shouldShowSternWarning("/System/Library/Fonts", homePath)).toBe(true);
@@ -226,21 +226,21 @@ describe("shouldShowSternWarning", () => {
   });
 
   it("triggers warning for user library directory or its subpaths", () => {
-    expect(shouldShowSternWarning("/Users/wwarby/Library", homePath)).toBe(true);
-    expect(shouldShowSternWarning("/users/wwarby/library/", homePath)).toBe(true);
-    expect(shouldShowSternWarning("/Users/wwarby/Library/Caches/com.apple.Safari", homePath)).toBe(true);
+    expect(shouldShowSternWarning("/Users/me/Library", homePath)).toBe(true);
+    expect(shouldShowSternWarning("/users/me/library/", homePath)).toBe(true);
+    expect(shouldShowSternWarning("/Users/me/Library/Caches/com.apple.Safari", homePath)).toBe(true);
   });
 
   it("does not trigger warning for other user folders or safe paths", () => {
-    expect(shouldShowSternWarning("/Users/wwarby/Documents", homePath)).toBe(false);
-    expect(shouldShowSternWarning("/Users/wwarby/Downloads", homePath)).toBe(false);
+    expect(shouldShowSternWarning("/Users/me/Documents", homePath)).toBe(false);
+    expect(shouldShowSternWarning("/Users/me/Downloads", homePath)).toBe(false);
     expect(shouldShowSternWarning("/Users/otheruser/Library", homePath)).toBe(false);
     expect(shouldShowSternWarning("/some/random/path", homePath)).toBe(false);
   });
 
   it("does not trigger warning for cloud-synced folders inside user library", () => {
-    expect(shouldShowSternWarning("/Users/wwarby/Library/CloudStorage/GoogleDrive-user@gmail.com", homePath)).toBe(false);
-    expect(shouldShowSternWarning("/Users/wwarby/Library/Mobile Documents/com~apple~CloudDocs", homePath)).toBe(false);
+    expect(shouldShowSternWarning("/Users/me/Library/CloudStorage/GoogleDrive-user@example.com", homePath)).toBe(false);
+    expect(shouldShowSternWarning("/Users/me/Library/Mobile Documents/com~apple~CloudDocs", homePath)).toBe(false);
   });
 });
 

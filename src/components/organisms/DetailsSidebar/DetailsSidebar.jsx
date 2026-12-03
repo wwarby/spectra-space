@@ -5,7 +5,7 @@ import { formatBytes, formatDate, deduplicateCheckedItems } from "../../../utils
 import DistributionChart from "../../molecules/DistributionChart/DistributionChart";
 import styles from "./DetailsSidebar.module.css";
 
-
+/** Details and storage breakdown of the selected items. */
 export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTrash, hideDeleteBtn }) {
   if (!checkedItems || checkedItems.length === 0) return null;
 
