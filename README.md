@@ -2,6 +2,8 @@
 
 A disk space visualiser for macOS. Scan your home folder, any folder or the whole disk, then explore what is using the space as columns, a list, a treemap or a sunburst. It can also find duplicate files. Everything stays on your Mac: the app makes no network requests.
 
+Website: [spectraspace.wwarby.com](https://spectraspace.wwarby.com)
+
 ![Sunburst view](screenshots/en-US/scan_results_sunburst.png)
 
 ## Install
