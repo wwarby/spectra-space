@@ -35,6 +35,7 @@ const activate = (el, fn) => {
   });
 };
 
+let opener = "";
 function draw(node, focusCentre) {
   svg.replaceChildren();
   const root = node === tree;
@@ -45,7 +46,7 @@ function draw(node, focusCentre) {
     centre.setAttribute("aria-label", "Back to Home");
     activate(centre, () => {
       draw(tree);
-      svg.querySelector(`[aria-label^="${node[0]},"]`).focus();
+      svg.querySelector(`[aria-label="${opener}"]`).focus();
     });
     if (focusCentre) centre.focus();
   }
@@ -56,7 +57,8 @@ function draw(node, focusCentre) {
     el.addEventListener("focus", () => read(n, `${Math.round((size(n) / size(node)) * 100)}% of ${node[0]}`));
     el.addEventListener("pointerleave", () => read(node, idle));
     el.addEventListener("blur", () => read(node, idle));
-    if (go) activate(el, go);
+    if (go) activate(el, () => { opener = el.getAttribute("aria-label"); go(); });
+    else { el.setAttribute("role", "img"); el.setAttribute("tabindex", "-1"); }
   };
   let a = 0;
   node[1].forEach((n, i) => {
