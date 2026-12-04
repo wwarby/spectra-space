@@ -29,6 +29,7 @@
   "about_version": "Versie",
   "about_description": "Een snelle, mooie en intuïtieve opslagvisualisatie voor macOS.",
   "about_credits": "Gemaakt met Tauri, React en Rust.",
+  "about_disclaimer": "SpectraSpace wordt geleverd zonder enige garantie. Gebruik is op eigen risico: de auteur is niet aansprakelijk voor enig verlies van gegevens.",
   "items_count": "{count} onderdelen",
   "item_count": "1 onderdeel",
   "total_size": "Totale grootte",
@@ -116,5 +117,15 @@
   "comparing_files": "Bestanden vergelijken...",
   "cloud_storage_warning": "Het scannen van een in de cloud gehoste locatie ({provider}) kan langer duren omdat bestanden in de cloud zijn opgeslagen.",
   "duplicate_click_show_path": "Klik om het volledige pad te tonen",
-  "err_deleting_items": "Kan dubbele bestanden niet verwijderen."
+  "err_deleting_items": "Kan dubbele bestanden niet verwijderen.",
+  "update_title": "Software-update",
+  "update_checking": "Zoeken naar updates...",
+  "update_current": "Je hebt de nieuwste versie, {version}.",
+  "update_available": "SpectraSpace {version} is beschikbaar.",
+  "update_downloading": "Update downloaden en installeren...",
+  "update_ready": "SpectraSpace {version} is geïnstalleerd. Start opnieuw op om het te gebruiken.",
+  "update_error": "Kan niet zoeken naar updates. Probeer het later opnieuw.",
+  "update_install": "Update installeren",
+  "update_restart": "Nu herstarten",
+  "update_later": "Later"
 }

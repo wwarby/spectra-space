@@ -29,6 +29,7 @@
   "about_version": "Versioon",
   "about_description": "Kiire, ilus ja intuitiivne kettaruumi visualiseerija macOS-ile.",
   "about_credits": "Loodud Tauri, Reacti ja Rustiga.",
+  "about_disclaimer": "SpectraSpace'i pakutakse ilma igasuguse garantiita. Kasutate seda omal vastutusel: autor ei vastuta andmete kaotsimineku eest.",
   "items_count": "{count} üksust",
   "item_count": "1 üksus",
   "total_size": "Kogusuurus",
@@ -116,5 +117,15 @@
   "comparing_files": "Failide võrdlemine...",
   "cloud_storage_warning": "Pilves majutatava asukoha ({provider}) skannimine võib võtta kauem aega, kuna failid on salvestatud pilve.",
   "duplicate_click_show_path": "Klõpsake täieliku tee kuvamiseks",
-  "err_deleting_items": "Duplikaatfailide kustutamine ebaõnnestus."
+  "err_deleting_items": "Duplikaatfailide kustutamine ebaõnnestus.",
+  "update_title": "Tarkvarauuendus",
+  "update_checking": "Uuenduste otsimine...",
+  "update_current": "Teil on uusim versioon, {version}.",
+  "update_available": "SpectraSpace {version} on saadaval.",
+  "update_downloading": "Uuenduse allalaadimine ja installimine...",
+  "update_ready": "SpectraSpace {version} on installitud. Kasutamise alustamiseks taaskäivitage.",
+  "update_error": "Uuendusi ei õnnestunud otsida. Proovige hiljem uuesti.",
+  "update_install": "Installi uuendus",
+  "update_restart": "Taaskäivita kohe",
+  "update_later": "Hiljem"
 }

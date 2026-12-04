@@ -29,6 +29,7 @@
   "about_version": "Versi",
   "about_description": "Visualisasi ruang disk yang cepat, indah, dan intuitif untuk macOS.",
   "about_credits": "Dibuat dengan Tauri, React, dan Rust.",
+  "about_disclaimer": "SpectraSpace disediakan tanpa jaminan apa pun. Risiko penggunaan ditanggung sendiri: pembuat tidak bertanggung jawab atas kehilangan data apa pun.",
   "items_count": "{count} item",
   "item_count": "1 objek",
   "total_size": "Ukuran total",
@@ -116,5 +117,15 @@
   "comparing_files": "Membandingkan file...",
   "cloud_storage_warning": "Memindai lokasi yang dihosting di cloud ({provider}) mungkin memerlukan waktu lebih lama karena file disimpan di cloud.",
   "duplicate_click_show_path": "Klik untuk menampilkan jalur lengkap",
-  "err_deleting_items": "Gagal menghapus file duplikat."
+  "err_deleting_items": "Gagal menghapus file duplikat.",
+  "update_title": "Pembaruan Perangkat Lunak",
+  "update_checking": "Memeriksa pembaruan...",
+  "update_current": "Anda menggunakan versi terbaru, {version}.",
+  "update_available": "SpectraSpace {version} telah tersedia.",
+  "update_downloading": "Mengunduh dan memasang pembaruan...",
+  "update_ready": "SpectraSpace {version} telah terpasang. Mulai ulang untuk mulai menggunakannya.",
+  "update_error": "Tidak dapat memeriksa pembaruan. Silakan coba lagi nanti.",
+  "update_install": "Pasang Pembaruan",
+  "update_restart": "Mulai Ulang Sekarang",
+  "update_later": "Nanti"
 }

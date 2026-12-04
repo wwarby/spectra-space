@@ -29,6 +29,7 @@
   "about_version": "Versio",
   "about_description": "Nopea, kaunis ja intuitiivinen levytilan visualisointityökalu macOS:lle.",
   "about_credits": "Luotu Taurilla, Reactilla ja Rustilla.",
+  "about_disclaimer": "SpectraSpace toimitetaan ilman minkäänlaista takuuta. Käytät sitä omalla vastuullasi: tekijä ei vastaa mistään tietojen menetyksestä.",
   "items_count": "{count} kohdetta",
   "item_count": "1 kohde",
   "total_size": "Kokonaiskoko",
@@ -116,5 +117,15 @@
   "comparing_files": "Verkataan tiedostoja...",
   "cloud_storage_warning": "Pilvipalvelussa sijaitsevan sijainnin ({provider}) tarkistaminen voi kestää kauemmin, koska tiedostot on tallennettu pilveen.",
   "duplicate_click_show_path": "Napsauta näyttääksesi koko polun",
-  "err_deleting_items": "Kaksoiskappaletiedostojen poistaminen epäonnistui."
+  "err_deleting_items": "Kaksoiskappaletiedostojen poistaminen epäonnistui.",
+  "update_title": "Ohjelmistopäivitys",
+  "update_checking": "Etsitään päivityksiä...",
+  "update_current": "Sinulla on uusin versio, {version}.",
+  "update_available": "SpectraSpace {version} on saatavilla.",
+  "update_downloading": "Ladataan ja asennetaan päivitystä...",
+  "update_ready": "SpectraSpace {version} on asennettu. Käynnistä uudelleen ottaaksesi sen käyttöön.",
+  "update_error": "Päivityksiä ei voitu etsiä. Yritä myöhemmin uudelleen.",
+  "update_install": "Asenna päivitys",
+  "update_restart": "Käynnistä uudelleen nyt",
+  "update_later": "Myöhemmin"
 }

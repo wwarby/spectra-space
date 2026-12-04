@@ -29,6 +29,7 @@
   "about_version": "バージョン",
   "about_description": "macOS 用の高速で美しく、直感的なディスク容量ビジュアライザです。",
   "about_credits": "Tauri、React、および Rust で作成されました。",
+  "about_disclaimer": "SpectraSpace は無保証です。ご自身の責任でご使用ください。作者はデータの損失について一切の責任を負いません。",
   "items_count": "{count} 個の項目",
   "item_count": "1 個の項目",
   "total_size": "合計サイズ",
@@ -116,5 +117,15 @@
   "comparing_files": "ファイルを比較中...",
   "cloud_storage_warning": "クラウドに保存されている場所（{provider}）のスキャンは、ファイルがクラウド上にあるため、時間がかかる場合があります。",
   "duplicate_click_show_path": "クリックしてフルパスを表示",
-  "err_deleting_items": "重複ファイルの削除に失敗しました。"
+  "err_deleting_items": "重複ファイルの削除に失敗しました。",
+  "update_title": "ソフトウェア・アップデート",
+  "update_checking": "アップデートを確認しています...",
+  "update_current": "最新バージョン（{version}）を使用しています。",
+  "update_available": "SpectraSpace {version} が利用可能です。",
+  "update_downloading": "アップデートをダウンロードしてインストールしています...",
+  "update_ready": "SpectraSpace {version} をインストールしました。再起動すると使用できます。",
+  "update_error": "アップデートを確認できませんでした。しばらくしてからもう一度お試しください。",
+  "update_install": "アップデートをインストール",
+  "update_restart": "今すぐ再起動",
+  "update_later": "後で"
 }

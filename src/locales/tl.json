@@ -29,6 +29,7 @@
   "about_version": "Bersyon",
   "about_description": "Isang mabilis, maganda, at madaling gamiting disk space visualizer para sa macOS.",
   "about_credits": "Gawa gamit ang Tauri, React, at Rust.",
+  "about_disclaimer": "Walang anumang warranty ang SpectraSpace. Gamitin ito sa sarili mong panganib: walang pananagutan ang may-akda sa anumang pagkawala ng data.",
   "items_count": "{count} item",
   "item_count": "1 aytem",
   "total_size": "Kabuuang sukat",
@@ -116,5 +117,15 @@
   "comparing_files": "Inihahambing ang mga file...",
   "cloud_storage_warning": "Maaaring mas matagal ang pag-scan sa lokasyong naka-host sa cloud ({provider}) dahil nakaimbak ang mga file sa cloud.",
   "duplicate_click_show_path": "I-click upang ipakita ang buong path",
-  "err_deleting_items": "Bigo sa pagbura ng mga duplicate na file."
+  "err_deleting_items": "Bigo sa pagbura ng mga duplicate na file.",
+  "update_title": "Update ng Software",
+  "update_checking": "Naghahanap ng mga update...",
+  "update_current": "Nasa pinakabagong bersyon ka na, {version}.",
+  "update_available": "Available na ang SpectraSpace {version}.",
+  "update_downloading": "Dina-download at ini-install ang update...",
+  "update_ready": "Na-install na ang SpectraSpace {version}. Mag-restart para simulan itong gamitin.",
+  "update_error": "Hindi makahanap ng mga update. Pakisubukang muli mamaya.",
+  "update_install": "I-install ang Update",
+  "update_restart": "Mag-restart Ngayon",
+  "update_later": "Mamaya"
 }

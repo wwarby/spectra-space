@@ -29,6 +29,7 @@
   "about_version": "Верзија",
   "about_description": "Брз, убав и интуитивен визуализатор на дисковиот простор за macOS.",
   "about_credits": "Создадено со Tauri, React и Rust.",
+  "about_disclaimer": "SpectraSpace се нуди без каква било гаранција. Ја користите на сопствен ризик: авторот не презема никаква одговорност за губење податоци.",
   "items_count": "{count} ставки",
   "item_count": "1 ставка",
   "total_size": "Вкупна големина",
@@ -116,5 +117,15 @@
   "comparing_files": "Споредување датотеки...",
   "cloud_storage_warning": "Скенирањето на локација на облак ({provider}) може да потрае подолго бидејќи датотеките се зачувани во облакот.",
   "duplicate_click_show_path": "Кликнете за да ја прикажете целата патека",
-  "err_deleting_items": "Неуспешно бришење на дупликат датотеките."
+  "err_deleting_items": "Неуспешно бришење на дупликат датотеките.",
+  "update_title": "Ажурирање на софтверот",
+  "update_checking": "Се бараат ажурирања...",
+  "update_current": "Ја имате најновата верзија, {version}.",
+  "update_available": "Достапна е SpectraSpace {version}.",
+  "update_downloading": "Се презема и инсталира ажурирањето...",
+  "update_ready": "SpectraSpace {version} е инсталирана. Рестартирајте за да почнете да ја користите.",
+  "update_error": "Не може да се бараат ажурирања. Обидете се повторно подоцна.",
+  "update_install": "Инсталирај ажурирање",
+  "update_restart": "Рестартирај сега",
+  "update_later": "Подоцна"
 }

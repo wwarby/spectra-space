@@ -29,6 +29,7 @@
   "about_version": "Versija",
   "about_description": "Greita, graži ir intuityvi diskų talpos vizualizavimo programa, skirta macOS.",
   "about_credits": "Sukurta naudojant Tauri, React ir Rust.",
+  "about_disclaimer": "SpectraSpace teikiama be jokių garantijų. Naudojate savo rizika: autorius neprisiima jokios atsakomybės už duomenų praradimą.",
   "items_count": "{count} elementai",
   "item_count": "1 elementas",
   "total_size": "Bendras dydis",
@@ -116,5 +117,15 @@
   "comparing_files": "Failų palyginimas...",
   "cloud_storage_warning": "Debesies saugyklos vietos ({provider}) nuskaitymas gali užtrukti ilgiau, nes failai saugomi debesyje.",
   "duplicate_click_show_path": "Spustelėkite, kad parodytumėte pilną kelią",
-  "err_deleting_items": "Nepavyko ištrinti pasikartojančių failų."
+  "err_deleting_items": "Nepavyko ištrinti pasikartojančių failų.",
+  "update_title": "Programinės įrangos naujinimas",
+  "update_checking": "Ieškoma naujinimų...",
+  "update_current": "Turite naujausią versiją, {version}.",
+  "update_available": "Galima SpectraSpace {version}.",
+  "update_downloading": "Atsisiunčiamas ir diegiamas naujinimas...",
+  "update_ready": "SpectraSpace {version} įdiegta. Paleiskite iš naujo, kad pradėtumėte ja naudotis.",
+  "update_error": "Nepavyko ieškoti naujinimų. Bandykite vėliau.",
+  "update_install": "Įdiegti naujinimą",
+  "update_restart": "Paleisti iš naujo dabar",
+  "update_later": "Vėliau"
 }

@@ -29,6 +29,7 @@
   "about_version": "Útgáfa",
   "about_description": "Hraðvirkt, fallegt og einfalt tól til að skoða diskpláss á macOS.",
   "about_credits": "Búið til með Tauri, React og Rust.",
+  "about_disclaimer": "SpectraSpace er veitt án nokkurrar ábyrgðar. Þú notar það á eigin ábyrgð: höfundurinn ber enga ábyrgð á gagnatapi.",
   "items_count": "{count} einingar",
   "item_count": "1 eining",
   "total_size": "Heildarstærð",
@@ -116,5 +117,15 @@
   "comparing_files": "Ber saman skrár...",
   "cloud_storage_warning": "Skönnun á skýjahýstri staðsetningu ({provider}) getur tekið lengri tíma vegna þess að skrár eru vistaðar í skýinu.",
   "duplicate_click_show_path": "Smelltu til að sýna fulla slóð",
-  "err_deleting_items": "Ekki tókst að eyða tvíteknum skrám."
+  "err_deleting_items": "Ekki tókst að eyða tvíteknum skrám.",
+  "update_title": "Hugbúnaðaruppfærsla",
+  "update_checking": "Leitar að uppfærslum...",
+  "update_current": "Þú ert með nýjustu útgáfuna, {version}.",
+  "update_available": "SpectraSpace {version} er í boði.",
+  "update_downloading": "Sækir og setur upp uppfærsluna...",
+  "update_ready": "SpectraSpace {version} hefur verið sett upp. Endurræstu til að byrja að nota það.",
+  "update_error": "Ekki tókst að leita að uppfærslum. Reyndu aftur síðar.",
+  "update_install": "Setja upp uppfærslu",
+  "update_restart": "Endurræsa núna",
+  "update_later": "Síðar"
 }

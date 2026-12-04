@@ -29,6 +29,7 @@
   "about_version": "Verżjoni",
   "about_description": "Viżwalizzatur mgħaġġel, sabiħ u intuwittiv tal-ispazju tad-diska għal macOS.",
   "about_credits": "Maħluq b'Tauri, React, u Rust.",
+  "about_disclaimer": "SpectraSpace jiġi pprovdut mingħajr ebda garanzija. Tużah għar-riskju tiegħek: l-awtur ma jaċċetta l-ebda responsabbiltà għal xi telf ta' data.",
   "items_count": "{count} oġġett",
   "item_count": "Oġġett wieħed",
   "total_size": "Daqs totali",
@@ -116,5 +117,15 @@
   "comparing_files": "Tqabbil tal-fajls...",
   "cloud_storage_warning": "L-iskanjar ta' lokazzjoni ospitata fil-cloud ({provider}) jista' jieħu aktar żmien minħabba li l-fajls huma maħżuna fil-cloud.",
   "duplicate_click_show_path": "Ikklikkja biex turi l-passaġġ sħiħ",
-  "err_deleting_items": "Naqset milli tħassar fajls duplikati."
+  "err_deleting_items": "Naqset milli tħassar fajls duplikati.",
+  "update_title": "Aġġornament tas-Software",
+  "update_checking": "Qed jiċċekkja għal aġġornamenti...",
+  "update_current": "Għandek l-aħħar verżjoni, {version}.",
+  "update_available": "SpectraSpace {version} huwa disponibbli.",
+  "update_downloading": "Qed iniżżel u jinstalla l-aġġornament...",
+  "update_ready": "SpectraSpace {version} ġie installat. Erġa' ibda biex tibda tużah.",
+  "update_error": "Ma setax jiċċekkja għal aġġornamenti. Jekk jogħġbok erġa' pprova aktar tard.",
+  "update_install": "Installa l-Aġġornament",
+  "update_restart": "Erġa' Ibda Issa",
+  "update_later": "Aktar Tard"
 }

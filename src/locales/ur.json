@@ -29,6 +29,7 @@
   "about_version": "ورژن",
   "about_description": "macOS کے لیے ایک تیز، خوبصورت اور آسان ڈسک اسپیس وژولائزر۔",
   "about_credits": "Tauri، React اور Rust کے ساتھ بنایا گیا ہے۔",
+  "about_disclaimer": "SpectraSpace کسی بھی ضمانت کے بغیر فراہم کیا جاتا ہے۔ اسے اپنی ذمہ داری پر استعمال کریں: مصنف کسی بھی ڈیٹا کے نقصان کی کوئی ذمہ داری قبول نہیں کرتا۔",
   "items_count": "{count} اشیاء",
   "item_count": "۱ آئٹم",
   "total_size": "کل سائز",
@@ -116,5 +117,15 @@
   "comparing_files": "فائلوں کا موازنہ کیا جا رہا ہے...",
   "cloud_storage_warning": "کلاؤڈ ہوسٹڈ مقام ({provider}) کو اسکین کرنے میں زیادہ وقت لگ سکتا ہے کیونکہ فائلیں کلاؤڈ میں محفوظ ہیں۔",
   "duplicate_click_show_path": "مکمل راستہ دیکھنے کے لیے کلک کریں",
-  "err_deleting_items": "ڈپلیکیٹ فائلوں کو حذف کرنے میں ناکامی۔"
+  "err_deleting_items": "ڈپلیکیٹ فائلوں کو حذف کرنے میں ناکامی۔",
+  "update_title": "سافٹ ویئر اپ ڈیٹ",
+  "update_checking": "اپ ڈیٹس تلاش کی جا رہی ہیں...",
+  "update_current": "آپ کے پاس تازہ ترین ورژن {version} ہے۔",
+  "update_available": "SpectraSpace {version} دستیاب ہے۔",
+  "update_downloading": "اپ ڈیٹ ڈاؤن لوڈ اور انسٹال ہو رہی ہے...",
+  "update_ready": "SpectraSpace {version} انسٹال ہو گیا ہے۔ استعمال شروع کرنے کے لیے دوبارہ شروع کریں۔",
+  "update_error": "اپ ڈیٹس تلاش نہیں کی جا سکیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
+  "update_install": "اپ ڈیٹ انسٹال کریں",
+  "update_restart": "ابھی دوبارہ شروع کریں",
+  "update_later": "بعد میں"
 }

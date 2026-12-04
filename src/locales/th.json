@@ -29,6 +29,7 @@
   "about_version": "เวอร์ชัน",
   "about_description": "โปรแกรมแสดงภาพพื้นที่ดิสก์ที่รวดเร็ว สวยงาม และใช้งานง่ายสำหรับ macOS",
   "about_credits": "สร้างด้วย Tauri, React และ Rust",
+  "about_disclaimer": "SpectraSpace ไม่มีการรับประกันใดๆ คุณใช้งานโดยยอมรับความเสี่ยงเอง ผู้พัฒนาไม่รับผิดชอบต่อการสูญหายของข้อมูลใดๆ",
   "items_count": "{count} รายการ",
   "item_count": "1 รายการ",
   "total_size": "ขนาดทั้งหมด",
@@ -116,5 +117,15 @@
   "comparing_files": "กำลังเปรียบเทียบไฟล์...",
   "cloud_storage_warning": "การสแกนตำแหน่งที่โฮสต์บนคลาวด์ ({provider}) อาจใช้เวลานานกว่าเนื่องจากไฟล์ถูกเก็บไว้ในคลาวด์",
   "duplicate_click_show_path": "คลิกเพื่อแสดงพาธแบบเต็ม",
-  "err_deleting_items": "ลบไฟล์ที่ซ้ำกันไม่สำเร็จ"
+  "err_deleting_items": "ลบไฟล์ที่ซ้ำกันไม่สำเร็จ",
+  "update_title": "อัปเดตซอฟต์แวร์",
+  "update_checking": "กำลังตรวจหาอัปเดต...",
+  "update_current": "คุณใช้เวอร์ชันล่าสุดอยู่แล้ว ({version})",
+  "update_available": "SpectraSpace {version} พร้อมให้ใช้งานแล้ว",
+  "update_downloading": "กำลังดาวน์โหลดและติดตั้งอัปเดต...",
+  "update_ready": "ติดตั้ง SpectraSpace {version} แล้ว เริ่มการทำงานใหม่เพื่อเริ่มใช้งาน",
+  "update_error": "ไม่สามารถตรวจหาอัปเดตได้ โปรดลองอีกครั้งในภายหลัง",
+  "update_install": "ติดตั้งอัปเดต",
+  "update_restart": "เริ่มการทำงานใหม่ตอนนี้",
+  "update_later": "ภายหลัง"
 }

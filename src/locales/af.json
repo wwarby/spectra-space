@@ -29,6 +29,7 @@
   "about_version": "Weergawe",
   "about_description": "'n Vinnige, pragtige en intuïtiewe skyfspasie-visualiseerder vir macOS.",
   "about_credits": "Geskep met Tauri, React, en Rust.",
+  "about_disclaimer": "SpectraSpace word sonder enige waarborg verskaf. Gebruik dit op eie risiko: die outeur aanvaar geen verantwoordelikheid vir enige verlies van data nie.",
   "items_count": "{count} elemente",
   "item_count": "1 element",
   "total_size": "Totale grootte",
@@ -116,5 +117,15 @@
   "comparing_files": "Lêers word vergelyk...",
   "cloud_storage_warning": "Die skandering van 'n wolk-gasheerligging ({provider}) kan langer neem omdat lêers in die wolk gestoor word.",
   "duplicate_click_show_path": "Klik om die volledige pad te wys",
-  "err_deleting_items": "Kon nie duplikaatlêers uitvee nie."
+  "err_deleting_items": "Kon nie duplikaatlêers uitvee nie.",
+  "update_title": "Sagteware-opdatering",
+  "update_checking": "Soek tans vir opdaterings...",
+  "update_current": "Jy het die nuutste weergawe, {version}.",
+  "update_available": "SpectraSpace {version} is beskikbaar.",
+  "update_downloading": "Laai tans die opdatering af en installeer dit...",
+  "update_ready": "SpectraSpace {version} is geïnstalleer. Herbegin om dit te begin gebruik.",
+  "update_error": "Kon nie vir opdaterings soek nie. Probeer asseblief later weer.",
+  "update_install": "Installeer opdatering",
+  "update_restart": "Herbegin nou",
+  "update_later": "Later"
 }

@@ -29,6 +29,7 @@
   "about_version": "ସଂସ୍କରଣ",
   "about_description": "macOS ପାଇଁ ଏକ ଦ୍ରୁତ, ସୁନ୍ଦર ଏବং ସହଜ ଡିସ୍କ ସ୍ପેସ୍ ଭିଜୁଆଲାଇଜର୍।",
   "about_credits": "Tauri, React ଏବଂ Rust ସହିତ ନିର୍ମିତ।",
+  "about_disclaimer": "SpectraSpace କୌଣସି ୱାରେଣ୍ଟି ବିନା ପ୍ରଦାନ କରାଯାଏ। ନିଜ ଦାୟିତ୍ୱରେ ବ୍ୟବହାର କରନ୍ତୁ: କୌଣସି ଡାଟା ହାନି ପାଇଁ ଲେଖକ କୌଣସି ଦାୟିତ୍ୱ ନିଅନ୍ତି ନାହିଁ।",
   "items_count": "{count} ଆଇଟମ୍",
   "item_count": "୧ ଆଇଟମ୍",
   "total_size": "ମୋଟ ସାଇଜ୍",
@@ -116,5 +117,15 @@
   "comparing_files": "ଫାଇଲ୍ ତୁଳନା କରାଯାଉଛି...",
   "cloud_storage_warning": "କ୍ଲାଉଡ୍-ହୋଷ୍ଟେଡ୍ ସ୍ଥାନ ({provider}) ସ୍କାନ୍ କରିବାକୁ ଅଧିକ ସମୟ ଲାଗିପାରେ କାରଣ ଫାଇଲଗուଡ଼ିକ କ୍ଲାଉଡରେ ଗଚ୍षित ଅଛି।",
   "duplicate_click_show_path": "ସମ୍ପୂର୍ଣ୍ଣ ପଥ ଦେଖାଇବା ପାଇଁ କ୍ଲିକ୍ କରନ୍ତୁ",
-  "err_deleting_items": "ନକଲି ଫାଇଲଗುଡ଼ਿକୁ ବିଲୋପ କରିବାରେ ବିଫଳ ହେଲା |"
+  "err_deleting_items": "ନକଲି ଫାଇଲଗುଡ଼ਿକୁ ବିଲୋପ କରିବାରେ ବିଫଳ ହେଲା |",
+  "update_title": "ସଫ୍ଟୱେର୍ ଅପଡେଟ୍",
+  "update_checking": "ଅପଡେଟ୍ ଯାଞ୍ଚ କରାଯାଉଛି...",
+  "update_current": "ଆପଣଙ୍କ ପାଖରେ ସର୍ବଶେଷ ସଂସ୍କରଣ {version} ଅଛି।",
+  "update_available": "SpectraSpace {version} ଉପଲବ୍ଧ ଅଛି।",
+  "update_downloading": "ଅପଡେଟ୍ ଡାଉନଲୋଡ୍ ଓ ଇନଷ୍ଟଲ୍ ହେଉଛି...",
+  "update_ready": "SpectraSpace {version} ଇନଷ୍ଟଲ୍ ହୋଇଛି। ବ୍ୟବହାର ଆରମ୍ଭ କରିବାକୁ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ।",
+  "update_error": "ଅପଡେଟ୍ ଯାଞ୍ଚ କରିହେଲା ନାହିଁ। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "update_install": "ଅପଡେଟ୍ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ",
+  "update_restart": "ବର୍ତ୍ତମାନ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ",
+  "update_later": "ପରେ"
 }

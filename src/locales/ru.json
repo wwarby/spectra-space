@@ -29,6 +29,7 @@
   "about_version": "Версия",
   "about_description": "Быстрый, красивый и интуитивный визуализатор дискового пространства для macOS.",
   "about_credits": "Создано с помощью Tauri, React и Rust.",
+  "about_disclaimer": "SpectraSpace предоставляется без каких-либо гарантий. Вы используете её на свой страх и риск: автор не несёт ответственности за потерю данных.",
   "items_count": "Элементов: {count}",
   "item_count": "1 элемент",
   "total_size": "Общий размер",
@@ -116,5 +117,15 @@
   "comparing_files": "Сравнение файлов...",
   "cloud_storage_warning": "Сканирование облачного хранилища ({provider}) может занять больше времени, так как файлы хранятся в облаке.",
   "duplicate_click_show_path": "Нажмите, чтобы показать полный путь",
-  "err_deleting_items": "Не удалось удалить дубликаты файлов."
+  "err_deleting_items": "Не удалось удалить дубликаты файлов.",
+  "update_title": "Обновление ПО",
+  "update_checking": "Проверка обновлений...",
+  "update_current": "У вас последняя версия, {version}.",
+  "update_available": "Доступна SpectraSpace {version}.",
+  "update_downloading": "Загрузка и установка обновления...",
+  "update_ready": "SpectraSpace {version} установлена. Перезапустите приложение, чтобы начать ей пользоваться.",
+  "update_error": "Не удалось проверить обновления. Повторите попытку позже.",
+  "update_install": "Установить обновление",
+  "update_restart": "Перезапустить",
+  "update_later": "Позже"
 }

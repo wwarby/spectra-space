@@ -29,6 +29,7 @@
   "about_version": "Versi",
   "about_description": "Visualisasi ruang cakera yang pantas, cantik dan intuitif untuk macOS.",
   "about_credits": "Dicipta dengan Tauri, React, dan Rust.",
+  "about_disclaimer": "SpectraSpace disediakan tanpa sebarang jaminan. Gunakannya atas risiko anda sendiri: pembangun tidak bertanggungjawab atas sebarang kehilangan data.",
   "items_count": "{count} item",
   "item_count": "1 elemen",
   "total_size": "Jumlah saiz",
@@ -116,5 +117,15 @@
   "comparing_files": "Membandingkan fail...",
   "cloud_storage_warning": "Mengimbas lokasi yang dihoskan di awan ({provider}) mungkin mengambil masa lebih lama kerana fail disimpan di awan.",
   "duplicate_click_show_path": "Klik untuk menunjukkan laluan penuh",
-  "err_deleting_items": "Gagal memadamkan fail pendua."
+  "err_deleting_items": "Gagal memadamkan fail pendua.",
+  "update_title": "Kemas Kini Perisian",
+  "update_checking": "Menyemak kemas kini...",
+  "update_current": "Anda mempunyai versi terkini, {version}.",
+  "update_available": "SpectraSpace {version} kini tersedia.",
+  "update_downloading": "Memuat turun dan memasang kemas kini...",
+  "update_ready": "SpectraSpace {version} telah dipasang. Mulakan semula untuk mula menggunakannya.",
+  "update_error": "Tidak dapat menyemak kemas kini. Sila cuba lagi kemudian.",
+  "update_install": "Pasang Kemas Kini",
+  "update_restart": "Mulakan Semula Sekarang",
+  "update_later": "Kemudian"
 }

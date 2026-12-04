@@ -13,6 +13,8 @@ use scanner::{
 /// Starts the app.
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .manage(AppMenuState::new())
         .manage(ScanResultState::new())
         .invoke_handler(tauri::generate_handler![

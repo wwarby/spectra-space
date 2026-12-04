@@ -29,6 +29,7 @@
   "about_version": "Verzió",
   "about_description": "Egy gyors, szép és intuitív lemezterület-vizualizáló macOS-re.",
   "about_credits": "Készült a Tauri, React és Rust segítségével.",
+  "about_disclaimer": "A SpectraSpace mindenféle garancia nélkül érhető el. Saját felelősségére használja: a szerző semmilyen adatvesztésért nem vállal felelősséget.",
   "items_count": "{count} elem",
   "item_count": "1 elem",
   "total_size": "Teljes méret",
@@ -116,5 +117,15 @@
   "comparing_files": "Fájlok összehasonlítása...",
   "cloud_storage_warning": "A felhőben tárolt hely ({provider}) vizsgálata hosszabb ideig tarthat, mivel a fájlok a felhőben vannak tárolva.",
   "duplicate_click_show_path": "Kattintson a teljes útvonal megjelenítéséhez",
-  "err_deleting_items": "Nem sikerült törölni a másolt fájlokat."
+  "err_deleting_items": "Nem sikerült törölni a másolt fájlokat.",
+  "update_title": "Szoftverfrissítés",
+  "update_checking": "Frissítések keresése...",
+  "update_current": "A legújabb verziót használja: {version}.",
+  "update_available": "Elérhető a SpectraSpace {version}.",
+  "update_downloading": "A frissítés letöltése és telepítése...",
+  "update_ready": "A SpectraSpace {version} telepítve. Indítsa újra a használatához.",
+  "update_error": "Nem sikerült frissítéseket keresni. Próbálja újra később.",
+  "update_install": "Frissítés telepítése",
+  "update_restart": "Újraindítás most",
+  "update_later": "Később"
 }

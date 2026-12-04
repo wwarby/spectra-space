@@ -29,6 +29,7 @@
   "about_version": "Bertsioa",
   "about_description": "macOS-erako disko gogorraren lekua ikusteko tresna azkar, polit eta intuitiboa.",
   "about_credits": "Tauri, React eta Rust erabiliz sortua.",
+  "about_disclaimer": "SpectraSpace inolako bermerik gabe eskaintzen da. Zure ardurapean erabiltzen duzu: egileak ez du inolako erantzukizunik hartzen datuak galtzeagatik.",
   "items_count": "{count} elementu",
   "item_count": "Elementu 1",
   "total_size": "Tamaina osoa",
@@ -116,5 +117,15 @@
   "comparing_files": "Fitxategiak alderatzen...",
   "cloud_storage_warning": "Hodeian ostatatutako kokapen bat ({provider}) eskaneatzeak denbora gehiago har dezake, fitxategiak hodeian gordeta daudelako.",
   "duplicate_click_show_path": "Egin klik bide osoa ikusteko",
-  "err_deleting_items": "Huts egin du bikoiztutako fitxategiak ezabatzean."
+  "err_deleting_items": "Huts egin du bikoiztutako fitxategiak ezabatzean.",
+  "update_title": "Software-eguneraketa",
+  "update_checking": "Eguneraketak bilatzen...",
+  "update_current": "Azken bertsioa duzu, {version}.",
+  "update_available": "SpectraSpace {version} eskuragarri dago.",
+  "update_downloading": "Eguneraketa deskargatzen eta instalatzen...",
+  "update_ready": "SpectraSpace {version} instalatu da. Berrabiarazi erabiltzen hasteko.",
+  "update_error": "Ezin izan dira eguneraketak bilatu. Saiatu berriro geroago.",
+  "update_install": "Instalatu eguneraketa",
+  "update_restart": "Berrabiarazi orain",
+  "update_later": "Geroago"
 }

@@ -29,6 +29,7 @@
   "about_version": "الإصدار",
   "about_description": "أداة سريعة، جميلة وبديهية لمسح وتصور مساحة القرص على نظام التشغيل macOS.",
   "about_credits": "تم إنشاؤه باستخدام Tauri و React و Rust.",
+  "about_disclaimer": "يُقدَّم SpectraSpace دون أي ضمان. استخدامه على مسؤوليتك الخاصة: لا يتحمل المؤلف أي مسؤولية عن فقدان البيانات.",
   "items_count": "{count} عناصر",
   "item_count": "عنصر واحد",
   "total_size": "الحجم الإجمالي",
@@ -116,5 +117,15 @@
   "comparing_files": "مقارنة الملفات...",
   "cloud_storage_warning": "قد يستغرق فحص موقع مستضاف على السحابة ({provider}) وقتًا أطول لأن الملفات مخزنة في السحابة.",
   "duplicate_click_show_path": "انقر لعرض المسار الكامل",
-  "err_deleting_items": "فشل في حذف الملفات المكررة."
+  "err_deleting_items": "فشل في حذف الملفات المكررة.",
+  "update_title": "تحديث البرنامج",
+  "update_checking": "جارٍ البحث عن تحديثات...",
+  "update_current": "لديك أحدث إصدار، {version}.",
+  "update_available": "يتوفر SpectraSpace {version}.",
+  "update_downloading": "جارٍ تنزيل التحديث وتثبيته...",
+  "update_ready": "تم تثبيت SpectraSpace {version}. أعد التشغيل لبدء استخدامه.",
+  "update_error": "تعذر البحث عن تحديثات. يرجى المحاولة لاحقًا.",
+  "update_install": "تثبيت التحديث",
+  "update_restart": "إعادة التشغيل الآن",
+  "update_later": "لاحقًا"
 }

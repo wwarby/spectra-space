@@ -29,6 +29,7 @@
       "app",
       "dmg"
     ],
+    "createUpdaterArtifacts": true,
     "category": "Utilities",
     "macOS": {
       "minimumSystemVersion": "12.0",
@@ -55,5 +56,13 @@
       "icons/128x128@2x.png",
       "icons/icon.icns"
     ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVFNUI1MjMxRUFDNDNEMDAKUldRQVBjVHFNVkpiN25QWVMzNzJHNWtEWUttdFlZYlovWGN4NVR6eGJFTCtRTTFMWXgyT2tGZmcK",
+      "endpoints": [
+        "https://github.com/wwarby/spectra-space/releases/latest/download/latest.json"
+      ]
+    }
   }
 }

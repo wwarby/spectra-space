@@ -13,7 +13,8 @@ export const ALLOWED_IDENTICAL_BY_KEY = {
   system: ["da", "de", "lb", "nl", "no", "pl", "sv"],
   document: ["nl", "fr"],
   folder: ["ms", "pl"],
-  table_header_direct: ["fr", "nl", "ro"]
+  table_header_direct: ["fr", "nl", "ro"],
+  update_later: ["af", "nl"]
 };
 
 export function isAllowedIdentical(value, key, lang) {

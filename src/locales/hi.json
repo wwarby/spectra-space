@@ -29,6 +29,7 @@
   "about_version": "संस्करण",
   "about_description": "macOS के लिए एक तेज़, सुंदर और सहज ज्ञान युक्त डिस्क स्थान विज़ुअलाइज़र।",
   "about_credits": "Tauri, React और Rust के साथ बनाया गया।",
+  "about_disclaimer": "SpectraSpace बिना किसी वारंटी के प्रदान किया जाता है। इसका उपयोग अपने जोखिम पर करें: लेखक किसी भी डेटा हानि के लिए कोई ज़िम्मेदारी नहीं लेता।",
   "items_count": "{count} वस्तुएं",
   "item_count": "1 वस्तु",
   "total_size": "कुल आकार",
@@ -116,5 +117,15 @@
   "comparing_files": "फ़ाइलों की तुलना की जा रही है...",
   "cloud_storage_warning": "क्लाउड-होस्टेड स्थान ({provider}) को स्कैन करने में अधिक समय लग सकता है क्योंकि फ़ाइलें क्लाउड में संग्रहीत हैं।",
   "duplicate_click_show_path": "पूरा पथ देखने के लिए क्लिक करें",
-  "err_deleting_items": "डुप्लिकेट फ़ाइलों को हटाने में विफल।"
+  "err_deleting_items": "डुप्लिकेट फ़ाइलों को हटाने में विफल।",
+  "update_title": "सॉफ़्टवेयर अपडेट",
+  "update_checking": "अपडेट की जाँच हो रही है...",
+  "update_current": "आपके पास नवीनतम संस्करण {version} है।",
+  "update_available": "SpectraSpace {version} उपलब्ध है।",
+  "update_downloading": "अपडेट डाउनलोड और इंस्टॉल हो रहा है...",
+  "update_ready": "SpectraSpace {version} इंस्टॉल हो गया है। इसका उपयोग शुरू करने के लिए पुनः आरंभ करें।",
+  "update_error": "अपडेट की जाँच नहीं हो सकी। कृपया बाद में पुनः प्रयास करें।",
+  "update_install": "अपडेट इंस्टॉल करें",
+  "update_restart": "अभी पुनः आरंभ करें",
+  "update_later": "बाद में"
 }
