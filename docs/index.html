@@ -66,7 +66,7 @@
   }
   </script>
   <link rel="preload" href="fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=4">
+  <link rel="stylesheet" href="site.css?v=5">
 </head>
 <body>
   <a class="skip" href="#views">Skip to content</a>
@@ -80,7 +80,6 @@
         <a href="#features">Features</a>
         <a href="#install">Install</a>
         <a href="#support">Support</a>
-        <a href="https://github.com/wwarby/spectra-space">GitHub</a>
       </nav>
       <a class="btn btn-sm btn-main" href="https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg">Download</a>
     </div>
@@ -89,15 +88,13 @@
   <main id="top">
     <section class="hero">
       <div class="wrap hero-grid">
-        <div>
-          <p class="pill"><i></i>Free and open source</p>
-          <h1>See what's<br><span class="hl">filling your Mac.</span></h1>
+        <h1>See what's<br><span class="hl">filling your Mac.</span></h1>
+        <div class="hero-body">
           <p class="lede">SpectraSpace is a disk space analyser for Mac. It scans your disk and turns it into a picture you can explore, so the biggest files and folders are easy to find and clear out.</p>
           <div class="cta">
             <a class="btn btn-main" href="https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg">Download for Mac</a>
-            <a class="btn btn-ghost" href="https://github.com/wwarby/spectra-space">View the source</a>
           </div>
-          <p class="note">For Apple silicon Macs running macOS 12 or later. Free under the MIT licence, with no warranty: use it at your own risk.</p>
+          <p class="note">Free, for Apple silicon Macs running macOS 12 or later.</p>
         </div>
         <div class="demo">
           <svg id="burst" viewBox="-210 -210 420 420" role="group" aria-label="Example sunburst chart of a disk. Select a folder to look inside."></svg>
@@ -144,7 +141,7 @@
       <div class="wrap">
         <h2>The rest of it</h2>
         <div class="cards">
-          <article><h3>Scanning written in Rust</h3><p>Folders are read in parallel, with live progress and a cancel button.</p></article>
+          <article><h3>Fast scans</h3><p>Folders are read in parallel in Rust, with live progress and a cancel button.</p></article>
           <article><h3>Nothing leaves your Mac</h3><p>Your files stay private. The app only asks GitHub whether there is a new version. No account, analytics or ads.</p></article>
           <article><h3>File type breakdown</h3><p>See how much of any folder is video, images, audio, archives, documents or code.</p></article>
           <article><h3>Careful with deletion</h3><p>Files go to the Trash. Key system folders are blocked, and risky ones get an extra warning.</p></article>
@@ -158,9 +155,9 @@
       <div class="wrap">
         <h2>Install it</h2>
         <ol class="steps">
-          <li><h3>Download</h3><p>Get the <a href="https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg">DMG</a>, open it and drag SpectraSpace to Applications. From then on it updates itself.</p></li>
-          <li><h3>Open it</h3><p>SpectraSpace is signed and notarised by Apple, so it opens like any other app. Nothing to approve.</p></li>
-          <li><h3>Scan</h3><p>To include protected folders such as Mail, add SpectraSpace under Full Disk Access in the same settings.</p></li>
+          <li>Download the <a href="https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg">DMG</a>, open it and drag SpectraSpace to Applications.</li>
+          <li>Open it. It's signed and notarised by Apple, so there's nothing to approve, and it keeps itself up to date.</li>
+          <li>Pick a folder and scan. To include protected folders such as Mail, turn on Full Disk Access for SpectraSpace in System Settings.</li>
         </ol>
         <p class="notice"><strong>Use it at your own risk.</strong> SpectraSpace comes with no warranty. It moves files to the Trash when you ask it to, and its author accepts no responsibility for any loss of data. Keep a backup, such as Time Machine.</p>
       </div>
@@ -181,7 +178,7 @@
             </select>
           </label>
           <label>Summary <input name="title" required maxlength="120"></label>
-          <label>Details <textarea name="details" required rows="5" maxlength="4000"></textarea></label>
+          <label>Details <textarea name="details" required rows="4" maxlength="4000"></textarea></label>
           <button class="btn btn-main" type="submit">Continue on GitHub</button>
         </form>
       </div>
@@ -194,7 +191,7 @@
         <p class="lede">SpectraSpace is a hobby project under the MIT licence. Use it, read the code or change it. It comes as is, with no warranty.</p>
         <div class="cta">
           <a class="btn btn-main" href="https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg">Download for Mac</a>
-          <a class="btn btn-ghost" href="https://github.com/wwarby/spectra-space">GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/wwarby/spectra-space">View the source</a>
         </div>
       </div>
     </section>
