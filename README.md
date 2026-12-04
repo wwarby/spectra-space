@@ -8,7 +8,7 @@ Website: [spectraspace.wwarby.com](https://spectraspace.wwarby.com)
 
 ## Install
 
-Download the DMG from the [latest release](https://github.com/wwarby/spectra-space/releases/latest) and drag SpectraSpace to Applications. The build is for Apple silicon Macs.
+[Download the DMG](https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg) (or see the [latest release](https://github.com/wwarby/spectra-space/releases/latest)) and drag SpectraSpace to Applications. The build is for Apple silicon Macs.
 
 The app isn't notarised by Apple, so macOS blocks it the first time. Try to open it once, then go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. If macOS says the app is damaged, run:
 
