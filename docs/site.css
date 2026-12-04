@@ -104,13 +104,18 @@ footer nav a:hover { color: var(--text); }
   .cards { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr; }
 }
-@media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+@media (max-width: 1100px) and (max-height: 520px) and (orientation: landscape) {
   .hero { padding: 16px 0 32px; }
   .hero-grid { grid-template-columns: 1fr auto; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". demo" "title demo" "body demo" ". demo"; column-gap: 24px; row-gap: 0; }
   .hero h1 { font-size: clamp(2rem, 5vw, 2.6rem); }
   .hero .lede { margin-top: 12px; font-size: 1rem; }
   .hero .cta { margin-top: 16px; }
-  .demo { align-self: start; width: calc(100svh - 110px); max-width: none; min-width: 0; }
+  .nav nav { display: none; }
+  .nav-inner { height: 60px; }
+  .nav-inner > .btn { margin-left: auto; }
+  .demo { align-self: start; width: min(calc(100svh - 140px), 42vw); max-width: none; min-width: 0; }
+  .readout { position: static; flex-direction: row; flex-wrap: wrap; gap: 0 8px; margin-top: 6px; }
+  .readout span, .readout strong { font-size: .85rem; }
 }
 @media (max-width: 560px) {
   .section { padding: 56px 0; }
