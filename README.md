@@ -13,13 +13,9 @@ Website: [spectraspace.wwarby.com](https://spectraspace.wwarby.com)
 
 [Download the DMG](https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg) (or see the [latest release](https://github.com/wwarby/spectra-space/releases/latest)) and drag SpectraSpace to Applications. The build is for Apple silicon Macs.
 
-The app isn't notarised by Apple, so macOS blocks it the first time. Try to open it once, then go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. If macOS says the app is damaged, run:
+Releases from 2026.12.2 on are signed with an Apple Developer ID and notarised by Apple, so they open like any other app. Version 2026.12.1 wasn't: if macOS says it can't verify that copy, download the latest version instead.
 
-```bash
-xattr -dr com.apple.quarantine /Applications/SpectraSpace.app
-```
-
-To let a scan see protected folders such as Mail and Messages, add SpectraSpace under **System Settings > Privacy & Security > Full Disk Access**. You will need to do this again after each update, because each build has a different signature.
+To let a scan see protected folders such as Mail and Messages, add SpectraSpace under **System Settings > Privacy & Security > Full Disk Access**.
 
 ## Updates
 
@@ -53,7 +49,7 @@ Bump the version in `package.json` and `src-tauri/Cargo.toml`, merge to `main`, 
 scripts/release.sh "What changed"
 ```
 
-It builds the app, signs the update with the key stored in the login Keychain as *SpectraSpace update signing key*, and creates the GitHub release with `SpectraSpace.dmg`, the update (`SpectraSpace.app.tar.gz`) and the update feed (`latest.json`). Installed copies read the feed from the latest release, so nothing else needs publishing. Keep a copy of the key somewhere safe: without it, installed copies can't be updated.
+It builds the app, signs it with the Developer ID certificate, has Apple notarise the app and the DMG, signs the update with the key stored in the login Keychain as *SpectraSpace update signing key*, and creates the GitHub release with `SpectraSpace.dmg`, the update (`SpectraSpace.app.tar.gz`) and the update feed (`latest.json`). Installed copies read the feed from the latest release, so nothing else needs publishing. Keep a copy of the key somewhere safe: without it, installed copies can't be updated.
 
 ## Layout
 
