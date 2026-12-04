@@ -35,6 +35,7 @@ const activate = (el, fn) => {
   });
 };
 
+let opener = "";
 function draw(node, focusCentre) {
   svg.replaceChildren();
   const root = node === tree;
@@ -43,7 +44,10 @@ function draw(node, focusCentre) {
   const centre = make("circle", { r: 78, fill: "#0d0d18", stroke: "rgb(255 255 255 / 14%)" });
   if (!root) {
     centre.setAttribute("aria-label", "Back to Home");
-    activate(centre, () => draw(tree, true));
+    activate(centre, () => {
+      draw(tree);
+      svg.querySelector(`[aria-label="${opener}"]`).focus();
+    });
     if (focusCentre) centre.focus();
   }
   const slice = (n, a, b, r, R, colour, opacity, go, i) => {
@@ -53,7 +57,8 @@ function draw(node, focusCentre) {
     el.addEventListener("focus", () => read(n, `${Math.round((size(n) / size(node)) * 100)}% of ${node[0]}`));
     el.addEventListener("pointerleave", () => read(node, idle));
     el.addEventListener("blur", () => read(node, idle));
-    if (go) activate(el, go);
+    if (go) activate(el, () => { opener = el.getAttribute("aria-label"); go(); });
+    else { el.setAttribute("role", "img"); el.setAttribute("tabindex", "-1"); }
   };
   let a = 0;
   node[1].forEach((n, i) => {
@@ -71,6 +76,19 @@ function draw(node, focusCentre) {
     a = b;
   });
   read(node, idle);
+  // One Tab stop for the chart; arrow keys move between its parts.
+  const items = [...svg.querySelectorAll("[tabindex]")];
+  items.forEach((el, i) => {
+    el.tabIndex = i ? -1 : 0;
+    el.addEventListener("focus", () => items.forEach((o) => { o.tabIndex = o === el ? 0 : -1; }));
+  });
+  svg.onkeydown = (e) => {
+    const i = items.indexOf(document.activeElement);
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (i < 0 || !step) return;
+    e.preventDefault();
+    items[(i + step + items.length) % items.length].focus();
+  };
 }
 draw(tree);
 
