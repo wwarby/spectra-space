@@ -29,6 +29,7 @@
   "about_version": "Programversion",
   "about_description": "En snabb, vacker och intuitiv lagringsvisualiserare för macOS.",
   "about_credits": "Skapad med Tauri, React och Rust.",
+  "about_disclaimer": "SpectraSpace levereras utan några garantier. Du använder det på egen risk: upphovspersonen tar inget ansvar för förlorade data.",
   "items_count": "{count} objekt",
   "item_count": "1 objekt",
   "total_size": "Total storlek",
@@ -116,5 +117,15 @@
   "comparing_files": "Jämför filer...",
   "cloud_storage_warning": "Skanning av en molnbaserad plats ({provider}) kan ta längre tid eftersom filer lagras i molnet.",
   "duplicate_click_show_path": "Klicka för att visa hela sökvägen",
-  "err_deleting_items": "Misslyckades med att ta bort dubblettfiler."
+  "err_deleting_items": "Misslyckades med att ta bort dubblettfiler.",
+  "update_title": "Programuppdatering",
+  "update_checking": "Söker efter uppdateringar...",
+  "update_current": "Du har den senaste versionen, {version}.",
+  "update_available": "SpectraSpace {version} finns tillgänglig.",
+  "update_downloading": "Hämtar och installerar uppdateringen...",
+  "update_ready": "SpectraSpace {version} är installerad. Starta om för att börja använda den.",
+  "update_error": "Det gick inte att söka efter uppdateringar. Försök igen senare.",
+  "update_install": "Installera uppdatering",
+  "update_restart": "Starta om nu",
+  "update_later": "Senare"
 }

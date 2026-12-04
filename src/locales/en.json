@@ -29,6 +29,7 @@
   "about_version": "Version",
   "about_description": "A fast, beautiful, and intuitive disk space visualizer for macOS.",
   "about_credits": "Created with Tauri, React, and Rust.",
+  "about_disclaimer": "SpectraSpace comes with no warranty. Use it at your own risk: the author accepts no responsibility for any loss of data.",
   "items_count": "{count} items",
   "item_count": "1 item",
   "total_size": "Total size",
@@ -116,5 +117,15 @@
   "comparing_files": "Comparing files...",
   "cloud_storage_warning": "Scanning a cloud-hosted location ({provider}) may take longer because files are stored in the cloud.",
   "duplicate_click_show_path": "Click to show full path",
-  "err_deleting_items": "Failed to delete duplicate files."
+  "err_deleting_items": "Failed to delete duplicate files.",
+  "update_title": "Software Update",
+  "update_checking": "Checking for updates...",
+  "update_current": "You have the latest version, {version}.",
+  "update_available": "SpectraSpace {version} is available.",
+  "update_downloading": "Downloading and installing the update...",
+  "update_ready": "SpectraSpace {version} is installed. Restart to start using it.",
+  "update_error": "Couldn't check for updates. Please try again later.",
+  "update_install": "Install Update",
+  "update_restart": "Restart Now",
+  "update_later": "Later"
 }

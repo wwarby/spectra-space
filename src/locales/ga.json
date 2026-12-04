@@ -29,6 +29,7 @@
   "about_version": "Leagan",
   "about_description": "Amharcléiritheoir spás diosca tapa, álainn agus iomasach do macOS.",
   "about_credits": "Cruthaithe le Tauri, React, and Rust.",
+  "about_disclaimer": "Cuirtear SpectraSpace ar fáil gan aon bharántas. Is ar do phriacal féin a úsáideann tú é: ní ghlacann an t-údar le haon fhreagracht as sonraí a chailliúint.",
   "items_count": "{count} mír",
   "item_count": "1 mhír",
   "total_size": "Méid iomlán",
@@ -116,5 +117,15 @@
   "comparing_files": "Comhad á gcur i gcomparáid...",
   "cloud_storage_warning": "D'fhéadfadh go dtógfadh sé níos faide láthair atá óstáilte sa scamall ({provider}) a scanadh toisc go bhfuil na comhaid stóráilte sa scamall.",
   "duplicate_click_show_path": "Cliceáil chun an chonair iomlán a thaispeáint",
-  "err_deleting_items": "Theip ar scriosadh comhad dúblach."
+  "err_deleting_items": "Theip ar scriosadh comhad dúblach.",
+  "update_title": "Nuashonrú Bogearraí",
+  "update_checking": "Nuashonruithe á lorg...",
+  "update_current": "Tá an leagan is déanaí agat, {version}.",
+  "update_available": "Tá SpectraSpace {version} ar fáil.",
+  "update_downloading": "An nuashonrú á íoslódáil agus á shuiteáil...",
+  "update_ready": "Tá SpectraSpace {version} suiteáilte. Atosaigh chun tosú á úsáid.",
+  "update_error": "Níorbh fhéidir nuashonruithe a lorg. Bain triail eile as ar ball.",
+  "update_install": "Suiteáil an Nuashonrú",
+  "update_restart": "Atosaigh Anois",
+  "update_later": "Ar Ball"
 }

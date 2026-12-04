@@ -29,6 +29,7 @@
   "about_version": "Versioun",
   "about_description": "E séieren, schéinen an intuitive Programm fir d'Visualiséierung vum Späicherplatz op macOS.",
   "about_credits": "Erstellt mat Tauri, React a Rust.",
+  "about_disclaimer": "SpectraSpace gëtt ouni all Garantie zur Verfügung gestallt. D'Benotzung ass op eegene Risiko: den Auteur iwwerhëlt keng Verantwortung fir Dateverloscht.",
   "items_count": "{count} Elementer",
   "item_count": "1 Element",
   "total_size": "Gesamtgréisst",
@@ -116,5 +117,15 @@
   "comparing_files": "Dateie ginn verglach...",
   "cloud_storage_warning": "D'Sanne vun enger Plaz am Cloud ({provider}) kann méi laang daueren, well d'Dateien am Cloud gespäichert sinn.",
   "duplicate_click_show_path": "Klickt fir de komplette Wee ze weisen",
-  "err_deleting_items": "Fehler beim Läschen vun den duebele Fichieren."
+  "err_deleting_items": "Fehler beim Läschen vun den duebele Fichieren.",
+  "update_title": "Software-Aktualiséierung",
+  "update_checking": "No Aktualiséierunge sichen...",
+  "update_current": "Dir hutt déi neiste Versioun, {version}.",
+  "update_available": "SpectraSpace {version} ass verfügbar.",
+  "update_downloading": "D'Aktualiséierung gëtt erofgelueden an installéiert...",
+  "update_ready": "SpectraSpace {version} ass installéiert. Start nei fir et ze benotzen.",
+  "update_error": "Et konnt net no Aktualiséierunge gesicht ginn. Probéiert w.e.g. méi spéit nach eng Kéier.",
+  "update_install": "Aktualiséierung installéieren",
+  "update_restart": "Elo nei starten",
+  "update_later": "Méi spéit"
 }

@@ -29,6 +29,7 @@
   "about_version": "Phiên bản",
   "about_description": "Công cụ trực quan hóa dung lượng đĩa nhanh, đẹp và dễ sử dụng cho macOS.",
   "about_credits": "Được xây dựng bằng Tauri, React và Rust.",
+  "about_disclaimer": "SpectraSpace không đi kèm bất kỳ bảo đảm nào. Bạn tự chịu rủi ro khi sử dụng: tác giả không chịu trách nhiệm cho bất kỳ sự mất mát dữ liệu nào.",
   "items_count": "{count} mục",
   "item_count": "1 mục",
   "total_size": "Tổng dung lượng",
@@ -116,5 +117,15 @@
   "comparing_files": "Đang so sánh các tệp...",
   "cloud_storage_warning": "Quét vị trí lưu trữ trên đám mây ({provider}) có thể mất nhiều thời gian hơn vì các tệp được lưu trữ trên đám mây.",
   "duplicate_click_show_path": "Nhấp để hiển thị đường dẫn đầy đủ",
-  "err_deleting_items": "Không thể xóa các tệp trùng lặp."
+  "err_deleting_items": "Không thể xóa các tệp trùng lặp.",
+  "update_title": "Cập nhật phần mềm",
+  "update_checking": "Đang kiểm tra bản cập nhật...",
+  "update_current": "Bạn đang dùng phiên bản mới nhất, {version}.",
+  "update_available": "Đã có SpectraSpace {version}.",
+  "update_downloading": "Đang tải về và cài đặt bản cập nhật...",
+  "update_ready": "Đã cài đặt SpectraSpace {version}. Khởi động lại để bắt đầu sử dụng.",
+  "update_error": "Không thể kiểm tra bản cập nhật. Vui lòng thử lại sau.",
+  "update_install": "Cài đặt bản cập nhật",
+  "update_restart": "Khởi động lại ngay",
+  "update_later": "Để sau"
 }

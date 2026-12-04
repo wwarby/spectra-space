@@ -104,6 +104,13 @@ impl AppMenuState {
 pub fn setup(app: &App) -> tauri::Result<()> {
     // SpectraSpace menu
     let about_item = MenuItem::with_id(app, "about", "About SpectraSpace", true, None::<&str>)?;
+    let updates_item = MenuItem::with_id(
+        app,
+        "check_for_updates",
+        "Check for Updates…",
+        true,
+        None::<&str>,
+    )?;
     let quit_item = PredefinedMenuItem::quit(app, None)?;
     let app_submenu = Submenu::with_items(
         app,
@@ -111,6 +118,7 @@ pub fn setup(app: &App) -> tauri::Result<()> {
         true,
         &[
             &about_item,
+            &updates_item,
             &PredefinedMenuItem::separator(app)?,
             &quit_item,
         ],
@@ -294,8 +302,8 @@ pub fn setup(app: &App) -> tauri::Result<()> {
 fn handle_menu_event(app: &AppHandle, event: MenuEvent) {
     let id = event.id().as_ref();
     match id {
-        "about" | "open" | "reveal" | "quick_view" | "copy_path" | "scan_home"
-        | "select_folder" | "scan_whole_disk" | "select_all" | "move_to_trash"
+        "about" | "check_for_updates" | "open" | "reveal" | "quick_view" | "copy_path"
+        | "scan_home" | "select_folder" | "scan_whole_disk" | "select_all" | "move_to_trash"
         | "reset_warnings" => {
             let _ = app.emit(&format!("menu-{}", id.replace('_', "-")), ());
         }

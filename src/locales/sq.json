@@ -29,6 +29,7 @@
   "about_version": "Versioni",
   "about_description": "Një vizualizues i shpejtë, i bukur dhe intuitiv i hapësirës së diskut për macOS.",
   "about_credits": "Krijuar me Tauri, React dhe Rust.",
+  "about_disclaimer": "SpectraSpace ofrohet pa asnjë garanci. E përdorni në rrezikun tuaj: autori nuk mban asnjë përgjegjësi për humbjen e të dhënave.",
   "items_count": "{count} artikuj",
   "item_count": "1 artikull",
   "total_size": "Madhësia totale",
@@ -116,5 +117,15 @@
   "comparing_files": "Duke krahasuar skedarët...",
   "cloud_storage_warning": "Skanimi i një lokacioni të hostuar në cloud ({provider}) mund të zgjasë më shumë sepse skedarët ruhen në cloud.",
   "duplicate_click_show_path": "Klikoni për të shfaqur rrugën e plotë",
-  "err_deleting_items": "Dështoi fshirja e skedarëve të dyfishtë."
+  "err_deleting_items": "Dështoi fshirja e skedarëve të dyfishtë.",
+  "update_title": "Përditësim i softuerit",
+  "update_checking": "Po kërkohen përditësime...",
+  "update_current": "Keni versionin më të fundit, {version}.",
+  "update_available": "SpectraSpace {version} është i disponueshëm.",
+  "update_downloading": "Po shkarkohet dhe instalohet përditësimi...",
+  "update_ready": "SpectraSpace {version} u instalua. Rinisni për të filluar ta përdorni.",
+  "update_error": "Nuk u kërkuan dot përditësime. Ju lutemi provoni përsëri më vonë.",
+  "update_install": "Instalo përditësimin",
+  "update_restart": "Rinis tani",
+  "update_later": "Më vonë"
 }

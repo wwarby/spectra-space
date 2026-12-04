@@ -29,6 +29,7 @@
   "about_version": "Versió",
   "about_description": "Un visualitzador d'espai de disc ràpid, bonic i intuïtiu per a macOS.",
   "about_credits": "Creat amb Tauri, React i Rust.",
+  "about_disclaimer": "SpectraSpace s'ofereix sense cap garantia. L'utilitzes sota la teva responsabilitat: l'autor no es fa responsable de cap pèrdua de dades.",
   "items_count": "{count} elements",
   "item_count": "1 element",
   "total_size": "Mida total",
@@ -116,5 +117,15 @@
   "comparing_files": "Comparant fitxers...",
   "cloud_storage_warning": "L'escaneig d'una ubicació allotjada al núvol ({provider}) pot trigar més perquè els fitxers estan emmagatzemats al núvol.",
   "duplicate_click_show_path": "Fes clic per veure la ruta completa",
-  "err_deleting_items": "Error en suprimir els fitxers duplicats."
+  "err_deleting_items": "Error en suprimir els fitxers duplicats.",
+  "update_title": "Actualització de programari",
+  "update_checking": "S'estan cercant actualitzacions...",
+  "update_current": "Tens la versió més recent, {version}.",
+  "update_available": "SpectraSpace {version} està disponible.",
+  "update_downloading": "S'està baixant i instal·lant l'actualització...",
+  "update_ready": "SpectraSpace {version} s'ha instal·lat. Reinicia per començar a fer-lo servir.",
+  "update_error": "No s'han pogut cercar actualitzacions. Torna-ho a provar més tard.",
+  "update_install": "Instal·la l'actualització",
+  "update_restart": "Reinicia ara",
+  "update_later": "Més tard"
 }

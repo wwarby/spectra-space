@@ -29,6 +29,7 @@
   "about_version": "Versiune",
   "about_description": "Un vizualizator de spațiu pe disc rapid, frumos și intuitiv pentru macOS.",
   "about_credits": "Creat cu Tauri, React și Rust.",
+  "about_disclaimer": "SpectraSpace este oferit fără nicio garanție. Îl folosiți pe propriul risc: autorul nu își asumă nicio responsabilitate pentru pierderea datelor.",
   "items_count": "{count} elemente",
   "item_count": "1 element",
   "total_size": "Dimensiune totală",
@@ -116,5 +117,15 @@
   "comparing_files": "Se compară fișierele...",
   "cloud_storage_warning": "Scanarea unei locații găzduite în cloud ({provider}) poate dura mai mult, deoarece fișierele sunt stocate în cloud.",
   "duplicate_click_show_path": "Faceți clic pentru a afișa calea completă",
-  "err_deleting_items": "Nu s-au putut șterge fișierele duplicate."
+  "err_deleting_items": "Nu s-au putut șterge fișierele duplicate.",
+  "update_title": "Actualizare software",
+  "update_checking": "Se caută actualizări...",
+  "update_current": "Aveți cea mai recentă versiune, {version}.",
+  "update_available": "SpectraSpace {version} este disponibil.",
+  "update_downloading": "Se descarcă și se instalează actualizarea...",
+  "update_ready": "SpectraSpace {version} a fost instalat. Reporniți pentru a începe să îl folosiți.",
+  "update_error": "Nu s-au putut căuta actualizări. Încercați din nou mai târziu.",
+  "update_install": "Instalează actualizarea",
+  "update_restart": "Repornește acum",
+  "update_later": "Mai târziu"
 }

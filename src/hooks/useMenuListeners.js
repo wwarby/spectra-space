@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { invoke, listen } from "../utils";
+import { checkForUpdates } from "../updater";
 
 /**
  * Sets up listeners for Tauri native menu events and wires them to the
@@ -15,6 +16,10 @@ export default function useMenuListeners({ appState, modal, demoData }) {
       const listenersToSetup = [
         ["menu-about", () => {
           modal.open("about");
+        }],
+        ["menu-check-for-updates", () => {
+          modal.open("update");
+          checkForUpdates();
         }],
         ["menu-select-folder", () => {
           appState.handle.selectDirectory();

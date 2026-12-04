@@ -29,6 +29,7 @@
   "about_version": "Fersiwn",
   "about_description": "Visualizer gofod disg cyflym, hardd a greddfol ar gyfer macOS.",
   "about_credits": "Wedi'i greu gyda Tauri, React, a Rust.",
+  "about_disclaimer": "Daw SpectraSpace heb unrhyw warant. Rydych yn ei ddefnyddio ar eich menter eich hun: nid yw'r awdur yn derbyn unrhyw gyfrifoldeb am golli data.",
   "items_count": "{count} eitem",
   "item_count": "1 eitem",
   "total_size": "Cyfanswm maint",
@@ -116,5 +117,15 @@
   "comparing_files": "Cymharu ffeiliau...",
   "cloud_storage_warning": "Gall sganio lleoliad ar y cwmwl ({provider}) gymryd mwy o amser oherwydd bod ffeiliau wedi'u storio ar y cwmwl.",
   "duplicate_click_show_path": "Cliciwch i ddangos y llwybr llawn",
-  "err_deleting_items": "Methu â dileu ffeiliau dyblyg."
+  "err_deleting_items": "Methu â dileu ffeiliau dyblyg.",
+  "update_title": "Diweddariad Meddalwedd",
+  "update_checking": "Wrthi'n chwilio am ddiweddariadau...",
+  "update_current": "Mae gennych y fersiwn ddiweddaraf, {version}.",
+  "update_available": "Mae SpectraSpace {version} ar gael.",
+  "update_downloading": "Wrthi'n llwytho i lawr ac yn gosod y diweddariad...",
+  "update_ready": "Mae SpectraSpace {version} wedi'i osod. Ailgychwynnwch i ddechrau ei ddefnyddio.",
+  "update_error": "Methu chwilio am ddiweddariadau. Rhowch gynnig arall arni nes ymlaen.",
+  "update_install": "Gosod Diweddariad",
+  "update_restart": "Ailgychwyn Nawr",
+  "update_later": "Nes Ymlaen"
 }

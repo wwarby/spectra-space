@@ -29,6 +29,7 @@
   "about_version": "Versija",
   "about_description": "Ātrs, skaists un intuitīvs diska vietas vizualizētājs priekš macOS.",
   "about_credits": "Izveidots ar Tauri, React un Rust.",
+  "about_disclaimer": "SpectraSpace tiek nodrošināta bez jebkādas garantijas. Jūs to lietojat uz savu atbildību: autors neuzņemas nekādu atbildību par datu zudumu.",
   "items_count": "{count} objekti",
   "item_count": "1 objekts",
   "total_size": "Kopējais izmērs",
@@ -116,5 +117,15 @@
   "comparing_files": "Failu salīdzināšana...",
   "cloud_storage_warning": "Mākoņa atrašanās vietas ({provider}) skenēšana var aizņemt vairāk laika, jo faili tiek glabāti mākonī.",
   "duplicate_click_show_path": "Noklikšķiniet, lai parādītu pilno ceļu",
-  "err_deleting_items": "Neizdevās izdzēst dublētos failus."
+  "err_deleting_items": "Neizdevās izdzēst dublētos failus.",
+  "update_title": "Programmatūras atjauninājums",
+  "update_checking": "Notiek atjauninājumu meklēšana...",
+  "update_current": "Jums ir jaunākā versija, {version}.",
+  "update_available": "Ir pieejama SpectraSpace {version}.",
+  "update_downloading": "Notiek atjauninājuma lejupielāde un instalēšana...",
+  "update_ready": "SpectraSpace {version} ir instalēta. Restartējiet, lai sāktu to lietot.",
+  "update_error": "Neizdevās meklēt atjauninājumus. Lūdzu, mēģiniet vēlāk.",
+  "update_install": "Instalēt atjauninājumu",
+  "update_restart": "Restartēt tagad",
+  "update_later": "Vēlāk"
 }

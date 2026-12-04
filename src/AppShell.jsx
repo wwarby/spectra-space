@@ -7,6 +7,10 @@ import useDemoData from "./hooks/useDemoData";
 import useMenuListeners from "./hooks/useMenuListeners";
 import useKeyboardShortcuts from "./hooks/useKeyboardShortcuts";
 import App from "./App";
+import { canUpdate, checkForUpdates } from "./updater";
+
+/** How long after launch to look for an update, so it doesn't compete with startup. */
+const UPDATE_CHECK_DELAY_MS = 5000;
 
 /**
  * Inner shell that has access to all contexts and wires up
@@ -19,6 +23,18 @@ function AppInner() {
 
   useMenuListeners({ appState, modal, demoData });
   useKeyboardShortcuts({ appState });
+
+  // Installs any new release in the background, then offers a restart
+  useEffect(() => {
+    if (!canUpdate()) return;
+    const timer = setTimeout(async () => {
+      if (await checkForUpdates({ install: true }) === "ready") {
+        modal.open("update");
+      }
+    }, UPDATE_CHECK_DELAY_MS);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Wire the modal ref into AppStateProvider (resolves circular dependency)
   useEffect(() => {

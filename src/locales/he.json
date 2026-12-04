@@ -29,6 +29,7 @@
   "about_version": "גרסה",
   "about_description": "מציг נפח דיסק מהיר, יפה ואינטואיטיבי עבור macOS.",
   "about_credits": "נוצר באמצעות Tauri, React ו-Rust.",
+  "about_disclaimer": "SpectraSpace מסופק ללא כל אחריות. השימוש בו הוא על אחריותך בלבד: המחבר אינו אחראי לכל אובדן נתונים.",
   "items_count": "{count} פריטים",
   "item_count": "פריต אחד",
   "total_size": "גודל כולל",
@@ -116,5 +117,15 @@
   "comparing_files": "משווה קבצים...",
   "cloud_storage_warning": "סריקת מיקום המאוחסן בענן ({provider}) עשויה לקחת זמן רב יותר מכיוון שהקבצים מאוחסנים בענן.",
   "duplicate_click_show_path": "לחץ כדי להציג את הנתיב המלא",
-  "err_deleting_items": "מחיקת קבצים כפולים נכשله."
+  "err_deleting_items": "מחיקת קבצים כפולים נכשله.",
+  "update_title": "עדכון תוכנה",
+  "update_checking": "מחפש עדכונים...",
+  "update_current": "יש לך את הגרסה העדכנית ביותר, {version}.",
+  "update_available": "SpectraSpace {version} זמין.",
+  "update_downloading": "מוריד ומתקין את העדכון...",
+  "update_ready": "SpectraSpace {version} הותקן. יש להפעיל מחדש כדי להתחיל להשתמש בו.",
+  "update_error": "לא ניתן לחפש עדכונים. נא לנסות שוב מאוחר יותר.",
+  "update_install": "התקנת העדכון",
+  "update_restart": "הפעלה מחדש עכשיו",
+  "update_later": "מאוחר יותר"
 }

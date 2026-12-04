@@ -29,6 +29,7 @@
   "about_version": "Toleo",
   "about_description": "Kionyeshi cha nafasi ya diski cha haraka, kizuri na rahisi kutumia kwa macOS.",
   "about_credits": "Imeundwa kwa Tauri, React, na Rust.",
+  "about_disclaimer": "SpectraSpace inatolewa bila dhamana yoyote. Itumie kwa hatari yako mwenyewe: mwandishi hawajibiki kwa upotevu wowote wa data.",
   "items_count": "Vitu {count}",
   "item_count": "Kitu 1",
   "total_size": "Jumla ya ukubwa",
@@ -116,5 +117,15 @@
   "comparing_files": "Kulinganisha faili...",
   "cloud_storage_warning": "Kukagua eneo linalopangishwa kwenye wingu ({provider}) kunaweza kuchukua muda mrefuru kwa sababu faili zimehifadhiwa kwenye wingu.",
   "duplicate_click_show_path": "Bofya ili kuonyesha njia kamili",
-  "err_deleting_items": "Imeshindwa kufuta faili rudufu."
+  "err_deleting_items": "Imeshindwa kufuta faili rudufu.",
+  "update_title": "Sasisho la Programu",
+  "update_checking": "Inatafuta masasisho...",
+  "update_current": "Una toleo jipya zaidi, {version}.",
+  "update_available": "SpectraSpace {version} inapatikana.",
+  "update_downloading": "Inapakua na kusakinisha sasisho...",
+  "update_ready": "SpectraSpace {version} imesakinishwa. Anzisha upya ili uanze kuitumia.",
+  "update_error": "Imeshindwa kutafuta masasisho. Tafadhali jaribu tena baadaye.",
+  "update_install": "Sakinisha Sasisho",
+  "update_restart": "Anzisha Upya Sasa",
+  "update_later": "Baadaye"
 }

@@ -29,6 +29,7 @@
   "about_version": "Programmversion",
   "about_description": "Ein schneller, schöner und intuitiver Speicherplatz-Visualisierer für macOS.",
   "about_credits": "Erstellt mit Tauri, React und Rust.",
+  "about_disclaimer": "SpectraSpace wird ohne jede Gewährleistung bereitgestellt. Die Nutzung erfolgt auf eigene Gefahr: Der Autor übernimmt keine Verantwortung für Datenverlust.",
   "items_count": "{count} Elemente",
   "item_count": "1 Element",
   "total_size": "Gesamtgröße",
@@ -116,5 +117,15 @@
   "comparing_files": "Dateien werden verglichen...",
   "cloud_storage_warning": "Das Scannen eines Cloud-Speicherorts ({provider}) kann länger dauern, da die Dateien in der Cloud gespeichert sind.",
   "duplicate_click_show_path": "Klicken, um den vollständigen Pfad anzuzeigen",
-  "err_deleting_items": "Fehler beim Löschen doppelter Dateien."
+  "err_deleting_items": "Fehler beim Löschen doppelter Dateien.",
+  "update_title": "Softwareaktualisierung",
+  "update_checking": "Nach Updates suchen...",
+  "update_current": "Du hast die neueste Version, {version}.",
+  "update_available": "SpectraSpace {version} ist verfügbar.",
+  "update_downloading": "Update wird geladen und installiert...",
+  "update_ready": "SpectraSpace {version} ist installiert. Starte neu, um es zu verwenden.",
+  "update_error": "Es konnte nicht nach Updates gesucht werden. Bitte versuche es später erneut.",
+  "update_install": "Update installieren",
+  "update_restart": "Jetzt neu starten",
+  "update_later": "Später"
 }

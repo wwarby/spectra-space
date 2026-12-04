@@ -26,6 +26,7 @@ export default function AboutModal({ isOpen, onClose }) {
         <span className={styles.version}>{t("about_version")} {import.meta.env.VITE_APP_VERSION || "0.0.0"}</span>
         <p>{t("about_description")}</p>
         <span className={styles.credits}>{t("about_credits")}</span>
+        <p className={styles.disclaimer}>{t("about_disclaimer")}</p>
         
         <div style={{ marginTop: "15px", textAlign: "center" }}>
           <a

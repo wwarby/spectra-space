@@ -29,6 +29,7 @@
   "about_version": "Različica",
   "about_description": "Hiter, lep in intuitiven vizualizator prostora na disku za macOS.",
   "about_credits": "Ustvarjeno s Tauri, React in Rust.",
+  "about_disclaimer": "SpectraSpace je na voljo brez kakršnega koli jamstva. Uporabljate ga na lastno odgovornost: avtor ne prevzema nobene odgovornosti za izgubo podatkov.",
   "items_count": "{count} elementov",
   "item_count": "1 element",
   "total_size": "Skupna velikost",
@@ -116,5 +117,15 @@
   "comparing_files": "Primerjanje datotek...",
   "cloud_storage_warning": "Skeniranje lokacije v oblaku ({provider}) lahko traja dlje, ker so datoteke shranjene v oblaku.",
   "duplicate_click_show_path": "Kliknite za prikaz celotne poti",
-  "err_deleting_items": "Dvojnih datotek ni bilo mogoče izbrisati."
+  "err_deleting_items": "Dvojnih datotek ni bilo mogoče izbrisati.",
+  "update_title": "Posodobitev programske opreme",
+  "update_checking": "Iskanje posodobitev...",
+  "update_current": "Imate najnovejšo različico, {version}.",
+  "update_available": "Na voljo je SpectraSpace {version}.",
+  "update_downloading": "Prenašanje in nameščanje posodobitve...",
+  "update_ready": "SpectraSpace {version} je nameščen. Znova ga zaženite, da ga začnete uporabljati.",
+  "update_error": "Posodobitev ni bilo mogoče poiskati. Poskusite znova pozneje.",
+  "update_install": "Namesti posodobitev",
+  "update_restart": "Znova zaženi zdaj",
+  "update_later": "Pozneje"
 }

@@ -29,6 +29,7 @@
   "about_version": "Sürüm",
   "about_description": "macOS için hızlı, güzel ve sezgisel bir disk alanı görselleştirici.",
   "about_credits": "Tauri, React ve Rust ile oluşturuldu.",
+  "about_disclaimer": "SpectraSpace hiçbir garanti olmaksızın sunulur. Kullanım riski size aittir: geliştirici herhangi bir veri kaybından sorumlu değildir.",
   "items_count": "{count} öge",
   "item_count": "1 öge",
   "total_size": "Toplam boyut",
@@ -116,5 +117,15 @@
   "comparing_files": "Dosyalar karşılaştırılıyor...",
   "cloud_storage_warning": "Bulut tabanlı bir konumun ({provider}) taranması, dosyalar bulutta depolandığından daha uzun sürebilir.",
   "duplicate_click_show_path": "Tam yolu göstermek için tıklayın",
-  "err_deleting_items": "Yinelenen dosyalar silinemedi."
+  "err_deleting_items": "Yinelenen dosyalar silinemedi.",
+  "update_title": "Yazılım Güncelleme",
+  "update_checking": "Güncellemeler denetleniyor...",
+  "update_current": "En son sürümü kullanıyorsunuz: {version}.",
+  "update_available": "SpectraSpace {version} kullanılabilir.",
+  "update_downloading": "Güncelleme indiriliyor ve yükleniyor...",
+  "update_ready": "SpectraSpace {version} yüklendi. Kullanmaya başlamak için yeniden başlatın.",
+  "update_error": "Güncellemeler denetlenemedi. Lütfen daha sonra yeniden deneyin.",
+  "update_install": "Güncellemeyi Yükle",
+  "update_restart": "Şimdi Yeniden Başlat",
+  "update_later": "Daha Sonra"
 }

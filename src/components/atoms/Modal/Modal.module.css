@@ -82,6 +82,12 @@
   color: var(--text-muted);
 }
 
+.disclaimer {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
 .closeBtn {
   padding: 10px 24px;
   background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));

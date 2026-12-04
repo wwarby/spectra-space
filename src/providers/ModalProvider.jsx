@@ -4,6 +4,8 @@ import AboutModal from "../components/organisms/modals/AboutModal";
 import ConfirmTrashModal from "../components/organisms/modals/ConfirmTrashModal";
 import BlockedModal from "../components/organisms/modals/BlockedModal";
 import SternWarningModal from "../components/organisms/modals/SternWarningModal";
+import UpdateModal from "../components/organisms/modals/UpdateModal";
+import { resetUpdateState } from "../updater";
 import { ModalContext } from "./ModalContext";
 
 /**
@@ -45,6 +47,16 @@ export default function ModalProvider({ children, appState }) {
         <AboutModal
           isOpen={isOpen("about")}
           onClose={() => close("about")}
+        />
+      </div>
+
+      <div style={{ position: "relative", zIndex: getZIndex("update") }}>
+        <UpdateModal
+          isOpen={isOpen("update")}
+          onClose={() => {
+            close("update");
+            resetUpdateState();
+          }}
         />
       </div>
 

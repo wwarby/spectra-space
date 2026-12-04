@@ -29,6 +29,7 @@
   "about_version": "ਵਰਜ਼ਨ",
   "about_description": "macOS ਲਈ ਇੱਕ ਤੇਜ਼, ਸੁੰਦਰ ਅਤੇ ਆਸਾਨ ਡਿਸਕ ਸਪੇਸ ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ।",
   "about_credits": "Tauri, React ਅਤੇ Rust ਨਾਲ ਬਣਾਇਆ ਗਿਆ।",
+  "about_disclaimer": "SpectraSpace ਬਿਨਾਂ ਕਿਸੇ ਵਾਰੰਟੀ ਦੇ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਆਪਣੇ ਜੋਖਮ 'ਤੇ ਵਰਤੋ: ਕਿਸੇ ਵੀ ਡਾਟਾ ਦੇ ਨੁਕਸਾਨ ਲਈ ਲੇਖਕ ਕੋਈ ਜ਼ਿੰਮੇਵਾਰੀ ਨਹੀਂ ਲੈਂਦਾ।",
   "items_count": "{count} ਚੀਜ਼ਾਂ",
   "item_count": "੧ ਚੀਜ਼",
   "total_size": "ਕੁੱਲ ਸਾਈਜ਼",
@@ -116,5 +117,15 @@
   "comparing_files": "ਫਾਈਲਾਂ ਦੀ ਤੁਲਨਾ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...",
   "cloud_storage_warning": "ਕਲਾਊਡ-ਹੋਸਟਡ ਸਥਾਨ ({provider}) ਨੂੰ ਸਕੈน ਕਰਨ ਵਿੱਚ ਜ਼ਿਆਦਾ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ ਕਿਉਂਕਿ ਫਾਈਲਾਂ ਕਲਾਊਡ ਵਿੱਚ ਸਟੋਰ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
   "duplicate_click_show_path": "ਪੂਰਾ ਪਾਥ ਦੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ",
-  "err_deleting_items": "ਡੁਪਲੀਕੇਟ ਫਾਈਲਾਂ ਨੂੰ ਹਟਾਉਣ ਵਿੱਚ ਅਸਫਲ।"
+  "err_deleting_items": "ਡੁਪਲੀਕੇਟ ਫਾਈਲਾਂ ਨੂੰ ਹਟਾਉਣ ਵਿੱਚ ਅਸਫਲ।",
+  "update_title": "ਸੌਫਟਵੇਅਰ ਅੱਪਡੇਟ",
+  "update_checking": "ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ...",
+  "update_current": "ਤੁਹਾਡੇ ਕੋਲ ਨਵੀਨਤਮ ਸੰਸਕਰਣ {version} ਹੈ।",
+  "update_available": "SpectraSpace {version} ਉਪਲਬਧ ਹੈ।",
+  "update_downloading": "ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਅਤੇ ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ...",
+  "update_ready": "SpectraSpace {version} ਇੰਸਟਾਲ ਹੋ ਗਿਆ ਹੈ। ਵਰਤਣਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਮੁੜ ਚਾਲੂ ਕਰੋ।",
+  "update_error": "ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "update_install": "ਅੱਪਡੇਟ ਇੰਸਟਾਲ ਕਰੋ",
+  "update_restart": "ਹੁਣੇ ਮੁੜ ਚਾਲੂ ਕਰੋ",
+  "update_later": "ਬਾਅਦ ਵਿੱਚ"
 }

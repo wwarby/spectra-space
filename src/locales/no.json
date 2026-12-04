@@ -29,6 +29,7 @@
   "about_version": "Versjon",
   "about_description": "En rask, vakker og intuitiv diskplassvisualisering for macOS.",
   "about_credits": "Laget med Tauri, React og Rust.",
+  "about_disclaimer": "SpectraSpace leveres uten noen form for garanti. Bruk skjer på egen risiko: forfatteren tar intet ansvar for tap av data.",
   "items_count": "{count} elementer",
   "item_count": "1 element",
   "total_size": "Total størrelse",
@@ -116,5 +117,15 @@
   "comparing_files": "Sammenligner filer...",
   "cloud_storage_warning": "Skanning av en skybasert plassering ({provider}) kan ta lengre tid fordi filene er lagret i skyen.",
   "duplicate_click_show_path": "Klikk for å vise full bane",
-  "err_deleting_items": "Kunne ikke slette dupliserte filer."
+  "err_deleting_items": "Kunne ikke slette dupliserte filer.",
+  "update_title": "Programvareoppdatering",
+  "update_checking": "Ser etter oppdateringer...",
+  "update_current": "Du har den nyeste versjonen, {version}.",
+  "update_available": "SpectraSpace {version} er tilgjengelig.",
+  "update_downloading": "Laster ned og installerer oppdateringen...",
+  "update_ready": "SpectraSpace {version} er installert. Start på nytt for å ta den i bruk.",
+  "update_error": "Kunne ikke se etter oppdateringer. Prøv igjen senere.",
+  "update_install": "Installer oppdatering",
+  "update_restart": "Start på nytt nå",
+  "update_later": "Senere"
 }

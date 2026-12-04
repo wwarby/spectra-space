@@ -1,6 +1,9 @@
 # SpectraSpace
 
-A disk space visualiser for macOS. Scan your home folder, any folder or the whole disk, then explore what is using the space as columns, a list, a treemap or a sunburst. It can also find duplicate files. Everything stays on your Mac: the app makes no network requests.
+A disk space visualiser for macOS. Scan your home folder, any folder or the whole disk, then explore what is using the space as columns, a list, a treemap or a sunburst. It can also find duplicate files. Your files stay on your Mac: the only network request the app makes is to GitHub, to check for a new version.
+
+> [!WARNING]
+> **Use SpectraSpace at your own risk.** It comes with no warranty of any kind. It moves files to the Trash when you ask it to, and its author accepts no responsibility for any loss of data, however it happens. Keep a backup, such as Time Machine.
 
 Website: [spectraspace.wwarby.com](https://spectraspace.wwarby.com)
 
@@ -16,7 +19,11 @@ The app isn't notarised by Apple, so macOS blocks it the first time. Try to open
 xattr -dr com.apple.quarantine /Applications/SpectraSpace.app
 ```
 
-To let a scan see protected folders such as Mail and Messages, add SpectraSpace under **System Settings > Privacy & Security > Full Disk Access**. You will need to do this again after installing a new version, because each build has a different signature.
+To let a scan see protected folders such as Mail and Messages, add SpectraSpace under **System Settings > Privacy & Security > Full Disk Access**. You will need to do this again after each update, because each build has a different signature.
+
+## Updates
+
+SpectraSpace checks GitHub for a new version a few seconds after it starts. If there is one, it downloads and installs it in the background, checks its signature, and offers to restart. You can also choose **SpectraSpace > Check for Updates…**. Versions before 2026.12.2 can't update themselves: download the DMG again once.
 
 ## Build
 
@@ -38,6 +45,16 @@ npm run lint
 cd src-tauri && cargo test
 ```
 
+## Release
+
+Bump the version in `package.json` and `src-tauri/Cargo.toml`, merge to `main`, then from an up-to-date `main` run:
+
+```bash
+scripts/release.sh "What changed"
+```
+
+It builds the app, signs the update with the key stored in the login Keychain as *SpectraSpace update signing key*, and creates the GitHub release with `SpectraSpace.dmg`, the update (`SpectraSpace.app.tar.gz`) and the update feed (`latest.json`). Installed copies read the feed from the latest release, so nothing else needs publishing. Keep a copy of the key somewhere safe: without it, installed copies can't be updated.
+
 ## Layout
 
 - `src`: React user interface, with translations in `src/locales`
@@ -49,4 +66,4 @@ Bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). The software is provided as is, without warranty of any kind, and the author is not liable for any damage or loss of data arising from its use.

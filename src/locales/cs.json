@@ -29,6 +29,7 @@
   "about_version": "Verze",
   "about_description": "Rychlý, krásný a intuitivní vizualizátor diskového prostoru pro macOS.",
   "about_credits": "Vytvořeno pomocí Tauri, Reactu a Rustu.",
+  "about_disclaimer": "SpectraSpace je poskytován bez jakékoli záruky. Používáte jej na vlastní riziko: autor nenese žádnou odpovědnost za ztrátu dat.",
   "items_count": "{count} položek",
   "item_count": "1 položka",
   "total_size": "Celková velikost",
@@ -116,5 +117,15 @@
   "comparing_files": "Porovnávání souborů...",
   "cloud_storage_warning": "Skenování cloudového úložiště ({provider}) může trvat déle, protože soubory jsou uloženy v cloudu.",
   "duplicate_click_show_path": "Kliknutím zobrazíte celou cestu",
-  "err_deleting_items": "Odstranění duplicitních souborů se nezdařilo."
+  "err_deleting_items": "Odstranění duplicitních souborů se nezdařilo.",
+  "update_title": "Aktualizace softwaru",
+  "update_checking": "Vyhledávání aktualizací...",
+  "update_current": "Máte nejnovější verzi, {version}.",
+  "update_available": "Je k dispozici SpectraSpace {version}.",
+  "update_downloading": "Stahování a instalace aktualizace...",
+  "update_ready": "SpectraSpace {version} je nainstalován. Restartujte jej, abyste jej mohli začít používat.",
+  "update_error": "Aktualizace se nepodařilo vyhledat. Zkuste to prosím později.",
+  "update_install": "Instalovat aktualizaci",
+  "update_restart": "Restartovat nyní",
+  "update_later": "Později"
 }

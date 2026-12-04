@@ -29,6 +29,7 @@
   "about_version": "版本",
   "about_description": "一款快速、美观且直观的 macOS 磁盘空间可视化工具。",
   "about_credits": "使用 Tauri、React 和 Rust 构建。",
+  "about_disclaimer": "SpectraSpace 不提供任何担保。使用风险由您自行承担：作者对任何数据丢失概不负责。",
   "items_count": "{count} 个项目",
   "item_count": "1 个项目",
   "total_size": "总大小",
@@ -116,5 +117,15 @@
   "comparing_files": "正在比较文件...",
   "cloud_storage_warning": "扫描云端托管位置（{provider}）可能需要更长时间，因为文件存储在云端。",
   "duplicate_click_show_path": "点击显示完整路径",
-  "err_deleting_items": "删除重复文件失败。"
+  "err_deleting_items": "删除重复文件失败。",
+  "update_title": "软件更新",
+  "update_checking": "正在检查更新...",
+  "update_current": "您使用的已是最新版本 {version}。",
+  "update_available": "SpectraSpace {version} 现已推出。",
+  "update_downloading": "正在下载并安装更新...",
+  "update_ready": "SpectraSpace {version} 已安装。重新启动即可使用。",
+  "update_error": "无法检查更新。请稍后再试。",
+  "update_install": "安装更新",
+  "update_restart": "立即重新启动",
+  "update_later": "稍后"
 }
