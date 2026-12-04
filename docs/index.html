@@ -1,19 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SpectraSpace · See what's filling your Mac</title>
-  <meta name="description" content="SpectraSpace is a free, open-source disk space visualiser for macOS, with four ways to explore your files and a duplicate finder.">
+  <title>SpectraSpace · Free disk space analyser for Mac</title>
+  <meta name="description" content="SpectraSpace is a free, open-source disk space analyser for Mac. See what's using your storage as a sunburst, treemap, columns or list, and find duplicate files.">
   <meta name="theme-color" content="#07070c">
   <link rel="canonical" href="https://spectraspace.wwarby.com/">
-  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="img/icon.png" sizes="256x256">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SpectraSpace · See what's filling your Mac">
-  <meta property="og:description" content="A free, open-source disk space visualiser for macOS.">
+  <meta property="og:site_name" content="SpectraSpace">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="SpectraSpace · Free disk space analyser for Mac">
+  <meta property="og:description" content="See what's filling your Mac. A free, open-source disk space analyser with four views and a duplicate finder.">
   <meta property="og:image" content="https://spectraspace.wwarby.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SpectraSpace showing a disk as a sunburst chart">
   <meta property="og:url" content="https://spectraspace.wwarby.com/">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://spectraspace.wwarby.com/#app",
+        "name": "SpectraSpace",
+        "description": "A free, open-source disk space analyser for macOS, with sunburst, treemap, column and list views and a duplicate file finder.",
+        "url": "https://spectraspace.wwarby.com/",
+        "image": "https://spectraspace.wwarby.com/img/icon.png",
+        "screenshot": [
+          "https://spectraspace.wwarby.com/img/sunburst.webp",
+          "https://spectraspace.wwarby.com/img/treemap.webp",
+          "https://spectraspace.wwarby.com/img/columns.webp",
+          "https://spectraspace.wwarby.com/img/list.webp",
+          "https://spectraspace.wwarby.com/img/duplicates.webp"
+        ],
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 12 or later (Apple silicon)",
+        "downloadUrl": "https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://wwarby.com/#me" },
+        "sameAs": ["https://github.com/wwarby/spectra-space"]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://wwarby.com/#me",
+        "name": "William Warby",
+        "url": "https://wwarby.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://spectraspace.wwarby.com/#website",
+        "name": "SpectraSpace",
+        "url": "https://spectraspace.wwarby.com/",
+        "inLanguage": "en-GB",
+        "publisher": { "@id": "https://wwarby.com/#me" }
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=4">
 </head>
@@ -22,7 +73,7 @@
 
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top"><img src="img/icon.png" alt="" width="34" height="34">SpectraSpace</a>
+      <a class="brand" href="#top"><img src="img/icon.webp" alt="" width="34" height="34">SpectraSpace</a>
       <nav aria-label="Sections">
         <a href="#views">Views</a>
         <a href="#duplicates">Duplicates</a>
@@ -41,7 +92,7 @@
         <div>
           <p class="pill"><i></i>Free and open source</p>
           <h1>See what's<br><span class="hl">filling your Mac.</span></h1>
-          <p class="lede">SpectraSpace scans your disk and turns it into a picture you can explore, so the biggest files and folders are easy to find and clear out.</p>
+          <p class="lede">SpectraSpace is a disk space analyser for Mac. It scans your disk and turns it into a picture you can explore, so the biggest files and folders are easy to find and clear out.</p>
           <div class="cta">
             <a class="btn btn-main" href="https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg">Download for Mac</a>
             <a class="btn btn-ghost" href="https://github.com/wwarby/spectra-space">View the source</a>
@@ -69,7 +120,7 @@
         </div>
         <div class="panel" id="panel" role="tabpanel" aria-labelledby="t-sunburst">
           <p id="panel-text">Rings show folders inside folders. Select a segment to centre the chart on it, and select the middle to go back.</p>
-          <img class="shot" id="panel-img" src="img/sunburst.webp" width="2040" height="1440" alt="SpectraSpace sunburst view">
+          <img class="shot" id="panel-img" src="img/sunburst.webp" srcset="img/sunburst-1020.webp 1020w, img/sunburst.webp 2040w" sizes="(min-width: 1240px) 1160px, 92vw" width="2040" height="1440" alt="SpectraSpace sunburst view">
         </div>
       </div>
     </section>
@@ -85,7 +136,7 @@
             <li>Asks before moving anything to the Trash</li>
           </ul>
         </div>
-        <img class="shot" src="img/duplicates.webp" width="2040" height="1440" alt="SpectraSpace duplicate finder listing copies and wasted space" loading="lazy">
+        <img class="shot" src="img/duplicates.webp" srcset="img/duplicates-1020.webp 1020w, img/duplicates.webp 2040w" sizes="(max-width: 900px) 92vw, (min-width: 1240px) 640px, 52vw" width="2040" height="1440" alt="SpectraSpace duplicate finder listing copies and wasted space" loading="lazy">
       </div>
     </section>
 
@@ -138,7 +189,7 @@
 
     <section class="section final">
       <div class="wrap">
-        <img src="img/icon.png" alt="" width="96" height="96">
+        <img src="img/icon.webp" alt="" width="96" height="96" loading="lazy">
         <h2>Free, and open source</h2>
         <p class="lede">SpectraSpace is a hobby project under the MIT licence. Use it, read the code or change it. It comes as is, with no warranty.</p>
         <div class="cta">
@@ -155,6 +206,6 @@
       <nav aria-label="Footer"><a href="https://github.com/wwarby/spectra-space">GitHub</a><a href="#support">Report a problem</a></nav>
     </div>
   </footer>
-  <script src="site.js?v=3" defer></script>
+  <script src="site.js?v=4" defer></script>
 </body>
 </html>

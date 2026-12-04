@@ -84,6 +84,7 @@ const select = (tab) => {
   document.getElementById("panel").setAttribute("aria-labelledby", tab.id);
   document.getElementById("panel-text").textContent = tab.dataset.text;
   const img = document.getElementById("panel-img");
+  img.srcset = `img/${tab.dataset.img}-1020.webp 1020w, img/${tab.dataset.img}.webp 2040w`;
   img.src = `img/${tab.dataset.img}.webp`;
   img.alt = `SpectraSpace ${tab.textContent.toLowerCase()} view`;
 };
