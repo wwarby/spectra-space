@@ -66,4 +66,4 @@ Bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md
 
 ## Licence
 
-[MIT](LICENSE). The software is provided as is, without warranty of any kind, and the author is not liable for any damage or loss of data arising from its use.
+[MIT](LICENSE). The software is provided as is, without warranty of any kind, and the author is not liable for any damage or loss of data arising from its use. In plain English: you use SpectraSpace entirely at your own risk, and its author accepts no responsibility for any loss of data, however it happens. Keep a backup.
