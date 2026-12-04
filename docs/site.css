@@ -77,7 +77,14 @@ p { margin: 0; }
 .final img { margin: 0 auto 24px; border-radius: 22px; }
 .final .lede { margin-inline: auto; }
 .final .cta { justify-content: center; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; color: var(--muted); font-size: .92rem; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding-block: 48px; }
+.credit { font-family: Grotesk, system-ui, sans-serif; font-size: clamp(1.25rem, 2.4vw, 1.6rem); color: var(--muted); letter-spacing: -.01em; }
+.credit a { color: var(--text); font-weight: 700; text-decoration: none; background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink)) left bottom / 100% 2px no-repeat; padding-bottom: 2px; }
+.credit a:hover { color: var(--cyan); }
+footer nav { display: flex; gap: 24px; color: var(--muted); }
+footer nav a { text-decoration: none; }
+footer nav a:hover { color: var(--text); }
 
 @media (max-width: 900px) {
   .nav nav { display: none; }
