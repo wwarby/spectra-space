@@ -32,6 +32,7 @@ npm run dist         # build the app and DMG into src-tauri/target/release/bundl
 
 ```bash
 npm test             # unit tests
+npm run test:coverage
 npm run test:e2e     # browser tests (first time: npx playwright install chromium)
 npm run lint
 cd src-tauri && cargo test
@@ -42,6 +43,9 @@ cd src-tauri && cargo test
 - `src`: React user interface, with translations in `src/locales`
 - `src-tauri`: Rust file scanner and macOS integration, built with [Tauri](https://tauri.app)
 - `e2e`: Playwright tests that run the interface against mocked data
+- `docs`: the website
+
+Bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

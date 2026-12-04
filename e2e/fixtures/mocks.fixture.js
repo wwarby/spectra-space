@@ -1,9 +1,7 @@
 /**
  * mocks.fixture.js
  *
- * Shared standard mock collection used by most specs (everything except
- * real-fs and the autoupdate/settings specs which bring their own elaborate
- * IPC stubs).
+ * Stands in for the Tauri backend, so that the specs run in an ordinary browser.
  *
  * Provides a Playwright `test` extended with a `mocks` fixture that:
  *   1. Registers window.__TAURI_INTERNALS__ so Tauri SDK calls don't throw.

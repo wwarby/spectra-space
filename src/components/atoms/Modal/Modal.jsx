@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import styles from "./Modal.module.css";
 
+/** Dialog over a dimmed backdrop. Escape or a backdrop click closes it, if onClose is given. */
 export default function Modal({ isOpen, onClose, children, className = "" }) {
   useEffect(() => {
     if (!isOpen) return;

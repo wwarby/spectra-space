@@ -371,3 +371,109 @@ describe("useDuplicateFinder — derived values", () => {
     vi.useRealTimers();
   });
 });
+
+// =====================================================================
+
+describe("useDuplicateFinder — deletion", () => {
+  async function load(overrides, groups = [makeGroup("a", 5e7), makeGroup("b", 5e7)]) {
+    const { invoke } = await import("../utils");
+    invoke.mockResolvedValue(groups);
+    const props = makeProps(overrides);
+    const hook = renderHook(() => useDuplicateFinder(props));
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 350)); });
+    return { ...hook, props, invoke };
+  }
+
+  beforeEach(() => localStorageMock.clear());
+
+  it("trashes the selected copies and rescans", async () => {
+    const { result, props, invoke } = await load();
+    act(() => result.current.handle.requestClean());
+    expect(result.current.showConfirmModal).toBe(true);
+    invoke.mockClear();
+    await act(async () => { await result.current.handle.executeClean(); });
+    expect(props.onTrashPaths).toHaveBeenCalledWith(["/path/group-a/file-1.txt", "/path/group-b/file-1.txt"]);
+    expect(invoke).toHaveBeenCalledWith("get_duplicate_files", { path: "/Users/test" });
+    expect(result.current.successMsg).toBe("duplicates_reclaimed_msg");
+    expect(result.current.selectedCount).toBe(0);
+  });
+
+  it("reports a failure and keeps the selection", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { result } = await load({ onTrashPaths: vi.fn().mockRejectedValue(new Error("no")) });
+    await act(async () => { await result.current.handle.executeClean(); });
+    expect(result.current.warningMsg).toBe("err_deleting_items");
+    expect(result.current.selectedCount).toBe(2);
+  });
+
+  it("never trashes every copy in a group", async () => {
+    const { result } = await load();
+    act(() => result.current.handle.toggleGroup(result.current.groups[0]));
+    act(() => result.current.handle.requestClean());
+    expect(result.current.warningMsg).toBe("warning_all_copies_selected");
+    expect(result.current.showConfirmModal).toBe(false);
+  });
+
+  it("leaves out copies hidden by the size filter", async () => {
+    const { result, props } = await load({}, [makeGroup("big", 5e8), makeGroup("small", 2e7)]);
+    act(() => result.current.setMinSizeStepIdx(5));
+    expect(result.current.filteredFilesCount).toBe(2);
+    await act(async () => { await result.current.handle.executeClean(); });
+    expect(props.onTrashPaths).toHaveBeenCalledWith(["/path/group-big/file-1.txt"]);
+  });
+
+  it("does nothing with nothing selected", async () => {
+    const { result } = await load();
+    act(() => result.current.handle.unselectAll());
+    act(() => result.current.handle.requestClean());
+    expect(result.current.showConfirmModal).toBe(false);
+  });
+
+  it("shows at most 200 groups but counts them all", async () => {
+    const { result } = await load({}, Array.from({ length: 250 }, (_, i) => makeGroup(i, 5e7)));
+    expect(result.current.groups).toHaveLength(200);
+    expect(result.current.totalMatches).toBe(250);
+  });
+
+  it("stops loading when the search fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { invoke } = await import("../utils");
+    invoke.mockRejectedValueOnce(new Error("no"));
+    const { result } = renderHook(() => useDuplicateFinder(makeProps()));
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 50)); });
+    expect(result.current.loading).toBe(false);
+  });
+
+  it("searches the newly chosen folder", async () => {
+    const { result, invoke } = await load();
+    invoke.mockImplementation(async (cmd) => cmd === "select_directory" ? "/Users/other" : []);
+    await act(async () => {
+      await result.current.handle.selectFolder();
+      await new Promise(resolve => setTimeout(resolve, 350));
+    });
+    expect(result.current.scanPath).toBe("/Users/other");
+    expect(invoke).toHaveBeenCalledWith("get_duplicate_files", { path: "/Users/other" });
+  });
+
+  it("restores earlier results without searching again", async () => {
+    const groups = [makeGroup("a", 5e7)];
+    const { invoke: search } = await import("../utils");
+    search.mockClear();
+    const { result } = await load({
+      duplicateResults: { path: "/Users/test", groups, totalMatches: 1, selectedPaths: new Set() }
+    });
+    expect(result.current.groups).toEqual(groups);
+    expect(search).not.toHaveBeenCalled();
+  });
+
+  it("removes demo duplicates without touching the disk", async () => {
+    const { result, props } = await load({
+      useDemoData: true, getDemoDuplicates: vi.fn().mockReturnValue([makeGroup("demo", 5e7, 3)])
+    });
+    await act(async () => { await result.current.deletePaths(["/path/group-demo/file-2.txt"]); });
+    expect(result.current.groups[0].files).toHaveLength(2);
+    await act(async () => { await result.current.deletePaths(["/path/group-demo/file-1.txt"]); });
+    expect(result.current.groups).toHaveLength(0);
+    expect(props.onTrashPaths).not.toHaveBeenCalled();
+  });
+});

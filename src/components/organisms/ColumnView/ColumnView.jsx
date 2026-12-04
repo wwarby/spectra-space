@@ -5,6 +5,7 @@ import { formatBytes, invoke, calculateMultiSelection } from "../../../utils";
 import ContextMenu from "../../molecules/ContextMenu/ContextMenu";
 import styles from "./ColumnView.module.css";
 
+/** Finder-style columns, one for each folder in the path. */
 export default function ColumnView({ path, checkedItems, onSelect, onCheckedChange, onTriggerTrash }) {
   const containerRef = useRef(null);
   const [columnWidths, setColumnWidths] = useState({}); // path -> width (px)

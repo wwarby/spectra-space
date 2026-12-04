@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import DuplicateGroupCard from "../../molecules/DuplicateGroupCard/DuplicateGroupCard";
 import styles from "../../screens/DuplicateFinderScreen/DuplicateFinderScreen.module.css";
 
+/** Scrolling list of duplicate groups that only renders those in view. */
 export default function DuplicateGroupList({
   groups,
   selectedPaths,

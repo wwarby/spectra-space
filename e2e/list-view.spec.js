@@ -1,5 +1,5 @@
 /**
- * list-view.spec.js — migrated from scripts/tests_list_view.js
+ * list-view.spec.js
  *
  * Covers: switch to list view, breadcrumb navigation, inline expand/collapse,
  * file-type icon colours, double-click navigation and open, shift-/cmd-click,

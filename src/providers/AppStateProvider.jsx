@@ -7,6 +7,7 @@ import useTrashActions from "../hooks/useTrashActions";
 import usePreferences from "../hooks/usePreferences";
 import { AppStateContext } from "./AppStateContext";
 
+/** Holds the app's state and passes it, with the actions on it, to every component. */
 export default function AppStateProvider({ children, demoData }) {
   // Modal ref — populated after ModalProvider mounts (circular dependency resolution)
   const modalRef = useRef(null);

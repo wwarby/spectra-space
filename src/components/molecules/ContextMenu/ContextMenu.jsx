@@ -22,6 +22,7 @@ function ContextMenuItem({
   );
 }
 
+/** Right-click menu for a file or folder, kept inside the window. */
 export default function ContextMenu({
   x,
   y,

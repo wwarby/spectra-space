@@ -1,19 +1,36 @@
+//! Walking the file system and querying the resulting tree.
+
 use compact_str::CompactString;
 use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::os::unix::fs::MetadataExt;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::Mutex;
+use std::time::Instant;
 use tauri::Emitter;
 
-use super::node::{FileNode, FileType, FileTypeSizes, InMemoryNode, ScanProgress};
+use super::node::{DirectoryData, FileNode, FileType, FileTypeSizes, InMemoryNode, ScanProgress};
 
+/// Set to stop the scan in progress.
 pub static CANCEL: AtomicBool = AtomicBool::new(false);
 
+/// Directories hold at most this many children; the smallest are merged into "[Other]".
+const MAX_CHILDREN: usize = 500;
+
+/// A `read_dir` slower than this is assumed to have been waiting on a macOS permission prompt.
+const BLOCKED_THRESHOLD_MS: u64 = 400;
+
+/// The (device, inode) pairs already scanned, sharded so that threads rarely contend.
 pub struct VisitedDirs {
     shards: [Mutex<HashSet<(u64, u64)>>; 16],
+}
+
+impl Default for VisitedDirs {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl VisitedDirs {
@@ -23,6 +40,7 @@ impl VisitedDirs {
         }
     }
 
+    /// Returns false if the directory had been seen before.
     pub fn insert(&self, key: (u64, u64)) -> bool {
         let hash = key.0 ^ key.1;
         let shard_idx = (hash % 16) as usize;
@@ -31,6 +49,7 @@ impl VisitedDirs {
     }
 }
 
+/// Maps type names to sizes, leaving out types that use no space.
 pub fn convert_type_sizes(sizes: &FileTypeSizes) -> HashMap<String, u64> {
     let mut map = HashMap::new();
     if sizes.audio > 0 {
@@ -60,111 +79,53 @@ pub fn convert_type_sizes(sizes: &FileTypeSizes) -> HashMap<String, u64> {
     map
 }
 
-pub fn to_file_node(node: &InMemoryNode, absolute_path: &str) -> FileNode {
-    let children = node.dir_data.as_ref().map(|data| {
-        data.children
-            .iter()
-            .map(|child| {
-                let child_path = if absolute_path.ends_with('/') {
-                    format!("{}{}", absolute_path, child.name)
-                } else {
-                    format!("{}/{}", absolute_path, child.name)
-                };
-                FileNode {
-                    name: child.name.to_string(),
-                    path: child_path,
-                    is_dir: child.is_dir,
-                    size: child.size,
-                    children: None,
-                    file_type: child.file_type.as_str(),
-                    created: if child.created > 0 {
-                        Some(child.created as u64 * 1000)
-                    } else {
-                        None
-                    },
-                    modified: if child.modified > 0 {
-                        Some(child.modified as u64 * 1000)
-                    } else {
-                        None
-                    },
-                    type_sizes: child
-                        .dir_data
-                        .as_ref()
-                        .map(|d| convert_type_sizes(&d.type_sizes)),
-                    dir_count: child.dir_data.as_ref().map(|d| d.dir_count as u64),
-                    file_count: child.dir_data.as_ref().map(|d| d.file_count as u64),
-                }
-            })
-            .collect()
-    });
+fn join_path(parent: &str, name: &str) -> String {
+    if parent.ends_with('/') {
+        format!("{parent}{name}")
+    } else {
+        format!("{parent}/{name}")
+    }
+}
 
+/// Converts a node without its children. Timestamps become milliseconds, as JavaScript expects.
+fn to_shallow_file_node(node: &InMemoryNode, path: String) -> FileNode {
+    let to_millis = |secs: u32| (secs > 0).then_some(secs as u64 * 1000);
+    let data = node.dir_data.as_ref();
     FileNode {
         name: node.name.to_string(),
-        path: absolute_path.to_string(),
+        path,
         is_dir: node.is_dir,
         size: node.size,
-        children,
+        children: None,
         file_type: node.file_type.as_str(),
-        created: if node.created > 0 {
-            Some(node.created as u64 * 1000)
-        } else {
-            None
-        },
-        modified: if node.modified > 0 {
-            Some(node.modified as u64 * 1000)
-        } else {
-            None
-        },
-        type_sizes: node
-            .dir_data
-            .as_ref()
-            .map(|d| convert_type_sizes(&d.type_sizes)),
-        dir_count: node.dir_data.as_ref().map(|d| d.dir_count as u64),
-        file_count: node.dir_data.as_ref().map(|d| d.file_count as u64),
+        created: to_millis(node.created),
+        modified: to_millis(node.modified),
+        type_sizes: data.map(|d| convert_type_sizes(&d.type_sizes)),
+        dir_count: data.map(|d| d.dir_count as u64),
+        file_count: data.map(|d| d.file_count as u64),
     }
 }
 
+/// Converts a node and its immediate children.
+pub fn to_file_node(node: &InMemoryNode, absolute_path: &str) -> FileNode {
+    let mut result = to_shallow_file_node(node, absolute_path.to_string());
+    if node.dir_data.is_some() {
+        result.children = Some(convert_children(node, absolute_path));
+    }
+    result
+}
+
+/// Converts a node's immediate children.
 pub fn convert_children(node: &InMemoryNode, parent_path: &str) -> Vec<FileNode> {
-    if let Some(ref data) = node.dir_data {
+    node.dir_data.as_ref().map_or_else(Vec::new, |data| {
         data.children
             .iter()
-            .map(|child| {
-                let child_path = if parent_path.ends_with('/') {
-                    format!("{}{}", parent_path, child.name)
-                } else {
-                    format!("{}/{}", parent_path, child.name)
-                };
-                FileNode {
-                    name: child.name.to_string(),
-                    path: child_path,
-                    is_dir: child.is_dir,
-                    size: child.size,
-                    children: None,
-                    file_type: child.file_type.as_str(),
-                    created: if child.created > 0 {
-                        Some(child.created as u64 * 1000)
-                    } else {
-                        None
-                    },
-                    modified: if child.modified > 0 {
-                        Some(child.modified as u64 * 1000)
-                    } else {
-                        None
-                    },
-                    type_sizes: child
-                        .dir_data
-                        .as_ref()
-                        .map(|d| convert_type_sizes(&d.type_sizes)),
-                    dir_count: child.dir_data.as_ref().map(|d| d.dir_count as u64),
-                    file_count: child.dir_data.as_ref().map(|d| d.file_count as u64),
-                }
-            })
+            .map(|child| to_shallow_file_node(child, join_path(parent_path, &child.name)))
             .collect()
-    } else {
-        Vec::new()
-    }
+    })
 }
 
+/// Total time covered by the given (start, end) intervals, counting overlaps once.
 pub fn calculate_blocked_time(intervals: &mut [(u64, u64)]) -> u64 {
     if intervals.is_empty() {
         return 0;
@@ -190,6 +151,7 @@ pub fn calculate_blocked_time(intervals: &mut [(u64, u64)]) -> u64 {
     total_blocked
 }
 
+/// Picks a file type from the extension, without allocating for ordinary lengths.
 pub fn classify_file(path: &Path) -> &'static str {
     let ext = match path.extension().and_then(|s| s.to_str()) {
         Some(e) => e,
@@ -197,7 +159,7 @@ pub fn classify_file(path: &Path) -> &'static str {
     };
 
     let mut buf = [0u8; 16];
-    if ext.len() > 0 && ext.len() < 16 {
+    if !ext.is_empty() && ext.len() < 16 {
         for (i, byte) in ext.as_bytes().iter().enumerate() {
             buf[i] = byte.to_ascii_lowercase();
         }
@@ -258,20 +220,176 @@ pub fn is_virtual_dir(path: &Path) -> bool {
     VIRTUAL.iter().any(|v| path == Path::new(v)) || path.ends_with("Library/CloudStorage")
 }
 
-#[allow(clippy::too_many_arguments)]
+/// Creation and modification times in seconds since the epoch, 0 if unknown.
+pub fn timestamps(meta: &fs::Metadata) -> (u32, u32) {
+    let secs = |time: std::io::Result<std::time::SystemTime>| {
+        time.ok()
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map_or(0, |d| d.as_secs() as u32)
+    };
+    (secs(meta.created()), secs(meta.modified()))
+}
+
+/// A file-like entry that stands for space with no single file behind it.
+pub fn placeholder(name: &str, size: u64, file_type: FileType) -> InMemoryNode {
+    InMemoryNode {
+        name: CompactString::new(name),
+        is_dir: false,
+        size,
+        file_type,
+        created: 0,
+        modified: 0,
+        dir_data: None,
+    }
+}
+
+/// Builds a directory from its children: largest first, capped at `MAX_CHILDREN`.
+/// Counts cover every child, including those merged into "[Other]".
+pub fn build_directory(
+    name: CompactString,
+    mut children: Vec<InMemoryNode>,
+    (created, modified): (u32, u32),
+) -> InMemoryNode {
+    let size = children.iter().map(|c| c.size).sum();
+    let (dir_count, file_count) = count_children(&children);
+
+    children.sort_by_key(|c| std::cmp::Reverse(c.size));
+    if children.len() > MAX_CHILDREN {
+        let hidden: u64 = children[MAX_CHILDREN..].iter().map(|c| c.size).sum();
+        children.truncate(MAX_CHILDREN);
+        if hidden > 0 {
+            children.push(placeholder("[Other]", hidden, FileType::Other));
+        }
+    }
+    children.shrink_to_fit();
+
+    let mut type_sizes = FileTypeSizes::default();
+    children.iter().for_each(|c| type_sizes.add_child(c));
+
+    InMemoryNode {
+        name,
+        is_dir: true,
+        size,
+        file_type: FileType::Folder,
+        created,
+        modified,
+        dir_data: Some(Box::new(DirectoryData {
+            children,
+            type_sizes,
+            dir_count,
+            file_count,
+        })),
+    }
+}
+
+/// Number of directories and files below a set of siblings.
+fn count_children(children: &[InMemoryNode]) -> (u32, u32) {
+    children.iter().fold((0, 0), |(dirs, files), child| {
+        match (child.is_dir, child.dir_data.as_ref()) {
+            (true, Some(d)) => (dirs + d.dir_count + 1, files + d.file_count),
+            (true, None) => (dirs, files),
+            (false, _) => (dirs, files + 1),
+        }
+    })
+}
+
+/// The entries of a directory that a scan should visit. Symbolic links are skipped.
+pub fn scannable_entries(entries: fs::ReadDir) -> Vec<(PathBuf, fs::Metadata)> {
+    entries
+        .flatten()
+        .filter_map(|entry| entry.metadata().ok().map(|meta| (entry.path(), meta)))
+        .filter(|(_, meta)| !meta.file_type().is_symlink())
+        .collect()
+}
+
+/// State shared by every thread of one scan.
+pub struct ScanContext<R: tauri::Runtime> {
+    app_handle: tauri::AppHandle<R>,
+    pub bytes: AtomicU64,
+    pub files: AtomicU64,
+    pub top_level_total: usize,
+    pub top_level_done: AtomicU64,
+    pub visited_dirs: VisitedDirs,
+    started: Instant,
+    last_emit: Mutex<Instant>,
+    blocked_intervals: Mutex<Vec<(u64, u64)>>,
+}
+
+impl<R: tauri::Runtime> ScanContext<R> {
+    pub fn new(app_handle: tauri::AppHandle<R>, top_level_total: usize) -> Self {
+        Self {
+            app_handle,
+            bytes: AtomicU64::new(0),
+            files: AtomicU64::new(0),
+            top_level_total,
+            top_level_done: AtomicU64::new(0),
+            visited_dirs: VisitedDirs::new(),
+            started: Instant::now(),
+            last_emit: Mutex::new(Instant::now()),
+            blocked_intervals: Mutex::new(Vec::new()),
+        }
+    }
+
+    /// Sends the current totals to the interface.
+    pub fn emit_progress(&self, current_path: String) {
+        let _ = self.app_handle.emit(
+            "scan-progress",
+            ScanProgress {
+                current_path,
+                files_scanned: self.files.load(Ordering::Relaxed),
+                bytes_scanned: self.bytes.load(Ordering::Relaxed),
+                top_level_total: self.top_level_total,
+                top_level_done: self.top_level_done.load(Ordering::Relaxed) as usize,
+            },
+        );
+    }
+
+    /// Counts a file, reporting progress at most once a second.
+    fn count_file(&self, path: &Path, size: u64) {
+        self.bytes.fetch_add(size, Ordering::Relaxed);
+        if !self
+            .files
+            .fetch_add(1, Ordering::Relaxed)
+            .is_multiple_of(100)
+        {
+            return;
+        }
+        if let Ok(mut last_emit) = self.last_emit.try_lock() {
+            if last_emit.elapsed().as_millis() > 1000 {
+                *last_emit = Instant::now();
+                self.emit_progress(path.to_string_lossy().into_owned());
+            }
+        }
+    }
+
+    /// Notes a directory read slow enough to have been a permission prompt.
+    fn record_read(&self, read_start: Instant) {
+        let elapsed = read_start.elapsed().as_millis() as u64;
+        if elapsed > BLOCKED_THRESHOLD_MS {
+            let start = read_start
+                .saturating_duration_since(self.started)
+                .as_millis() as u64;
+            self.blocked_intervals
+                .lock()
+                .unwrap()
+                .push((start, start + elapsed));
+        }
+    }
+
+    /// Time the scan spent waiting on permission prompts.
+    pub fn blocked_time_ms(&self) -> u64 {
+        calculate_blocked_time(&mut self.blocked_intervals.lock().unwrap())
+    }
+}
+
+/// Scans a file or directory, going into subdirectories in parallel.
+/// Returns `None` if it can't be read at all or the scan was cancelled. A directory that can't
+/// be listed, has been seen already or is virtual comes back empty.
 pub fn scan_path<R: tauri::Runtime>(
     path: &Path,
     metadata: Option<fs::Metadata>,
     depth: usize,
-    progress_bytes: &Arc<AtomicU64>,
-    progress_files: &Arc<AtomicU64>,
-    app_handle: &tauri::AppHandle<R>,
-    last_emit: &Arc<Mutex<std::time::Instant>>,
-    top_level_total: usize,
-    top_level_done: &Arc<AtomicU64>,
-    visited_dirs: &Arc<VisitedDirs>,
-    scan_start: std::time::Instant,
-    blocked_intervals: &Arc<Mutex<Vec<(u64, u64)>>>,
+    ctx: &ScanContext<R>,
 ) -> Option<InMemoryNode> {
     if CANCEL.load(Ordering::Relaxed) {
         return None;
@@ -279,272 +397,51 @@ pub fn scan_path<R: tauri::Runtime>(
 
     let metadata = match metadata {
         Some(m) => m,
-        None => match fs::symlink_metadata(path) {
-            Ok(m) => m,
-            Err(_) => return None,
-        },
+        None => fs::symlink_metadata(path).ok()?,
     };
+    let name = CompactString::new(
+        path.file_name()
+            .unwrap_or(path.as_os_str())
+            .to_string_lossy(),
+    );
 
-    let is_dir = metadata.is_dir();
-    let name_str = path
-        .file_name()
-        .map(|s| s.to_string_lossy())
-        .unwrap_or_else(|| path.to_string_lossy());
-    let name = CompactString::new(&name_str);
-
-    if !is_dir {
+    if !metadata.is_dir() {
         let size = metadata.len();
-        let file_type = FileType::from_str(classify_file(path));
-
-        progress_bytes.fetch_add(size, Ordering::Relaxed);
-        let files = progress_files.fetch_add(1, Ordering::Relaxed);
-
-        if files % 100 == 0 {
-            let now = std::time::Instant::now();
-            if let Ok(mut emit_lock) = last_emit.try_lock() {
-                if now
-                    .checked_duration_since(*emit_lock)
-                    .map_or(false, |d| d.as_millis() > 1000)
-                {
-                    *emit_lock = now;
-                    let _ = app_handle.emit(
-                        "scan-progress",
-                        ScanProgress {
-                            current_path: path.to_string_lossy().into_owned(),
-                            files_scanned: files,
-                            bytes_scanned: progress_bytes.load(Ordering::Relaxed),
-                            top_level_total,
-                            top_level_done: top_level_done.load(Ordering::Relaxed) as usize,
-                        },
-                    );
-                }
-            }
-        }
-
-        let created = metadata
-            .created()
-            .ok()
-            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-            .map(|d| d.as_secs() as u32)
-            .unwrap_or(0);
-
-        let modified = metadata
-            .modified()
-            .ok()
-            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-            .map(|d| d.as_secs() as u32)
-            .unwrap_or(0);
-
+        ctx.count_file(path, size);
+        let (created, modified) = timestamps(&metadata);
         return Some(InMemoryNode {
             name,
             is_dir: false,
             size,
-            file_type,
+            file_type: FileType::from_name(classify_file(path)),
             created,
             modified,
             dir_data: None,
         });
     }
 
-    if depth > 0 {
-        if is_virtual_dir(path) {
-            return Some(InMemoryNode {
-                name,
-                is_dir: true,
-                size: 0,
-                file_type: FileType::Folder,
-                created: 0,
-                modified: 0,
-                dir_data: Some(Box::new(super::node::DirectoryData {
-                    children: Vec::new(),
-                    type_sizes: FileTypeSizes::default(),
-                    dir_count: 0,
-                    file_count: 0,
-                })),
-            });
-        }
+    let skip = (depth > 0 && is_virtual_dir(path))
+        || !ctx.visited_dirs.insert((metadata.dev(), metadata.ino()));
+    if skip {
+        return Some(build_directory(name, Vec::new(), (0, 0)));
     }
 
-    let dev = metadata.dev();
-    let ino = metadata.ino();
-    if !visited_dirs.insert((dev, ino)) {
-        return Some(InMemoryNode {
-            name,
-            is_dir: true,
-            size: 0,
-            file_type: FileType::Folder,
-            created: 0,
-            modified: 0,
-            dir_data: Some(Box::new(super::node::DirectoryData {
-                children: Vec::new(),
-                type_sizes: FileTypeSizes::default(),
-                dir_count: 0,
-                file_count: 0,
-            })),
-        });
-    }
-
-    let read_start = std::time::Instant::now();
-    let entries = match fs::read_dir(path) {
-        Ok(read) => read,
-        Err(_) => {
-            return Some(InMemoryNode {
-                name,
-                is_dir: true,
-                size: 0,
-                file_type: FileType::Folder,
-                created: 0,
-                modified: 0,
-                dir_data: Some(Box::new(super::node::DirectoryData {
-                    children: Vec::new(),
-                    type_sizes: FileTypeSizes::default(),
-                    dir_count: 0,
-                    file_count: 0,
-                })),
-            });
-        }
+    let read_start = Instant::now();
+    let Ok(entries) = fs::read_dir(path) else {
+        return Some(build_directory(name, Vec::new(), (0, 0)));
     };
-    let elapsed = read_start.elapsed().as_millis() as u64;
-    if elapsed > 400 {
-        let start_ms = if read_start >= scan_start {
-            read_start.duration_since(scan_start).as_millis() as u64
-        } else {
-            0
-        };
-        let end_ms = start_ms + elapsed;
-        blocked_intervals.lock().unwrap().push((start_ms, end_ms));
-    }
+    ctx.record_read(read_start);
+    ctx.files.fetch_add(1, Ordering::Relaxed);
 
-    let mut paths = Vec::new();
-    for entry in entries {
-        if let Ok(entry) = entry {
-            if let Ok(meta) = entry.metadata() {
-                if meta.file_type().is_symlink() {
-                    continue;
-                }
-                paths.push((entry.path(), meta));
-            }
-        }
-    }
-
-    progress_files.fetch_add(1, Ordering::Relaxed);
-
-    let children: Vec<InMemoryNode> = paths
+    let children = scannable_entries(entries)
         .into_par_iter()
-        .filter_map(|(p, meta)| {
-            scan_path(
-                &p,
-                Some(meta),
-                depth + 1,
-                progress_bytes,
-                progress_files,
-                app_handle,
-                last_emit,
-                top_level_total,
-                top_level_done,
-                visited_dirs,
-                scan_start,
-                &blocked_intervals,
-            )
-        })
+        .filter_map(|(p, meta)| scan_path(&p, Some(meta), depth + 1, ctx))
         .collect();
 
-    let size: u64 = children.iter().map(|c| c.size).sum();
-
-    let mut dir_count = 0;
-    let mut file_count = 0;
-    for child in &children {
-        if child.is_dir {
-            if let Some(ref d) = child.dir_data {
-                dir_count += d.dir_count + 1;
-                file_count += d.file_count;
-            }
-        } else {
-            file_count += 1;
-        }
-    }
-
-    let mut sorted_children = children;
-    sorted_children.sort_by(|a, b| b.size.cmp(&a.size));
-
-    let max_children = 500;
-    if sorted_children.len() > max_children {
-        let size_kept: u64 = sorted_children[..max_children].iter().map(|c| c.size).sum();
-        let remaining_size = size.saturating_sub(size_kept);
-
-        sorted_children.truncate(max_children);
-
-        if remaining_size > 0 {
-            sorted_children.push(InMemoryNode {
-                name: CompactString::new("[Other]"),
-                is_dir: false,
-                size: remaining_size,
-                file_type: FileType::Other,
-                created: 0,
-                modified: 0,
-                dir_data: None,
-            });
-        }
-    }
-    sorted_children.shrink_to_fit();
-
-    let created = metadata
-        .created()
-        .ok()
-        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-        .map(|d| d.as_secs() as u32)
-        .unwrap_or(0);
-
-    let modified = metadata
-        .modified()
-        .ok()
-        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-        .map(|d| d.as_secs() as u32)
-        .unwrap_or(0);
-
-    let mut type_sizes = FileTypeSizes::default();
-    for child in &sorted_children {
-        if child.is_dir {
-            if let Some(ref d) = child.dir_data {
-                type_sizes.audio += d.type_sizes.audio;
-                type_sizes.video += d.type_sizes.video;
-                type_sizes.image += d.type_sizes.image;
-                type_sizes.document += d.type_sizes.document;
-                type_sizes.archive += d.type_sizes.archive;
-                type_sizes.code += d.type_sizes.code;
-                type_sizes.system += d.type_sizes.system;
-                type_sizes.other += d.type_sizes.other;
-            }
-        } else {
-            match child.file_type {
-                FileType::Audio => type_sizes.audio += child.size,
-                FileType::Video => type_sizes.video += child.size,
-                FileType::Image => type_sizes.image += child.size,
-                FileType::Document => type_sizes.document += child.size,
-                FileType::Archive => type_sizes.archive += child.size,
-                FileType::Code => type_sizes.code += child.size,
-                FileType::System => type_sizes.system += child.size,
-                _ => type_sizes.other += child.size,
-            }
-        }
-    }
-
-    Some(InMemoryNode {
-        name,
-        is_dir: true,
-        size,
-        file_type: FileType::Folder,
-        created,
-        modified,
-        dir_data: Some(Box::new(super::node::DirectoryData {
-            children: sorted_children,
-            type_sizes,
-            dir_count,
-            file_count,
-        })),
-    })
+    Some(build_directory(name, children, timestamps(&metadata)))
 }
 
+/// Splits a path into its components below the root, or `None` if it is outside the root.
 pub fn get_relative_components(root_path: &str, target_path: &str) -> Option<Vec<String>> {
     if target_path == root_path {
         return Some(Vec::new());
@@ -569,6 +466,7 @@ pub fn get_relative_components(root_path: &str, target_path: &str) -> Option<Vec
     }
 }
 
+/// Finds the node at the given components below `node`.
 pub fn find_node_by_components<'a>(
     node: &'a InMemoryNode,
     components: &[String],
@@ -592,6 +490,7 @@ pub fn find_node_by_components<'a>(
     None
 }
 
+/// Removes a node and updates the totals of every directory above it.
 pub fn remove_by_components(node: &mut InMemoryNode, components: &[String]) -> bool {
     if components.is_empty() {
         return false;
@@ -601,7 +500,7 @@ pub fn remove_by_components(node: &mut InMemoryNode, components: &[String]) -> b
         if components.len() == 1 {
             let target_name = &components[0];
             let original_len = data.children.len();
-            data.children.retain(|child| &child.name != target_name);
+            data.children.retain(|child| child.name != *target_name);
             if data.children.len() != original_len {
                 recalculate_node(node);
                 return true;
@@ -609,11 +508,12 @@ pub fn remove_by_components(node: &mut InMemoryNode, components: &[String]) -> b
         } else {
             let next_dir_name = &components[0];
             for child in data.children.iter_mut() {
-                if child.is_dir && &child.name == next_dir_name {
-                    if remove_by_components(child, &components[1..]) {
-                        recalculate_node(node);
-                        return true;
-                    }
+                if child.is_dir
+                    && child.name == *next_dir_name
+                    && remove_by_components(child, &components[1..])
+                {
+                    recalculate_node(node);
+                    return true;
                 }
             }
         }
@@ -624,40 +524,11 @@ pub fn remove_by_components(node: &mut InMemoryNode, components: &[String]) -> b
 fn recalculate_node(node: &mut InMemoryNode) {
     if let Some(ref mut data) = node.dir_data {
         node.size = data.children.iter().map(|c| c.size).sum();
-        let mut type_sizes = FileTypeSizes::default();
-        let mut dir_count = 0;
-        let mut file_count = 0;
+        data.type_sizes = FileTypeSizes::default();
         for child in &data.children {
-            if child.is_dir {
-                if let Some(ref d) = child.dir_data {
-                    dir_count += d.dir_count + 1;
-                    file_count += d.file_count;
-                    type_sizes.audio += d.type_sizes.audio;
-                    type_sizes.video += d.type_sizes.video;
-                    type_sizes.image += d.type_sizes.image;
-                    type_sizes.document += d.type_sizes.document;
-                    type_sizes.archive += d.type_sizes.archive;
-                    type_sizes.code += d.type_sizes.code;
-                    type_sizes.system += d.type_sizes.system;
-                    type_sizes.other += d.type_sizes.other;
-                }
-            } else {
-                file_count += 1;
-                match child.file_type {
-                    FileType::Audio => type_sizes.audio += child.size,
-                    FileType::Video => type_sizes.video += child.size,
-                    FileType::Image => type_sizes.image += child.size,
-                    FileType::Document => type_sizes.document += child.size,
-                    FileType::Archive => type_sizes.archive += child.size,
-                    FileType::Code => type_sizes.code += child.size,
-                    FileType::System => type_sizes.system += child.size,
-                    _ => type_sizes.other += child.size,
-                }
-            }
+            data.type_sizes.add_child(child);
         }
-        data.type_sizes = type_sizes;
-        data.dir_count = dir_count;
-        data.file_count = file_count;
+        (data.dir_count, data.file_count) = count_children(&data.children);
     }
 }
 
@@ -815,28 +686,9 @@ mod tests {
         let file2 = sub_dir.join("test_code.rs");
         std::fs::write(&file2, "fn main() {}").unwrap(); // 12 bytes
 
-        let progress_bytes = Arc::new(AtomicU64::new(0));
-        let progress_files = Arc::new(AtomicU64::new(0));
-        let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
-        let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(VisitedDirs::new());
-        let scan_start = std::time::Instant::now();
-        let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
+        let ctx = ScanContext::new(handle.clone(), 1);
 
-        let result = scan_path(
-            &temp_dir,
-            None,
-            0,
-            &progress_bytes,
-            &progress_files,
-            handle,
-            &last_emit,
-            1,
-            &top_level_done,
-            &visited_dirs,
-            scan_start,
-            &blocked_intervals,
-        );
+        let result = scan_path(&temp_dir, None, 0, &ctx);
 
         assert!(result.is_some());
         let root_node = result.unwrap();
@@ -904,28 +756,9 @@ mod tests {
         std::fs::write(dev_dir.join("code.txt"), "1234").unwrap();
         std::fs::write(&dummy_file, "some data").unwrap();
 
-        let progress_bytes = Arc::new(AtomicU64::new(0));
-        let progress_files = Arc::new(AtomicU64::new(0));
-        let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
-        let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(VisitedDirs::new());
-        let scan_start = std::time::Instant::now();
-        let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
+        let ctx = ScanContext::new(handle.clone(), 1);
 
-        let result = scan_path(
-            &temp_dir,
-            None,
-            0,
-            &progress_bytes,
-            &progress_files,
-            handle,
-            &last_emit,
-            1,
-            &top_level_done,
-            &visited_dirs,
-            scan_start,
-            &blocked_intervals,
-        );
+        let result = scan_path(&temp_dir, None, 0, &ctx);
 
         assert!(result.is_some());
         let root = result.unwrap();
@@ -954,31 +787,12 @@ mod tests {
         }
         std::fs::create_dir(&temp_dir).unwrap();
 
-        let progress_bytes = Arc::new(AtomicU64::new(0));
-        let progress_files = Arc::new(AtomicU64::new(0));
-        let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
-        let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(VisitedDirs::new());
-        let scan_start = std::time::Instant::now();
-        let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
+        let ctx = ScanContext::new(handle.clone(), 1);
 
         let metadata = std::fs::symlink_metadata(&temp_dir).unwrap();
-        visited_dirs.insert((metadata.dev(), metadata.ino()));
+        ctx.visited_dirs.insert((metadata.dev(), metadata.ino()));
 
-        let result = scan_path(
-            &temp_dir,
-            Some(metadata),
-            1,
-            &progress_bytes,
-            &progress_files,
-            handle,
-            &last_emit,
-            1,
-            &top_level_done,
-            &visited_dirs,
-            scan_start,
-            &blocked_intervals,
-        );
+        let result = scan_path(&temp_dir, Some(metadata), 1, &ctx);
 
         assert!(result.is_some());
         let root = result.unwrap();
@@ -1008,28 +822,9 @@ mod tests {
         let file2 = sub_dir.join("file2.txt");
         std::fs::write(&file2, "12").unwrap();
 
-        let progress_bytes = Arc::new(AtomicU64::new(0));
-        let progress_files = Arc::new(AtomicU64::new(0));
-        let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
-        let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(VisitedDirs::new());
-        let scan_start = std::time::Instant::now();
-        let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
+        let ctx = ScanContext::new(handle.clone(), 1);
 
-        let result = scan_path(
-            &temp_dir,
-            None,
-            0,
-            &progress_bytes,
-            &progress_files,
-            handle,
-            &last_emit,
-            1,
-            &top_level_done,
-            &visited_dirs,
-            scan_start,
-            &blocked_intervals,
-        );
+        let result = scan_path(&temp_dir, None, 0, &ctx);
 
         assert!(result.is_some());
         let root = result.unwrap();
@@ -1055,28 +850,9 @@ mod tests {
             std::fs::write(&file_path, "a").unwrap();
         }
 
-        let progress_bytes = Arc::new(AtomicU64::new(0));
-        let progress_files = Arc::new(AtomicU64::new(0));
-        let last_emit = Arc::new(Mutex::new(std::time::Instant::now()));
-        let top_level_done = Arc::new(AtomicU64::new(0));
-        let visited_dirs = Arc::new(VisitedDirs::new());
-        let scan_start = std::time::Instant::now();
-        let blocked_intervals = Arc::new(Mutex::new(Vec::new()));
+        let ctx = ScanContext::new(handle.clone(), 1);
 
-        let result = scan_path(
-            &temp_dir,
-            None,
-            0,
-            &progress_bytes,
-            &progress_files,
-            handle,
-            &last_emit,
-            1,
-            &top_level_done,
-            &visited_dirs,
-            scan_start,
-            &blocked_intervals,
-        );
+        let result = scan_path(&temp_dir, None, 0, &ctx);
 
         assert!(result.is_some());
         let root = result.unwrap();
@@ -1114,5 +890,71 @@ mod tests {
         for h in handles {
             h.join().unwrap();
         }
+    }
+
+    #[test]
+    fn truncated_directories_still_count_every_file() {
+        let files = (0..505)
+            .map(|i| placeholder(&format!("f{i}"), 1, FileType::Code))
+            .collect();
+        let dir = build_directory(CompactString::new("dir"), files, (0, 0));
+        let data = dir.dir_data.unwrap();
+        assert_eq!(dir.size, 505);
+        assert_eq!(data.file_count, 505);
+        assert_eq!(data.type_sizes.code, 500);
+        assert_eq!(data.type_sizes.other, 5);
+    }
+
+    #[test]
+    fn children_are_sorted_largest_first() {
+        let files = [3, 9, 1].map(|n| placeholder("f", n, FileType::Other));
+        let dir = build_directory(CompactString::new("dir"), files.into(), (0, 0));
+        let sizes: Vec<u64> = dir
+            .dir_data
+            .unwrap()
+            .children
+            .iter()
+            .map(|c| c.size)
+            .collect();
+        assert_eq!(sizes, [9, 3, 1]);
+    }
+
+    #[test]
+    fn symbolic_links_are_not_scanned() {
+        let dir = std::env::temp_dir().join(format!("spectra_links_{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("real.txt"), "x").unwrap();
+        std::os::unix::fs::symlink(dir.join("real.txt"), dir.join("link.txt")).unwrap();
+        let entries = scannable_entries(fs::read_dir(&dir).unwrap());
+        fs::remove_dir_all(&dir).unwrap();
+        assert_eq!(entries.len(), 1);
+        assert!(entries[0].0.ends_with("real.txt"));
+    }
+
+    #[test]
+    fn relative_components_stay_inside_the_root() {
+        let components = |root, path| get_relative_components(root, path);
+        assert_eq!(components("/a", "/a"), Some(vec![]));
+        assert_eq!(
+            components("/a", "/a/b/c"),
+            Some(vec!["b".into(), "c".into()])
+        );
+        assert_eq!(components("/", "/a"), Some(vec!["a".into()]));
+        assert_eq!(components("/a", "/ab"), None);
+    }
+
+    #[test]
+    fn child_paths_at_the_disk_root_have_one_slash() {
+        let file = placeholder("f", 1, FileType::Other);
+        let root = build_directory(CompactString::new("/"), vec![file], (0, 0));
+        assert_eq!(convert_children(&root, "/")[0].path, "/f");
+        assert_eq!(convert_children(&root, "/a")[0].path, "/a/f");
+    }
+
+    #[test]
+    fn virtual_directories_match_by_location() {
+        assert!(is_virtual_dir(Path::new("/dev")));
+        assert!(is_virtual_dir(Path::new("/Users/me/Library/CloudStorage")));
+        assert!(!is_virtual_dir(Path::new("/Users/me/dev")));
     }
 }

@@ -4,6 +4,7 @@ import { t } from "../../../i18n";
 import { formatBytes } from "../../../utils";
 import styles from "../../screens/DuplicateFinderScreen/DuplicateFinderScreen.module.css";
 
+/** Totals for the duplicate selection, and the button that moves it to the Trash. */
 export default function DuplicateActionBar({
   selectedCount,
   totalSelectedSize,

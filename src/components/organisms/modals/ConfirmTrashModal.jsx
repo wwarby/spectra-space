@@ -4,6 +4,7 @@ import Modal from "../../atoms/Modal/Modal";
 import styles from "../../atoms/Modal/Modal.module.css";
 import { t } from "../../../i18n";
 
+/** Asks before moving items to the Trash. */
 export default function ConfirmTrashModal({ isOpen, onClose, checkedItems, onConfirm }) {
   const handle = {
     confirm: () => {

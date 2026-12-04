@@ -1,5 +1,5 @@
 /**
- * treemap-view.spec.js — migrated from scripts/tests_treemap_view.js
+ * treemap-view.spec.js
  *
  * Covers: navigation to treemap, tile rendering, drill-down, breadcrumb,
  * context menu actions (Open/Reveal/QuickView/CopyPath/MoveToTrash),

@@ -1,5 +1,5 @@
 /**
- * sunburst-view.spec.js — migrated from scripts/tests_sunburst_view.js
+ * sunburst-view.spec.js
  *
  * Covers: navigation to sunburst, sector rendering, drill-down via SVG path
  * click, center readout back-navigation, breadcrumb, context menu actions

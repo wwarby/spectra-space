@@ -68,11 +68,23 @@ p { margin: 0; }
 .cards p, .steps p { color: var(--muted); margin-top: 10px; }
 .steps { counter-reset: s; }
 .steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 18px; border-radius: 50%; background: linear-gradient(120deg, var(--cyan), var(--indigo)); color: #050914; font: 700 1.1rem Grotesk, sans-serif; }
+.form { display: grid; gap: 18px; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+.form label { display: grid; gap: 6px; font-weight: 600; }
+.form input, .form select, .form textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 12px; background: var(--bg); color: var(--text); font: 400 1rem/1.5 Jakarta, sans-serif; }
+.form textarea { resize: vertical; }
+.form .btn { border: 0; font: 700 1rem/1 Jakarta, sans-serif; cursor: pointer; }
 .final { text-align: center; background: radial-gradient(50% 80% at 50% 100%, rgb(99 102 241 / 25%), transparent 70%); }
 .final img { margin: 0 auto 24px; border-radius: 22px; }
 .final .lede { margin-inline: auto; }
 .final .cta { justify-content: center; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; color: var(--muted); font-size: .92rem; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding-block: 48px; }
+.credit { font-family: Grotesk, system-ui, sans-serif; font-size: clamp(1.25rem, 2.4vw, 1.6rem); color: var(--muted); letter-spacing: -.01em; }
+.credit a { color: var(--text); font-weight: 700; text-decoration: none; background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink)) left bottom / 100% 2px no-repeat; padding-bottom: 2px; }
+.credit a:hover { color: var(--cyan); }
+footer nav { display: flex; gap: 24px; color: var(--muted); }
+footer nav a { text-decoration: none; }
+footer nav a:hover { color: var(--text); }
 
 @media (max-width: 900px) {
   .nav nav { display: none; }

@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "./Slider.module.css";
 
+/** Labelled range input. */
 export default function Slider({
   min = 0,
   max,

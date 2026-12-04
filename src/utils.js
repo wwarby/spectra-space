@@ -2,9 +2,13 @@ import { getActiveLanguage } from "./i18n";
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { listen as tauriListen } from "@tauri-apps/api/event";
 
+/**
+ * Subscribes to a backend event and returns a function that unsubscribes.
+ * In development, tests can stand in for the backend through `window.__mockEventListeners`.
+ */
 export async function listen(event, handler) {
   const hasTauri = typeof window !== "undefined" && window.__TAURI_INTERNALS__ && typeof window.__TAURI_INTERNALS__.transformCallback === "function";
-  if (typeof window !== "undefined" && (!hasTauri || window.__mockEventListeners)) {
+  if (import.meta.env.DEV && typeof window !== "undefined" && (!hasTauri || window.__mockEventListeners)) {
     console.log(`[Mock Event Listen] Registered listener for: ${event}`);
     if (!window.__mockEventListeners) window.__mockEventListeners = {};
     if (!window.__mockEventListeners[event]) window.__mockEventListeners[event] = [];
@@ -45,8 +49,12 @@ export async function listen(event, handler) {
   }
 }
 
+/**
+ * Calls a backend command. In development, tests can stand in for the backend through
+ * `window.__mockInvokes`, and every call is recorded in `window.__invokes`.
+ */
 export async function invoke(cmd, args) {
-  if (typeof window !== "undefined") {
+  if (import.meta.env.DEV && typeof window !== "undefined") {
     if (!window.__invokes) window.__invokes = [];
     window.__invokes.push({ cmd, args });
     if (window.__mockInvokes && window.__mockInvokes[cmd]) {
@@ -218,6 +226,7 @@ export function formatDateShort(timestampSec) {
   });
 }
 
+// Top-level folders that macOS itself depends on
 const SYSTEM_DIRECTORIES = [
   "/system",
   "/library",
@@ -230,6 +239,7 @@ const SYSTEM_DIRECTORIES = [
   "/etc",
 ];
 
+// Paths that can never be moved to the Trash
 export function isBlockedPath(path, homePath) {
   if (!path) return false;
   const cleanPath = path.replace(/\/$/, "").toLowerCase();
@@ -260,6 +270,7 @@ export function isBlockedPath(path, homePath) {
   return false;
 }
 
+// Paths that need a second, stronger confirmation before deletion
 export function shouldShowSternWarning(path, homePath) {
   if (!path) return false;
   const cleanPath = path.replace(/\/$/, "").toLowerCase();

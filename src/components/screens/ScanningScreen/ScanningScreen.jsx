@@ -5,7 +5,8 @@ import { formatBytes } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
 import styles from "./ScanningScreen.module.css";
 
-const getCloudProviderName = (path) => {
+// Name of the cloud service that syncs a path, or null
+export const getCloudProviderName = (path) => {
   if (!path) return null;
   const pathLower = path.toLowerCase();
   
@@ -46,6 +47,7 @@ const getCloudProviderName = (path) => {
   return null;
 };
 
+/** Progress of the running scan. */
 export default function ScanningScreen() {
   const { progress, scanPath, handle } = useAppStateContext();
 

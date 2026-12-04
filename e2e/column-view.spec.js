@@ -1,5 +1,5 @@
 /**
- * column-view.spec.js — migrated from scripts/tests_column_view.js
+ * column-view.spec.js
  *
  * Covers: column navigation, shift-click/cmd-click selection, Select All,
  * file detail sidebar, Quick View triggers, trash workflow, context menus,

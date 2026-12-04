@@ -5,7 +5,7 @@
  * Extends the `mocks` fixture with a `page` that has standard
  * browser console forwarding and common navigation helpers.
  *
- * All specs (except real-fs) should import `test` and `expect` from here.
+ * All specs should import `test` and `expect` from here.
  */
 import { test as mocksTest, expect } from './mocks.fixture.js';
 

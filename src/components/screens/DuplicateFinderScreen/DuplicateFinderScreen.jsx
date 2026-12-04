@@ -12,7 +12,7 @@ import Slider from "../../atoms/Slider/Slider";
 import modalStyles from "../../atoms/Modal/Modal.module.css";
 import styles from "./DuplicateFinderScreen.module.css";
 
-
+/** Finds duplicate files in a folder and moves chosen copies to the Trash. */
 export default function DuplicateFinderScreen() {
   const {
     scanPath: defaultPath,

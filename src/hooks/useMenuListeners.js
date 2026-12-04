@@ -111,7 +111,8 @@ export default function useMenuListeners({ appState, modal, demoData }) {
         }],
       ];
 
-      if (typeof window !== "undefined") {
+      // Lets the end-to-end tests choose menu items
+      if (import.meta.env.DEV) {
         window.__triggerMenuEvent = (event, payload) => {
           const matched = listenersToSetup.find(([e]) => e === event);
           if (matched) {
