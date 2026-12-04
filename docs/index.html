@@ -66,7 +66,7 @@
   }
   </script>
   <link rel="preload" href="fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=10">
+  <link rel="stylesheet" href="site.css?v=11">
 </head>
 <body>
   <a class="skip" href="#views">Skip to content</a>
@@ -90,9 +90,11 @@
       <div class="wrap hero-grid">
         <h1>See what's<br><span class="hl">filling your Mac.</span></h1>
         <div class="demo">
-          <svg id="burst" viewBox="-210 -210 420 420" role="group" aria-label="Example sunburst chart of a disk. Use the arrow keys to move between folders and Enter to look inside."></svg>
-          <div class="readout" aria-live="polite">
-            <span id="r-name">Home</span><strong id="r-size">500 GB</strong><span id="r-hint">Pick a folder</span>
+          <div class="chart">
+            <svg id="burst" viewBox="-210 -210 420 420" role="group" aria-label="Example sunburst chart of a disk. Use the arrow keys to move between folders and Enter to look inside."></svg>
+            <div class="readout" aria-live="polite">
+              <span id="r-name">Home</span><strong id="r-size">500 GB</strong><span id="r-hint">Pick a folder</span>
+            </div>
           </div>
           <p class="kbd-hint" aria-hidden="true">Use the arrow keys to move around the chart</p>
         </div>
