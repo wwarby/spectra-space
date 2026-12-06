@@ -1,6 +1,7 @@
 node_modules
 dist
 coverage
+src-tauri/target/
 *.log
 .DS_Store
 .idea
@@ -13,10 +14,14 @@ credentials/
 private_keys/
 scratch/
 .vercel
-.claude/
+.claude/*
+!.claude/skills/
 .husky/
 
 # Playwright
 e2e-report/
 e2e-results.json
 test-results/
+
+# Leftovers of the old Next.js website, which is no longer in git
+website/
