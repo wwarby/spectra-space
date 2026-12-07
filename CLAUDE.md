@@ -10,12 +10,9 @@ A hobby macOS disk visualiser (Tauri 2, React, Rust), maintained with as little 
 
 ## Disk hygiene
 
-William's MacBook has limited storage shared by many projects, so keep this project's footprint small.
+The generic rules, the end-of-task clean-up and the `scripts/clean.sh` contract are in the global `disk-hygiene` skill. Specific to SpectraSpace:
 
-- Build output has one home: Cargo builds into `src-tauri/target` (`debug` for `npm run tauri dev` and `cargo test`, `release` for `npm run dist`) and Vite into `dist`. Never set `CARGO_TARGET_DIR` or `--target-dir`, and never make a second build folder per task, branch, PR or experiment. If one is truly needed, delete it when the task is done.
-- There's no Xcode project, so no DerivedData and no simulators. If that changes, reuse existing simulators, give any new one a name starting "SpectraSpace ", shut down every simulator you boot (`xcrun simctl shutdown <udid>`), and never delete simulators or runtimes this project didn't create: they're shared by all projects.
-- `~/.cargo`, `~/.npm` and Playwright's browsers in `~/Library/Caches/ms-playwright` are shared by all projects: never clear them.
-- Temporary files (tarballs, transfer bundles, screenshot sweeps, logs, patch exports) go in `scratch/`, which git ignores, and get deleted at the end of the task unless William asked to keep them.
-- Before a large build (`npm run dist`, a release), a full test run (`npm run test:e2e`, `cargo test`) or a screenshot sweep, check free space with `df -h /System/Volumes/Data`. If less than 30 GB is free, stop and tell William before continuing.
-- Never delete source code, uncommitted work, patches holding unsaved changes, or anything you're not certain is regenerable. When in doubt, list it and ask.
-- To clean up, use the disk-hygiene skill ("clean up this project"). It runs `scripts/clean.sh`, a dry run unless given `--apply`.
+- Cargo builds into `src-tauri/target` (`debug` for `npm run tauri dev` and `cargo test`, `release` for `npm run dist`) and Vite into `dist`. Never set `CARGO_TARGET_DIR` or `--target-dir`.
+- There's no Xcode project, so no DerivedData and no simulators. If that changes, name simulators "SpectraSpace …".
+- `scripts/clean.sh` keeps the latest app, update and DMG of each Cargo profile. `--deep` also clears Cargo's compiled crates: worth it when that cache is over about 2 GB and no build is planned soon.
+- Never delete anything in `~/Library/WebKit` or `~/Library/Application Support` for the app: that's its saved data, not cache.
