@@ -292,7 +292,8 @@ export default function DuplicateFinderScreen() {
               x={contextMenu.x}
               y={contextMenu.y}
               item={contextMenu.item}
-              checkedItems={[]}
+              // Its Trash item removes only the clicked file, so it must not count the ticked copies
+              checkedItems={[contextMenu.item]}
               onClose={() => setContextMenu(null)}
               onOpen={(item) => {
                 invoke("open_item", { path: item.path }).catch((err) => {

@@ -212,6 +212,12 @@ describe("single file from the right-click menu", () => {
     await waitFor(() => expect(trashedPaths()).toEqual([`${home}/c/movie.mp4`]));
   });
 
+  it("names only the clicked file, even with other copies ticked", async () => {
+    await open();
+    await rightClick(`${home}/c/movie.mp4`);
+    expect(menuItem("Move to Trash")).toBeTruthy();
+  });
+
   it("trashes nothing when that confirmation is cancelled", async () => {
     await open();
     await rightClick(`${home}/c/movie.mp4`);
