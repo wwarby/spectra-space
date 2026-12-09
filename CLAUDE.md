@@ -14,5 +14,5 @@ The generic rules, the end-of-task clean-up and the `scripts/clean.sh` contract 
 
 - Cargo builds into `src-tauri/target` (`debug` for `npm run tauri dev` and `cargo test`, `release` for `npm run dist`) and Vite into `dist`. Never set `CARGO_TARGET_DIR` or `--target-dir`.
 - There's no Xcode project, so no DerivedData and no simulators. If that changes, name simulators "SpectraSpace …".
-- `scripts/clean.sh` keeps the latest app, update and DMG of each Cargo profile. `--deep` also clears Cargo's compiled crates: worth it when that cache is over about 2 GB and no build is planned soon.
+- `scripts/clean.sh` keeps the latest app, update and DMG of each Cargo profile, and removes `dist`, test reports, `scratch/` contents and any `$TMPDIR/spectraspace-release.*` folder a failed release left. `--deep` also clears Cargo's compiled crates and `node_modules`: worth it when they're over about 2 GB and no build is planned soon. `scripts/clean.test.js` runs it in a sandbox; extend both when a tool adds new output.
 - Never delete anything in `~/Library/WebKit` or `~/Library/Application Support` for the app: that's its saved data, not cache.
