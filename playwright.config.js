@@ -21,6 +21,13 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
 
+  // The app renders in WKWebView, so WebKit is the engine that matters most;
+  // Chromium stays to catch anything engine-specific in the other direction.
+  projects: [
+    { name: 'webkit', use: { browserName: 'webkit' } },
+    { name: 'chromium', use: { browserName: 'chromium' } },
+  ],
+
   webServer: {
     command: 'npm run dev',
     url: 'http://localhost:1420',
