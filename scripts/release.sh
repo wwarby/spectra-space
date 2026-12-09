@@ -62,7 +62,10 @@ export APPLE_API_KEY_PATH="$API_KEY_PATH"
 npm run dist
 
 BUNDLE=src-tauri/target/release/bundle
-OUT=$(mktemp -d)
+# Named so scripts/clean.sh can find one a failed run leaves behind
+OUT=$(mktemp -d "${TMPDIR:-/tmp}/spectraspace-release.XXXXXX")
+trap 'rm -rf "$OUT"' EXIT
+echo $$ > "$OUT/release.pid"
 cp "$BUNDLE/dmg/SpectraSpace_${VERSION}_aarch64.dmg" "$OUT/SpectraSpace.dmg"
 cp "$BUNDLE/macos/SpectraSpace.app.tar.gz" "$OUT/SpectraSpace.app.tar.gz"
 
@@ -99,5 +102,4 @@ fi
 gh release create "$TAG" --repo "$REPO" --target "$(git rev-parse HEAD)" \
   --title "SpectraSpace $VERSION" "${NOTE_ARGS[@]}" \
   "$OUT/SpectraSpace.dmg" "$OUT/SpectraSpace.app.tar.gz" "$OUT/latest.json"
-rm -rf "$OUT"
 echo "Released $TAG"
