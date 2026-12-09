@@ -1,8 +1,8 @@
 ---
 name: learn-from-conversation
-description: Review the current conversation (or a span of work) for durable, global lessons about William — preferences, tech choices, ways of working, solved technical problems, reusable procedures — and commit them to the shared wwarby/claude-config repo. Use at the end of a piece of work, when William says "learn this", "remember this globally" or "what did we learn", or on a periodic review. Not for lessons that only matter in the current project: those go in that project's own CLAUDE.md.
+description: Review the current conversation (or a span of work) for durable, global lessons about William — preferences, tech choices, ways of working, solved technical problems, reusable procedures — and commit them to the shared wwarby/claude-config repo. Use at the end of a piece of work, when William says "learn this", "remember this globally" or "what did we learn", or on a periodic review. Not for lessons that only matter in the current project; those go in that project's own CLAUDE.md.
 ---
-<!-- shared: wwarby/claude-config skills/learn-from-conversation/SKILL.md @ 11605c7 -->
+<!-- shared: wwarby/claude-config skills/learn-from-conversation/SKILL.md @ 6ac8181 -->
 
 # Learn from a conversation
 

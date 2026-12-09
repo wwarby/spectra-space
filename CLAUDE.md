@@ -19,7 +19,7 @@ The generic rules, the end-of-task clean-up and the `scripts/clean.sh` contract 
 
 ## Shared context
 
-Synced from wwarby/claude-config @ 11605c7 on 2026-12-09. Items marked `<!-- shared: ... -->` are copies, condensed to what applies here: change them upstream (`learn-from-conversation` skill), not here. The project rules above override them.
+Synced from wwarby/claude-config @ 31c4d10 on 2026-12-09. Items marked `<!-- shared: ... -->` are copies, condensed to what applies here: change them upstream (`learn-from-conversation` skill), not here. The project rules above override them.
 
 - Sync again (`sync-shared-context` skill) when the date above is more than a week old, or when William asks.
 - At the end of each piece of work, commit global lessons back with `learn-from-conversation`.
