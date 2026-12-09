@@ -65,6 +65,7 @@ BUNDLE=src-tauri/target/release/bundle
 # Named so scripts/clean.sh can find one a failed run leaves behind
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/spectraspace-release.XXXXXX")
 trap 'rm -rf "$OUT"' EXIT
+echo $$ > "$OUT/release.pid"
 cp "$BUNDLE/dmg/SpectraSpace_${VERSION}_aarch64.dmg" "$OUT/SpectraSpace.dmg"
 cp "$BUNDLE/macos/SpectraSpace.app.tar.gz" "$OUT/SpectraSpace.app.tar.gz"
 

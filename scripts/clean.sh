@@ -167,23 +167,29 @@ add all "$ROOT/e2e-report" "Playwright HTML report"
 add all "$ROOT/e2e-results.json" "Playwright JSON report"
 add all "$ROOT/test-results" "Playwright failure traces"
 
-# Temp folders that an interrupted release left behind
+# Temp folders that an interrupted release left behind. release.sh writes its PID
+# into the folder; one whose release is still running is left alone.
 for d in "$TMP_ROOT"/spectraspace-release.*; do
-  add all "$d" "temp folder of an interrupted release"
+  [ -e "$d" ] || continue
+  pid=$(cat "$d/release.pid" 2>/dev/null || true)
+  if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+    review "$d" "temp folder of a release that is running now"
+  else
+    add all "$d" "temp folder of an interrupted release"
+  fi
 done
 
-# Temporary files from past tasks
-# except patches and nested checkouts, which may hold work that exists nowhere else
+# Temporary files from past tasks, except patches, .env files and git checkouts
+# (at any depth), which may hold work or settings that exist nowhere else
 for f in "$ROOT"/scratch/* "$ROOT"/scratch/.[!.]*; do
   [ -e "$f" ] || continue
-  case $f in
-    *.patch|*.diff) review "$f" "patch in scratch/: may be the only copy of some work" ;;
-    *) if [ -e "$f/.git" ]; then
-         review "$f" "git checkout in scratch/: may hold unpushed work"
-       else
-         add all "$f" "temporary file"
-       fi ;;
-  esac
+  if ! precious=$(find "$f" \( -name '*.patch' -o -name '*.diff' -o -name '.env*' -o -name .git \) -print -quit 2>/dev/null); then
+    review "$f" "in scratch/, couldn't be checked for work worth keeping"
+  elif [ -n "$precious" ]; then
+    review "$f" "in scratch/, holds ${precious#"$f"/}: may be the only copy of some work"
+  else
+    add all "$f" "temporary file"
+  fi
 done
 
 # WebKit caches from running the app unbundled (tauri dev) and under its old name.

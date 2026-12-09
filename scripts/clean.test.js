@@ -49,6 +49,10 @@ beforeEach(() => {
   write(path.join(root, "scratch/shot.png"));
   write(path.join(root, "scratch/recovery.patch"));
   write(path.join(root, "scratch/old-checkout/.git/HEAD"));
+  write(path.join(root, "scratch/.env.local"));
+  write(path.join(root, "scratch/task/notes.txt"));
+  write(path.join(root, "scratch/task/deep/fix.diff"));
+  write(path.join(root, "scratch/run/log.txt"));
   write(path.join(root, "node_modules/react/index.js"));
   const release = path.join(root, "src-tauri/target/release");
   write(path.join(release, ".fingerprint/a"));
@@ -61,6 +65,9 @@ beforeEach(() => {
   const old = new Date("2026-12-01T00:00:00Z");
   fs.utimesSync(path.join(release, "bundle/dmg/SpectraSpace_2026.12.1_aarch64.dmg"), old, old);
   write(path.join(tmp, "spectraspace-release.abc123/SpectraSpace.dmg"));
+  write(path.join(tmp, "spectraspace-release.abc123/release.pid"), "999999999");
+  // A release that is running now: this test's own PID stands in for it
+  write(path.join(tmp, "spectraspace-release.live/release.pid"), String(process.pid));
   write(path.join(tmp, "other-project.xyz/keep.txt"));
 });
 
@@ -79,6 +86,9 @@ describe("scripts/clean.sh", () => {
     const needsCall = stdout.slice(stdout.indexOf("Needs your call"), stdout.indexOf("Keeping:"));
     expect(needsCall).toContain("scratch/recovery.patch");
     expect(needsCall).toContain("scratch/old-checkout");
+    expect(needsCall).toContain("scratch/.env.local");
+    expect(needsCall).toContain("scratch/task");
+    expect(needsCall).toContain("spectraspace-release.live");
     const keeping = stdout.slice(stdout.indexOf("Keeping:"));
     expect(keeping).toContain("SpectraSpace_2026.12.2_aarch64.dmg");
     expect(keeping).toContain("SpectraSpace.app");
@@ -92,10 +102,12 @@ describe("scripts/clean.sh", () => {
     for (const gone of ["dist", "coverage", "scratch/shot.png", "src-tauri/target/release/incremental/cache", "src-tauri/target/release/bundle/macos/SpectraSpace.pkg", "src-tauri/target/release/bundle/dmg/SpectraSpace_2026.12.1_aarch64.dmg"]) {
       expect(exists(gone), gone).toBe(false);
     }
-    for (const kept of ["src/App.jsx", "scratch/recovery.patch", "scratch/old-checkout/.git/HEAD", "node_modules/react/index.js", "src-tauri/target/release/deps/libfoo.rlib", "src-tauri/target/release/bundle/macos/SpectraSpace.app/Contents/Info.plist", "src-tauri/target/release/bundle/dmg/SpectraSpace_2026.12.2_aarch64.dmg"]) {
+    for (const kept of ["src/App.jsx", "scratch/recovery.patch", "scratch/old-checkout/.git/HEAD", "scratch/.env.local", "scratch/task/deep/fix.diff", "scratch/task/notes.txt", "node_modules/react/index.js", "src-tauri/target/release/deps/libfoo.rlib", "src-tauri/target/release/bundle/macos/SpectraSpace.app/Contents/Info.plist", "src-tauri/target/release/bundle/dmg/SpectraSpace_2026.12.2_aarch64.dmg"]) {
       expect(exists(kept), kept).toBe(true);
     }
+    expect(exists("scratch/run")).toBe(false);
     expect(fs.existsSync(path.join(tmp, "spectraspace-release.abc123"))).toBe(false);
+    expect(fs.existsSync(path.join(tmp, "spectraspace-release.live/release.pid"))).toBe(true);
     expect(fs.existsSync(path.join(tmp, "other-project.xyz/keep.txt"))).toBe(true);
   });
 
