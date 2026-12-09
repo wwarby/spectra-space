@@ -120,6 +120,25 @@ describe("scripts/clean.sh", () => {
     expect(exists("src-tauri/target/release/bundle/dmg/SpectraSpace_2026.12.2_aarch64.dmg")).toBe(true);
   });
 
+  it("never follows a symlinked scratch/ out of the project", () => {
+    const outside = path.join(sandbox, "other-project/source.txt");
+    write(outside, "someone else's work");
+    fs.rmSync(path.join(root, "scratch"), { recursive: true });
+    fs.symlinkSync(path.dirname(outside), path.join(root, "scratch"));
+    const { status, stdout } = run("--apply");
+    expect(status).toBe(0);
+    expect(stdout.slice(stdout.indexOf("Needs your call"))).toContain("scratch");
+    expect(fs.existsSync(outside)).toBe(true);
+  });
+
+  it("skips a name with a | in it rather than garbling the list and deleting a protected sibling", () => {
+    write(path.join(root, "scratch/recovery.patch|log.txt"));
+    const { status } = run("--apply");
+    expect(status).toBe(0);
+    expect(exists("scratch/recovery.patch")).toBe(true);
+    expect(exists("scratch/recovery.patch|log.txt")).toBe(true);
+  });
+
   it("rejects an unknown option", () => {
     const { status, output } = run("--bogus");
     expect(status).toBe(2);

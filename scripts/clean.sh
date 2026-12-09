@@ -66,6 +66,7 @@ owned() {
 ITEMS=""
 add() {
   [ -e "$2" ] || return 0
+  case $2 in *'|'*|*$'\n'*) echo "Skipping $2: a | or newline in its name would garble the list" >&2; return 0 ;; esac
   owned "$2" || { echo "Refusing to list $2: outside this project's paths" >&2; return 0; }
   ITEMS="$ITEMS$1|$2|$3"$'\n'
 }
@@ -181,6 +182,9 @@ done
 
 # Temporary files from past tasks, except patches, .env files and git checkouts
 # (at any depth), which may hold work or settings that exist nowhere else
+if [ -L "$ROOT/scratch" ]; then
+  review "$ROOT/scratch" "scratch/ is a symlink, so it may lead out of this project"
+else
 for f in "$ROOT"/scratch/* "$ROOT"/scratch/.[!.]*; do
   [ -e "$f" ] || continue
   if ! precious=$(find "$f" \( -name '*.patch' -o -name '*.diff' -o -name '.env*' -o -name .git \) -print -quit 2>/dev/null); then
@@ -191,6 +195,7 @@ for f in "$ROOT"/scratch/* "$ROOT"/scratch/.[!.]*; do
     add all "$f" "temporary file"
   fi
 done
+fi
 
 # WebKit caches from running the app unbundled (tauri dev) and under its old name.
 # The installed app's own cache, com.wwarby.spectraspace, stays.
