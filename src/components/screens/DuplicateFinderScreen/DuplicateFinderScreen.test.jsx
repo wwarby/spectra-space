@@ -252,6 +252,7 @@ describe("searching", () => {
     render(<AppShell />);
     fireEvent.click(await screen.findByText("Duplicate Finder"));
     expect(await screen.findByText("Scanning Disk Space...")).toBeTruthy();
+    await waitFor(() => expect(finish).toBeTypeOf("function"));
     await act(async () => finish(duplicates));
     expect(await screen.findByTitle(`${home}/a/movie.mp4`, {}, { timeout: 2000 })).toBeTruthy();
   });
