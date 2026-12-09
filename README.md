@@ -36,7 +36,7 @@ npm run dist         # build the app and DMG into src-tauri/target/release/bundl
 ```bash
 npm test             # unit tests
 npm run test:coverage
-npm run test:e2e     # browser tests (first time: npx playwright install chromium)
+npm run test:e2e     # browser tests (WebKit and Chromium; first time: npx playwright install webkit chromium)
 npm run lint
 cd src-tauri && cargo test
 ```
