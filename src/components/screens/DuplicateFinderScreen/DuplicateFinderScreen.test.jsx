@@ -336,7 +336,9 @@ describe("long paths", () => {
     const path = `${home}/b/photo.raw`;
     const expand = within(screen.getByTitle(path)).getByTitle("Click to show full path");
     fireEvent.click(expand);
-    expect(screen.getByText(path)).toBeTruthy();
+    // The shortened, titled form is gone and the whole path shows as visible text
+    expect(screen.queryByTitle(path)).toBeNull();
+    expect(screen.getByText(path).className).toContain("filePathExpanded");
     // Expanding a path does not tick or untick the file
     expect(isTicked(path)).toBe(true);
   });
