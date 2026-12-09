@@ -53,7 +53,7 @@ free_kb() { df -k /System/Volumes/Data | awk 'NR == 2 { print $4 }'; }
 owned() {
   case $1 in
     */../*|*/./*) return 1 ;;
-    "$ROOT"/src-tauri/target/*|"$ROOT"/scratch|"$ROOT"/coverage|"$ROOT"/test-results) return 0 ;;
+    "$ROOT"/src-tauri/target/*|"$ROOT"/scratch/*|"$ROOT"/coverage|"$ROOT"/test-results) return 0 ;;
     "$ROOT"/e2e-report|"$ROOT"/e2e-results.json|"$ROOT"/dist|"$ROOT"/node_modules) return 0 ;;
     "$TMP_ROOT"/spectraspace-release.*) return 0 ;;
     "$CACHES/SpectraSpace"|"$CACHES/spectra-space") return 0 ;;
@@ -173,9 +173,18 @@ for d in "$TMP_ROOT"/spectraspace-release.*; do
 done
 
 # Temporary files from past tasks
-if [ -n "$(ls -A "$ROOT/scratch" 2>/dev/null)" ]; then
-  add contents "$ROOT/scratch" "temporary files ($(ls -A "$ROOT/scratch" | wc -l | tr -d ' ') items)"
-fi
+# except patches and nested checkouts, which may hold work that exists nowhere else
+for f in "$ROOT"/scratch/* "$ROOT"/scratch/.[!.]*; do
+  [ -e "$f" ] || continue
+  case $f in
+    *.patch|*.diff) review "$f" "patch in scratch/: may be the only copy of some work" ;;
+    *) if [ -e "$f/.git" ]; then
+         review "$f" "git checkout in scratch/: may hold unpushed work"
+       else
+         add all "$f" "temporary file"
+       fi ;;
+  esac
+done
 
 # WebKit caches from running the app unbundled (tauri dev) and under its old name.
 # The installed app's own cache, com.wwarby.spectraspace, stays.

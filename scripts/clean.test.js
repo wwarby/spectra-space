@@ -47,6 +47,8 @@ beforeEach(() => {
   write(path.join(root, "dist/index.html"));
   write(path.join(root, "coverage/index.html"));
   write(path.join(root, "scratch/shot.png"));
+  write(path.join(root, "scratch/recovery.patch"));
+  write(path.join(root, "scratch/old-checkout/.git/HEAD"));
   write(path.join(root, "node_modules/react/index.js"));
   const release = path.join(root, "src-tauri/target/release");
   write(path.join(release, ".fingerprint/a"));
@@ -71,9 +73,12 @@ describe("scripts/clean.sh", () => {
     const { status, stdout } = run();
     expect(status).toBe(0);
     expect(stdout).toContain("Will delete (dry run");
-    for (const item of ["dist", "coverage", "scratch/ (contents)", "SpectraSpace.pkg", "SpectraSpace_2026.12.1_aarch64.dmg", "spectraspace-release.abc123"]) {
+    for (const item of ["dist", "coverage", "scratch/shot.png", "SpectraSpace.pkg", "SpectraSpace_2026.12.1_aarch64.dmg", "spectraspace-release.abc123"]) {
       expect(stdout).toContain(item);
     }
+    const needsCall = stdout.slice(stdout.indexOf("Needs your call"), stdout.indexOf("Keeping:"));
+    expect(needsCall).toContain("scratch/recovery.patch");
+    expect(needsCall).toContain("scratch/old-checkout");
     const keeping = stdout.slice(stdout.indexOf("Keeping:"));
     expect(keeping).toContain("SpectraSpace_2026.12.2_aarch64.dmg");
     expect(keeping).toContain("SpectraSpace.app");
@@ -87,7 +92,7 @@ describe("scripts/clean.sh", () => {
     for (const gone of ["dist", "coverage", "scratch/shot.png", "src-tauri/target/release/incremental/cache", "src-tauri/target/release/bundle/macos/SpectraSpace.pkg", "src-tauri/target/release/bundle/dmg/SpectraSpace_2026.12.1_aarch64.dmg"]) {
       expect(exists(gone), gone).toBe(false);
     }
-    for (const kept of ["src/App.jsx", "scratch", "node_modules/react/index.js", "src-tauri/target/release/deps/libfoo.rlib", "src-tauri/target/release/bundle/macos/SpectraSpace.app/Contents/Info.plist", "src-tauri/target/release/bundle/dmg/SpectraSpace_2026.12.2_aarch64.dmg"]) {
+    for (const kept of ["src/App.jsx", "scratch/recovery.patch", "scratch/old-checkout/.git/HEAD", "node_modules/react/index.js", "src-tauri/target/release/deps/libfoo.rlib", "src-tauri/target/release/bundle/macos/SpectraSpace.app/Contents/Info.plist", "src-tauri/target/release/bundle/dmg/SpectraSpace_2026.12.2_aarch64.dmg"]) {
       expect(exists(kept), kept).toBe(true);
     }
     expect(fs.existsSync(path.join(tmp, "spectraspace-release.abc123"))).toBe(false);
