@@ -66,7 +66,7 @@
   }
   </script>
   <link rel="preload" href="fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=11">
+  <link rel="stylesheet" href="site.css?v=12">
 </head>
 <body>
   <a class="skip" href="#views">Skip to content</a>
@@ -172,7 +172,7 @@
           <h2>Support</h2>
           <p class="lede">Found a bug, or have an idea or a question? Write it here and carry on to GitHub to post it. You need a GitHub account, and issues are public.</p>
         </div>
-        <form class="form" id="support-form" action="https://github.com/wwarby/spectra-space/issues/new" target="_blank">
+        <form class="form" id="support-form" data-analytics-form="support" action="https://github.com/wwarby/spectra-space/issues/new" target="_blank">
           <label>Type
             <select name="template">
               <option value="bug.yml">Bug</option>
@@ -203,9 +203,10 @@
   <footer>
     <div class="wrap footer-inner">
       <p class="credit">Made by <a href="https://wwarby.com">William Warby</a></p>
-      <nav aria-label="Footer"><a href="https://github.com/wwarby/spectra-space">GitHub</a><a href="#support">Report a problem</a></nav>
+      <nav aria-label="Footer"><a href="https://github.com/wwarby/spectra-space">GitHub</a><a href="#support">Report a problem</a><a href="privacy.html">Privacy</a></nav>
     </div>
   </footer>
   <script src="site.js?v=6" defer></script>
+  <script src="https://i.wwarby.com/s.js" data-site="spectraspace-site" defer></script>
 </body>
 </html>
