@@ -37,6 +37,9 @@ p { margin: 0; }
 .btn-main { background: linear-gradient(100deg, var(--cyan), var(--indigo)); color: #050914; }
 .btn-ghost { border: 1.5px solid rgb(255 255 255 / 25%); }
 .btn-ghost:hover { border-color: var(--cyan); }
+button.btn { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+button.btn-ghost { border: 1.5px solid rgb(255 255 255 / 25%); background: none; color: var(--text); }
+button.btn-ghost:hover { border-color: var(--cyan); }
 .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 
 .hero { padding: clamp(40px, 7vw, 96px) 0; background: radial-gradient(50% 60% at 80% 40%, rgb(99 102 241 / 24%), transparent 70%), radial-gradient(45% 55% at 5% 100%, rgb(236 72 153 / 14%), transparent 70%); }
@@ -139,3 +142,11 @@ footer nav a:hover { color: var(--text); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.prose { max-width: 42em; }
+.prose h1 { margin-bottom: 8px; }
+.prose h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 48px; }
+.prose p, .prose ul { color: var(--muted); margin-top: 16px; }
+.prose li + li { margin-top: 6px; }
+.prose strong { color: var(--text); }
+.prose .cta { margin-top: 24px; }

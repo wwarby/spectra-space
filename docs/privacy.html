@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · SpectraSpace</title>
+  <meta name="description" content="What the SpectraSpace app and website collect: the app sends nothing about you, the website counts visits anonymously.">
+  <meta name="theme-color" content="#07070c">
+  <link rel="canonical" href="https://spectraspace.wwarby.com/privacy.html">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="site.css?v=12">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img src="img/icon.webp" alt="" width="34" height="34">SpectraSpace</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="wrap prose">
+      <h1>Privacy</h1>
+      <p class="lede">The app keeps your files to yourself. The website counts visits anonymously so I can see what's useful.</p>
+
+      <h2>The app</h2>
+      <p>SpectraSpace scans your disk on your Mac and sends nothing about you or your files anywhere. Its only network request asks GitHub whether a new version is out. It has no account, analytics or ads.</p>
+
+      <h2>This website</h2>
+      <p>To learn how the site is used, it sends anonymous counts to my own server, on Cloudflare:</p>
+      <ul>
+        <li><strong>What:</strong> pages viewed, how long they stayed open and how far they were scrolled, clicks on the download, GitHub and other outside links, and use of the support form (not what you wrote in it).</li>
+        <li><strong>Context:</strong> the site that sent you here, any campaign tags in the link, your browser, operating system and device type, screen width, and country, region and city worked out from your IP address.</li>
+        <li><strong>Not kept:</strong> your IP address is used only for that location lookup and to count a visitor once a day, then thrown away. No cookies or other data are stored on your device, and visits can't be linked from one day to the next.</li>
+        <li><strong>Not shared:</strong> the counts are mine alone. Nothing is sold, shared or used for advertising, and raw events are deleted after three months; only daily totals are kept.</li>
+      </ul>
+      <p>Nothing is sent if your browser has Global Privacy Control turned on. You can also stop it here. That saves one setting in this browser, so it remembers your choice.</p>
+      <p class="note" id="analytics-status" aria-live="polite"></p>
+      <div class="cta">
+        <button class="btn btn-main" type="button" data-analytics-opt-out>Don't count my visits</button>
+        <button class="btn btn-ghost" type="button" data-analytics-opt-in>Count my visits again</button>
+      </div>
+
+      <h2>Questions</h2>
+      <p>Ask on <a href="https://github.com/wwarby/spectra-space/issues">GitHub</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p class="credit">Made by <a href="https://wwarby.com">William Warby</a></p>
+      <nav aria-label="Footer"><a href="/">SpectraSpace</a><a href="https://github.com/wwarby/spectra-space">GitHub</a></nav>
+    </div>
+  </footer>
+  <script src="https://i.wwarby.com/s.js" data-site="spectraspace-site" defer></script>
+  <script>
+    function showAnalyticsStatus() {
+      var u = window.usage;
+      document.getElementById("analytics-status").textContent = !u
+        ? "Your browser didn't load the counter, so this visit isn't counted."
+        : u.isOptedOut() ? "Your visits from this browser aren't counted." : "Your visits from this browser are counted anonymously.";
+    }
+    window.addEventListener("DOMContentLoaded", showAnalyticsStatus);
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-analytics-opt-out], [data-analytics-opt-in]")) setTimeout(showAnalyticsStatus, 0);
+    });
+  </script>
+</body>
+</html>

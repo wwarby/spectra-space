@@ -1,6 +1,6 @@
 # SpectraSpace
 
-A hobby macOS disk visualiser (Tauri 2, React, Rust), maintained with as little effort as possible. Keep it simple: no telemetry, accounts or payments. The only network access is the built-in updater, which reads `latest.json` from the latest GitHub release.
+A hobby macOS disk visualiser (Tauri 2, React, Rust), maintained with as little effort as possible. Keep it simple: no telemetry, accounts or payments. The app's only network access is the built-in updater, which reads `latest.json` from the latest GitHub release; it has no analytics. The website sends anonymous usage events to William's own analytics Worker: events in `docs/analytics.md`, wording and opt-out in `docs/privacy.html`.
 
 Phase: live
 
