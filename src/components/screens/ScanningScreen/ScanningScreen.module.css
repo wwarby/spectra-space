@@ -24,6 +24,8 @@
 }
 
 .scanStatus {
+  direction: ltr;
+  unicode-bidi: isolate;
   font-family: var(--font-mono);
   font-size: 1.25rem;
   color: var(--accent-cyan);

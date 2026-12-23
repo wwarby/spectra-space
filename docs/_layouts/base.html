@@ -1,0 +1,82 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign lang = site.data.languages | where: "code", page.lang | first -%}
+<!doctype html>
+<html lang="{% if page.lang == 'en' %}en-GB{% else %}{{ lang.hreflang }}{% endif %}" dir="{{ lang.dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- include lang-detect.html %}
+  {%- assign title = t.title %}{% assign description = t.description %}
+  {%- if page.key == "privacy" %}{% capture title %}{{ t.privacy }} · SpectraSpace{% endcapture %}{% assign description = t.privacy_description %}{% endif %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="theme-color" content="#07070c">
+  <link rel="canonical" href="{{ site.url }}{{ lang.path }}{{ page.suffix }}">
+  {%- for l in site.data.languages %}
+  <link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ site.url }}{{ l.path }}{{ page.suffix }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ page.suffix }}">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/img/icon.png" sizes="256x256">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SpectraSpace">
+  <meta property="og:locale" content="{{ lang.og }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{% if page.key == 'home' %}{{ t.og_description | escape }}{% else %}{{ description | escape }}{% endif %}">
+  <meta property="og:image" content="{{ site.url }}/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.og_image_alt | escape }}">
+  <meta property="og:url" content="{{ site.url }}{{ lang.path }}{{ page.suffix }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if page.key == "home" %}
+  {% include structured-data.html %}
+  {%- endif %}
+  <link rel="preload" href="/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=13">
+</head>
+<body>
+  {%- if page.key == "home" %}
+  <a class="skip" href="#views">{{ t.skip }}</a>
+  {%- endif %}
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="{% if page.key == 'home' %}#top{% else %}{{ lang.path }}{% endif %}"><img src="/img/icon.webp" alt="" width="34" height="34">SpectraSpace</a>
+      {%- if page.key == "home" %}
+      <nav aria-label="{{ t.nav_label | escape }}">
+        <a href="#views">{{ t.nav_views }}</a>
+        <a href="#duplicates">{{ t.nav_duplicates }}</a>
+        <a href="#features">{{ t.nav_features }}</a>
+        <a href="#install">{{ t.nav_install }}</a>
+        <a href="#support">{{ t.nav_support }}</a>
+      </nav>
+      {%- endif %}
+      {% include lang-menu.html %}
+      <a class="btn btn-sm btn-main" href="{{ site.dmg }}">{{ t.download }}</a>
+    </div>
+  </header>
+
+{{ content }}
+  <footer>
+    <div class="wrap footer-inner">
+      {%- capture me %}<a href="https://wwarby.com">William Warby</a>{% endcapture %}
+      {%- assign made_by = t.made_by | replace: "{name}", me %}
+      <p class="credit">{{ made_by }}</p>
+      <nav aria-label="{{ t.footer_label | escape }}"><a href="{{ site.repo }}">GitHub</a><a href="{{ lang.path }}#support">{{ t.report_problem }}</a><a href="{{ lang.path }}privacy.html">{{ t.privacy }}</a></nav>
+    </div>
+  </footer>
+  <script>
+    document.querySelector("[data-lang-menu]").addEventListener("change", function () {
+      try { localStorage.setItem("lang", this.selectedOptions[0].dataset.code); } catch (e) { /* not remembered */ }
+      location.href = this.value;
+    });
+  </script>
+  {%- if page.key == "home" %}
+  <script type="application/json" id="chart-text">{ {% assign first = true %}{% for s in t %}{% assign group = s[0] | split: "_" | first %}{% if group == "chart" or group == "folder" %}{% unless first %}, {% endunless %}{{ s[0] | jsonify }}: {{ s[1] | jsonify }}{% assign first = false %}{% endif %}{% endfor %} }</script>
+  <script src="/site.js?v=7" defer></script>
+  {%- endif %}
+  <script src="https://i.wwarby.com/s.js" data-site="spectraspace-site" defer></script>
+</body>
+</html>

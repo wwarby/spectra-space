@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Folder, File, ChevronRight } from "lucide-react";
 import { t } from "../../../i18n";
-import { formatBytes, formatDate, invoke } from "../../../utils";
+import { formatBytes, formatDate, invoke, folderCount, fileCount } from "../../../utils";
 import { getNodeColor } from "../../../fileTypeColors";
 import ContextMenu from "../../molecules/ContextMenu/ContextMenu";
 import styles from "./TreemapView.module.css";
@@ -435,8 +435,8 @@ export default function TreemapView({
                     <span className={styles.tooltipDot}>•</span>
                     <span className={styles.tooltipCounts}>
                       {[
-                        tooltip.dirCount > 0 && (tooltip.dirCount === 1 ? t("folder_count") : t("folders_count", { count: tooltip.dirCount.toLocaleString() })),
-                        tooltip.fileCount > 0 && (tooltip.fileCount === 1 ? t("file_count_single") : t("files_count", { count: tooltip.fileCount.toLocaleString() }))
+                        tooltip.dirCount > 0 && folderCount(tooltip.dirCount),
+                        tooltip.fileCount > 0 && fileCount(tooltip.fileCount)
                       ].filter(Boolean).join(", ")}
                     </span>
                   </>

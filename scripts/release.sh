@@ -62,6 +62,11 @@ export APPLE_API_KEY_PATH="$API_KEY_PATH"
 npm run dist
 
 BUNDLE=src-tauri/target/release/bundle
+# The languages macOS shows for the app, and its translated permission prompt
+if [ ! -f "$BUNDLE/macos/SpectraSpace.app/Contents/Resources/de.lproj/InfoPlist.strings" ]; then
+  echo "The app was built without its .lproj folders (bundle.resources in tauri.conf.json)." >&2
+  exit 1
+fi
 # Named so scripts/clean.sh can find one a failed run leaves behind
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/spectraspace-release.XXXXXX")
 trap 'rm -rf "$OUT"' EXIT

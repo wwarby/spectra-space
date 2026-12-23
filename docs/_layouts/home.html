@@ -1,0 +1,120 @@
+---
+layout: base
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign start_size = t.chart_size | replace: "{size}", "500" -%}
+{%- capture dmg_link %}<a href="{{ site.dmg }}">{% endcapture -%}
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <h1>{{ t.hero_1 }}<br><span class="hl">{{ t.hero_2 }}</span></h1>
+        <div class="demo">
+          <div class="chart">
+            <svg id="burst" viewBox="-210 -210 420 420" role="group" aria-label="{{ t.chart_label | escape }}"></svg>
+            <div class="readout" aria-live="polite">
+              <span id="r-name">{{ t.folder_home }}</span><strong id="r-size">{{ start_size }}</strong><span id="r-hint">{{ t.chart_pick }}</span>
+            </div>
+          </div>
+          <p class="kbd-hint" aria-hidden="true">{{ t.chart_keys }}</p>
+        </div>
+        <div class="hero-body">
+          <p class="lede">{{ t.hero_text }}</p>
+          <div class="cta">
+            <a class="btn btn-main" href="{{ site.dmg }}">{{ t.download_mac }}</a>
+          </div>
+          <p class="note">{{ t.hero_note }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="views">
+      <div class="wrap">
+        <h2>{{ t.views_title }}</h2>
+        <p class="lede">{{ t.views_text }}</p>
+        <div class="tabs" role="tablist" aria-label="{{ t.nav_views | escape }}">
+          <button role="tab" id="t-sunburst" aria-controls="panel" aria-selected="true" data-img="sunburst" data-text="{{ t.view_sunburst_text | escape }}">{{ t.view_sunburst }}</button>
+          <button role="tab" id="t-treemap" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="treemap" data-text="{{ t.view_treemap_text | escape }}">{{ t.view_treemap }}</button>
+          <button role="tab" id="t-columns" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="columns" data-text="{{ t.view_columns_text | escape }}">{{ t.view_columns }}</button>
+          <button role="tab" id="t-list" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="list" data-text="{{ t.view_list_text | escape }}">{{ t.view_list }}</button>
+        </div>
+        <div class="panel" id="panel" role="tabpanel" aria-labelledby="t-sunburst">
+          <p id="panel-text">{{ t.view_sunburst_text }}</p>
+          <img class="shot" id="panel-img" src="/img/sunburst.webp" srcset="/img/sunburst-1020.webp 1020w, /img/sunburst.webp 2040w" sizes="(min-width: 1240px) 1160px, 92vw" width="2040" height="1440" alt="SpectraSpace: {{ t.view_sunburst | escape }}">
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="duplicates">
+      <div class="wrap split">
+        <div>
+          <h2>{{ t.duplicates_title }}</h2>
+          <p class="lede">{{ t.duplicates_text }}</p>
+          <ul class="ticks">
+            <li>{{ t.duplicates_1 }}</li>
+            <li>{{ t.duplicates_2 }}</li>
+            <li>{{ t.duplicates_3 }}</li>
+          </ul>
+        </div>
+        <img class="shot" src="/img/duplicates.webp" srcset="/img/duplicates-1020.webp 1020w, /img/duplicates.webp 2040w" sizes="(max-width: 900px) 92vw, (min-width: 1240px) 640px, 52vw" width="2040" height="1440" alt="{{ t.duplicates_alt | escape }}" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2>{{ t.features_title }}</h2>
+        <div class="cards">
+          <article><h3>{{ t.feature_fast }}</h3><p>{{ t.feature_fast_text }}</p></article>
+          <article><h3>{{ t.feature_private }}</h3><p>{{ t.feature_private_text }}</p></article>
+          <article><h3>{{ t.feature_types }}</h3><p>{{ t.feature_types_text }}</p></article>
+          <article><h3>{{ t.feature_careful }}</h3><p>{{ t.feature_careful_text }}</p></article>
+          <article><h3>{{ t.feature_finder }}</h3><p>{{ t.feature_finder_text }}</p></article>
+          <article><h3>{{ t.feature_languages }}</h3><p>{{ t.feature_languages_text }}</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="install">
+      <div class="wrap">
+        <h2>{{ t.install_title }}</h2>
+        <ol class="steps">
+          <li>{{ t.install_1 | replace: "<a>", dmg_link }}</li>
+          <li>{{ t.install_2 }}</li>
+          <li>{{ t.install_3 }}</li>
+        </ol>
+        <p class="notice"><strong>{{ t.risk_title }}</strong> {{ t.risk_text }}</p>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="wrap split">
+        <div>
+          <h2>{{ t.support_title }}</h2>
+          <p class="lede">{{ t.support_text }}</p>
+        </div>
+        <form class="form" id="support-form" data-analytics-form="support" action="{{ site.repo }}/issues/new" target="_blank">
+          <label>{{ t.form_type }}
+            <select name="template">
+              <option value="bug.yml">{{ t.form_bug }}</option>
+              <option value="idea.yml">{{ t.form_idea }}</option>
+              <option value="question.yml">{{ t.form_question }}</option>
+            </select>
+          </label>
+          <label>{{ t.form_summary }} <input name="title" required maxlength="120"></label>
+          <label>{{ t.form_details }} <textarea name="details" required rows="4" maxlength="4000"></textarea></label>
+          <button class="btn btn-main" type="submit">{{ t.form_submit }}</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section final">
+      <div class="wrap">
+        <img src="/img/icon.webp" alt="" width="96" height="96" loading="lazy">
+        <h2>{{ t.final_title }}</h2>
+        <p class="lede">{{ t.final_text }}</p>
+        <div class="cta">
+          <a class="btn btn-main" href="{{ site.dmg }}">{{ t.download_mac }}</a>
+          <a class="btn btn-ghost" href="{{ site.repo }}">{{ t.view_source }}</a>
+        </div>
+      </div>
+    </section>
+  </main>

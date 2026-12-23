@@ -3,6 +3,7 @@ import { Home, FolderOpen, HardDrive, Copy } from "lucide-react";
 import { t } from "../../../i18n";
 import { formatBytes } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
+import LanguagePicker from "../../molecules/LanguagePicker/LanguagePicker";
 import logoSquare from "../../../assets/logo_square.jpg";
 import styles from "./WelcomeScreen.module.css";
 
@@ -38,6 +39,7 @@ export default function WelcomeScreen() {
 
   return (
     <div className={styles.welcomeScreen} onClick={handle.backdropClick}>
+      <LanguagePicker />
       <div className={styles.welcomeCard}>
         {/* Header section with Logo and Title */}
         <div className={styles.welcomeHeaderRow}>
@@ -58,7 +60,7 @@ export default function WelcomeScreen() {
               <span className={styles.widgetTitle}>{t("disk_free")}</span>
               <span className={styles.widgetVal}>
                 {diskStats
-                  ? `${percentFree}% ${t("free").toLowerCase()}`
+                  ? t("free_percent", { percent: percentFree })
                   : t("loading")}
               </span>
             </div>

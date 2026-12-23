@@ -103,7 +103,7 @@
 .rectFolderIcon {
   position: absolute;
   top: 6px;
-  right: 6px;
+  inset-inline-end: 6px;
   opacity: 0.5;
 }
 
@@ -223,7 +223,7 @@
 .tooltipValue {
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

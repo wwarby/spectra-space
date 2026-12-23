@@ -84,6 +84,42 @@ describe("App translation validation unit test", () => {
   });
 });
 
+describe("Strings used in the code", () => {
+  const files = fs.readdirSync(__dirname, { recursive: true }).filter((f) => /\.jsx?$/.test(f) && !f.includes("test"));
+  const en = JSON.parse(fs.readFileSync(path.resolve(__dirname, "locales/en.json"), "utf8"));
+
+  it("are all in en.json", () => {
+    const missing = files.flatMap((file) =>
+      [...fs.readFileSync(path.resolve(__dirname, file), "utf8").matchAll(/\bt\("(\w+)"/g)]
+        .filter(([, key]) => !(key in en))
+        .map(([, key]) => `${file}: ${key}`)
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it("keep their placeholders in every language", () => {
+    const placeholders = (text) => (text.match(/\{\w+\}/g) || []).sort().join();
+    const wrong = fs.readdirSync(path.resolve(__dirname, "locales")).flatMap((file) => {
+      const locale = JSON.parse(fs.readFileSync(path.resolve(__dirname, "locales", file), "utf8"));
+      return Object.keys(en).filter((key) => placeholders(en[key]) !== placeholders(locale[key])).map((key) => `${file}: ${key}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it("match what macOS is told: its language list and permission prompt", () => {
+    const apple = { zh: "zh-Hans", tl: "fil" };
+    const plist = fs.readFileSync(path.resolve(__dirname, "../src-tauri/Info.plist"), "utf8");
+    for (const file of fs.readdirSync(path.resolve(__dirname, "locales"))) {
+      const code = path.basename(file, ".json");
+      const locale = JSON.parse(fs.readFileSync(path.resolve(__dirname, "locales", file), "utf8"));
+      const folder = `../src-tauri/lproj/${apple[code] ?? code}.lproj/InfoPlist.strings`;
+      expect(plist).toContain(`<string>${apple[code] ?? code}</string>`);
+      expect(fs.readFileSync(path.resolve(__dirname, folder), "utf8"))
+        .toBe(`"NSAppleEventsUsageDescription" = ${JSON.stringify(locale.finder_permission)};\n`);
+    }
+  });
+});
+
 // Verify the shared whitelist export has the expected shape (smoke test)
 describe("Shared i18n whitelist utility", () => {
   it("exports a SHARED_VALUES_WHITELIST Set with known brand names", () => {

@@ -162,7 +162,7 @@ export default function DuplicateFinderScreen() {
                 onChange={(e) => setMinSizeStepIdx(parseInt(e.target.value, 10))}
                 label={
                   <>
-                    {t("min_size")}: <strong>{SIZE_STEPS[minSizeStepIdx].label}</strong>
+                    {t("min_size")}: <strong dir="ltr">{SIZE_STEPS[minSizeStepIdx].label}</strong>
                   </>
                 }
               />

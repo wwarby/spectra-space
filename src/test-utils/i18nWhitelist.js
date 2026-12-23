@@ -7,14 +7,28 @@ export const SHARED_VALUES_WHITELIST = new Set([
 ]);
 
 export const ALLOWED_IDENTICAL_BY_KEY = {
-  video: ["af", "cs", "da", "de", "es", "fi", "hr", "hu", "it", "lb", "lt", "lv", "ms", "nl", "no", "pl", "ro", "sk", "sl", "sv", "sw", "tr"],
-  audio: ["de", "es", "fi", "fr", "hu", "it", "lb", "lt", "lv", "ms", "nl", "pl", "pt", "ro", "sk", "sl", "sv", "sw", "tr"],
-  view_sunburst: ["ca", "cy", "da", "de", "el", "es", "fi", "fr", "ga", "gl", "hu", "id", "is", "it", "lb", "lt", "lv", "ms", "mt", "nl", "no", "pl", "pt", "ro", "sk", "sl", "sv", "tr", "vi"],
-  system: ["da", "de", "lb", "nl", "no", "pl", "sv"],
-  document: ["nl", "fr"],
-  folder: ["ms", "pl"],
-  table_header_direct: ["fr", "nl", "ro"],
-  update_later: ["af", "nl"]
+  items_count: ["af"],
+  item_count: ["af", "id", "ms", "pt", "tl"],
+  video: ["af", "cs", "da", "de", "es", "id", "it", "lb", "lv", "ms", "nl", "no", "ro", "sk", "sq", "sv", "sw", "tl", "tr", "vi"],
+  update_later: ["af", "nl"],
+  document: ["ca", "fr", "nl", "ro"],
+  system: ["cy", "de", "lb", "no", "pl", "tl"],
+  about_version: ["da", "de", "fr", "sv"],
+  view_sunburst: ["da", "de", "ms", "nl", "tl"],
+  view_treemap: ["de", "fr", "nl", "tl"],
+  column_name: ["de"],
+  audio: ["de", "es", "fr", "id", "it", "lb", "lv", "ms", "nl", "pl", "ro", "sq", "tl"],
+  code: ["de", "fr", "lb", "nl", "tl"],
+  copies: ["fr"],
+  image: ["fr"],
+  archive: ["fr", "tl"],
+  folder: ["id", "ms", "mt", "pl", "tl"],
+  file: ["id", "it", "tl"],
+  folder_count: ["id", "ms", "pl", "tl"],
+  file_count_single: ["id", "it", "tl"],
+  menu_file: ["id", "it", "tl"],
+  menu_edit: ["id"],
+  open: ["nl"]
 };
 
 export function isAllowedIdentical(value, key, lang) {
