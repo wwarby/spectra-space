@@ -1,7 +1,7 @@
 {
   "name": "spectra-space",
   "private": true,
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "license": "MIT",
   "type": "module",
   "scripts": {

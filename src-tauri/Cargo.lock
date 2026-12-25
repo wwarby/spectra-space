@@ -3110,7 +3110,7 @@ dependencies = [
 
 [[package]]
 name = "spectra-space"
-version = "2026.12.2"
+version = "2026.12.3"
 dependencies = [
  "cc",
  "compact_str",
