@@ -79,7 +79,7 @@
   flex-grow: 1;
   justify-content: flex-end;
   min-width: 0;
-  margin-left: 24px;
+  margin-inline-start: 24px;
 }
 
 .scanSummary > *:not(.path) {
@@ -87,6 +87,8 @@
 }
 
 .path {
+  direction: ltr;
+  unicode-bidi: isolate;
   background: rgb(255 255 255 / 5%);
   padding: 4px 8px;
   border-radius: 4px;

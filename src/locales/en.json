@@ -127,5 +127,17 @@
   "update_error": "Couldn't check for updates. Please try again later.",
   "update_install": "Install Update",
   "update_restart": "Restart Now",
-  "update_later": "Later"
+  "update_later": "Later",
+  "free_percent": "{percent}% free",
+  "whole_disk": "Whole Disk",
+  "language": "Language",
+  "language_auto": "Automatic",
+  "menu_check_updates": "Check for Updates…",
+  "menu_quit": "Quit SpectraSpace",
+  "menu_file": "File",
+  "menu_edit": "Edit",
+  "menu_select_folder": "Select Folder to Scan…",
+  "menu_reset_warnings": "Reset Warnings",
+  "menu_select_all": "Select All",
+  "finder_permission": "SpectraSpace asks Finder to move files to the Trash, so that you can put them back."
 }

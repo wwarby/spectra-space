@@ -1,0 +1,45 @@
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://spectraspace.wwarby.com/#app",
+        "name": "SpectraSpace",
+        "description": {{ t.app_description | jsonify }},
+        "url": "{{ site.url }}{{ lang.path }}",
+        "image": "https://spectraspace.wwarby.com/img/icon.png",
+        "screenshot": [
+          "https://spectraspace.wwarby.com/img/sunburst.webp",
+          "https://spectraspace.wwarby.com/img/treemap.webp",
+          "https://spectraspace.wwarby.com/img/columns.webp",
+          "https://spectraspace.wwarby.com/img/list.webp",
+          "https://spectraspace.wwarby.com/img/duplicates.webp"
+        ],
+        "inLanguage": {{ site.data.languages | map: "hreflang" | jsonify }},
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 12 or later (Apple silicon)",
+        "downloadUrl": "https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://wwarby.com/#me" },
+        "sameAs": ["https://github.com/wwarby/spectra-space"]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://wwarby.com/#me",
+        "name": "William Warby",
+        "url": "https://wwarby.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://spectraspace.wwarby.com/#website",
+        "name": "SpectraSpace",
+        "url": "{{ site.url }}{{ lang.path }}",
+        "inLanguage": {{ lang.hreflang | jsonify }},
+        "publisher": { "@id": "https://wwarby.com/#me" }
+      }
+    ]
+  }
+  </script>

@@ -214,8 +214,19 @@ describe("menu", () => {
     render(<AppShell />);
     await menu("menu-change-lang", "fr");
     expect(screen.queryByText("Scan Home Directory")).toBeNull();
-    expect(localStorage.getItem("spectra-space-language")).toBe("fr");
-    await menu("menu-change-lang", "en");
+    expect(localStorage.getItem("spectra-space-language-choice")).toBe("fr");
+    await menu("menu-change-lang", "auto");
+    expect(localStorage.getItem("spectra-space-language-choice")).toBeNull();
+    expect(screen.getByText("Scan Home Directory")).toBeTruthy();
+  });
+
+  it("changes the language from the welcome screen", async () => {
+    render(<AppShell />);
+    fireEvent.change(screen.getByLabelText("Language"), { target: { value: "de" } });
+    expect(screen.queryByText("Scan Home Directory")).toBeNull();
+    expect(screen.getByRole("combobox").value).toBe("de");
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "" } });
+    expect(screen.getByText("Scan Home Directory")).toBeTruthy();
   });
 });
 

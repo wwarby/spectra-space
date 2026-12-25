@@ -1,7 +1,7 @@
 import React from "react";
 import { Folder, File, Trash2, HardDrive } from "lucide-react";
 import { t } from "../../../i18n";
-import { formatBytes, formatDate, deduplicateCheckedItems } from "../../../utils";
+import { formatBytes, formatDate, deduplicateCheckedItems, folderCount, fileCount } from "../../../utils";
 import DistributionChart from "../../molecules/DistributionChart/DistributionChart";
 import styles from "./DetailsSidebar.module.css";
 
@@ -100,9 +100,7 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
                 <div className={styles.itemDetailCounts}>
                   {checkedItems[0].dir_count > 0 && (
                     <span>
-                      {checkedItems[0].dir_count === 1 
-                        ? t("folder_count") 
-                        : t("folders_count", { count: checkedItems[0].dir_count.toLocaleString() })}
+                      {folderCount(checkedItems[0].dir_count)}
                     </span>
                   )}
                   {checkedItems[0].dir_count > 0 && checkedItems[0].file_count > 0 && (
@@ -110,9 +108,7 @@ export default function DetailsSidebar({ checkedItems, scanResult, onTriggerTras
                   )}
                   {checkedItems[0].file_count > 0 && (
                     <span>
-                      {checkedItems[0].file_count === 1 
-                        ? t("file_count_single") 
-                        : t("files_count", { count: checkedItems[0].file_count.toLocaleString() })}
+                      {fileCount(checkedItems[0].file_count)}
                     </span>
                   )}
                 </div>
