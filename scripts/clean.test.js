@@ -17,10 +17,13 @@ function write(file, content = "x") {
   fs.writeFileSync(file, content);
 }
 
+// Without GIT_* variables: a git hook running these tests sets them for the real repo
+const cleanEnv = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
+
 function run(...args) {
   const result = spawnSync("bash", [path.join(root, "scripts/clean.sh"), ...args], {
     encoding: "utf8",
-    env: { ...process.env, HOME: home, TMPDIR: tmp, PATH: `${bin}:${process.env.PATH}` },
+    env: { ...cleanEnv(), HOME: home, TMPDIR: tmp, PATH: `${bin}:${process.env.PATH}` },
   });
   return { ...result, output: result.stdout + result.stderr };
 }
@@ -137,6 +140,64 @@ describe("scripts/clean.sh", () => {
     expect(status).toBe(0);
     expect(exists("scratch/recovery.patch")).toBe(true);
     expect(exists("scratch/recovery.patch|log.txt")).toBe(true);
+  });
+
+  it("cleans build output in other worktrees but never the worktree, its source or anything busy", () => {
+    const git = (...args) => {
+      // No hooks: a global pre-commit hook would run this project's tests in the sandbox
+      const r = spawnSync("git", ["-C", root, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.hooksPath=/dev/null", ...args], {
+        encoding: "utf8",
+        env: { ...cleanEnv(), HOME: home },
+      });
+      expect(r.status, r.stderr).toBe(0);
+    };
+    write(path.join(root, ".gitignore"), "dist\ncoverage\nnode_modules\nscratch/\nsrc-tauri/target/\n.worktrees/\n");
+    git("init", "-q");
+    git("add", ".gitignore", "src", "scripts");
+    git("commit", "-qm", "init");
+    git("worktree", "add", "-q", ".worktrees/wt");
+    const wt = (rel) => path.join(root, ".worktrees/wt", rel);
+    write(wt("src-tauri/target/debug/deps/libbar.rlib"));
+    write(wt("dist/index.html"));
+    write(wt("node_modules/react/index.js"));
+    write(wt("scratch/fix.patch"));
+    write(wt("coverage/index.html")); // written just now: another task may be using it
+    const old = new Date("2026-01-01T00:00:00Z");
+    for (const rel of ["src-tauri/target/debug/deps/libbar.rlib", "src-tauri/target/debug/deps", "src-tauri/target/debug", "src-tauri/target", "dist/index.html", "dist", "node_modules/react/index.js", "node_modules/react", "node_modules"]) {
+      fs.utimesSync(wt(rel), old, old);
+    }
+
+    const { stdout } = run();
+    const willDelete = stdout.slice(stdout.indexOf("Will delete"), stdout.indexOf("Needs your call"));
+    expect(willDelete).toContain(".worktrees/wt/src-tauri/target");
+    expect(willDelete).toContain(".worktrees/wt/dist");
+    expect(stdout.slice(stdout.indexOf("Needs your call"), stdout.indexOf("Keeping:"))).toMatch(/\.worktrees\/wt +worktree on/);
+
+    expect(run("--apply").status).toBe(0);
+    expect(fs.existsSync(wt("src-tauri/target"))).toBe(false);
+    expect(fs.existsSync(wt("dist"))).toBe(false);
+    for (const kept of ["src/App.jsx", "coverage/index.html", "node_modules/react/index.js", "scratch/fix.patch"]) {
+      expect(fs.existsSync(wt(kept)), kept).toBe(true);
+    }
+    expect(run("--deep", "--apply").status).toBe(0);
+    expect(fs.existsSync(wt("node_modules"))).toBe(false);
+    expect(fs.existsSync(wt("src/App.jsx"))).toBe(true);
+  });
+
+  it("deletes this project's idle claude-tmp folders only", () => {
+    const ct = (name) => path.join(home, "claude-tmp", name);
+    write(path.join(ct("spectra-space-old"), "f"));
+    write(path.join(ct("spectra-space-busy"), "f"));
+    write(path.join(ct("other-project"), "f"));
+    fs.symlinkSync(ct("other-project"), ct("spectra-space-link"));
+    const old = new Date("2026-01-01T00:00:00Z");
+    fs.utimesSync(path.join(ct("spectra-space-old"), "f"), old, old);
+    fs.utimesSync(ct("spectra-space-old"), old, old);
+    expect(run("--apply").status).toBe(0);
+    expect(fs.existsSync(ct("spectra-space-old"))).toBe(false);
+    expect(fs.existsSync(ct("spectra-space-busy/f"))).toBe(true);
+    expect(fs.existsSync(ct("other-project/f"))).toBe(true);
+    expect(fs.lstatSync(ct("spectra-space-link")).isSymbolicLink()).toBe(true);
   });
 
   it("rejects an unknown option", () => {

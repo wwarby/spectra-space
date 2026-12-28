@@ -10,10 +10,12 @@
 #
 # It only deletes regenerable output it names below: paths inside this checkout,
 # the two old WebKit caches this app left in ~/Library/Caches, temp folders that a
-# failed scripts/release.sh left behind, and simulators whose name starts with
-# "SpectraSpace ". It keeps the latest app, DMG and update of each
-# Cargo profile, and never touches shared caches (~/.cargo, ~/.npm, Playwright's
-# browsers) or other projects' simulators.
+# failed scripts/release.sh left behind, ~/claude-tmp/spectra-space-* folders, build
+# output and reports inside .worktrees/*/ (never the worktrees themselves; symlinks
+# and anything written to in the last hour are skipped there and in claude-tmp), and
+# simulators whose name starts with "SpectraSpace ". It keeps the latest app, DMG
+# and update of each Cargo profile, and never touches shared caches (~/.cargo, ~/.npm,
+# Playwright's browsers) or other projects' simulators.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P)
@@ -29,7 +31,7 @@ for arg in "$@"; do
   case $arg in
     --apply) APPLY=1 ;;
     --deep) DEEP=1 ;;
-    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
@@ -48,6 +50,8 @@ show() {
   case $p in "$HOME"/*) echo "~${p#"$HOME"}" ;; *) echo "$p" ;; esac
 }
 free_kb() { df -k /System/Volumes/Data | awk 'NR == 2 { print $4 }'; }
+# Nothing under $1 written to in the last hour, so no other task is using it
+idle() { [ -z "$(find "$1" -newermt '-1 hour' -print -quit 2>/dev/null)" ]; }
 
 # Refuse to delete anything outside the paths this script owns
 owned() {
@@ -56,6 +60,10 @@ owned() {
     "$ROOT"/src-tauri/target/*|"$ROOT"/scratch/*|"$ROOT"/coverage|"$ROOT"/test-results) return 0 ;;
     "$ROOT"/e2e-report|"$ROOT"/e2e-results.json|"$ROOT"/dist|"$ROOT"/node_modules) return 0 ;;
     "$TMP_ROOT"/spectraspace-release.*) return 0 ;;
+    "$HOME"/claude-tmp/spectra-space-?*) [ ! -L "$1" ] && return 0 ;;
+    "$ROOT"/.worktrees/?*/src-tauri/target|"$ROOT"/.worktrees/?*/dist|"$ROOT"/.worktrees/?*/coverage) return 0 ;;
+    "$ROOT"/.worktrees/?*/e2e-report|"$ROOT"/.worktrees/?*/e2e-results.json|"$ROOT"/.worktrees/?*/test-results) return 0 ;;
+    "$ROOT"/.worktrees/?*/node_modules|"$ROOT"/.worktrees/?*/scratch/?*) return 0 ;;
     "$CACHES/SpectraSpace"|"$CACHES/spectra-space") return 0 ;;
   esac
   return 1
@@ -182,20 +190,61 @@ done
 
 # Temporary files from past tasks, except patches, .env files and git checkouts
 # (at any depth), which may hold work or settings that exist nowhere else
-if [ -L "$ROOT/scratch" ]; then
-  review "$ROOT/scratch" "scratch/ is a symlink, so it may lead out of this project"
-else
-for f in "$ROOT"/scratch/* "$ROOT"/scratch/.[!.]*; do
-  [ -e "$f" ] || continue
-  if ! precious=$(find "$f" \( -name '*.patch' -o -name '*.diff' -o -name '.env*' -o -name .git \) -print -quit 2>/dev/null); then
-    review "$f" "in scratch/, couldn't be checked for work worth keeping"
-  elif [ -n "$precious" ]; then
-    review "$f" "in scratch/, holds ${precious#"$f"/}: may be the only copy of some work"
-  else
-    add all "$f" "temporary file"
+scratch_items() {   # <checkout>
+  local dir=$1 f precious
+  if [ -L "$dir/scratch" ]; then
+    review "$dir/scratch" "scratch/ is a symlink, so it may lead out of this project"
+    return 0
   fi
+  for f in "$dir"/scratch/* "$dir"/scratch/.[!.]*; do
+    [ -e "$f" ] || continue
+    if ! precious=$(find "$f" \( -name '*.patch' -o -name '*.diff' -o -name '.env*' -o -name .git \) -print -quit 2>/dev/null); then
+      review "$f" "in scratch/, couldn't be checked for work worth keeping"
+    elif [ -n "$precious" ]; then
+      review "$f" "in scratch/, holds ${precious#"$f"/}: may be the only copy of some work"
+    elif [ "$dir" != "$ROOT" ] && ! idle "$f"; then
+      keep "$f" "written to in the last hour: another task may be using it"
+    else
+      add all "$f" "temporary file"
+    fi
+  done
+}
+scratch_items "$ROOT"
+
+# Other worktrees (.worktrees/*/): the same build output and reports as above, plus
+# node_modules with --deep. Only paths git ignores and tracks nothing in, never
+# through a symlink, and nothing written to in the last hour (another task may be
+# building there). The worktrees themselves are only listed, never deleted.
+wt_add() {   # <worktree> <path> <reason>
+  local wt=$1 p=$2 parent
+  [ -e "$p" ] && [ ! -L "$p" ] || return 0
+  parent=$(cd "$(dirname "$p")" 2>/dev/null && pwd -P) || return 0
+  case "$parent/" in "$wt"/*) ;; *) return 0 ;; esac
+  git -C "$wt" check-ignore -q -- "$p" 2>/dev/null || { review "$p" "not git-ignored in its worktree"; return 0; }
+  [ -z "$(git -C "$wt" ls-files -- "$p" 2>/dev/null | head -n 1)" ] || { review "$p" "holds tracked files"; return 0; }
+  if idle "$p"; then add all "$p" "$3"; else keep "$p" "written to in the last hour: another task may be using it"; fi
+}
+for wt in "$ROOT"/.worktrees/*; do
+  [ -d "$wt" ] && [ ! -L "$wt" ] || continue
+  wt_add "$wt" "$wt/src-tauri/target" "worktree Cargo build"
+  wt_add "$wt" "$wt/dist" "worktree Vite build output"
+  for r in coverage e2e-report e2e-results.json test-results; do wt_add "$wt" "$wt/$r" "worktree test report"; done
+  if [ -e "$wt/node_modules" ]; then
+    if [ "$DEEP" = 1 ]; then wt_add "$wt" "$wt/node_modules" "worktree npm packages (npm ci next time)"
+    else DEEP_KB=$((DEEP_KB + $(size_kb "$wt/node_modules"))); fi
+  fi
+  scratch_items "$wt"
+  branch=$(git -C "$wt" branch --show-current 2>/dev/null || true)
+  dirty=$(git -C "$wt" status --porcelain 2>/dev/null | wc -l | tr -d ' ' || true)
+  review "$wt" "worktree on ${branch:-detached HEAD}, $dirty uncommitted change(s): git worktree remove once merged"
 done
-fi
+
+# Claude's temporary folders for this project (symlinks are skipped by owned)
+for d in "$HOME"/claude-tmp/spectra-space-*; do
+  [ -e "$d" ] && [ ! -L "$d" ] || continue
+  if idle "$d"; then add all "$d" "Claude temp folder for this project"
+  else keep "$d" "written to in the last hour: another task may be using it"; fi
+done
 
 # WebKit caches from running the app unbundled (tauri dev) and under its old name.
 # The installed app's own cache, com.wwarby.spectraspace, stays.

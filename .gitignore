@@ -24,3 +24,6 @@ test-results/
 
 # Leftovers of the old Next.js website, which is no longer in git
 website/
+
+# Git worktrees (scripts/clean.sh cleans their build output)
+.worktrees/
