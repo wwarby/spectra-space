@@ -181,7 +181,7 @@
   color: var(--text-muted);
   margin-top: 4px;
   max-width: 110px;
-  white-space: nowrap;
+  text-wrap: balance;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -278,7 +278,7 @@
 .tooltipValue {
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

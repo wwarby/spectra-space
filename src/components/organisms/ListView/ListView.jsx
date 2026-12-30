@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Folder, File, ChevronRight, ChevronDown, RefreshCw } from "lucide-react";
-import { t } from "../../../i18n";
+import { t, logicalArrow } from "../../../i18n";
 import { formatBytes, invoke, calculateMultiSelection } from "../../../utils";
 import { FLAT_TYPE_COLORS } from "../../../fileTypeColors";
 import ContextMenu from "../../molecules/ContextMenu/ContextMenu";
@@ -217,7 +217,7 @@ export default function ListView({
         return;
       }
 
-      switch (e.key) {
+      switch (logicalArrow(e.key)) {
         case "ArrowDown": {
           e.preventDefault();
           if (selectedIndices.length === 0) {
@@ -304,7 +304,7 @@ export default function ListView({
         onClick={() => handle.breadcrumbClick(i)}
         disabled={isLast}
       >
-        {node.path === "/" ? t("whole_disk") || "Whole Disk" : node.name}
+        {node.path === "/" ? t("whole_disk") : node.name}
       </button>
     );
     
@@ -364,7 +364,7 @@ export default function ListView({
                 {/* Name column with nesting indentation */}
                 <div 
                   className={styles.nameCell} 
-                  style={{ paddingLeft: `${depth * 20 + 8}px` }}
+                  style={{ paddingInlineStart: `${depth * 20 + 8}px` }}
                   role="gridcell"
                 >
                   <div className={styles.expansionToggleArea}>

@@ -1,0 +1,44 @@
+---
+layout: base
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- capture issues %}<a href="{{ site.repo }}/issues">{% endcapture -%}
+  <main class="section">
+    <div class="wrap prose">
+      <h1>{{ t.privacy }}</h1>
+      <p class="lede">{{ t.privacy_intro }}</p>
+
+      <h2>{{ t.privacy_app }}</h2>
+      <p>{{ t.privacy_app_text }}</p>
+
+      <h2>{{ t.privacy_site }}</h2>
+      <p>{{ t.privacy_site_text }}</p>
+      <ul>
+        <li><strong>{{ t.privacy_what }}</strong> {{ t.privacy_what_text }}</li>
+        <li><strong>{{ t.privacy_context }}</strong> {{ t.privacy_context_text }}</li>
+        <li><strong>{{ t.privacy_not_kept }}</strong> {{ t.privacy_not_kept_text }}</li>
+        <li><strong>{{ t.privacy_not_shared }}</strong> {{ t.privacy_not_shared_text }}</li>
+      </ul>
+      <p>{{ t.privacy_choice }}</p>
+      <p class="note" id="analytics-status" aria-live="polite"></p>
+      <div class="cta">
+        <button class="btn btn-main" type="button" data-analytics-opt-out>{{ t.privacy_opt_out }}</button>
+        <button class="btn btn-ghost" type="button" data-analytics-opt-in>{{ t.privacy_opt_in }}</button>
+      </div>
+
+      <h2>{{ t.privacy_questions }}</h2>
+      <p>{{ t.privacy_questions_text | replace: "<a>", issues }}</p>
+    </div>
+  </main>
+  <script>
+    function showAnalyticsStatus() {
+      var u = window.usage;
+      document.getElementById("analytics-status").textContent = !u
+        ? {{ t.privacy_status_blocked | jsonify }}
+        : u.isOptedOut() ? {{ t.privacy_status_out | jsonify }} : {{ t.privacy_status_in | jsonify }};
+    }
+    window.addEventListener("DOMContentLoaded", showAnalyticsStatus);
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-analytics-opt-out], [data-analytics-opt-in]")) setTimeout(showAnalyticsStatus, 0);
+    });
+  </script>

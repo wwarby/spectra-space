@@ -24,12 +24,21 @@ vi.mock("@tauri-apps/api/event", () => ({
 }));
 
 // Mock ./i18n to avoid module side effects
+import { getDirection } from "./i18n";
+
 vi.mock("./i18n", () => ({
-  getActiveLanguage: vi.fn().mockReturnValue("en")
+  t: (key) => key,
+  getActiveLanguage: vi.fn().mockReturnValue("en"),
+  getDirection: vi.fn().mockReturnValue("ltr")
 }));
 
 
 describe("formatBytes", () => {
+  it("keeps the number before its unit in right-to-left text", () => {
+    getDirection.mockReturnValueOnce("rtl");
+    expect(formatBytes(1500)).toBe("\u20661.5 KB\u2069");
+  });
+
   it("formats 0 bytes correctly", () => {
     expect(formatBytes(0)).toBe("0 B");
   });

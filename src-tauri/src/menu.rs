@@ -1,75 +1,60 @@
 //! The native menu bar.
 
+use std::collections::HashMap;
 use std::sync::Mutex;
 use tauri::menu::{
-    CheckMenuItem, CheckMenuItemBuilder, IsMenuItem, Menu, MenuEvent, MenuItem, PredefinedMenuItem,
-    Submenu,
+    CheckMenuItem, CheckMenuItemBuilder, IsMenuItem, Menu, MenuEvent, MenuItem, MenuItemKind,
+    PredefinedMenuItem, Submenu,
 };
 use tauri::{App, AppHandle, Emitter, Manager};
 
-/// Language codes, matching the files in `src/locales`, and their menu labels.
-const LANGUAGES: [(&str, &str); 60] = [
-    ("en", "English"),
-    ("zh", "Chinese (中文)"),
-    ("ja", "Japanese (日本語)"),
-    ("de", "German (Deutsch)"),
-    ("fr", "French (Français)"),
-    ("ko", "Korean (한국어)"),
-    ("es", "Spanish (Español)"),
-    ("it", "Italian (Italiano)"),
-    ("pt", "Portuguese (Português)"),
-    ("ru", "Russian (Русский)"),
-    ("nl", "Dutch (Nederlands)"),
-    ("sv", "Swedish (Svenska)"),
-    ("ar", "Arabic (العربية)"),
-    ("da", "Danish (Dansk)"),
-    ("fi", "Finnish (Suomi)"),
-    ("no", "Norwegian (Norsk)"),
-    ("tr", "Turkish (Türkçe)"),
-    ("pl", "Polish (Polski)"),
-    ("th", "Thai (ไทย)"),
-    ("vi", "Vietnamese (Tiếng Việt)"),
-    ("id", "Indonesian (Bahasa Indonesia)"),
-    ("ms", "Malay (Bahasa Melayu)"),
-    ("el", "Greek (Ελληνικά)"),
-    ("hu", "Hungarian (Magyar)"),
-    ("cs", "Czech (Čeština)"),
-    ("ro", "Romanian (Română)"),
-    ("uk", "Ukrainian (Українська)"),
-    ("hr", "Croatian (Hrvatski)"),
-    ("sk", "Slovak (Slovenčina)"),
-    ("ca", "Catalan (Català)"),
-    ("he", "Hebrew (עברית)"),
-    ("hi", "Hindi (हिन्दी)"),
-    ("bg", "Bulgarian (Български)"),
-    ("et", "Estonian (Eesti)"),
-    ("lv", "Latvian (Latviešu)"),
-    ("lt", "Lithuanian (Lietuvių)"),
-    ("sl", "Slovenian (Slovenščina)"),
-    ("sr", "Serbian (Српски)"),
-    ("cy", "Welsh (Cymraeg)"),
-    ("is", "Icelandic (Íslenska)"),
-    ("ga", "Irish (Gaeilge)"),
-    ("lb", "Luxembourgish (Lëtzebuergesch)"),
-    ("af", "Afrikaans"),
-    ("tl", "Filipino (Tagalog)"),
-    ("ta", "Tamil (தமிழ்)"),
-    ("te", "Telugu (తెలుగు)"),
-    ("eu", "Basque (Euskara)"),
-    ("gl", "Galician (Galego)"),
-    ("mt", "Maltese (Malti)"),
-    ("bn", "Bengali (বাংলা)"),
-    ("gu", "Gujarati (ગુજરાતી)"),
-    ("kn", "Kannada (ಕನ್ನಡ)"),
-    ("mk", "Macedonian (Македонски)"),
-    ("ml", "Malayalam (മലയാളം)"),
-    ("mr", "Marathi (मराठी)"),
-    ("or", "Odia (ଓଡ଼ିଆ)"),
-    ("pa", "Punjabi (ਪੰਜਾਬੀ)"),
-    ("sq", "Albanian (Shqip)"),
-    ("sw", "Swahili (Kiswahili)"),
-    ("ur", "Urdu (اردو)"),
-];
+/// The languages the interface is in, shared with it. Names are each language's own.
+const LANGUAGES: &str = include_str!("../../src/languages.json");
+
+#[derive(serde::Deserialize)]
+struct Language {
+    code: String,
+    name: String,
+}
+
+fn languages() -> Vec<Language> {
+    serde_json::from_str(LANGUAGES).expect("src/languages.json is a list of languages")
+}
+
+/// The menu bar in English. The interface sends the same names in other languages.
+fn english(key: &str) -> &'static str {
+    match key {
+        "about_title" => "About SpectraSpace",
+        "menu_check_updates" => "Check for Updates…",
+        "menu_quit" => "Quit SpectraSpace",
+        "menu_file" => "File",
+        "open" => "Open",
+        "reveal_in_finder" => "Reveal in Finder",
+        "quick_view" => "Quick View",
+        "copy_full_path" => "Copy Full Path",
+        "move_to_trash" => "Move to Trash",
+        "scan_home" => "Scan Home Directory",
+        "menu_select_folder" => "Select Folder to Scan…",
+        "scan_disk" => "Scan Whole Hard Drive",
+        "menu_reset_warnings" => "Reset Warnings",
+        "menu_edit" => "Edit",
+        "menu_select_all" => "Select All",
+        "language" => "Language",
+        "language_auto" => "Automatic",
+        _ => unreachable!("no menu item is called {key}"),
+    }
+}
+
+/// A label as the menu needs it: an ampersand would otherwise mark a keyboard shortcut.
+fn menu_text(key: &str, label: &str) -> String {
+    let text = label.replace('&', "&&");
+    if key == "menu_edit" {
+        // Keeps macOS from adding its dictation, emoji and autofill items
+        text + "\u{200B}"
+    } else {
+        text
+    }
+}
 
 /// Menu items whose state changes while the app runs.
 pub struct AppMenuState {
@@ -79,6 +64,10 @@ pub struct AppMenuState {
     pub reveal_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
     pub quick_view_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
     pub copy_path_menu_item: Mutex<Option<MenuItem<tauri::Wry>>>,
+    /// Every item with a translated label, by the name of its text
+    labelled: Mutex<Vec<(&'static str, MenuItemKind<tauri::Wry>)>>,
+    /// The language items by code, with "auto" for following the system
+    languages: Mutex<Vec<(String, CheckMenuItem<tauri::Wry>)>>,
 }
 
 impl Default for AppMenuState {
@@ -96,22 +85,26 @@ impl AppMenuState {
             reveal_menu_item: Mutex::new(None),
             quick_view_menu_item: Mutex::new(None),
             copy_path_menu_item: Mutex::new(None),
+            labelled: Mutex::new(Vec::new()),
+            languages: Mutex::new(Vec::new()),
         }
     }
 }
 
 /// Builds the menu bar and starts handling its events.
 pub fn setup(app: &App) -> tauri::Result<()> {
+    let label = |key: &str| menu_text(key, english(key));
+
     // SpectraSpace menu
-    let about_item = MenuItem::with_id(app, "about", "About SpectraSpace", true, None::<&str>)?;
+    let about_item = MenuItem::with_id(app, "about", label("about_title"), true, None::<&str>)?;
     let updates_item = MenuItem::with_id(
         app,
         "check_for_updates",
-        "Check for Updates…",
+        label("menu_check_updates"),
         true,
         None::<&str>,
     )?;
-    let quit_item = PredefinedMenuItem::quit(app, None)?;
+    let quit_item = PredefinedMenuItem::quit(app, Some(&label("menu_quit")))?;
     let app_submenu = Submenu::with_items(
         app,
         "SpectraSpace",
@@ -125,20 +118,20 @@ pub fn setup(app: &App) -> tauri::Result<()> {
     )?;
 
     // File menu - file operations
-    let open_menu_item = MenuItem::with_id(app, "open", "Open", false, Some("CmdOrCtrl+O"))?;
+    let open_menu_item = MenuItem::with_id(app, "open", label("open"), false, Some("CmdOrCtrl+O"))?;
     let reveal_menu_item = MenuItem::with_id(
         app,
         "reveal",
-        "Reveal in Finder",
+        label("reveal_in_finder"),
         false,
         Some("CmdOrCtrl+R"),
     )?;
     let quick_view_menu_item =
-        MenuItem::with_id(app, "quick_view", "Quick View", false, None::<&str>)?;
+        MenuItem::with_id(app, "quick_view", label("quick_view"), false, None::<&str>)?;
     let copy_path_menu_item = MenuItem::with_id(
         app,
         "copy_path",
-        "Copy Full Path",
+        label("copy_full_path"),
         false,
         Some("Option+CmdOrCtrl+C"),
     )?;
@@ -147,33 +140,38 @@ pub fn setup(app: &App) -> tauri::Result<()> {
     let scan_home_item = MenuItem::with_id(
         app,
         "scan_home",
-        "Scan Home Directory",
+        label("scan_home"),
         true,
         Some("CmdOrCtrl+H"),
     )?;
     let select_folder_item = MenuItem::with_id(
         app,
         "select_folder",
-        "Select Folder to Scan...",
+        label("menu_select_folder"),
         true,
         Some("CmdOrCtrl+Shift+O"),
     )?;
     let scan_disk_item = MenuItem::with_id(
         app,
         "scan_whole_disk",
-        "Scan Whole Hard Drive",
+        label("scan_disk"),
         true,
         Some("CmdOrCtrl+D"),
     )?;
     let move_to_trash_item = MenuItem::with_id(
         app,
         "move_to_trash",
-        "Move to Trash",
+        label("move_to_trash"),
         false,
         Some("CmdOrCtrl+Backspace"),
     )?;
-    let reset_warnings_item =
-        MenuItem::with_id(app, "reset_warnings", "Reset Warnings", true, None::<&str>)?;
+    let reset_warnings_item = MenuItem::with_id(
+        app,
+        "reset_warnings",
+        label("menu_reset_warnings"),
+        true,
+        None::<&str>,
+    )?;
 
     let demo_data_item = CheckMenuItemBuilder::new("Use Demo Data")
         .id("dev-demo-data")
@@ -192,7 +190,7 @@ pub fn setup(app: &App) -> tauri::Result<()> {
 
     let file_submenu = Submenu::with_items(
         app,
-        "File",
+        label("menu_file"),
         true,
         &[
             &open_menu_item,
@@ -209,21 +207,65 @@ pub fn setup(app: &App) -> tauri::Result<()> {
         ],
     )?;
 
-    // Edit menu (renamed to "Edit\u{200B}" to avoid native OS dictation/emoji/autofill items)
-    let select_all_item =
-        MenuItem::with_id(app, "select_all", "Select All", true, Some("CmdOrCtrl+A"))?;
-    let edit_submenu = Submenu::with_items(app, "Edit\u{200B}", true, &[&select_all_item])?;
+    // Edit menu (renamed to label("menu_edit") to avoid native OS dictation/emoji/autofill items)
+    let select_all_item = MenuItem::with_id(
+        app,
+        "select_all",
+        label("menu_select_all"),
+        true,
+        Some("CmdOrCtrl+A"),
+    )?;
+    let edit_submenu = Submenu::with_items(app, label("menu_edit"), true, &[&select_all_item])?;
 
-    let language_items = LANGUAGES
-        .iter()
-        .map(|(code, name)| {
-            MenuItem::with_id(app, format!("lang-{code}"), name, true, None::<&str>)
-        })
-        .collect::<Result<Vec<_>, _>>()?;
-    let language_refs: Vec<&dyn IsMenuItem<tauri::Wry>> =
-        language_items.iter().map(|item| item as _).collect();
-    let change_lang_submenu =
-        Submenu::with_id_and_items(app, "change_lang_menu", "Language", true, &language_refs)?;
+    let auto_item = CheckMenuItem::with_id(
+        app,
+        "lang-auto",
+        label("language_auto"),
+        true,
+        true,
+        None::<&str>,
+    )?;
+    let mut language_items = vec![("auto".to_owned(), auto_item.clone())];
+    for Language { code, name } in languages() {
+        let id = format!("lang-{code}");
+        let item = CheckMenuItem::with_id(app, id, name, true, false, None::<&str>)?;
+        language_items.push((code, item));
+    }
+    let separator = PredefinedMenuItem::separator(app)?;
+    let mut language_refs: Vec<&dyn IsMenuItem<tauri::Wry>> =
+        language_items.iter().map(|(_, item)| item as _).collect();
+    language_refs.insert(1, &separator);
+    let change_lang_submenu = Submenu::with_id_and_items(
+        app,
+        "change_lang_menu",
+        label("language"),
+        true,
+        &language_refs,
+    )?;
+
+    {
+        let state = app.handle().state::<AppMenuState>();
+        *state.labelled.lock().unwrap() = vec![
+            ("about_title", about_item.kind()),
+            ("menu_check_updates", updates_item.kind()),
+            ("menu_quit", quit_item.kind()),
+            ("menu_file", file_submenu.kind()),
+            ("open", open_menu_item.kind()),
+            ("reveal_in_finder", reveal_menu_item.kind()),
+            ("quick_view", quick_view_menu_item.kind()),
+            ("copy_full_path", copy_path_menu_item.kind()),
+            ("move_to_trash", move_to_trash_item.kind()),
+            ("scan_home", scan_home_item.kind()),
+            ("menu_select_folder", select_folder_item.kind()),
+            ("scan_disk", scan_disk_item.kind()),
+            ("menu_reset_warnings", reset_warnings_item.kind()),
+            ("menu_edit", edit_submenu.kind()),
+            ("menu_select_all", select_all_item.kind()),
+            ("language", change_lang_submenu.kind()),
+            ("language_auto", auto_item.kind()),
+        ];
+        *state.languages.lock().unwrap() = language_items;
+    }
 
     // Check if developer mode is enabled via debug profile
     let is_dev_mode = cfg!(debug_assertions);
@@ -322,6 +364,8 @@ fn handle_menu_event(app: &AppHandle, event: MenuEvent) {
         }
         _ => {
             if let Some(code) = id.strip_prefix("lang-") {
+                // Choosing the ticked item would untick it, so set every tick
+                tick_language(app, code);
                 let _ = app.emit("menu-change-lang", code);
             }
         }
@@ -353,6 +397,44 @@ pub fn update_menu_state(app: AppHandle, has_selection: bool, has_single_selecti
     }
 }
 
+/// Ticks the language in use, or "auto".
+fn tick_language(app: &AppHandle, choice: &str) {
+    // Clone so that the lock isn't held while the main thread updates the menu
+    let items = app
+        .state::<AppMenuState>()
+        .languages
+        .lock()
+        .unwrap()
+        .clone();
+    for (code, item) in items {
+        let _ = item.set_checked(code == choice);
+    }
+}
+
+/// Puts the menu bar in the interface's language. `choice` is None when following the system.
+#[tauri::command]
+pub fn update_menu_language(
+    app: AppHandle,
+    choice: Option<String>,
+    labels: HashMap<String, String>,
+) {
+    tick_language(&app, choice.as_deref().unwrap_or("auto"));
+    let items = app.state::<AppMenuState>().labelled.lock().unwrap().clone();
+    for (key, item) in items {
+        let Some(label) = labels.get(key) else {
+            continue;
+        };
+        let text = menu_text(key, label);
+        let _ = match item {
+            MenuItemKind::MenuItem(item) => item.set_text(text),
+            MenuItemKind::Submenu(item) => item.set_text(text),
+            MenuItemKind::Predefined(item) => item.set_text(text),
+            MenuItemKind::Check(item) => item.set_text(text),
+            MenuItemKind::Icon(item) => item.set_text(text),
+        };
+    }
+}
+
 /// Ticks or unticks the developer menu's demo data item.
 #[tauri::command]
 pub fn update_demo_data_status(app: AppHandle, is_demo: bool) {
@@ -368,7 +450,7 @@ pub fn update_demo_data_status(app: AppHandle, is_demo: bool) {
 
 #[cfg(test)]
 mod tests {
-    use super::LANGUAGES;
+    use super::{english, languages, menu_text};
 
     #[test]
     fn languages_match_the_locale_files() {
@@ -377,9 +459,42 @@ mod tests {
             .map(|e| e.unwrap().path())
             .map(|p| p.file_stem().unwrap().to_string_lossy().into_owned())
             .collect();
-        let mut codes: Vec<String> = LANGUAGES.iter().map(|(c, _)| c.to_string()).collect();
+        let mut codes: Vec<String> = languages().into_iter().map(|l| l.code).collect();
         files.sort();
         codes.sort();
         assert_eq!(codes, files);
+    }
+
+    #[test]
+    fn english_labels_match_the_locale_file() {
+        let text = std::fs::read_to_string("../src/locales/en.json").unwrap();
+        let locale: serde_json::Value = serde_json::from_str(&text).unwrap();
+        for key in [
+            "about_title",
+            "menu_check_updates",
+            "menu_quit",
+            "menu_file",
+            "open",
+            "reveal_in_finder",
+            "quick_view",
+            "copy_full_path",
+            "move_to_trash",
+            "scan_home",
+            "menu_select_folder",
+            "scan_disk",
+            "menu_reset_warnings",
+            "menu_edit",
+            "menu_select_all",
+            "language",
+            "language_auto",
+        ] {
+            assert_eq!(locale[key], english(key), "{key}");
+        }
+    }
+
+    #[test]
+    fn menu_text_keeps_ampersands_and_marks_the_edit_menu() {
+        assert_eq!(menu_text("scan_disk", "Drag & drop"), "Drag && drop");
+        assert_eq!(menu_text("menu_edit", "Edit"), "Edit\u{200B}");
     }
 }

@@ -36,3 +36,12 @@ bool get_macos_disk_space(const char *path, uint64_t *total, uint64_t *available
         return true;
     }
 }
+
+// Returns the person's preferred languages, one tag per line, or NULL.
+// The caller must free() the result.
+char *get_macos_preferred_languages(void) {
+    @autoreleasepool {
+        NSString *list = [NSLocale.preferredLanguages componentsJoinedByString:@"\n"];
+        return list == nil ? NULL : strdup(list.UTF8String);
+    }
+}

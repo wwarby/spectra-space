@@ -109,6 +109,18 @@ test.describe('Languages', () => {
     }
   });
 
+  test('Arabic runs right to left, and Automatic goes back to the system language', async ({ page }) => {
+    const { scan_home, language } = JSON.parse(fs.readFileSync('src/locales/ar.json', 'utf8'));
+    await page.goto('/');
+    await page.getByLabel('Language').selectOption('ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.getByText(scan_home, { exact: true })).toBeVisible();
+    await page.getByLabel(language).selectOption('');
+    await expect(page.getByText('Scan Home Directory', { exact: true })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  });
+
   test('The language is remembered', async ({ page }) => {
     const { scan_home } = JSON.parse(fs.readFileSync('src/locales/de.json', 'utf8'));
     await page.goto('/');

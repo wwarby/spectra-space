@@ -2,7 +2,7 @@
 
 .detailsSidebar {
   width: 320px;
-  border-left: 1px solid var(--border-glow);
+  border-inline-start: 1px solid var(--border-glow);
   background: rgb(10 10 20 / 65%);
   backdrop-filter: var(--glass-blur);
   display: flex;
@@ -84,6 +84,8 @@
 }
 
 .itemDetailPath {
+  direction: ltr;
+  unicode-bidi: isolate;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--text-muted);

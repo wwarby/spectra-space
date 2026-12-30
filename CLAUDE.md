@@ -6,10 +6,12 @@ Phase: live
 
 - The README covers building and testing.
 - The version lives in `package.json` (`tauri.conf.json` reads it); keep `src-tauri/Cargo.toml` in step. Versions are year.month.n.
-- Every interface string goes in all 60 files in `src/locales`, translated. `src/app_i18n.test.js` enforces this.
+- Every interface string goes in all 60 files in `src/locales`, translated. `src/app_i18n.test.js` enforces this. `src/languages.json` is the one list of languages (the in-app picker and the Rust menu read it). The menu bar's text comes from the locale files through `menuLabels()` and `update_menu_language`; its English is repeated in `menu.rs` for the moment before the interface loads.
+- The app follows the system language (`src-tauri/src/language.rs` passes the system's list to the web view) until someone picks one, in the menu bar or on the welcome screen. macOS also needs each language in `src-tauri/Info.plist` and its permission prompt in `src-tauri/lproj` (same text as `finder_permission`); tests keep them in step.
+- Arabic, Hebrew and Urdu mirror the layout: use logical CSS (`margin-inline-start`, `text-align: start`) and `logicalArrow()` for left and right keys. Paths stay left to right.
 - Not applicable to this hobby open-source app: store listings and screenshots, telemetry, sales and pricing, a support address (GitHub issues are the support channel).
 - To release: bump the version, merge to `main`, then run `scripts/release.sh` (see the README). It signs the app with the Developer ID certificate, notarises the app and DMG with the App Store Connect key in `private_keys/`, signs the update with the key in the login Keychain and uploads `SpectraSpace.dmg` (the website links to it directly), the signed update and `latest.json`. Never commit the signing key.
-- `docs/` is the website, plain HTML, CSS and JS with no build. GitHub Pages serves it from `main` at spectraspace.wwarby.com. When you change `site.css` or `site.js`, bump the `?v=` on their links in `index.html` so browsers drop the cached copy.
+- `docs/` is the website: plain Jekyll, built by GitHub Pages from `main` at spectraspace.wwarby.com, in the app's 60 languages. Text is in `docs/_data/i18n/<code>.json` (a changed string changes in all 60), pages in `docs/_layouts`, and `docs/<code>/` holds only front matter. English is at the root; first visits go to the browser's language and a picked one is kept in `localStorage.lang`. `scripts/site.test.js` checks it. When you change `site.css` or `site.js`, bump the `?v=` on their links in `_layouts/base.html` and `404.html`. In Liquid, `{{ x | replace: "{name}", y }}` breaks on the `}`: use `assign`. To preview: `gem install jekyll`, then `jekyll serve -s docs`.
 
 ## Disk hygiene
 

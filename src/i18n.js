@@ -1,3 +1,4 @@
+import languages from './languages.json';
 import en from './locales/en.json';
 import zh from './locales/zh.json';
 import ja from './locales/ja.json';
@@ -122,36 +123,99 @@ const translations = {
   "ur": ur,
 };
 
-// Simple helper to get user browser language code
-let systemLang = "en";
-if (typeof navigator !== "undefined" && navigator.language) {
-  const code = navigator.language.split("-")[0].toLowerCase();
-  if (translations[code]) {
-    systemLang = code;
-  }
+// Codes that systems use for languages the app files under another code
+const ALIASES = { nb: "no", nn: "no", fil: "tl", iw: "he", in: "id" };
+
+/** The app's language for a system tag such as "de-AT" or "nb-NO", or null. */
+export function matchLanguage(tag) {
+  const base = String(tag || "").toLowerCase().split(/[-_]/)[0];
+  const code = ALIASES[base] || base;
+  return Object.hasOwn(translations, code) ? code : null;
 }
 
+/**
+ * The first of the person's preferred languages that the app has. The Mac app is given the
+ * system's own list (see src-tauri/src/language.rs), because a web view may report only English.
+ */
+export function detectLanguage() {
+  const nav = typeof navigator === "undefined" ? {} : navigator;
+  const own = typeof window === "undefined" ? null : window.__SYSTEM_LANGUAGES__;
+  const preferred = own?.length ? own : nav.languages?.length ? nav.languages : [nav.language];
+  for (const tag of preferred) {
+    const code = matchLanguage(tag);
+    if (code) return code;
+  }
+  return "en";
+}
+
+const CHOICE_KEY = "spectra-space-language-choice";
+const OLD_KEY = "spectra-space-language";
+
+/** The language the person picked, or null if the app follows the system. */
+export function getLanguageChoice() {
+  // Versions up to 2026.12.2 saved the detected language as if it had been picked, and could
+  // detect English wrongly, so a saved "en" isn't evidence of a choice.
+  const old = localStorage.getItem(OLD_KEY);
+  if (old !== null) {
+    localStorage.removeItem(OLD_KEY);
+    if (old !== "en" && localStorage.getItem(CHOICE_KEY) === null) localStorage.setItem(CHOICE_KEY, old);
+  }
+  const choice = localStorage.getItem(CHOICE_KEY);
+  return choice !== null && Object.hasOwn(translations, choice) ? choice : null;
+}
+
+/** Remembers a picked language; null goes back to following the system. */
+export function saveLanguageChoice(code) {
+  if (code) localStorage.setItem(CHOICE_KEY, code);
+  else localStorage.removeItem(CHOICE_KEY);
+}
+
+let activeLang = detectLanguage();
+
 export function setLanguage(langCode) {
-  if (translations[langCode]) {
-    systemLang = langCode;
+  if (Object.hasOwn(translations, langCode)) {
+    activeLang = langCode;
   }
 }
 
 export function getActiveLanguage() {
-  return systemLang;
+  return activeLang;
 }
 
 export function getSupportedLanguages() {
   return Object.keys(translations);
 }
 
+/** Text direction of the active language. */
+export function getDirection() {
+  return languages.find((l) => l.code === activeLang)?.dir ?? "ltr";
+}
+
+/** An arrow key as it would be in a left-to-right layout, where right means onwards. */
+export function logicalArrow(key) {
+  if (getDirection() !== "rtl") return key;
+  return { ArrowLeft: "ArrowRight", ArrowRight: "ArrowLeft" }[key] ?? key;
+}
+
+/** Menu bar labels in the active language, by the names used in src-tauri/src/menu.rs. */
+export function menuLabels() {
+  const keys = [
+    "about_title", "menu_check_updates", "menu_quit", "menu_file", "open", "reveal_in_finder", "quick_view",
+    "copy_full_path", "move_to_trash", "scan_home", "menu_select_folder", "scan_disk", "menu_reset_warnings",
+    "menu_edit", "menu_select_all", "language", "language_auto"
+  ];
+  return Object.fromEntries(keys.map((key) => [key, t(key)]));
+}
+
 export function t(key, replacements = {}) {
-  const langDict = translations[systemLang] || translations.en;
+  const langDict = translations[activeLang] || translations.en;
   let text = langDict[key] || translations.en[key] || key;
-  
+
   Object.entries(replacements).forEach(([k, v]) => {
-    text = text.replace(`{${k}}`, v);
+    text = text.replace(`{${k}}`, () => v);
   });
-  
+
   return text;
 }
+
+export { languages };

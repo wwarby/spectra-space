@@ -1,18 +1,22 @@
 // Example sunburst: select a folder to look inside, select the middle to go back.
-const tree = ["Home", [
-  ["Movies", [["Holiday 2026", 74], ["Screen recordings", 48], ["Family", 33], ["Edits", 21]]],
-  ["Pictures", [["Photos library", 82], ["Raw", 26], ["Exports", 8]]],
-  ["Developer", [["node_modules", 31], ["Simulators", 27], ["Containers", 18], ["Projects", 9]]],
-  ["Downloads", [["Disk images", 24], ["Archives", 17], ["Installers", 11]]],
-  ["Library", [["Caches", 22], ["Mail", 11], ["App data", 10]]],
-  ["Documents", [["Scans", 13], ["Backups", 9], ["Work", 6]]],
+const text = JSON.parse(document.getElementById("chart-text").textContent);
+const fill = (key, values) => text[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+const number = new Intl.NumberFormat(document.documentElement.lang);
+const gigabytes = (n) => fill("chart_size", { size: number.format(size(n)) });
+const tree = [text.folder_home, [
+  [text.folder_movies, [[text.folder_holiday, 74], [text.folder_recordings, 48], [text.folder_family, 33], [text.folder_edits, 21]]],
+  [text.folder_pictures, [[text.folder_photos, 82], [text.folder_raw, 26], [text.folder_exports, 8]]],
+  [text.folder_developer, [["node_modules", 31], [text.folder_simulators, 27], [text.folder_containers, 18], [text.folder_projects, 9]]],
+  [text.folder_downloads, [[text.folder_images, 24], [text.folder_archives, 17], [text.folder_installers, 11]]],
+  [text.folder_library, [[text.folder_caches, 22], [text.folder_mail, 11], [text.folder_app_data, 10]]],
+  [text.folder_documents, [[text.folder_scans, 13], [text.folder_backups, 9], [text.folder_work, 6]]],
 ]];
 const colours = ["#22d3ee", "#818cf8", "#a78bfa", "#f472b6", "#fb923c", "#34d399"];
 const svg = document.getElementById("burst");
 const size = (n) => (Array.isArray(n[1]) ? n[1].reduce((s, c) => s + size(c), 0) : n[1]);
 const read = (n, hint) => {
   document.getElementById("r-name").textContent = n[0];
-  document.getElementById("r-size").textContent = `${size(n)} GB`;
+  document.getElementById("r-size").textContent = gigabytes(n);
   document.getElementById("r-hint").textContent = hint;
 };
 const make = (tag, attrs) => {
@@ -39,22 +43,23 @@ let opener = "";
 function draw(node, focusCentre) {
   svg.replaceChildren();
   const root = node === tree;
-  const idle = root ? "Pick a folder" : "Select the middle to go back";
+  const idle = root ? text.chart_pick : text.chart_back;
   const colourOf = (n, i) => colours[(root ? tree[1].indexOf(n) : tree[1].indexOf(node) + i) % colours.length];
   const centre = make("circle", { r: 78, fill: "#0d0d18", stroke: "rgb(255 255 255 / 14%)" });
   if (!root) {
-    centre.setAttribute("aria-label", "Back to Home");
+    centre.setAttribute("aria-label", text.chart_back_home);
     activate(centre, () => {
       draw(tree);
-      svg.querySelector(`[aria-label="${opener}"]`).focus();
+      [...svg.children].find((el) => el.getAttribute("aria-label") === opener).focus();
     });
     if (focusCentre) centre.focus();
   }
+  const share = (n) => fill("chart_share", { percent: number.format(Math.round((size(n) / size(node)) * 100)), folder: node[0] });
   const slice = (n, a, b, r, R, colour, opacity, go, i) => {
-    const el = make("path", { d: arc(a, b, r, R), fill: colour, opacity, "aria-label": `${n[0]}, ${size(n)} GB` });
+    const el = make("path", { d: arc(a, b, r, R), fill: colour, opacity, "aria-label": `${n[0]}, ${gigabytes(n)}` });
     el.style.animationDelay = `${i * 50}ms`;
-    el.addEventListener("pointerenter", () => read(n, `${Math.round((size(n) / size(node)) * 100)}% of ${node[0]}`));
-    el.addEventListener("focus", () => read(n, `${Math.round((size(n) / size(node)) * 100)}% of ${node[0]}`));
+    el.addEventListener("pointerenter", () => read(n, share(n)));
+    el.addEventListener("focus", () => read(n, share(n)));
     el.addEventListener("pointerleave", () => read(node, idle));
     el.addEventListener("blur", () => read(node, idle));
     if (go) activate(el, () => { opener = el.getAttribute("aria-label"); go(); });
@@ -102,14 +107,14 @@ const select = (tab) => {
   document.getElementById("panel").setAttribute("aria-labelledby", tab.id);
   document.getElementById("panel-text").textContent = tab.dataset.text;
   const img = document.getElementById("panel-img");
-  img.srcset = `img/${tab.dataset.img}-1020.webp 1020w, img/${tab.dataset.img}.webp 2040w`;
-  img.src = `img/${tab.dataset.img}.webp`;
-  img.alt = `SpectraSpace ${tab.textContent.toLowerCase()} view`;
+  img.srcset = `/img/${tab.dataset.img}-1020.webp 1020w, /img/${tab.dataset.img}.webp 2040w`;
+  img.src = `/img/${tab.dataset.img}.webp`;
+  img.alt = `SpectraSpace: ${tab.textContent}`;
 };
 tabs.forEach((tab, i) => {
   tab.addEventListener("click", () => select(tab));
   tab.addEventListener("keydown", (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key] * (document.documentElement.dir === "rtl" ? -1 : 1);
     if (!step) return;
     const next = tabs[(i + step + tabs.length) % tabs.length];
     select(next);

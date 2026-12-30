@@ -1,0 +1,7 @@
+# GitHub Pages builds this folder with Jekyll on every push to main.
+# Text is in _data/i18n/<code>.json and the language list in _data/languages.json.
+url: https://spectraspace.wwarby.com
+dmg: https://github.com/wwarby/spectra-space/releases/latest/download/SpectraSpace.dmg
+repo: https://github.com/wwarby/spectra-space
+exclude:
+  - analytics.md

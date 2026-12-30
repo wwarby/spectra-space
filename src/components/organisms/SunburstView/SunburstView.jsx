@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Folder, File, ChevronRight, ArrowUp } from "lucide-react";
 import { t } from "../../../i18n";
-import { formatBytes, formatDate, invoke } from "../../../utils";
+import { formatBytes, formatDate, invoke, folderCount, fileCount } from "../../../utils";
 import { getNodeColor } from "../../../fileTypeColors";
 import ContextMenu from "../../molecules/ContextMenu/ContextMenu";
 import styles from "./SunburstView.module.css";
@@ -464,7 +464,7 @@ export default function SunburstView({
       const fc = hoveredNode.file_count || 0;
       const dc = hoveredNode.dir_count || 0;
       centerMeta = dc > 0 || fc > 0
-        ? `${dc} ${dc === 1 ? t("folder").toLowerCase() : t("folders_count", { count: "" }).trim()}, ${fc} ${fc === 1 ? t("file").toLowerCase() : t("files_count", { count: "" }).trim()}`
+        ? `${folderCount(dc)}, ${fileCount(fc)}`
         : t("folder_empty");
     } else {
       centerMeta = hoveredNode.file_type || t("file");
@@ -475,7 +475,7 @@ export default function SunburstView({
     centerPercent = "100%";
     const fc = currentNode.file_count || 0;
     const dc = currentNode.dir_count || 0;
-    centerMeta = `${dc} ${dc === 1 ? t("folder").toLowerCase() : t("folders_count", { count: "" }).trim()}, ${fc} ${fc === 1 ? t("file").toLowerCase() : t("files_count", { count: "" }).trim()}`;
+    centerMeta = `${folderCount(dc)}, ${fileCount(fc)}`;
   }
 
   return (
@@ -506,7 +506,7 @@ export default function SunburstView({
             >
               {isDisplayingGoUp && (
                 <div className={styles.centerGoUp}>
-                  <ArrowUp size={12} style={{ display: "inline-block", marginRight: "2px", verticalAlign: "middle" }} />
+                  <ArrowUp size={12} style={{ display: "inline-block", marginInlineEnd: "2px", verticalAlign: "middle" }} />
                   {t("back")}
                 </div>
               )}
@@ -558,8 +558,8 @@ export default function SunburstView({
                     <span className={styles.tooltipDot}>•</span>
                     <span className={styles.tooltipCounts}>
                       {[
-                        tooltip.dirCount > 0 && (tooltip.dirCount === 1 ? t("folder_count") : t("folders_count", { count: tooltip.dirCount.toLocaleString() })),
-                        tooltip.fileCount > 0 && (tooltip.fileCount === 1 ? t("file_count_single") : t("files_count", { count: tooltip.fileCount.toLocaleString() }))
+                        tooltip.dirCount > 0 && folderCount(tooltip.dirCount),
+                        tooltip.fileCount > 0 && fileCount(tooltip.fileCount)
                       ].filter(Boolean).join(", ")}
                     </span>
                   </>

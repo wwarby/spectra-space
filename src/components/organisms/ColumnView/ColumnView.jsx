@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Folder, File, ChevronRight } from "lucide-react";
-import { t } from "../../../i18n";
+import { t, getDirection } from "../../../i18n";
 import { formatBytes, invoke, calculateMultiSelection } from "../../../utils";
 import ContextMenu from "../../molecules/ContextMenu/ContextMenu";
 import styles from "./ColumnView.module.css";
@@ -13,11 +13,11 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
   // Custom context menu state
   const [contextMenu, setContextMenu] = useState(null); // { x, y, item, colIdx }
 
-  // Auto-scroll to the rightmost column when navigation depth changes
+  // Auto-scroll to the last column when navigation depth changes
   useEffect(() => {
     if (containerRef.current) {
       containerRef.current.scrollTo({
-        left: containerRef.current.scrollWidth,
+        left: containerRef.current.scrollWidth * (getDirection() === "rtl" ? -1 : 1),
         behavior: "smooth"
       });
     }
@@ -97,7 +97,7 @@ export default function ColumnView({ path, checkedItems, onSelect, onCheckedChan
       const startX = e.clientX;
       
       const handleMouseMove = (moveEvent) => {
-        const deltaX = moveEvent.clientX - startX;
+        const deltaX = (moveEvent.clientX - startX) * (getDirection() === "rtl" ? -1 : 1);
         const newWidth = Math.max(280, startWidth + deltaX); // min-width: 280px
         setColumnWidths(prev => ({
           ...prev,

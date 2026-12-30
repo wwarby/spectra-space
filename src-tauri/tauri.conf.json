@@ -30,6 +30,9 @@
       "dmg"
     ],
     "createUpdaterArtifacts": true,
+    "resources": {
+      "lproj": ""
+    },
     "category": "Utilities",
     "macOS": {
       "minimumSystemVersion": "12.0",

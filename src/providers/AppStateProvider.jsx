@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { getActiveLanguage, setLanguage } from "../i18n";
+import { detectLanguage, getLanguageChoice, setLanguage } from "../i18n";
 import { invoke } from "../utils";
 import useNavigation from "../hooks/useNavigation";
 import useScanEngine from "../hooks/useScanEngine";
@@ -30,10 +30,11 @@ export default function AppStateProvider({ children, demoData }) {
   const [navigationPath, setNavigationPath] = useState([]);
   const [loadTrigger, setLoadTrigger] = useState(0);
   const [errorMsg, setErrorMsg] = useState("");
+  const [languageChoice, setLanguageChoice] = useState(getLanguageChoice);
   const [activeLanguage, setActiveLanguage] = useState(() => {
-    const saved = localStorage.getItem("spectra-space-language") || getActiveLanguage();
-    setLanguage(saved);
-    return saved;
+    const language = languageChoice || detectLanguage();
+    setLanguage(language);
+    return language;
   });
   const [viewMode, setViewModeState] = useState(
     () => localStorage.getItem("spectra-space-view-mode") || "column"
@@ -110,6 +111,7 @@ export default function AppStateProvider({ children, demoData }) {
 
   const prefs = usePreferences({
     activeLanguage, setActiveLanguage,
+    languageChoice, setLanguageChoice,
     setCheckedItems,
     setSkipSternWarning
   });
@@ -148,7 +150,7 @@ export default function AppStateProvider({ children, demoData }) {
     progress, scanResult, scanPath,
     navigationPath, loadTrigger,
     errorMsg, setErrorMsg,
-    activeLanguage, viewMode, skipSternWarning,
+    activeLanguage, languageChoice, viewMode, skipSternWarning,
     demoData,
     // Refs (for menu/keyboard listeners)
     scanStateRef, scanResultRef, checkedItemsRef, viewPathsRef,

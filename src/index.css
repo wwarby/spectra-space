@@ -4,8 +4,8 @@
 @import url('@fontsource-variable/space-grotesk');
 
 :root {
-  --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
-  --font-mono: 'Space Grotesk Variable', monospace;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-mono: 'Space Grotesk Variable', system-ui, sans-serif;
 
   /* Colors */
   --bg-deep: #07070c;
@@ -63,6 +63,17 @@ body {
               radial-gradient(circle at 80% 70%, rgb(236 72 153 / 10%) 0%, transparent 45%),
               #07070c;
   overflow: hidden;
+}
+
+/* Right-to-left languages: "forward" arrows point left, and paths keep their own direction */
+[dir="rtl"] .lucide-chevron-right {
+  transform: scaleX(-1);
+}
+
+/* Letters of these scripts join up */
+:lang(ar) *,
+:lang(ur) * {
+  letter-spacing: 0 !important;
 }
 
 /* Global animations for modals, loading spinners, etc. */

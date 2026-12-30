@@ -1,4 +1,4 @@
-import { getActiveLanguage } from "./i18n";
+import { getActiveLanguage, getDirection, t } from "./i18n";
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { listen as tauriListen } from "@tauri-apps/api/event";
 
@@ -18,7 +18,7 @@ export async function listen(event, handler) {
       if (called) return;
       called = true;
       console.log(`[Mock Event Unlisten] Unsubscribed from: ${event}`);
-      if (window.__mockEventListeners[event]) {
+      if (window.__mockEventListeners?.[event]) {
         window.__mockEventListeners[event] = window.__mockEventListeners[event].filter(h => h !== handler);
       }
     };
@@ -68,6 +68,7 @@ export async function invoke(cmd, args) {
       if (cmd === "get_disk_space") return { available: 200000000000, total: 500000000000 };
       if (cmd === "update_menu_state") return;
       if (cmd === "update_demo_data_status") return;
+      if (cmd === "update_menu_language") return;
       if (cmd === "cancel_scan") return;
       if (cmd === "clear_scan_state") return;
       return Promise.resolve();
@@ -77,6 +78,21 @@ export async function invoke(cmd, args) {
     return Promise.resolve();
   }
   return tauriInvoke(cmd, args);
+}
+
+/** A whole number with the active language's separators. */
+export function formatNumber(value) {
+  return value.toLocaleString(getActiveLanguage());
+}
+
+/** "1 folder" or "12 folders". */
+export function folderCount(count) {
+  return count === 1 ? t("folder_count") : t("folders_count", { count: formatNumber(count) });
+}
+
+/** "1 file" or "12 files". */
+export function fileCount(count) {
+  return count === 1 ? t("file_count_single") : t("files_count", { count: formatNumber(count) });
 }
 
 // Helper to format bytes safely (handles negative, invalid, and very large sizes, and localizes separators)
@@ -92,7 +108,9 @@ export function formatBytes(bytes, locale = getActiveLanguage()) {
     maximumFractionDigits: 2,
   }).format(val);
 
-  return `${formattedVal} ${sizes[i]}`;
+  const size = `${formattedVal} ${sizes[i]}`;
+  // Isolated, so that the number stays before its unit within right-to-left text
+  return getDirection() === "rtl" ? `\u2066${size}\u2069` : size;
 }
 
 // Pure helper to remove a path and update sizes up the tree
@@ -202,7 +220,7 @@ export function formatDate(timestamp) {
   try {
     const date = new Date(timestamp);
     if (isNaN(date.getTime())) return null;
-    return date.toLocaleString(undefined, {
+    return date.toLocaleString(getActiveLanguage(), {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -219,7 +237,7 @@ export function formatDate(timestamp) {
 export function formatDateShort(timestampSec) {
   if (!timestampSec) return "";
   const date = new Date(timestampSec * 1000);
-  return date.toLocaleDateString(undefined, {
+  return date.toLocaleDateString(getActiveLanguage(), {
     year: "numeric",
     month: "short",
     day: "numeric"

@@ -109,7 +109,7 @@ export default function useMenuListeners({ appState, modal, demoData }) {
           demoData.setUseDemoData(event.payload);
         }],
         ["menu-change-lang", (event) => {
-          appState.handle.changeLanguage(event.payload);
+          appState.handle.changeLanguage(event.payload === "auto" ? null : event.payload);
         }],
         ["menu-reset-warnings", () => {
           appState.handle.resetWarnings();

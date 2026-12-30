@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -8,19 +10,43 @@
   <meta name="analytics-page" content="not_found">
   <meta name="theme-color" content="#07070c">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="stylesheet" href="/site.css?v=12">
+  <link rel="stylesheet" href="/site.css?v=13">
 </head>
 <body>
   <main class="section final">
     <div class="wrap">
       <img src="/img/icon.webp" alt="" width="96" height="96">
-      <h1>Page not found</h1>
-      <p class="lede">There's nothing at this address.</p>
+      <h1 id="nf-title">Page not found</h1>
+      <p class="lede" id="nf-text">There's nothing at this address.</p>
       <div class="cta">
-        <a class="btn btn-main" href="/">Go to SpectraSpace</a>
+        <a class="btn btn-main" id="nf-button" href="/">Go to SpectraSpace</a>
       </div>
     </div>
   </main>
+  <script>
+    // One page serves every missing address, so it picks its language here
+    (function () {
+      var text = { {% for l in site.data.languages %}{% assign t = site.data.i18n[l.code] %}{{ l.code | jsonify }}: [{{ t.not_found_title | jsonify }}, {{ t.not_found_text | jsonify }}, {{ t.not_found_button | jsonify }}, {{ l.dir | jsonify }}, {{ l.hreflang | jsonify }}]{% unless forloop.last %}, {% endunless %}{% endfor %} };
+      var alias = { nb: "no", nn: "no", fil: "tl", iw: "he", "in": "id" }, saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) { /* none saved */ }
+      var wanted = [location.pathname.split("/")[1], saved].concat(navigator.languages || []);
+      for (var i = 0; i < wanted.length; i++) {
+        var code = String(wanted[i] || "").toLowerCase().split("-")[0];
+        code = alias[code] || code;
+        if (!Object.prototype.hasOwnProperty.call(text, code)) continue;
+        var t = text[code];
+        document.title = t[0] + " · SpectraSpace";
+        document.getElementById("nf-title").textContent = t[0];
+        document.getElementById("nf-text").textContent = t[1];
+        var button = document.getElementById("nf-button");
+        button.textContent = t[2];
+        button.href = code === "en" ? "/" : "/" + code + "/";
+        document.documentElement.dir = t[3];
+        document.documentElement.lang = t[4];
+        break;
+      }
+    })();
+  </script>
   <script src="https://i.wwarby.com/s.js" data-site="spectraspace-site" defer></script>
 </body>
 </html>

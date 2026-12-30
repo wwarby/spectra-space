@@ -1,0 +1,25 @@
+{%- comment -%}
+  First visit to an English page: if the browser prefers another language the site has, go to that
+  page in it. A language picked from the menu is remembered and always wins. Crawlers are left
+  alone, so every language is indexed at its own address.
+{%- endcomment -%}
+<script>
+(function () {
+  try {
+    if (/bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|lighthouse/i.test(navigator.userAgent)) return;
+    var langs = {{ site.data.languages | map: "code" | jsonify }}, here = {{ page.lang | jsonify }};
+    var alias = { nb: "no", nn: "no", fil: "tl", iw: "he", "in": "id" };
+    var saved = localStorage.getItem("lang"), target = langs.indexOf(saved) >= 0 ? saved : null;
+    if (!target) {
+      if (here !== "en") return;
+      var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < wanted.length && !target; i++) {
+        var base = String(wanted[i] || "").toLowerCase().split("-")[0];
+        base = alias[base] || base;
+        if (langs.indexOf(base) >= 0) target = base;
+      }
+    }
+    if (target && target !== here) location.replace((target === "en" ? "/" : "/" + target + "/") + {{ page.suffix | jsonify }} + location.search + location.hash);
+  } catch (e) { /* stay on this page */ }
+})();
+</script>

@@ -6,6 +6,7 @@
  * keyboard delete, right-click selection preservation, language switching,
  * hidden-file styling, context-menu viewport clamping.
  */
+import fs from 'fs';
 import { test, expect } from './fixtures/app.fixture.js';
 
 const cmdModifier = process.platform === 'darwin' ? 'Meta' : 'Control';
@@ -602,7 +603,7 @@ test.describe('Column View', () => {
     await page.waitForTimeout(500);
 
     const chineseTitle = await page.locator('div[class*="chartTitle"]').textContent();
-    expect(chineseTitle).toBe('存储空间分布');
+    expect(chineseTitle).toBe(JSON.parse(fs.readFileSync('src/locales/zh.json', 'utf8')).storage_breakdown);
 
     await page.evaluate(() => { window.__triggerMenuEvent('menu-change-lang', 'en'); });
     await page.waitForTimeout(500);

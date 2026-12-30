@@ -1,11 +1,16 @@
+---
+---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- assign suffixes = "home,privacy.html" | split: "," -%}
+{%- for l in site.data.languages %}{% for s in suffixes %}{% assign suffix = s | replace: "home", "" %}
   <url>
-    <loc>https://spectraspace.wwarby.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>{{ site.url }}{{ l.path }}{{ suffix }}</loc>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+    {%- for a in site.data.languages %}
+    <xhtml:link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ site.url }}{{ a.path }}{{ suffix }}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ suffix }}"/>
   </url>
-  <url>
-    <loc>https://spectraspace.wwarby.com/privacy.html</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
+{%- endfor %}{% endfor %}
 </urlset>

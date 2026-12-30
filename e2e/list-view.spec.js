@@ -756,7 +756,7 @@ test.describe('List View', () => {
           const isSelected = el.className.includes('rowSelected') || el.getAttribute('aria-selected') === 'true';
           if (!isSelected) return false;
           const nameCell = el.querySelector('div[class*="nameCell"]');
-          const padding = nameCell ? nameCell.style.paddingLeft : '';
+          const padding = nameCell ? nameCell.style.paddingInlineStart : '';
           return padding && padding !== '8px';
         }).length
     );
@@ -768,7 +768,7 @@ test.describe('List View', () => {
           const isSelected = el.className.includes('rowSelected') || el.getAttribute('aria-selected') === 'true';
           if (!isSelected) return false;
           const nameCell = el.querySelector('div[class*="nameCell"]');
-          const padding = nameCell ? nameCell.style.paddingLeft : '';
+          const padding = nameCell ? nameCell.style.paddingInlineStart : '';
           return padding === '8px';
         }).length
     );

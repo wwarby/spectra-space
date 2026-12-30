@@ -1,5 +1,8 @@
-import { describe, it, expect, beforeEach, vi } from "vitest";
-import { t, setLanguage, getActiveLanguage, getSupportedLanguages } from "./i18n";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import {
+  t, setLanguage, getActiveLanguage, getSupportedLanguages, matchLanguage, detectLanguage, getLanguageChoice,
+  saveLanguageChoice, getDirection, logicalArrow, menuLabels, languages
+} from "./i18n";
 
 describe("i18n translation system", () => {
   beforeEach(() => {
@@ -77,5 +80,70 @@ describe("i18n translation system", () => {
     expect(mod.getActiveLanguage()).toBe("en");
     
     vi.unstubAllGlobals();
+  });
+});
+
+describe("choosing the language", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    delete window.__SYSTEM_LANGUAGES__;
+    localStorage.clear();
+    setLanguage("en");
+  });
+
+  it("matches system tags, including codes the app files under another name", () => {
+    expect(["de-AT", "nb-NO", "nn", "fil-PH", "zh-Hant-TW", "iw", "pt_PT"].map(matchLanguage))
+      .toEqual(["de", "no", "no", "tl", "zh", "he", "pt"]);
+    expect([undefined, "", "xx", "constructor"].map(matchLanguage)).toEqual([null, null, null, null]);
+  });
+
+  it("takes the first preferred language it has", () => {
+    vi.stubGlobal("navigator", { languages: ["kk-KZ", "tr-TR", "en-US"], language: "kk-KZ" });
+    expect(detectLanguage()).toBe("tr");
+  });
+
+  it("trusts the system's list over the web view's", () => {
+    vi.stubGlobal("navigator", { languages: ["en-US"], language: "en-US" });
+    window.__SYSTEM_LANGUAGES__ = ["uk-UA", "en-GB"];
+    expect(detectLanguage()).toBe("uk");
+  });
+
+  it("remembers a choice until it is cleared", () => {
+    expect(getLanguageChoice()).toBeNull();
+    saveLanguageChoice("sw");
+    expect(getLanguageChoice()).toBe("sw");
+    saveLanguageChoice(null);
+    expect(getLanguageChoice()).toBeNull();
+  });
+
+  it("keeps a language saved by an older version, unless it is English", () => {
+    localStorage.setItem("spectra-space-language", "fr");
+    expect(getLanguageChoice()).toBe("fr");
+    expect(localStorage.getItem("spectra-space-language")).toBeNull();
+    saveLanguageChoice(null);
+    localStorage.setItem("spectra-space-language", "en");
+    expect(getLanguageChoice()).toBeNull();
+  });
+
+  it("knows which languages run right to left", () => {
+    expect(languages.filter((l) => l.dir === "rtl").map((l) => l.code).sort()).toEqual(["ar", "he", "ur"]);
+    expect(getDirection()).toBe("ltr");
+    expect(logicalArrow("ArrowLeft")).toBe("ArrowLeft");
+    setLanguage("ar");
+    expect(getDirection()).toBe("rtl");
+    expect(["ArrowLeft", "ArrowRight", "ArrowUp"].map(logicalArrow)).toEqual(["ArrowRight", "ArrowLeft", "ArrowUp"]);
+  });
+
+  it("lists every locale file once", () => {
+    expect(languages.map((l) => l.code).sort()).toEqual(getSupportedLanguages().sort());
+  });
+
+  it("translates the menu bar", () => {
+    setLanguage("de");
+    expect(menuLabels().menu_file).toBe("Ablage");
+  });
+
+  it("puts names in as they are", () => {
+    expect(t("confirm_trash_single", { name: "$& $1" })).toContain("$& $1");
   });
 });

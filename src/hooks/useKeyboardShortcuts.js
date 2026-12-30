@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { logicalArrow } from "../i18n";
 import { invoke } from "../utils";
 
 export default function useKeyboardShortcuts({ appState }) {
@@ -103,12 +104,12 @@ export default function useKeyboardShortcuts({ appState }) {
             currentIndex < children.length - 1 ? currentIndex + 1 : 0;
           const nextItem = children[nextIdx];
           handle.columnSelect(targetColIdx, nextItem);
-        } else if (e.key === "ArrowLeft") {
+        } else if (logicalArrow(e.key) === "ArrowLeft") {
           e.preventDefault();
           if (targetColIdx > 0) {
             handle.navigateToDepth(targetColIdx - 1);
           }
-        } else if (e.key === "ArrowRight") {
+        } else if (logicalArrow(e.key) === "ArrowRight") {
           e.preventDefault();
           if (
             currentActiveNode &&

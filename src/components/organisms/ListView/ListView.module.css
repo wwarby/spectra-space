@@ -98,11 +98,11 @@
 }
 
 .sizeHeader {
-  text-align: right;
+  text-align: end;
 }
 
 .kindHeader {
-  text-align: left;
+  text-align: start;
 }
 
 /* Body and rows */
@@ -170,7 +170,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   flex-shrink: 0;
 }
 
@@ -200,7 +200,7 @@
 .itemIcon {
   width: 16px;
   height: 16px;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   flex-shrink: 0;
 }
 
@@ -217,13 +217,13 @@
 
 /* Size and Kind cells */
 .sizeCell {
-  text-align: right;
+  text-align: end;
   font-family: var(--font-mono);
   color: var(--text-secondary);
 }
 
 .kindCell {
-  text-align: left;
+  text-align: start;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;

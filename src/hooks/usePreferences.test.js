@@ -1,12 +1,18 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import usePreferences from "./usePreferences";
-import { setLanguage } from "../i18n";
+import { setLanguage, saveLanguageChoice } from "../i18n";
+import { invoke } from "../utils";
 
 vi.mock("../i18n", () => ({
   t: (key) => key,
-  setLanguage: vi.fn()
+  setLanguage: vi.fn(),
+  detectLanguage: () => "de",
+  getDirection: () => "rtl",
+  menuLabels: () => ({ open: "Öffnen" }),
+  saveLanguageChoice: vi.fn()
 }));
+vi.mock("../utils", () => ({ invoke: vi.fn(() => Promise.resolve()) }));
 
 describe("usePreferences", () => {
   let props;
@@ -33,6 +39,8 @@ describe("usePreferences", () => {
     props = {
       activeLanguage: "en",
       setActiveLanguage: vi.fn(),
+      languageChoice: null,
+      setLanguageChoice: vi.fn(),
       setCheckedItems: vi.fn().mockImplementation((fn) => {
         if (typeof fn === "function") fn([]);
       }),
@@ -40,10 +48,27 @@ describe("usePreferences", () => {
     };
   });
 
-  it("syncs language to localStorage on mount/change",  () => {
+  it("puts the page and the menu bar in the language, without saving it as a choice", () => {
     renderHook(() => usePreferences(props));
 
-    expect(mockLocalStorage.setItem).toHaveBeenCalledWith("spectra-space-language", "en");
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(invoke).toHaveBeenCalledWith("update_menu_language", { choice: null, labels: { open: "Öffnen" } });
+    expect(mockLocalStorage.setItem).not.toHaveBeenCalled();
+    document.documentElement.dir = "";
+  });
+
+  it("goes back to the system's language", () => {
+    const { result } = renderHook(() => usePreferences(props));
+
+    act(() => {
+      result.current.changeLanguage(null);
+    });
+
+    expect(saveLanguageChoice).toHaveBeenCalledWith(null);
+    expect(props.setLanguageChoice).toHaveBeenCalledWith(null);
+    expect(setLanguage).toHaveBeenCalledWith("de");
+    expect(props.setActiveLanguage).toHaveBeenCalledWith("de");
   });
 
   it("changeLanguage updates state, i18n and checkedItems", () => {
@@ -54,6 +79,8 @@ describe("usePreferences", () => {
     });
 
     expect(setLanguage).toHaveBeenCalledWith("es");
+    expect(saveLanguageChoice).toHaveBeenCalledWith("es");
+    expect(props.setLanguageChoice).toHaveBeenCalledWith("es");
     expect(props.setActiveLanguage).toHaveBeenCalledWith("es");
     expect(props.setCheckedItems).toHaveBeenCalled();
   });

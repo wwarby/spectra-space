@@ -1,7 +1,7 @@
 import React from "react";
 import { RefreshCw, AlertTriangle } from "lucide-react";
 import { t } from "../../../i18n";
-import { formatBytes } from "../../../utils";
+import { formatBytes, formatNumber } from "../../../utils";
 import useAppStateContext from "../../../providers/useAppStateContext";
 import styles from "./ScanningScreen.module.css";
 
@@ -105,7 +105,7 @@ export default function ScanningScreen() {
         <div className={styles.scanStatsGrid}>
           <div className={styles.scanStatCard}>
             <div className={styles.scanStatLabel}>{t("files_found")}</div>
-            <div className={styles.scanStatVal}>{progress.files_scanned.toLocaleString()}</div>
+            <div className={styles.scanStatVal}>{formatNumber(progress.files_scanned)}</div>
           </div>
           <div className={styles.scanStatCard}>
             <div className={styles.scanStatLabel}>{t("space_computed")}</div>

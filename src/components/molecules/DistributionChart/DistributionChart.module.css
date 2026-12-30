@@ -72,7 +72,7 @@
   font-weight: 500;
   color: var(--accent-cyan);
   min-width: 35px;
-  text-align: right;
+  text-align: end;
 }
 
 .legendDot {

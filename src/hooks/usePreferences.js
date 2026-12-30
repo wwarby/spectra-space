@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { t, setLanguage } from "../i18n";
+import { t, setLanguage, detectLanguage, getDirection, menuLabels, saveLanguageChoice } from "../i18n";
+import { invoke } from "../utils";
 
 /**
  * Language and warning preferences.
@@ -8,16 +9,25 @@ import { t, setLanguage } from "../i18n";
  */
 export default function usePreferences({
   activeLanguage, setActiveLanguage,
+  languageChoice, setLanguageChoice,
   setCheckedItems,
   setSkipSternWarning
 }) {
   // --- Language sync ---
   useEffect(() => {
-    localStorage.setItem("spectra-space-language", activeLanguage);
-  }, [activeLanguage]);
+    document.documentElement.lang = activeLanguage;
+    document.documentElement.dir = getDirection();
+    invoke("update_menu_language", { choice: languageChoice, labels: menuLabels() }).catch((err) => {
+      console.error("Failed to translate the menu bar:", err);
+    });
+  }, [activeLanguage, languageChoice]);
 
   return {
-    changeLanguage: (langCode) => {
+    // A null code follows the system's language
+    changeLanguage: (code) => {
+      const langCode = code || detectLanguage();
+      saveLanguageChoice(code || null);
+      setLanguageChoice(code || null);
       setLanguage(langCode);
       setActiveLanguage(langCode);
       setCheckedItems(prev => [...prev]);

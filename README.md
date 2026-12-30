@@ -53,10 +53,10 @@ It builds the app, signs it with the Developer ID certificate, has Apple notaris
 
 ## Layout
 
-- `src`: React user interface, with translations in `src/locales`
+- `src`: React user interface, with translations in `src/locales` (60 languages)
 - `src-tauri`: Rust file scanner and macOS integration, built with [Tauri](https://tauri.app)
 - `e2e`: Playwright tests that run the interface against mocked data
-- `docs`: the website
+- `docs`: the website (Jekyll, built by GitHub Pages), with its text in `docs/_data/i18n`
 
 Bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
