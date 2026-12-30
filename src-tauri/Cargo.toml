@@ -1,6 +1,6 @@
 [package]
 name = "spectra-space"
-version = "2026.12.3"
+version = "2026.12.4"
 description = "A disk space visualiser for macOS"
 authors = ["William Warby"]
 license = "MIT"
