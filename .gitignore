@@ -27,3 +27,4 @@ website/
 
 # Git worktrees (scripts/clean.sh cleans their build output)
 .worktrees/
+_site/
