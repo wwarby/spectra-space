@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://spectraspace.wwarby.com/sitemap.xml
+Sitemap: https://spectraspace.unreasonablypopular.com/sitemap.xml
