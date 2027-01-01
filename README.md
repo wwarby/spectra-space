@@ -5,7 +5,7 @@ A disk space visualiser for macOS. Scan your home folder, any folder or the whol
 > [!WARNING]
 > **Use SpectraSpace at your own risk.** It comes with no warranty of any kind. It moves files to the Trash when you ask it to, and its author accepts no responsibility for any loss of data, however it happens. Keep a backup, such as Time Machine.
 
-Website: [spectraspace.wwarby.com](https://spectraspace.wwarby.com)
+Website: [spectraspace.unreasonablypopular.com](https://spectraspace.unreasonablypopular.com)
 
 ![Sunburst view](screenshots/en-US/scan_results_sunburst.png)
 
