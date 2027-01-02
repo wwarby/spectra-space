@@ -1,6 +1,6 @@
 # Usage analytics
 
-The app sends nothing (its only network request is the updater). The website loads the shared usage-analytics script (`https://i.wwarby.com/s.js`, `data-site="spectraspace-site"`, from the private repo `wwarby/usage-analytics`) on every page. It stores nothing on the device unless a visitor opts out on `privacy.html`, and sends nothing with Global Privacy Control on, on localhost or from automation. Location, browser, OS, device class and the visitor key are added by the Worker, never sent by the page.
+The app sends nothing (its only network request is the updater). The website loads the shared usage-analytics script (`https://i.unreasonablypopular.com/s.js`, `data-site="spectraspace-site"`, from the private repo `wwarby/usage-analytics`) on every page. It stores nothing on the device unless a visitor opts out on `privacy.html`, and sends nothing with Global Privacy Control on, on localhost or from automation. Location, browser, OS, device class and the visitor key are added by the Worker, never sent by the page.
 
 | Event | When it fires | Properties |
 | --- | --- | --- |
